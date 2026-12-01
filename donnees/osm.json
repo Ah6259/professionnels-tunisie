@@ -1202,6 +1202,22 @@
    "osm": "https://www.openstreetmap.org/way/677649405"
   },
   {
+   "id": "osm-n8944158340",
+   "source": "osm",
+   "metier": "informatique",
+   "nom": "La Boutique Informatique",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.859301,
+   "lon": 10.189037,
+   "osm": "https://www.openstreetmap.org/node/8944158340"
+  },
+  {
    "id": "osm-n8941437007",
    "source": "osm",
    "metier": "patisserie",
@@ -2149,7 +2165,7 @@
    "id": "osm-n11773223344",
    "source": "osm",
    "metier": "pharmacie",
-   "nom": "Pharmacie La Soukrea",
+   "nom": "Pharmacie La Soukra",
    "nom_ar": null,
    "gouvernorat": "ariana",
    "ville": null,
@@ -3184,22 +3200,6 @@
    "lat": 36.86084,
    "lon": 10.188107,
    "osm": "https://www.openstreetmap.org/node/8944669256"
-  },
-  {
-   "id": "osm-n8944158340",
-   "source": "osm",
-   "metier": "informatique",
-   "nom": "تصليح الهاتف الجوال والحاسوب La boutique Informatique",
-   "nom_ar": null,
-   "gouvernorat": "ariana",
-   "ville": null,
-   "adresse": null,
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": 36.859301,
-   "lon": 10.189037,
-   "osm": "https://www.openstreetmap.org/node/8944158340"
   },
   {
    "id": "osm-n8941339638",
@@ -10642,6 +10642,22 @@
    "osm": "https://www.openstreetmap.org/node/12556638183"
   },
   {
+   "id": "osm-n14394518818",
+   "source": "osm",
+   "metier": "demenagement",
+   "nom": "Compagnie régionale de transport de Kairouan",
+   "nom_ar": "الشركة الجهوية للنقل بالقيروان",
+   "gouvernorat": "kairouan",
+   "ville": "القيروان",
+   "adresse": "شارع أسد بن الفرات",
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 35.675482,
+   "lon": 10.106385,
+   "osm": "https://www.openstreetmap.org/node/14394518818"
+  },
+  {
    "id": "osm-n12556660258",
    "source": "osm",
    "metier": "dentiste",
@@ -10880,6 +10896,22 @@
    "lat": 35.680238,
    "lon": 10.106657,
    "osm": "https://www.openstreetmap.org/node/12389226579"
+  },
+  {
+   "id": "osm-w1582130535",
+   "source": "osm",
+   "metier": "demenagement",
+   "nom": "Société régionale de transport de Kairouan",
+   "nom_ar": "الشركة الجهوية للنقل بالقيروان",
+   "gouvernorat": "kairouan",
+   "ville": "القيروان",
+   "adresse": "شارع أسد بن الفرات",
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 35.675691,
+   "lon": 10.106306,
+   "osm": "https://www.openstreetmap.org/way/1582130535"
   },
   {
    "id": "osm-n8226996155",
@@ -12786,6 +12818,22 @@
    "osm": "https://www.openstreetmap.org/node/5228258822"
   },
   {
+   "id": "osm-n14370214475",
+   "source": "osm",
+   "metier": "reparation-telephone",
+   "nom": "Chi7a Store",
+   "nom_ar": null,
+   "gouvernorat": "kebili",
+   "ville": "Douz",
+   "adresse": null,
+   "tel": "26321100",
+   "site": null,
+   "horaires": null,
+   "lat": 33.456559,
+   "lon": 9.023972,
+   "osm": "https://www.openstreetmap.org/node/14370214475"
+  },
+  {
    "id": "osm-n6829887089",
    "source": "osm",
    "metier": "agence-voyage",
@@ -13344,6 +13392,38 @@
    "lat": 36.824884,
    "lon": 10.096358,
    "osm": "https://www.openstreetmap.org/node/5174847322"
+  },
+  {
+   "id": "osm-n14395401101",
+   "source": "osm",
+   "metier": "salle-de-sport",
+   "nom": "GYM BAKAW",
+   "nom_ar": null,
+   "gouvernorat": "la-manouba",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.82948,
+   "lon": 10.100742,
+   "osm": "https://www.openstreetmap.org/node/14395401101"
+  },
+  {
+   "id": "osm-n14395510601",
+   "source": "osm",
+   "metier": "salle-de-sport",
+   "nom": "GYM BAKAW",
+   "nom_ar": null,
+   "gouvernorat": "la-manouba",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.829909,
+   "lon": 10.100399,
+   "osm": "https://www.openstreetmap.org/node/14395510601"
   },
   {
    "id": "osm-n12923758813",
@@ -14722,6 +14802,22 @@
    "osm": "https://www.openstreetmap.org/node/12839209790"
   },
   {
+   "id": "osm-n14366050622",
+   "source": "osm",
+   "metier": "reparation-telephone",
+   "nom": "Lotophone",
+   "nom_ar": null,
+   "gouvernorat": "medenine",
+   "ville": "Midoun",
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 33.809461,
+   "lon": 10.990303,
+   "osm": "https://www.openstreetmap.org/node/14366050622"
+  },
+  {
    "id": "osm-n4709623993",
    "source": "osm",
    "metier": "concessionnaire",
@@ -14800,6 +14896,22 @@
    "lat": 33.510313,
    "lon": 11.106782,
    "osm": "https://www.openstreetmap.org/way/222505663"
+  },
+  {
+   "id": "osm-n14366050621",
+   "source": "osm",
+   "metier": "pharmacie",
+   "nom": "Pharmacie de nuit",
+   "nom_ar": "صيدلية الليل",
+   "gouvernorat": "medenine",
+   "ville": "Midoun",
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 33.809478,
+   "lon": 10.990398,
+   "osm": "https://www.openstreetmap.org/node/14366050621"
   },
   {
    "id": "osm-n8503728079",
@@ -17250,6 +17362,22 @@
    "osm": "https://www.openstreetmap.org/node/9006947492"
   },
   {
+   "id": "osm-w1577670052",
+   "source": "osm",
+   "metier": "pharmacie",
+   "nom": "pharmacie aymen hamouda",
+   "nom_ar": null,
+   "gouvernorat": "monastir",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 35.625864,
+   "lon": 10.76068,
+   "osm": "https://www.openstreetmap.org/way/1577670052"
+  },
+  {
    "id": "osm-n2981197841",
    "source": "osm",
    "metier": "pharmacie",
@@ -19669,7 +19797,7 @@
    "id": "osm-n6274661529",
    "source": "osm",
    "metier": "concessionnaire",
-   "nom": "Citroën Hammamet سيتروان حمامات",
+   "nom": "Citroën Hammamet",
    "nom_ar": null,
    "gouvernorat": "nabeul",
    "ville": null,
@@ -25261,8 +25389,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 34.795042,
-   "lon": 10.801235,
+   "lat": 34.795064,
+   "lon": 10.801231,
    "osm": "https://www.openstreetmap.org/node/10111118066"
   },
   {
@@ -25437,8 +25565,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 34.811652,
-   "lon": 10.789219,
+   "lat": 34.811664,
+   "lon": 10.789232,
    "osm": "https://www.openstreetmap.org/node/6487629268"
   },
   {
@@ -25853,8 +25981,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 34.79911,
-   "lon": 10.783424,
+   "lat": 34.799123,
+   "lon": 10.783438,
    "osm": "https://www.openstreetmap.org/node/12076725260"
   },
   {
@@ -25869,8 +25997,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 34.804836,
-   "lon": 10.785366,
+   "lat": 34.804848,
+   "lon": 10.78538,
    "osm": "https://www.openstreetmap.org/node/6495722028"
   },
   {
@@ -26365,8 +26493,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 34.798231,
-   "lon": 10.798049,
+   "lat": 34.798243,
+   "lon": 10.798063,
    "osm": "https://www.openstreetmap.org/node/9511981967"
   },
   {
@@ -26733,8 +26861,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 34.811909,
-   "lon": 10.784314,
+   "lat": 34.811921,
+   "lon": 10.784328,
    "osm": "https://www.openstreetmap.org/node/14214437996"
   },
   {
@@ -27421,8 +27549,8 @@
    "tel": "74833027",
    "site": null,
    "horaires": "Mo-Fr 08:30-13:00, 15:00-19:30; Sa 08:30-13:00",
-   "lat": 34.806878,
-   "lon": 10.786652,
+   "lat": 34.80689,
+   "lon": 10.786665,
    "osm": "https://www.openstreetmap.org/node/6495722029"
   },
   {
@@ -28445,8 +28573,8 @@
    "tel": "74294740",
    "site": null,
    "horaires": "Mo-Fr 08:30-13:00, 15:00-19:30; Sa 08:30-13:00",
-   "lat": 34.797885,
-   "lon": 10.782789,
+   "lat": 34.797897,
+   "lon": 10.782802,
    "osm": "https://www.openstreetmap.org/node/6495722018"
   },
   {
@@ -29837,8 +29965,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 34.755532,
-   "lon": 10.746001,
+   "lat": 34.75548,
+   "lon": 10.74597,
    "osm": "https://www.openstreetmap.org/node/8574552917"
   },
   {
@@ -29869,8 +29997,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 34.799867,
-   "lon": 10.794168,
+   "lat": 34.79988,
+   "lon": 10.794182,
    "osm": "https://www.openstreetmap.org/node/6487612200"
   },
   {
@@ -30221,8 +30349,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 34.799411,
-   "lon": 10.783257,
+   "lat": 34.799423,
+   "lon": 10.78327,
    "osm": "https://www.openstreetmap.org/node/12182848844"
   },
   {
@@ -30269,8 +30397,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 34.799325,
-   "lon": 10.796086,
+   "lat": 34.799338,
+   "lon": 10.7961,
    "osm": "https://www.openstreetmap.org/node/10725107118"
   },
   {
@@ -30418,6 +30546,22 @@
    "osm": "https://www.openstreetmap.org/node/5252516522"
   },
   {
+   "id": "osm-n14371992902",
+   "source": "osm",
+   "metier": "dentiste",
+   "nom": "عيادة الدكتور أنور الجبراني",
+   "nom_ar": null,
+   "gouvernorat": "sfax",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 35.030118,
+   "lon": 10.909411,
+   "osm": "https://www.openstreetmap.org/node/14371992902"
+  },
+  {
    "id": "osm-n12449852376",
    "source": "osm",
    "metier": "boucherie",
@@ -30461,8 +30605,8 @@
    "tel": "74462202",
    "site": null,
    "horaires": null,
-   "lat": 34.739976,
-   "lon": 10.750432,
+   "lat": 34.739979,
+   "lon": 10.750437,
    "osm": "https://www.openstreetmap.org/node/10697141905"
   },
   {
@@ -32594,6 +32738,22 @@
    "osm": "https://www.openstreetmap.org/node/4543673192"
   },
   {
+   "id": "osm-n14419663586",
+   "source": "osm",
+   "metier": "informatique",
+   "nom": "MyTek Megastore Sousse",
+   "nom_ar": null,
+   "gouvernorat": "sousse",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 35.87458,
+   "lon": 10.581199,
+   "osm": "https://www.openstreetmap.org/node/14419663586"
+  },
+  {
    "id": "osm-n3729329235",
    "source": "osm",
    "metier": "informatique",
@@ -33216,6 +33376,22 @@
    "lat": 35.840466,
    "lon": 10.58456,
    "osm": "https://www.openstreetmap.org/node/2101900213"
+  },
+  {
+   "id": "osm-n14390982862",
+   "source": "osm",
+   "metier": "informatique",
+   "nom": "Responsive Web Systems",
+   "nom_ar": null,
+   "gouvernorat": "sousse",
+   "ville": "Sousse",
+   "adresse": "Avenue Yasser Arafat",
+   "tel": "28462046",
+   "site": "https://responsive-web-systems.com",
+   "horaires": "Mo-Fr 09:00-18:00",
+   "lat": 35.837746,
+   "lon": 10.596675,
+   "osm": "https://www.openstreetmap.org/node/14390982862"
   },
   {
    "id": "osm-n4464803592",
@@ -39970,6 +40146,22 @@
    "osm": "https://www.openstreetmap.org/node/8418409617"
   },
   {
+   "id": "osm-n14338068949",
+   "source": "osm",
+   "metier": "agence-voyage",
+   "nom": "Grimaldi Ferry Tickets Office",
+   "nom_ar": null,
+   "gouvernorat": "tunis",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.81549,
+   "lon": 10.30469,
+   "osm": "https://www.openstreetmap.org/node/14338068949"
+  },
+  {
    "id": "osm-n1037097927",
    "source": "osm",
    "metier": "dentiste",
@@ -43340,7 +43532,7 @@
    "adresse": "79 Avenue Hédi Chaker",
    "tel": "71289806",
    "site": "https://sites.google.com/view/pharmacietaherchaouch",
-   "horaires": "Mo-Sa 08:00-20:00",
+   "horaires": "Mo-Fr 08:30-19:30; Sa 08:30-13:00 ```[span_0](start_span)[span_0](end_span)",
    "lat": 36.816575,
    "lon": 10.180856,
    "osm": "https://www.openstreetmap.org/way/333679538"
@@ -43701,7 +43893,7 @@
    "id": "osm-n9872076745",
    "source": "osm",
    "metier": "patisserie",
-   "nom": "Pâtisserie Hachicha - حلويات حشيشة",
+   "nom": "Pâtisserie Hachicha",
    "nom_ar": null,
    "gouvernorat": "tunis",
    "ville": null,
@@ -44770,6 +44962,22 @@
    "osm": "https://www.openstreetmap.org/node/10779583487"
   },
   {
+   "id": "osm-n11034388946",
+   "source": "osm",
+   "metier": "mecanicien",
+   "nom": "Taulier",
+   "nom_ar": null,
+   "gouvernorat": "tunis",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.767906,
+   "lon": 10.113884,
+   "osm": "https://www.openstreetmap.org/node/11034388946"
+  },
+  {
    "id": "osm-n11085327282",
    "source": "osm",
    "metier": "mecanicien",
@@ -44800,22 +45008,6 @@
    "lat": 36.776323,
    "lon": 10.114165,
    "osm": "https://www.openstreetmap.org/node/11132855013"
-  },
-  {
-   "id": "osm-n11034388946",
-   "source": "osm",
-   "metier": "mecanicien",
-   "nom": "Taulier / ميكانيسيا",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": null,
-   "adresse": null,
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": 36.767906,
-   "lon": 10.113884,
-   "osm": "https://www.openstreetmap.org/node/11034388946"
   },
   {
    "id": "osm-n6234564351",
