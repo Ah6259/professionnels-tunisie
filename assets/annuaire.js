@@ -180,7 +180,9 @@ document.addEventListener("submit", async e => {
     if (!rep.ok) throw new Error(rep.status);
     const formule = new FormData(f).get("formule") || "", action = new FormData(f).get("action") || "";
     f.reset(); statut.textContent = T("Merci, c'est envoyé. Nous lisons chaque message.", "شكرًا، تم الإرسال. نقرأ كل رسالة.");
-    compter(`envoi-${f.dataset.envoi}${formule ? "-" + formule : ""}`, `Formulaire ${f.dataset.envoi} envoyé`);
+    // 30/11/2026 (Ahmed : « voir le nombre de fiches ajoutées par les visiteurs ») : l'événement dit aussi l'ACTION (ajouter / corriger)
+    // et l'ANNUAIRE : « envoi-<formulaire>[-<formule>][-<action>]@<annuaire> », lu chaque matin par le tableau de bord. Rien de personnel.
+    compter(`envoi-${f.dataset.envoi}${formule ? "-" + formule : ""}${action ? "-" + action : ""}@${(window.CONF || {}).id || "annuaire"}`, `Formulaire ${f.dataset.envoi}${action ? " (" + action + ")" : ""} envoyé`);
     // inscription : confirmation et coordonnées du virement, montrées seulement après l'envoi
     // ajout gratuit : on montre aussitôt l'offre Pro et les modes de paiement (règle d'Ahmed du 06/10/2026)
     const apres = (f.dataset.envoi === "pro" && document.getElementById("apres-pro")) || (f.dataset.envoi === "demande" && action === "ajouter" && document.getElementById("apres-ajout"));

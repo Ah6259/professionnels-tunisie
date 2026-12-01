@@ -407,6 +407,7 @@ else {
     await new Promise(r => setTimeout(r, 50));
     const ap = v.d.getElementById("apres-ajout");
     check("ajout gratuit envoyé : l'offre Pro (prix, avantages, sans engagement) et les modes de paiement s'affichent aussitôt", !!ap && !ap.hidden && /(Virement bancaire|D17|IZI|Wafacash)/.test(ap.textContent) && /sans engagement/.test(ap.textContent));
+    check("30/11/2026 : fiche proposée par un visiteur comptée avec l'action et l'annuaire (envoi-demande-ajouter@<annuaire>, lu par le tableau de bord)", v.envois.includes(`envoi-demande-ajouter@${C.id}`));
   }
   check("ancien lien retrait : seul le message court est demandé (formulaire complet désactivé)", ins.d.getElementById("champs-ajout").disabled && !ins.d.getElementById("champs-autre").disabled);
   const aj = await ouvrir("inscription/index.html");
@@ -509,7 +510,7 @@ else {
       form.querySelector('input[value="pro"]').checked = true;
       form.dispatchEvent(new w.Event("submit", { bubbles: true, cancelable: true }));
       await new Promise(r => setTimeout(r, 50));
-      check("après l'envoi : confirmation + coordonnées de paiement visibles, envoi compté (formule pro)", !d.getElementById("apres-pro").hidden && form.hidden && envois.includes("envoi-pro-pro"));
+      check("après l'envoi : confirmation + coordonnées de paiement visibles, envoi compté (formule pro)", !d.getElementById("apres-pro").hidden && form.hidden && envois.includes(`envoi-pro-pro@${C.id}`));
     }
   } catch (e) { check("simulation de la formule Pro : " + e.message, false); }
   finally { rmSync(tmp, { recursive: true, force: true }); }
