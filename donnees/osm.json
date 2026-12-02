@@ -3810,6 +3810,22 @@
    "osm": "https://www.openstreetmap.org/node/10833852114"
   },
   {
+   "id": "osm-n7139781706",
+   "source": "osm",
+   "metier": "pieces-occasion",
+   "nom": "Abdoo-Auto",
+   "nom_ar": null,
+   "gouvernorat": "ben-arous",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.739877,
+   "lon": 10.295255,
+   "osm": "https://www.openstreetmap.org/node/7139781706"
+  },
+  {
    "id": "osm-n11139878973",
    "source": "osm",
    "metier": "salle-de-sport",
@@ -7828,7 +7844,7 @@
   {
    "id": "osm-n12456923165",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "diagnostic-auto",
    "nom": "Boughoula Auto Services",
    "nom_ar": null,
    "gouvernorat": "bizerte",
@@ -19076,7 +19092,7 @@
   {
    "id": "osm-n7635556718",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "diagnostic-auto",
    "nom": "Bosch",
    "nom_ar": null,
    "gouvernorat": "nabeul",
@@ -26162,6 +26178,22 @@
    "osm": "https://www.openstreetmap.org/node/4198917168"
   },
   {
+   "id": "osm-n9838459237",
+   "source": "osm",
+   "metier": "pieces-occasion",
+   "nom": "Casse Auto Maalej",
+   "nom_ar": null,
+   "gouvernorat": "sfax",
+   "ville": null,
+   "adresse": null,
+   "tel": "25704729",
+   "site": null,
+   "horaires": null,
+   "lat": 34.828211,
+   "lon": 10.804608,
+   "osm": "https://www.openstreetmap.org/node/9838459237"
+  },
+  {
    "id": "osm-n6503886670",
    "source": "osm",
    "metier": "coiffure-beaute",
@@ -30418,6 +30450,22 @@
    "osm": "https://www.openstreetmap.org/node/4198941723"
   },
   {
+   "id": "osm-n8302059204",
+   "source": "osm",
+   "metier": "pieces-occasion",
+   "nom": "Torkhani Pièces de Rechange Occasion Automobile",
+   "nom_ar": null,
+   "gouvernorat": "sfax",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 34.817494,
+   "lon": 10.701672,
+   "osm": "https://www.openstreetmap.org/node/8302059204"
+  },
+  {
    "id": "osm-n4639983051",
    "source": "osm",
    "metier": "agence-voyage",
@@ -32224,6 +32272,22 @@
    "lat": 35.848247,
    "lon": 10.617919,
    "osm": "https://www.openstreetmap.org/node/9417746529"
+  },
+  {
+   "id": "osm-w257976006",
+   "source": "osm",
+   "metier": "pieces-occasion",
+   "nom": "Fourrière Hammam Sousse",
+   "nom_ar": null,
+   "gouvernorat": "sousse",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 35.850676,
+   "lon": 10.597094,
+   "osm": "https://www.openstreetmap.org/way/257976006"
   },
   {
    "id": "osm-n3155334709",
@@ -34628,7 +34692,7 @@
   {
    "id": "osm-n9822992921",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "electricien-auto",
    "nom": "garage de réparation automobile",
    "nom_ar": null,
    "gouvernorat": "tataouine",
@@ -44372,7 +44436,7 @@
   {
    "id": "osm-n10779636987",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "carrossier",
    "nom": "Sami Taulier",
    "nom_ar": null,
    "gouvernorat": "tunis",
