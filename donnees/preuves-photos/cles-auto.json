@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-02",
+ "titre": "File:Second generation Honda HR-V keyfobs.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Second_generation_Honda_HR-V_keyfobs.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "147586255": {
+     "pageid": 147586255,
+     "ns": 6,
+     "title": "File:Second generation Honda HR-V keyfobs.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 2694072,
+       "width": 3120,
+       "height": 3120,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Second_generation_Honda_HR-V_keyfobs.jpg/1280px-Second_generation_Honda_HR-V_keyfobs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 1200,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/9/98/Second_generation_Honda_HR-V_keyfobs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Second_generation_Honda_HR-V_keyfobs.jpg/1280px-Second_generation_Honda_HR-V_keyfobs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 1200,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/9/98/Second_generation_Honda_HR-V_keyfobs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Second_generation_Honda_HR-V_keyfobs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Second_generation_Honda_HR-V_keyfobs.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/147586255",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2024-04-21 12:58:32",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Second generation Honda HR-V keyfobs",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "CC-Zero|Self-published work|Honda HR-V (2nd generation) details|Automobile keys with remote control",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "A comparison photo of two keyfobs (one is simple and the other is keyless) belonging to a second generation Honda HR-V (S and E trims) in Indonesian-spec.",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2022-10-26",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:MoCars\" title=\"User:MoCars\">MoCars</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Zero, Public Domain Dedication",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "false",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "date": "2026-12-02",
+ "titre": "File:JAF tow truck in Ebisu.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:JAF_tow_truck_in_Ebisu.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "147308886": {
+     "pageid": 147308886,
+     "ns": 6,
+     "title": "File:JAF tow truck in Ebisu.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 3625038,
+       "width": 4080,
+       "height": 3072,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/JAF_tow_truck_in_Ebisu.jpg/1280px-JAF_tow_truck_in_Ebisu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 904,
+       "responsiveUrls": {
+        "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/JAF_tow_truck_in_Ebisu.jpg/3840px-JAF_tow_truck_in_Ebisu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/JAF_tow_truck_in_Ebisu.jpg/1280px-JAF_tow_truck_in_Ebisu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 904,
+        "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/JAF_tow_truck_in_Ebisu.jpg/3840px-JAF_tow_truck_in_Ebisu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/JAF_tow_truck_in_Ebisu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:JAF_tow_truck_in_Ebisu.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/147308886",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2024-04-12 10:57:30",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "JAF tow truck in Ebisu",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "CC-Zero|Ebisu, Tokyo|Japan Automobile Federation|Self-published work|Uploaded with Mobile/Android|Files with coordinates missing SDC location of creation|Tow trucks in Japan|April 2024 in transport in Tokyo|Shibuya photographs taken on 2024-04-12|Tow trucks for dragging light vehicles|Night in Shibuya|Toyota tow trucks|Trucks in Japan photographed in 2024|Trucks in Shibuya|Toyota Dyna (8th generation, standard cab)",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "GPSLatitude": {
+         "value": "35.649979",
+         "source": "commons-desc-page"
+        },
+        "GPSLongitude": {
+         "value": "139.709411",
+         "source": "commons-desc-page"
+        },
+        "GPSMapDatum": {
+         "value": "WGS-84",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "JAF tow truck in Ebisu <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"//commons.wikimedia.org/wiki/File:JAF_tow_truck_in_Ebisu.jpg#ooui-php-4\" title=\"Edit this at Structured Data on Commons\"><img alt=\"Edit this at Structured Data on Commons\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "12 April 2024, 19:51",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:Syced\" title=\"User:Syced\">Syced</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Zero, Public Domain Dedication",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "false",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

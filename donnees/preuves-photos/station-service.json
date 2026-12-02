@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-02",
+ "titre": "File:OiLibya petrol station - La Marsa - Tunisia.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:OiLibya_petrol_station_-_La_Marsa_-_Tunisia.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "6237959": {
+     "pageid": 6237959,
+     "ns": 6,
+     "title": "File:OiLibya petrol station - La Marsa - Tunisia.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 2707310,
+       "width": 3072,
+       "height": 2304,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/OiLibya_petrol_station_-_La_Marsa_-_Tunisia.jpg/1280px-OiLibya_petrol_station_-_La_Marsa_-_Tunisia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 900,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/5/5c/OiLibya_petrol_station_-_La_Marsa_-_Tunisia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/OiLibya_petrol_station_-_La_Marsa_-_Tunisia.jpg/1280px-OiLibya_petrol_station_-_La_Marsa_-_Tunisia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 900,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/5/5c/OiLibya_petrol_station_-_La_Marsa_-_Tunisia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/OiLibya_petrol_station_-_La_Marsa_-_Tunisia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:OiLibya_petrol_station_-_La_Marsa_-_Tunisia.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/6237959",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2009-03-15 14:20:31",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "OiLibya petrol station - La Marsa - Tunisia",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Taken with Sony DSC-W35|La Marsa|Oilibya|Self-published work|Petrol stations in Tunisia",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "OiLibya petrol station in La Marsa, Tunisia",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2009-02-21",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:DrFO.Jr.Tn\" title=\"User:DrFO.Jr.Tn\">DrFO.Jr.Tn</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY 3.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution 3.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by/3.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-3.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

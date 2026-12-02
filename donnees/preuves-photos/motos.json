@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-02",
+ "titre": "File:Carroll Gardens Motorcycle repair shop.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Carroll_Gardens_Motorcycle_repair_shop.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "177738983": {
+     "pageid": 177738983,
+     "ns": 6,
+     "title": "File:Carroll Gardens Motorcycle repair shop.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 765969,
+       "width": 2288,
+       "height": 1712,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Carroll_Gardens_Motorcycle_repair_shop.jpg/1280px-Carroll_Gardens_Motorcycle_repair_shop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 898,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/d/de/Carroll_Gardens_Motorcycle_repair_shop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Carroll_Gardens_Motorcycle_repair_shop.jpg/1280px-Carroll_Gardens_Motorcycle_repair_shop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 898,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/d/de/Carroll_Gardens_Motorcycle_repair_shop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Carroll_Gardens_Motorcycle_repair_shop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Carroll_Gardens_Motorcycle_repair_shop.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/177738983",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2025-11-02 17:16:17",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Carroll Gardens Motorcycle repair shop",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Carroll Gardens, Brooklyn|Autolite|Motorcycle repair shops|Prestone (brand)|Flickr images reviewed by FlickreviewR 2|June 2009 in Brooklyn, New York City",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "Product banners include Fram, Prestone, and Autolite.\n<p>\nTags:\ngowanus\ncarroll gardens\nmotorcycle shop\ngarage\ngerman flag\nprestone\nautolite\neuro\nbrooklyn\nnyc\ncarroll\nstreet</p>",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2009-06-24 17:38:12",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.flickr.com/photos/brklynaloft/3658782200/\">https://www.flickr.com/photos/brklynaloft/3658782200/</a>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "postopp1",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY 2.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution 2.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by/2.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-2.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -4033,7 +4033,7 @@
   {
    "id": "web-serrurier-sousse-car-keys-cle-de-voiture",
    "source": "web",
-   "metier": "serrurier",
+   "metier": "cles-auto",
    "nom": "Car Keys — clé de voiture",
    "nom_ar": null,
    "gouvernorat": "sousse",
@@ -4050,7 +4050,7 @@
   {
    "id": "web-serrurier-sousse-nour-auto-key",
    "source": "web",
-   "metier": "serrurier",
+   "metier": "cles-auto",
    "nom": "Nour Auto Key",
    "nom_ar": null,
    "gouvernorat": "sousse",

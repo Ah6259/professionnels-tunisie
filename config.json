@@ -813,6 +813,358 @@
       }
     },
     {
+      "id": "echappement",
+      "osm": [],
+      "affiner": {
+        "de": [
+          "mecanicien",
+          "pieces-auto"
+        ],
+        "noms": "[ée]chappement|silencieux|catalys|\\bFAP\\b|exhaust|شكمان|شاكمان|اشبمون|إشبمون|كاتاليزور|كاتاليزاتور"
+      },
+      "fr": "Échappement et catalyseur",
+      "fr_pl": "Échappement, silencieux et catalyseur",
+      "ar": "الشكمان والكاتاليزور",
+      "ar_pl": "محلات الشكمان والكاتاليزور",
+      "mots": "échappement pot d'échappement silencieux catalyseur FAP filtre à particules ligne d'échappement soudure pot fuite bruit شكمان اشبمون كاتاليزور فيلتر شكمان chakman echapement",
+      "organisme_aucun": "02/12/2026 : aucune chambre ni fédération de ce métier avec un site officiel vérifiable (UTICA : pas de page propre)",
+      "photo": {
+        "fichier": "assets/metiers-photos/echappement.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Silencieux et pot d'échappement sous une voiture",
+          "ar": "شكمان سيارة من الأسفل"
+        },
+        "auteur": "Matthew Paul Argall",
+        "licence": "Public domain",
+        "licence_url": "https://commons.wikimedia.org/wiki/File:2006_Car_Exhaust_Pipe.JPG",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=10866711"
+      }
+    },
+    {
+      "id": "climatisation-auto",
+      "osm": [],
+      "affiner": {
+        "de": [
+          "mecanicien",
+          "climatisation",
+          "electricien-auto",
+          "pieces-auto"
+        ],
+        "noms": "clim(atisation)?[ -]+(auto|voitures?|automobiles?|v[ée]hicules?)|auto[ -]?clim|clim ?car|(مكيف|تكييف|كليماتيزور)\\S* (ال)?(سيار|كرهب|كراهب)"
+      },
+      "fr": "Climatisation auto",
+      "fr_pl": "Climatisation auto (recharge de clim)",
+      "ar": "مكيفات السيارات",
+      "ar_pl": "محلات تكييف السيارات",
+      "mots": "climatisation auto clim voiture recharge clim gaz climatisation voiture compresseur clim fuite clim ne refroidit plus مكيف سيارة تكييف السيارات شحن غاز المكيف كليماتيزور كرهبة clim karhba",
+      "organisme_aucun": "02/12/2026 : aucune chambre ni fédération de ce métier avec un site officiel vérifiable (UTICA : pas de page propre)",
+      "photo": {
+        "fichier": "assets/metiers-photos/climatisation-auto.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Bouteille de gaz pour recharger la climatisation d'une voiture",
+          "ar": "قارورة غاز لشحن مكيف السيارة"
+        },
+        "auteur": "Suyash.dwivedi",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=109983910"
+      }
+    },
+    {
+      "id": "sellerie-auto",
+      "osm": [],
+      "affiner": {
+        "de": [
+          "mecanicien",
+          "pieces-auto",
+          "carrossier"
+        ],
+        "noms": "sellerie|tapiss|housses?|garnissage|تنجيد|سيليري|سلري|كسوة"
+      },
+      "fr": "Sellerie et tapisserie auto",
+      "fr_pl": "Sellerie et tapisserie auto",
+      "ar": "تنجيد السيارات",
+      "ar_pl": "ورشات تنجيد السيارات",
+      "mots": "sellerie auto tapisserie voiture housses sièges garnissage ciel de toit volant cuir moquette siège voiture تنجيد سيارات كسوة كراسي الكرهبة سيليري tanjid",
+      "organisme_aucun": "02/12/2026 : aucune chambre ni fédération de ce métier avec un site officiel vérifiable (UTICA : pas de page propre)",
+      "photo": {
+        "fichier": "assets/metiers-photos/sellerie-auto.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Artisan qui coud la housse d'un siège de voiture",
+          "ar": "حرفي يخيط كسوة كرسي سيارة"
+        },
+        "auteur": "Wilfredo Rodríguez (Wilfredor)",
+        "licence": "CC0",
+        "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=26244423"
+      }
+    },
+    {
+      "id": "accessoires-auto",
+      "osm": [],
+      "affiner": {
+        "de": [
+          "pieces-auto",
+          "mecanicien",
+          "electronique"
+        ],
+        "noms": "^(?!.*pi[èe]ces).*(auto[ -]?radio|accessoires? (auto|voiture)|(auto|car)[ -]?accessoires?|car ?audio|tuning|sono auto|vitres? teint|film solaire|اكسسوارات|إكسسوارات|ستيريو)"
+      },
+      "fr": "Accessoires auto, autoradio et tuning",
+      "fr_pl": "Accessoires auto, autoradio et tuning",
+      "ar": "إكسسوارات السيارات",
+      "ar_pl": "محلات إكسسوارات السيارات",
+      "mots": "accessoires auto autoradio poste radio écran android caméra de recul radar de recul tuning jantes vitres teintées film solaire alarme sono voiture إكسسوارات سيارات راديو كرهبة كاميرا خلفية تونينغ زجاج مظلل accessoire karhba",
+      "organisme_aucun": "02/12/2026 : aucune chambre ni fédération de ce métier avec un site officiel vérifiable (UTICA : pas de page propre)",
+      "photo": {
+        "fichier": "assets/metiers-photos/accessoires-auto.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Autoradio de voiture",
+          "ar": "راديو سيارة"
+        },
+        "auteur": "Raimond Spekking",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=196979010"
+      }
+    },
+    {
+      "id": "depannage-auto",
+      "osm": [],
+      "affiner": {
+        "de": [
+          "mecanicien"
+        ],
+        "noms": "d[ée]pann(age|euse)s? (auto|voitures?|automobiles?|v[ée]hicules?|24)|remorquage|d[ée]panneuse|towing|ديباناج|ديبانناج|دبناج|ونش|جر السيارات|رافعة السيارات"
+      },
+      "fr": "Dépannage et remorquage auto",
+      "fr_pl": "Dépannage et remorquage (plateau)",
+      "ar": "ديباناج وجر السيارات",
+      "ar_pl": "خدمات ديباناج السيارات",
+      "mots": "dépannage auto remorquage dépanneuse plateau panne route 24h/24 voiture en panne transport véhicule ديباناج جر سيارات بلاتو عطب في الطريق ونش depannage remorquage plateau",
+      "organisme_aucun": "02/12/2026 : aucune chambre ni fédération de ce métier avec un site officiel vérifiable (UTICA : pas de page propre)",
+      "photo": {
+        "fichier": "assets/metiers-photos/depannage-auto.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Dépanneuse prête à remorquer une voiture",
+          "ar": "شاحنة ديباناج لجر السيارات"
+        },
+        "auteur": "Syced",
+        "licence": "CC0",
+        "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=147308886"
+      }
+    },
+    {
+      "id": "preparation-moteur",
+      "osm": [],
+      "affiner": {
+        "de": [
+          "mecanicien",
+          "pieces-auto"
+        ],
+        "noms": "rectif|pr[ée]paration moteur|injection|injecteur|turbo|culasse|reprogrammation|ريكتيفي|انجكسيون|أنجكسيون|بومبيست|تعديل المحرك|توربو"
+      },
+      "fr": "Rectification et préparation moteur",
+      "fr_pl": "Rectification moteur, injection et turbo",
+      "ar": "تصليح المحركات والأنجكسيون",
+      "ar_pl": "ورشات تصليح المحركات",
+      "mots": "rectification moteur préparation moteur culasse injection injecteurs pompe à injection turbo reprogrammation alésage vilebrequin ريكتيفيكاسيون موتور أنجكسيون توربو بومب تصليح المحرك rectification moteur injection",
+      "organisme_aucun": "02/12/2026 : aucune chambre ni fédération de ce métier avec un site officiel vérifiable (UTICA : pas de page propre)",
+      "photo": {
+        "fichier": "assets/metiers-photos/preparation-moteur.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Mécanicien qui rectifie un bloc moteur sur une machine",
+          "ar": "ميكانيكي يصلح كتلة محرك على آلة"
+        },
+        "auteur": "Fiktube",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=146720296"
+      }
+    },
+    {
+      "id": "cles-auto",
+      "osm": [],
+      "affiner": {
+        "de": [
+          "serrurier",
+          "mecanicien",
+          "electricien-auto",
+          "pieces-auto"
+        ],
+        "noms": "(car|auto)[ -]?keys?|cl[ée]s? (de |des )?(voitures?|auto|v[ée]hicules?)|t[ée]l[ée]commandes? (auto|voiture)|programmation (de )?cl|مفاتيح (ال)?(سيار|كرهب)|كليه كرهبة"
+      },
+      "fr": "Clés et télécommandes auto",
+      "fr_pl": "Clés et télécommandes auto",
+      "ar": "مفاتيح السيارات",
+      "ar_pl": "محلات مفاتيح السيارات",
+      "mots": "clé voiture clé auto double de clé télécommande voiture programmation clé clé perdue antidémarrage boîtier clé مفتاح سيارة نسخ مفتاح الكرهبة تيليكوموند برمجة مفتاح cle karhba",
+      "organisme_aucun": "02/12/2026 : aucune chambre ni fédération de ce métier avec un site officiel vérifiable (UTICA : pas de page propre)",
+      "photo": {
+        "fichier": "assets/metiers-photos/cles-auto.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Clés de voiture avec télécommande",
+          "ar": "مفاتيح سيارة مع جهاز تحكم"
+        },
+        "auteur": "MoCars",
+        "licence": "CC0",
+        "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=147586255"
+      }
+    },
+    {
+      "id": "station-service",
+      "osm": [
+        "amenity=fuel"
+      ],
+      "affiner": {
+        "de": [
+          "mecanicien"
+        ],
+        "noms": "^(shell|agil|total|totalenergies|oilibya|ola energy|star ?oil|esso)\\b|station[ -]service|محطة (بنزين|وقود|خدمات)"
+      },
+      "fr": "Station-service",
+      "fr_pl": "Stations-service",
+      "ar": "محطة بنزين",
+      "ar_pl": "محطات البنزين",
+      "mots": "station service station essence carburant gasoil sans plomb pompe à essence Agil Shell Total OiLibya Star Oil gonflage محطة بنزين محطة وقود مازوط بنزين ليسانس lissence station",
+      "organisme_aucun": "02/12/2026 : aucune chambre ni fédération de ce métier avec un site officiel vérifiable (UTICA : pas de page propre)",
+      "photo": {
+        "fichier": "assets/metiers-photos/station-service.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Station-service à La Marsa, Tunisie",
+          "ar": "محطة بنزين في المرسى، تونس"
+        },
+        "auteur": "DrFO.Jr.Tn",
+        "licence": "CC BY 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=6237959"
+      }
+    },
+    {
+      "id": "visite-technique",
+      "osm": [
+        "amenity=vehicle_inspection"
+      ],
+      "affiner": {
+        "de": [
+          "mecanicien"
+        ],
+        "noms": "visite technique|contr[ôo]le technique|الفحص الفني|الفحص الدوري|فيزيت"
+      },
+      "fr": "Visite technique",
+      "fr_pl": "Centres de visite technique",
+      "ar": "الفحص الفني للسيارات",
+      "ar_pl": "مراكز الفحص الفني",
+      "mots": "visite technique contrôle technique centre de visite ATTT vignette contre-visite rendez-vous visite voiture الفحص الفني للسيارات فيزيت تكنيك مركز الفحص visite technique",
+      "liens": [
+        {
+          "url": "https://www.attt.com.tn/",
+          "fr": "ATTT — Agence technique des transports terrestres",
+          "ar": "الوكالة الفنية للنقل البري",
+          "note": {
+            "fr": "l'organisme public de la visite technique des véhicules (centres et rendez-vous)",
+            "ar": "الهيكل العمومي للفحص الفني للعربات (المراكز والمواعيد)"
+          }
+        }
+      ],
+      "photo": {
+        "fichier": "assets/metiers-photos/visite-technique.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Voiture dans un centre de contrôle technique",
+          "ar": "سيارة في مركز الفحص الفني"
+        },
+        "auteur": "Benoît Prieur",
+        "licence": "CC0",
+        "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=75895223"
+      },
+      "organisme_aucun": "02/12/2026 : organisme = ATTT (https://www.attt.com.tn/, vérifié), donné en « Voir aussi » ; à marquer \"organisme\": true dès que la page du métier a ses premières fiches (relevé OSM amenity=vehicle_inspection), le test du moteur exigeant la page"
+    },
+    {
+      "id": "motos",
+      "osm": [
+        "shop=motorcycle",
+        "shop=motorcycle_repair"
+      ],
+      "affiner": {
+        "de": [
+          "mecanicien",
+          "pieces-auto",
+          "concessionnaire"
+        ],
+        "noms": "\\bmotos?\\b|scooter|motocyc|دراجات? نارية|موتورات|موطو"
+      },
+      "fr": "Motos et scooters (vente et réparation)",
+      "fr_pl": "Motos et scooters : vente et réparation",
+      "ar": "الدراجات النارية (بيع وتصليح)",
+      "ar_pl": "محلات الدراجات النارية",
+      "mots": "moto motos scooter vente moto réparation moto mécanicien moto pièces moto casque cyclomoteur دراجة نارية موتور سكوتر تصليح موتورات موطو moto scooter",
+      "organisme_aucun": "02/12/2026 : aucune chambre ni fédération de ce métier avec un site officiel vérifiable (UTICA : pas de page propre)",
+      "photo": {
+        "fichier": "assets/metiers-photos/motos.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Atelier de réparation de motos",
+          "ar": "ورشة تصليح الدراجات النارية"
+        },
+        "auteur": "postopp1",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=177738983"
+      }
+    },
+    {
+      "id": "radiateurs-auto",
+      "osm": [],
+      "affiner": {
+        "de": [
+          "mecanicien",
+          "pieces-auto"
+        ],
+        "noms": "radiat|رادياتور|راديتور|ردياتور"
+      },
+      "fr": "Radiateurs auto",
+      "fr_pl": "Radiateurs auto (radiateuriste)",
+      "ar": "رادياتور السيارات",
+      "ar_pl": "محلات رادياتور السيارات",
+      "mots": "radiateur auto radiateuriste refroidissement moteur surchauffe liquide de refroidissement réparation radiateur durite رادياتور سيارة تبريد المحرك سخانة الموتور radiateur karhba",
+      "organisme_aucun": "02/12/2026 : aucune chambre ni fédération de ce métier avec un site officiel vérifiable (UTICA : pas de page propre)",
+      "photo": {
+        "fichier": "assets/metiers-photos/radiateurs-auto.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Liquide de refroidissement dans le radiateur d'une voiture",
+          "ar": "سائل التبريد في رادياتور سيارة"
+        },
+        "auteur": "EvelynGiggles",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=25128497"
+      }
+    },
+    {
       "id": "mecanicien",
       "osm": [
         "shop=car_repair"
@@ -846,7 +1198,7 @@
       "fr_pl": "Pneus et vulcanisation",
       "ar": "عجلات وفيلكانيزاسيون",
       "ar_pl": "محلات العجلات",
-      "mots": "pneu pneus pneumatique vulcanisation crevaison équilibrage parallélisme عجلات كاوتشو فيلكانيزاسيون",
+      "mots": "pneu pneus pneumatique vulcanisation crevaison équilibrage parallélisme عجلات كاوتشو فيلكانيزاسيون géométrie train avant parallélisme équilibrage roues alignement ميزان العجلات بارالليسم ايكيليبراج",
       "photo": {
         "fichier": "assets/metiers-photos/pneus.webp",
         "largeur": 600,
@@ -866,7 +1218,7 @@
           "pieces-auto",
           "mecanicien"
         ],
-        "noms": "pneu|tyre|عجلات|إطارات|كاوتشو"
+        "noms": "pneu|tyre|parall[ée]lisme|g[ée]om[ée]trie|[ée]quilibrage|عجلات|إطارات|كاوتشو|بارالليسم|ميزان العجلات"
       }
     },
     {
@@ -1824,7 +2176,18 @@
         "carrossier",
         "electricien-auto",
         "vitrage-auto",
-        "diagnostic-auto"
+        "diagnostic-auto",
+        "echappement",
+        "climatisation-auto",
+        "sellerie-auto",
+        "accessoires-auto",
+        "depannage-auto",
+        "preparation-moteur",
+        "cles-auto",
+        "station-service",
+        "visite-technique",
+        "motos",
+        "radiateurs-auto"
       ]
     },
     {

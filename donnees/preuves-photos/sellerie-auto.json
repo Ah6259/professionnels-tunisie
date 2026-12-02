@@ -1,0 +1,120 @@
+{
+ "date": "2026-12-02",
+ "titre": "File:Upholstering the seats of your own car, Margarita Island, Venezuela.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Upholstering_the_seats_of_your_own_car,_Margarita_Island,_Venezuela.jpg",
+ "reponse_api": {
+  "continue": {
+   "iistart": "2023-11-15T14:13:44Z",
+   "continue": "||"
+  },
+  "query": {
+   "pages": {
+    "26244423": {
+     "pageid": 26244423,
+     "ns": 6,
+     "title": "File:Upholstering the seats of your own car, Margarita Island, Venezuela.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 3165379,
+       "width": 3011,
+       "height": 2000,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Upholstering_the_seats_of_your_own_car%2C_Margarita_Island%2C_Venezuela.jpg/1280px-Upholstering_the_seats_of_your_own_car%2C_Margarita_Island%2C_Venezuela.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 797,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/0/00/Upholstering_the_seats_of_your_own_car%2C_Margarita_Island%2C_Venezuela.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Upholstering_the_seats_of_your_own_car%2C_Margarita_Island%2C_Venezuela.jpg/1280px-Upholstering_the_seats_of_your_own_car%2C_Margarita_Island%2C_Venezuela.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 797,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/0/00/Upholstering_the_seats_of_your_own_car%2C_Margarita_Island%2C_Venezuela.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Upholstering_the_seats_of_your_own_car%2C_Margarita_Island%2C_Venezuela.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Upholstering_the_seats_of_your_own_car,_Margarita_Island,_Venezuela.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/26244423",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2023-11-15 14:59:58",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Upholstering the seats of your own car, Margarita Island, Venezuela",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Taken with Nikon D300|CC-Zero|Personality rights warning|Featured pictures of Venezuela|Upholstery|Self-published work|Featured pictures by User:Wilfredor|Full consent|Featured pictures of Venezuela by User:Wilfredor|Featured photographs in the public domain|Files by Wilfredor|Images of Venezuela by User:Wilfredor|Photographs of Isla Margarita by Wilfredor|Culture pictures by Wilfredor|Personal family collection of Wilfredor|Old people of Isla Margarita|Cars by Wilfredor",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "quality|featured|potd",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "The image shows an elderly man with Hispanic features, sitting in front of the window of his bahareque house, a type of traditional construction in Venezuela made of mud and other natural materials. The soft daylight enters through the window, illuminating the makeshift workspace where the man, with a calm and focused expression, dedicates himself to sewing the upholstery of his car. The sewing machine, an old Singer model, stands out in the foreground, with its classic design and handwheel that has been adapted with a washing machine motor under the table. The upholstery that the man is repairing shows signs of wear but also care, symbolizing effort and dedication in times of scarcity. In the background, the bahareque walls, with their earthy texture and marks of the passage of time, speak of the resilience of the structures and the people who inhabit them. This photograph, taken a decade ago, is a testament to hope and human tenacity at a time when self-management became an everyday response to economic adversity. More than a simple capture of a moment in an individual's life, it reflects the shared history of a community that, even in difficult times, clings to the hope for better days.",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2013-05-19 11:03:37",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "Wilfredo Rodríguez (<a href=\"//commons.wikimedia.org/wiki/User:Wilfredor\" class=\"mw-redirect\" title=\"User:Wilfredor\">Wilfredor</a>)",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Zero, Public Domain Dedication",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "false",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "personality",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

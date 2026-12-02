@@ -2436,7 +2436,7 @@
   {
    "id": "osm-n8944629249",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "radiateurs-auto",
    "nom": "Réparation de radiateur",
    "nom_ar": "تصليح الرّادياتور",
    "gouvernorat": "ariana",
@@ -6612,7 +6612,7 @@
   {
    "id": "osm-n11656288959",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "station-service",
    "nom": "Total Services",
    "nom_ar": null,
    "gouvernorat": "ben-arous",
@@ -7028,7 +7028,7 @@
   {
    "id": "osm-n11141934037",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "motos",
    "nom": "تصليح موتورات",
    "nom_ar": null,
    "gouvernorat": "ben-arous",
@@ -9828,7 +9828,7 @@
   {
    "id": "osm-n3258742384",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "pneus",
    "nom": "Parallélisme ds roues",
    "nom_ar": null,
    "gouvernorat": "gafsa",
@@ -17188,7 +17188,7 @@
   {
    "id": "osm-n3085499553",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "motos",
    "nom": "Mécanicien motos",
    "nom_ar": null,
    "gouvernorat": "monastir",
@@ -39412,7 +39412,7 @@
   {
    "id": "osm-n11133004988",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "echappement",
    "nom": "echappement",
    "nom_ar": null,
    "gouvernorat": "tunis",
@@ -42212,7 +42212,7 @@
   {
    "id": "osm-n11088847867",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "pneus",
    "nom": "Parallélisme",
    "nom_ar": null,
    "gouvernorat": "tunis",
@@ -44612,7 +44612,7 @@
   {
    "id": "osm-w93263150",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "station-service",
    "nom": "Shell",
    "nom_ar": "شل",
    "gouvernorat": "tunis",
@@ -46516,7 +46516,7 @@
   {
    "id": "osm-n11146173611",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "preparation-moteur",
    "nom": "فحص و تعديل المحرك بالاعلامية",
    "nom_ar": null,
    "gouvernorat": "tunis",
