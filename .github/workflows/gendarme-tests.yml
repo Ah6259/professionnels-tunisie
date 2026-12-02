@@ -63,6 +63,11 @@ jobs:
   # MÉNAGE (les robots du cloud ne peuvent pas supprimer de branche, essai du 08/10/2026) : réparation fusionnée →
   # ses deux branches sont effacées ; marque non fusionnée → le gendarme IA l'a refusée : la marque est retirée et la
   # branche entretien-tests reste (le gendarme IA la signale chaque jour à Ahmed tant qu'elle existe).
+  # 02/12/2026 : le ménage n'avait JAMAIS rien supprimé (refname:strip=3 donnait « gendarme-ok/<x> » au lieu de « <x> »)
+  # et finissait VERT. Désormais : noms lus par le préfixe complet, toute erreur = robot ROUGE, et un AUTO-TEST
+  # (faux dépôt avec une branche fusionnée, une marque refusée, une marque récente) passe AVANT le vrai ménage :
+  # si le ménage ne fait plus son travail, le robot sonne rouge au lieu de se taire.
+  # Test local du même code : python3 "gendarme des tests/test_menage.py" (projets-ahmed).
   menage:
     if: github.event_name != 'workflow_run'
     runs-on: ubuntu-latest
@@ -71,19 +76,50 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Ménage des branches d'entretien
+      - name: Menage des branches d'entretien (auto-test puis vrai menage)
         run: |
-          for ref in $(git for-each-ref --format='%(refname:strip=3)' refs/remotes/origin/gendarme-ok/); do
-            if git show-ref -q "refs/remotes/origin/entretien-tests/$ref" && git merge-base --is-ancestor "origin/entretien-tests/$ref" origin/main; then
-              echo "fusionnée : $ref"; git push origin --delete "entretien-tests/$ref" "gendarme-ok/$ref"
-            elif [ "$(git log -1 --format=%ct "origin/gendarme-ok/$ref")" -lt "$(date -u -d 'today 07:00' +%s)" ]; then
-              echo "refusée par le gendarme IA : $ref"; git push origin --delete "gendarme-ok/$ref"
-            else
-              echo "posée après le passage du gendarme IA : $ref (relue demain)"
-            fi
-          done
-          for ref in $(git for-each-ref --format='%(refname:strip=3)' refs/remotes/origin/entretien-tests/); do
-            if git merge-base --is-ancestor "origin/entretien-tests/$ref" origin/main; then
-              echo "déjà fusionnée : $ref"; git push origin --delete "entretien-tests/$ref"
-            fi
-          done
+          set -euo pipefail
+          # Noms des branches SANS leur préfixe (jamais « strip=N » : un N faux ne voyait aucune branche).
+          noms() { git for-each-ref --format='%(refname)' "refs/remotes/origin/$1/" | sed "s#^refs/remotes/origin/$1/##"; }
+          menage() {
+            local limite ref date_marque
+            limite=$(date -u -d 'today 07:00' +%s)
+            for ref in $(noms gendarme-ok); do
+              if git show-ref -q --verify "refs/remotes/origin/entretien-tests/$ref" && git merge-base --is-ancestor "origin/entretien-tests/$ref" origin/main; then
+                echo "fusionnée : $ref"; git push origin --delete "entretien-tests/$ref" "gendarme-ok/$ref"
+              else
+                date_marque=$(git log -1 --format=%ct "refs/remotes/origin/gendarme-ok/$ref")
+                if [ "$date_marque" -lt "$limite" ]; then
+                  echo "refusée par le gendarme IA : $ref"; git push origin --delete "gendarme-ok/$ref"
+                else
+                  echo "posée après le passage du gendarme IA : $ref (relue demain)"
+                fi
+              fi
+            done
+            git fetch -q origin --prune
+            for ref in $(noms entretien-tests); do
+              if git merge-base --is-ancestor "origin/entretien-tests/$ref" origin/main; then
+                echo "déjà fusionnée : $ref"; git push origin --delete "entretien-tests/$ref"
+              fi
+            done
+          }
+          # ---- AUTO-TEST sur un faux dépôt ----
+          ici=$(pwd); t=$(mktemp -d); git init -q --bare -b main "$t/origin.git"; git clone -q "$t/origin.git" "$t/w"; cd "$t/w"
+          git config user.name test; git config user.email test@example.invalid
+          c() { GIT_COMMITTER_DATE="@$1 +0000" GIT_AUTHOR_DATE="@$1 +0000" git commit -q --allow-empty -m "$2"; }
+          vieux=$(( $(date -u +%s) - 3*86400 )); futur=$(( $(date -u +%s) + 86400 ))
+          c "$vieux" base; git push -q origin HEAD:main
+          git checkout -q -b a; c "$vieux" a; git push -q origin HEAD:entretien-tests/fusionnee HEAD:gendarme-ok/fusionnee HEAD:main
+          git checkout -q main; git reset -q --hard origin/main
+          git checkout -q -b b; c "$vieux" b; git push -q origin HEAD:entretien-tests/refusee HEAD:gendarme-ok/refusee
+          git checkout -q -b d; c "$futur" d; git push -q origin HEAD:entretien-tests/recente HEAD:gendarme-ok/recente
+          git checkout -q main; git push -q origin main:entretien-tests/vide-fusionnee
+          git fetch -q origin --prune; menage; cd "$ici"
+          reste=$(git --git-dir="$t/origin.git" for-each-ref --format='%(refname:short)' refs/heads/ | sort | tr '\n' ' ')
+          attendu="entretien-tests/recente entretien-tests/refusee gendarme-ok/recente main "
+          if [ "$reste" != "$attendu" ]; then
+            echo "::error::AUTO-TEST DU MÉNAGE RATÉ : il reste « $reste », attendu « $attendu »"; exit 1
+          fi
+          echo "Auto-test du ménage : OK"; rm -rf "$t"
+          # ---- VRAI MÉNAGE ----
+          menage
