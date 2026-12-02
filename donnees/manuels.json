@@ -2418,7 +2418,7 @@
   {
    "id": "web-mecanicien-ariana-gorgi-diagnostic-et-auto-service",
    "source": "web",
-   "metier": "mecanicien",
+   "metier": "diagnostic-auto",
    "nom": "Gorgi diagnostic et auto service",
    "nom_ar": null,
    "gouvernorat": "ariana",
@@ -2537,7 +2537,7 @@
   {
    "id": "web-mecanicien-sousse-firay-sousse-mecanique-et-electricite-au",
    "source": "web",
-   "metier": "mecanicien",
+   "metier": "electricien-auto",
    "nom": "Firay Sousse — mécanique et électricité auto",
    "nom_ar": null,
    "gouvernorat": "sousse",

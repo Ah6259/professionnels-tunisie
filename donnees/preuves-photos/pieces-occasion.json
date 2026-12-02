@@ -1,0 +1,118 @@
+{
+ "date": "2026-12-02",
+ "titre": "File:Auto scrapyard 2.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Auto_scrapyard_2.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "3426901": {
+     "pageid": 3426901,
+     "ns": 6,
+     "title": "File:Auto scrapyard 2.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 353223,
+       "width": 2816,
+       "height": 1180,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Auto_scrapyard_2.jpg/1280px-Auto_scrapyard_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 503,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Auto_scrapyard_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Auto_scrapyard_2.jpg/1280px-Auto_scrapyard_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 503,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Auto_scrapyard_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Auto_scrapyard_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Auto_scrapyard_2.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3426901",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2008-01-20 14:43:01",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Auto scrapyard 2",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Taken with Canon PowerShot A540|Self-published work|PD-self|Buick Century (1989–1996)|Automobile Salvage yards in the United States",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "Junked cars stored at an auto scrapyard photographed in <a href=\"https://en.wikipedia.org/wiki/Fort_Washington,_Maryland\" class=\"extiw\" title=\"en:Fort Washington, Maryland\">Fort Washington, Maryland</a>, USA.",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "1/18/08",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "IFCAR",
+         "source": "commons-desc-page"
+        },
+        "Permission": {
+         "value": "All Rights Released",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseShortName": {
+         "value": "Public domain",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Public domain",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "false",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Copyrighted": {
+         "value": "False",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "pd",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

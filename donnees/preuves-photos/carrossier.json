@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-02",
+ "titre": "File:Car repair shop.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Car_repair_shop.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "113443523": {
+     "pageid": 113443523,
+     "ns": 6,
+     "title": "File:Car repair shop.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 2141069,
+       "width": 3500,
+       "height": 2334,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Car_repair_shop.jpg/1280px-Car_repair_shop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 800,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/a/af/Car_repair_shop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Car_repair_shop.jpg/1280px-Car_repair_shop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 800,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/a/af/Car_repair_shop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Car_repair_shop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Car_repair_shop.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/113443523",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2021-12-17 20:20:31",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Car repair shop",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Automobile repair shops|Self-published work|1973-1974 Chevrolet Nova",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "Vintage interior of a car repair shop with an old red American car and car engine on the crane. The automobile is ready for an engine replacement. Photographed by Martin Vorel - <a rel=\"nofollow\" class=\"external free\" href=\"https://martinvorel.com\">https://martinvorel.com</a>",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2016-04-16",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:Bloxgros\" title=\"User:Bloxgros\">Martin Vorel</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY-SA 4.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution-Share Alike 4.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by-sa/4.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-sa-4.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

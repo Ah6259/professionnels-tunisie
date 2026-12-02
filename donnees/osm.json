@@ -2980,7 +2980,7 @@
   {
    "id": "osm-w384816164",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "electricien-auto",
    "nom": "électricité auto",
    "nom_ar": null,
    "gouvernorat": "ariana",
@@ -11620,7 +11620,7 @@
   {
    "id": "osm-w660260341",
    "source": "osm",
-   "metier": "pieces-auto",
+   "metier": "huiles-lubrifiants",
    "nom": "liqui moly",
    "nom_ar": null,
    "gouvernorat": "kasserine",
@@ -16292,7 +16292,7 @@
   {
    "id": "osm-n5303390997",
    "source": "osm",
-   "metier": "pieces-auto",
+   "metier": "pneus",
    "nom": "Continental Pneus Teboulba",
    "nom_ar": "كونتيننتال طبلبة",
    "gouvernorat": "monastir",
@@ -16900,7 +16900,7 @@
   {
    "id": "osm-n5806583653",
    "source": "osm",
-   "metier": "pieces-auto",
+   "metier": "carrossier",
    "nom": "King Color Auto",
    "nom_ar": null,
    "gouvernorat": "monastir",
@@ -16916,7 +16916,7 @@
   {
    "id": "osm-w1198338820",
    "source": "osm",
-   "metier": "pieces-auto",
+   "metier": "huiles-lubrifiants",
    "nom": "Kiosque StarOil",
    "nom_ar": null,
    "gouvernorat": "monastir",
@@ -18420,7 +18420,7 @@
   {
    "id": "osm-n13056290222",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "carrossier",
    "nom": "Tôlier chez Kamel",
    "nom_ar": null,
    "gouvernorat": "monastir",
@@ -19812,7 +19812,7 @@
   {
    "id": "osm-n6221967143",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "pneus",
    "nom": "City Pneu",
    "nom_ar": null,
    "gouvernorat": "nabeul",
@@ -20228,7 +20228,7 @@
   {
    "id": "osm-n6245407095",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "diagnostic-auto",
    "nom": "Diagnostic Auto Essifi",
    "nom_ar": null,
    "gouvernorat": "nabeul",
@@ -20244,7 +20244,7 @@
   {
    "id": "osm-n4838383322",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "diagnostic-auto",
    "nom": "Diagnostic Auto Sami Zamouri",
    "nom_ar": null,
    "gouvernorat": "nabeul",
@@ -24276,7 +24276,7 @@
   {
    "id": "osm-n4789942327",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "diagnostic-auto",
    "nom": "SMDA Société De Maintenance Et Diagnostique Auto",
    "nom_ar": null,
    "gouvernorat": "nabeul",
@@ -24436,7 +24436,7 @@
   {
    "id": "osm-n7619210820",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "carrossier",
    "nom": "Tolerie",
    "nom_ar": null,
    "gouvernorat": "nabeul",
@@ -26852,7 +26852,7 @@
   {
    "id": "osm-n14214437996",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "electricien-auto",
    "nom": "Garage Mécanique Electrique Auto",
    "nom_ar": null,
    "gouvernorat": "sfax",
@@ -30404,7 +30404,7 @@
   {
    "id": "osm-n4198941723",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "carrossier",
    "nom": "Tolier",
    "nom_ar": null,
    "gouvernorat": "sfax",
@@ -30916,7 +30916,7 @@
   {
    "id": "osm-n5315189944",
    "source": "osm",
-   "metier": "pieces-auto",
+   "metier": "pieces-occasion",
    "nom": "Auto-Casse Omrane",
    "nom_ar": null,
    "gouvernorat": "sousse",
@@ -33252,7 +33252,7 @@
   {
    "id": "osm-w143264659",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "pneus",
    "nom": "Pneu",
    "nom_ar": null,
    "gouvernorat": "sousse",
@@ -33412,7 +33412,7 @@
   {
    "id": "osm-n2110409268",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "pneus",
    "nom": "Réparation pneu",
    "nom_ar": null,
    "gouvernorat": "sousse",
@@ -39972,7 +39972,7 @@
   {
    "id": "osm-n7615396836",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "carrossier",
    "nom": "Garage de Tolerie",
    "nom_ar": null,
    "gouvernorat": "tunis",
@@ -43636,7 +43636,7 @@
   {
    "id": "osm-n8074557881",
    "source": "osm",
-   "metier": "pieces-auto",
+   "metier": "batteries",
    "nom": "Point Batterie",
    "nom_ar": null,
    "gouvernorat": "tunis",
@@ -44804,7 +44804,7 @@
   {
    "id": "osm-n11085327275",
    "source": "osm",
-   "metier": "pieces-auto",
+   "metier": "pieces-occasion",
    "nom": "Super casse",
    "nom_ar": null,
    "gouvernorat": "tunis",
@@ -45172,7 +45172,7 @@
   {
    "id": "osm-n11146059325",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "carrossier",
    "nom": "tolerie",
    "nom_ar": null,
    "gouvernorat": "tunis",
@@ -46532,7 +46532,7 @@
   {
    "id": "osm-n11085327291",
    "source": "osm",
-   "metier": "mecanicien",
+   "metier": "electricien-auto",
    "nom": "كهرباء السيارات",
    "nom_ar": null,
    "gouvernorat": "tunis",

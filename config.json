@@ -596,6 +596,223 @@
       "organisme_aucun": "22/10/2026 : aucun organisme avec un site officiel"
     },
     {
+      "id": "pieces-occasion",
+      "osm": [
+        "industrial=scrap_yard"
+      ],
+      "affiner": {
+        "de": [
+          "pieces-auto"
+        ],
+        "noms": "casse|d.occasion|occasion|d[ée]molition|كاسة|خردة|مستعمل"
+      },
+      "fr": "Pièces auto d'occasion (casse)",
+      "fr_pl": "Pièces d'occasion et casses auto",
+      "ar": "قطع غيار مستعملة (كاسة)",
+      "ar_pl": "محلات قطع الغيار المستعملة",
+      "mots": "pièces d'occasion pièce occasion casse auto démolition pièces de récupération deuxième main pas cher قطع غيار مستعملة كاسة خردة سيارات قطع مستعملة",
+      "organisme_aucun": "02/12/2026 : aucune chambre ni fédération de ce métier avec un site officiel vérifiable (UTICA : pas de page propre)",
+      "photo": {
+        "fichier": "assets/metiers-photos/pieces-occasion.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Voitures démontées dans une casse auto",
+          "ar": "سيارات مفككة في كاسة سيارات"
+        },
+        "auteur": "IFCAR",
+        "licence": "Public domain",
+        "licence_url": "https://commons.wikimedia.org/wiki/File:Auto_scrapyard_2.jpg",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=3426901"
+      }
+    },
+    {
+      "id": "batteries",
+      "osm": [],
+      "affiner": {
+        "de": [
+          "pieces-auto",
+          "mecanicien"
+        ],
+        "noms": "batter|بطارية|باتري"
+      },
+      "fr": "Batteries auto",
+      "fr_pl": "Batteries auto",
+      "ar": "بطاريات السيارات",
+      "ar_pl": "محلات بطاريات السيارات",
+      "mots": "batterie auto voiture batteries démarrage changer batterie بطارية سيارة بطاريات باتري",
+      "organisme_aucun": "02/12/2026 : aucune chambre ni fédération de ce métier avec un site officiel vérifiable (UTICA : pas de page propre)",
+      "photo": {
+        "fichier": "assets/metiers-photos/batteries.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Une batterie de voiture",
+          "ar": "بطارية سيارة"
+        },
+        "auteur": "Rombat france",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=107698846"
+      }
+    },
+    {
+      "id": "huiles-lubrifiants",
+      "osm": [],
+      "affiner": {
+        "de": [
+          "pieces-auto"
+        ],
+        "noms": "huile|lubrifiant|liqui ?moly|star ?oil|kiosque|زيوت|زيت"
+      },
+      "fr": "Huiles et lubrifiants",
+      "fr_pl": "Huiles et lubrifiants auto",
+      "ar": "زيوت المحركات",
+      "ar_pl": "محلات زيوت السيارات",
+      "mots": "huile moteur lubrifiant vidange huile voiture graisse liquide de frein زيت محرك زيوت سيارات فيدونج",
+      "organisme_aucun": "02/12/2026 : aucune chambre ni fédération de ce métier avec un site officiel vérifiable (UTICA : pas de page propre)",
+      "photo": {
+        "fichier": "assets/metiers-photos/huiles-lubrifiants.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Bidons d'huile moteur sur un présentoir",
+          "ar": "قوارير زيت محرك على رف"
+        },
+        "auteur": "Myke2020",
+        "licence": "Public domain",
+        "licence_url": "https://commons.wikimedia.org/wiki/File:Petro-canada_oil_bottle_products_7355.jpg",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=7281005"
+      }
+    },
+    {
+      "id": "carrossier",
+      "osm": [
+        "service:vehicle:body_repair=yes",
+        "craft=car_painter"
+      ],
+      "affiner": {
+        "de": [
+          "mecanicien",
+          "pieces-auto"
+        ],
+        "noms": "carross|t[ôo]l(e|i)|peinture|color|تزويق|طلاء|دهان|كروسري|طولي"
+      },
+      "fr": "Carrossier et peinture auto",
+      "fr_pl": "Carrossiers et peinture auto",
+      "ar": "تزويق ودهن السيارات",
+      "ar_pl": "ورشات التزويق والدهن",
+      "mots": "carrossier carrosserie tôlerie tôlier peinture auto débosselage pare-chocs rayure تزويق دهن سيارات طولي كروسري",
+      "organisme_aucun": "02/12/2026 : aucune chambre ni fédération de ce métier avec un site officiel vérifiable (UTICA : pas de page propre)",
+      "photo": {
+        "fichier": "assets/metiers-photos/carrossier.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Atelier avec une voiture en réparation et un moteur",
+          "ar": "ورشة فيها سيارة قيد الإصلاح ومحرك"
+        },
+        "auteur": "Martin Vorel",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=113443523"
+      }
+    },
+    {
+      "id": "electricien-auto",
+      "osm": [
+        "service:vehicle:electrical=yes"
+      ],
+      "affiner": {
+        "de": [
+          "mecanicien"
+        ],
+        "noms": "[ée]lectri|كهرباء|كهربائي"
+      },
+      "fr": "Électricien auto",
+      "fr_pl": "Électriciens auto",
+      "ar": "كهربائي سيارات",
+      "ar_pl": "ورشات كهرباء السيارات",
+      "mots": "électricien auto électricité automobile démarreur alternateur phares câblage كهربائي سيارات كهرباء سيارات",
+      "organisme_aucun": "02/12/2026 : aucune chambre ni fédération de ce métier avec un site officiel vérifiable (UTICA : pas de page propre)",
+      "photo": {
+        "fichier": "assets/metiers-photos/electricien-auto.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Mains qui contrôlent le circuit électrique sous le capot",
+          "ar": "يدان تفحصان الدارة الكهربائية تحت غطاء المحرك"
+        },
+        "auteur": "Azorbli",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=147332576"
+      }
+    },
+    {
+      "id": "vitrage-auto",
+      "osm": [
+        "service:vehicle:glass=yes"
+      ],
+      "affiner": {
+        "de": [
+          "mecanicien",
+          "pieces-auto"
+        ],
+        "noms": "pare[ -]?brise|vitrage|glass|بلار|زجاج"
+      },
+      "fr": "Pare-brise et vitrage auto",
+      "fr_pl": "Pare-brise et vitrage auto",
+      "ar": "بلار السيارات",
+      "ar_pl": "محلات بلار السيارات",
+      "mots": "pare-brise parebrise vitrage auto vitre voiture remplacement pare brise impact بلار سيارة زجاج سيارة",
+      "organisme_aucun": "02/12/2026 : aucune chambre ni fédération de ce métier avec un site officiel vérifiable (UTICA : pas de page propre)",
+      "photo": {
+        "fichier": "assets/metiers-photos/vitrage-auto.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Vitre de voiture cassée à remplacer",
+          "ar": "زجاج سيارة مكسور يجب تغييره"
+        },
+        "auteur": "Tom Mallinson",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=114649595"
+      }
+    },
+    {
+      "id": "diagnostic-auto",
+      "osm": [
+        "service:vehicle:diagnostics=yes"
+      ],
+      "affiner": {
+        "de": [
+          "mecanicien"
+        ],
+        "noms": "diagnos|scanner|ديانيوستيك|تشخيص"
+      },
+      "fr": "Diagnostic auto",
+      "fr_pl": "Diagnostic auto (valise)",
+      "ar": "تشخيص أعطال السيارات",
+      "ar_pl": "محلات تشخيص السيارات",
+      "mots": "diagnostic auto valise diagnostic voyant moteur scanner OBD panne électronique تشخيص سيارة ديانيوستيك عطب",
+      "organisme_aucun": "02/12/2026 : aucune chambre ni fédération de ce métier avec un site officiel vérifiable (UTICA : pas de page propre)",
+      "photo": {
+        "fichier": "assets/metiers-photos/diagnostic-auto.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Boîtier de diagnostic OBD pour voiture",
+          "ar": "جهاز تشخيص OBD للسيارة"
+        },
+        "auteur": "Mattesák",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=144585240"
+      }
+    },
+    {
       "id": "mecanicien",
       "osm": [
         "shop=car_repair"
@@ -643,7 +860,14 @@
         "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
         "source": "https://commons.wikimedia.org/w/index.php?curid=14141154"
       },
-      "organisme_aucun": "22/10/2026 : aucun organisme avec un site officiel"
+      "organisme_aucun": "22/10/2026 : aucun organisme avec un site officiel",
+      "affiner": {
+        "de": [
+          "pieces-auto",
+          "mecanicien"
+        ],
+        "noms": "pneu|tyre|عجلات|إطارات|كاوتشو"
+      }
     },
     {
       "id": "reparation-telephone",
@@ -1087,8 +1311,8 @@
       "osm": [
         "shop=car_parts"
       ],
-      "fr": "Pièces détachées auto",
-      "fr_pl": "Pièces détachées auto",
+      "fr": "Pièces détachées auto (neuves)",
+      "fr_pl": "Pièces détachées auto neuves",
       "ar": "قطع غيار السيارات",
       "ar_pl": "محلات قطع غيار السيارات",
       "mots": "pièces détachées pièce auto automobile accessoires batterie filtre huile freins pare-chocs piece rechange قطع غيار سيارات بيس ديتاشي بياس بطارية زيت",
@@ -1593,7 +1817,14 @@
         "agence-voyage",
         "lavage-auto",
         "pieces-auto",
-        "concessionnaire"
+        "concessionnaire",
+        "pieces-occasion",
+        "batteries",
+        "huiles-lubrifiants",
+        "carrossier",
+        "electricien-auto",
+        "vitrage-auto",
+        "diagnostic-auto"
       ]
     },
     {

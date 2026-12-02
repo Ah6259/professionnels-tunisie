@@ -1,0 +1,116 @@
+{
+ "date": "2026-12-02",
+ "titre": "File:Batterie TUNDRA EFB.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Batterie_TUNDRA_EFB.jpg",
+ "reponse_api": {
+  "continue": {
+   "iistart": "2021-07-20T07:18:23Z",
+   "continue": "||"
+  },
+  "query": {
+   "pages": {
+    "107698846": {
+     "pageid": 107698846,
+     "ns": 6,
+     "title": "File:Batterie TUNDRA EFB.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 65985,
+       "width": 922,
+       "height": 775,
+       "thumburl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Batterie_TUNDRA_EFB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+       "thumbwidth": 1200,
+       "thumbheight": 1009,
+       "thumbattribs": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/0/04/Batterie_TUNDRA_EFB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 1009
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Batterie_TUNDRA_EFB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Batterie_TUNDRA_EFB.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/107698846",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2024-04-12 12:40:03",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Batterie TUNDRA EFB",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Automobile batteries|Self-published work|Pictograms on automobiles or parts thereof|Lead-acid batteries with 80 Ah capacity",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "Batterie TUNDRA EFB automobile / Plomb",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2021-07-01",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Rombat_france&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Rombat france (page does not exist)\">Rombat france</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY-SA 4.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution-Share Alike 4.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by-sa/4.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-sa-4.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

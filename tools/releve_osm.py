@@ -45,6 +45,18 @@ def filtres():
     return lignes
 
 
+def affiner(metier, nom, metiers=None):
+    """02/12/2026 (Ahmed : « liste des boutiques de pièces détachées par catégorie ») : métier PRÉCIS d'après le nom. Un métier peut
+    avoir "affiner": {"de": ["pieces-auto", …], "noms": "casse|occasion|…"} : une fiche rangée dans un des métiers « de » (par son
+    étiquette OSM, ex. shop=car_parts) dont le nom correspond va dans ce métier (ex. « Super casse » -> pièces d'occasion). Le premier
+    métier de config.json qui correspond l'emporte. Aussi utilisé pour reclasser les fiches déjà relevées (même règle partout)."""
+    for m in (metiers if metiers is not None else CONF["metiers"]):
+        a = m.get("affiner")
+        if a and metier in a["de"] and re.search(a["noms"], nom or "", re.I):
+            return m["id"]
+    return metier
+
+
 def telephone(t):
     """Garde un numéro tunisien lisible (8 chiffres), avec l'indicatif pour les liens. Sinon None."""
     if not t:
@@ -82,6 +94,7 @@ def releve():
         nom = (t.get("name:fr") or t.get("name") or "").strip()
         if not metier or not nom:
             continue                       # sans nom : pas de fiche (rien d'utile à montrer)
+        metier = affiner(metier, nom + " " + (t.get("name:ar") or "") + " " + (t.get("name") or ""))
         lat = e.get("lat") or e.get("center", {}).get("lat")
         lon = e.get("lon") or e.get("center", {}).get("lon")
         ident = f"osm-{e['type'][0]}{e['id']}"

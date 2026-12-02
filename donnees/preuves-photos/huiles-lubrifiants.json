@@ -1,0 +1,113 @@
+{
+ "date": "2026-12-02",
+ "titre": "File:Petro-canada oil bottle products 7355.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Petro-canada_oil_bottle_products_7355.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "7281005": {
+     "pageid": 7281005,
+     "ns": 6,
+     "title": "File:Petro-canada oil bottle products 7355.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 1334509,
+       "width": 2728,
+       "height": 1914,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Petro-canada_oil_bottle_products_7355.jpg/1280px-Petro-canada_oil_bottle_products_7355.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 842,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Petro-canada_oil_bottle_products_7355.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Petro-canada_oil_bottle_products_7355.jpg/1280px-Petro-canada_oil_bottle_products_7355.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 842,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Petro-canada_oil_bottle_products_7355.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Petro-canada_oil_bottle_products_7355.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Petro-canada_oil_bottle_products_7355.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/7281005",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2009-07-12 02:41:44",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Petro-canada oil bottle products 7355",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Taken with Nikon D40x|Motor oil|Sussex, New Brunswick|Petro-Canada|Self-published work|PD-self|August 2008 in New Brunswick",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "I, Myke Waddy took this photo, Sussex, New Brunswick Canada.",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2008-08",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:Myke2020\" title=\"User:Myke2020\">Myke2020</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "Public domain",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Public domain",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "false",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Copyrighted": {
+         "value": "False",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "pd",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}
