@@ -446,7 +446,7 @@ else {
     writeFileSync(join(tmp, "donnees/pros.json"), JSON.stringify({ pros: [
       { fiche: idEssai, formule: "pro", debut: "2026-10-01", description: { fr: "Présentation test", ar: "تقديم تجريبي" }, specialites: ["Spécialité test"], whatsapp: "98000000" },
       { fiche: idFini, formule: "pro", debut: "2026-06-01" },
-      { fiche: idVerif, formule: "gratuite", verifiee: "2026-10-02" } ] }));
+      { fiche: idVerif, formule: "gratuite", verifiee: "2026-10-02", lat: 36.81234, lon: 10.17654 } ] }));
     const cfg = JSON.parse(readFileSync(join(tmp, "config.json"), "utf8"));
     cfg.pro = { ...(cfg.pro || {}), virement: { titulaire: "SUARL TEST", banque: "Banque test", rib: "00 000 0000000000000 00" }, autres_paiements: [{ nom: "D17", detail: "99 999 999" }] };
     writeFileSync(join(tmp, "config.json"), JSON.stringify(cfg));
@@ -459,6 +459,7 @@ else {
     check("fiche Pro : présentation, spécialités, WhatsApp de la formule", fe.includes("Présentation test") && fe.includes("Spécialité test") && fe.includes("wa.me/21698000000"));
     const ff = L(`fiche/${idFini}/index.html`);
     check("Pro non payé après le mois gratuit : redevient gratuite TOUTE SEULE, sans être supprimée", !/class="badge pro"/.test(ff) && accueil.includes(`class="fiche-carte" href="fiche/${idFini}/"`) && ff.includes(attendues.find(f => f.id === idFini).nom.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")));
+    check("position venue du bouton activer-pro (pros.json) : bouton Itinéraire et JSON-LD vers ces coordonnées", L(`fiche/${idVerif}/index.html`).includes("directions?to=36.81234%2C10.17654") && /"latitude":36.81234,"longitude":10.17654/.test(L(`fiche/${idVerif}/index.html`)));
     check("fiche vérifiée gratuite : badge « Vérifiée » et date", /badge verifiee/.test(L(`fiche/${idVerif}/index.html`)) && L(`fiche/${idVerif}/index.html`).includes("le 2026-10-02"));
     const io = L("inscription/index.html");
     check("inscriptions ouvertes : formulaire Pro (formule, cases d'autorisation et de conditions), page conditions sans renouvellement automatique",
@@ -602,6 +603,34 @@ else {
     d.querySelector("#d-position .lien-retirer").dispatchEvent(new w.Event("click"));
     check("carte de position : « Retirer » enlève lat / lng de l'envoi", !donnees().has("lat") && !donnees().has("lng") && d.querySelector("#d-position .position-ok").hidden);
   } }
+
+// 03/12/2026 : position choisie sur la carte du formulaire -> bouton activer-pro (case « position ») -> tools/activer_pro.py --position.
+// Format et Tunisie contrôlés AVANT toute écriture (refus clair, rien modifié) ; vide = comme avant ; position gardée dans pros.json.
+{ const { mkdtempSync, mkdirSync, cpSync, writeFileSync, rmSync } = await import("fs");
+  const { tmpdir } = await import("os");
+  const { spawnSync } = await import("child_process");
+  const PY = process.platform === "win32" ? "python" : "python3";
+  const tmp = mkdtempSync(join(tmpdir(), "annuaire-pos-"));
+  try {
+    mkdirSync(join(tmp, "tools")); mkdirSync(join(tmp, "donnees"));
+    cpSync(join(root, "tools/activer_pro.py"), join(tmp, "tools/activer_pro.py")); cpSync(join(root, "config.json"), join(tmp, "config.json"));
+    const id0 = attendues[0].id, m0 = C.metiers[0].id;
+    writeFileSync(join(tmp, "donnees/osm.json"), JSON.stringify({ fiches: [{ id: id0, nom: "Essai", metier: m0, gouvernorat: "tunis", lat: 36.8, lon: 10.1 }] }));
+    const lancer = (...a) => spawnSync(PY, [join(tmp, "tools/activer_pro.py"), ...a], { encoding: "utf8", env: { ...process.env, PYTHONUTF8: "1" } });
+    const pros = () => existsSync(join(tmp, "donnees/pros.json")) ? JSON.parse(readFileSync(join(tmp, "donnees/pros.json"), "utf8")).pros : [];
+    let r = lancer("--action", "verifiee", "--fiche", id0, "--position", "48.85837,2.29448");
+    check("activer-pro : position hors de Tunisie refusée clairement, rien modifié", r.status !== 0 && /pas en Tunisie/.test(r.stderr + r.stdout) && !pros().length);
+    r = lancer("--action", "verifiee", "--fiche", id0, "--position", "36,80654 10,18157");
+    check("activer-pro : position au mauvais format (virgules décimales) refusée clairement, rien modifié", r.status !== 0 && /refusée/.test(r.stderr + r.stdout) && !pros().length);
+    r = lancer("--action", "verifiee", "--fiche", id0, "--position", "");
+    check("activer-pro : position vide = comme avant (fiche vérifiée, aucune position)", r.status === 0 && pros().length === 1 && !("lat" in pros()[0]));
+    r = lancer("--action", "essai", "--fiche", id0, "--position", " 36.8065432, 10.1815678 ");
+    check("activer-pro : position valide gardée dans pros.json, arrondie à 5 décimales", r.status === 0 && pros()[0].lat === 36.80654 && pros()[0].lon === 10.18157);
+    r = lancer("--action", "essai", "--nom", "Nouvelle fiche test", "--metier", m0, "--gouvernorat", "sfax", "--ville", "Sfax", "--telephone", "74000000", "--position", "34.74001,10.76002");
+    const ins = JSON.parse(readFileSync(join(tmp, "donnees/inscrits.json"), "utf8")).fiches;
+    check("activer-pro : nouvelle fiche créée avec la position (lat / lon)", r.status === 0 && ins.length === 1 && ins[0].lat === 34.74001 && ins[0].lon === 10.76002);
+  } catch (e) { check("activer-pro --position : " + e.message, false); }
+  finally { rmSync(tmp, { recursive: true, force: true }); } }
 
 console.log(ko ? `\n${ko} PROBLÈME(S) sur ${ok + ko} vérifications` : `\nTOUT PASSE (${ok} vérifications)`);
 process.exit(ko ? 1 : 0);

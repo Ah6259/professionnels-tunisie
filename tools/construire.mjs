@@ -69,6 +69,9 @@ for (const f of gardees) {
   const p = ETAT_PROS[f.id];
   if (!p) continue;
   f.verifiee = p.verifiee || p.debut || true;
+  // 03/12/2026 : position choisie par l'établissement sur la carte du formulaire (bouton activer-pro, case « position ») :
+  // elle prime sur celle d'OpenStreetMap -> épingle, coordonnées JSON-LD et bouton Itinéraire, Pro ou fiche gratuite vérifiée
+  if (Number.isFinite(p.lat) && Number.isFinite(p.lon)) { f.lat = p.lat; f.lon = p.lon; }
   if (p.actif) {
     f.pro = true;
     for (const k of ["description", "specialites", "whatsapp", "horaires"]) if (p[k]) f[k] = p[k];

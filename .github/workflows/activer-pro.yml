@@ -30,6 +30,9 @@ on:
       telephone:
         description: "Nouvelle fiche : téléphone (8 chiffres)"
         required: false
+      position:
+        description: "Facultatif : position copiée de l'e-mail du formulaire, latitude,longitude (ex. 36.80654,10.18157)"
+        required: false
 permissions:
   contents: write
 concurrency:
@@ -55,7 +58,8 @@ jobs:
           A_GOUV: ${{ inputs.gouvernorat }}
           A_VILLE: ${{ inputs.ville }}
           A_TEL: ${{ inputs.telephone }}
-        run: python tools/activer_pro.py --action "$A_ACTION" --fiche "$A_FICHE" --mois "${A_MOIS:-12}" --nom "$A_NOM" --metier "$A_METIER" --gouvernorat "$A_GOUV" --ville "$A_VILLE" --telephone "$A_TEL"
+          A_POS: ${{ inputs.position }}
+        run: python tools/activer_pro.py --action "$A_ACTION" --fiche "$A_FICHE" --mois "${A_MOIS:-12}" --nom "$A_NOM" --metier "$A_METIER" --gouvernorat "$A_GOUV" --ville "$A_VILLE" --telephone "$A_TEL" --position "$A_POS"
       - name: Pages
         run: node tools/construire.mjs
       - name: Tests

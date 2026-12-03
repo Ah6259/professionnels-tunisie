@@ -7,7 +7,10 @@ Actions :
   verifiee  → fiche gratuite vérifiée par l'établissement (badge « Vérifiée »)
   arret     → fin de la formule Pro (la fiche redevient gratuite, jamais supprimée)
 Nouvelle fiche (le pro n'est pas encore dans l'annuaire) : laisser --fiche vide et donner --nom, --metier, --gouvernorat,
---ville, --telephone → la fiche est créée dans donnees/inscrits.json (source « inscrit »)."""
+--ville, --telephone → la fiche est créée dans donnees/inscrits.json (source « inscrit »).
+Position (03/12/2026, facultative) : --position "36.80654,10.18157" (latitude,longitude copiées de l'e-mail du formulaire,
+champs lat et lng) → gardée dans donnees/pros.json (et dans la nouvelle fiche) : la fiche reçoit son épingle et son bouton
+Itinéraire. Format faux ou endroit hors de Tunisie = refus clair, rien n'est modifié. Vide = comme avant."""
 import argparse, datetime, json, pathlib, re, sys, unicodedata
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -37,6 +40,25 @@ def plus_mois(d, n):
     return datetime.date(a, m, min(d.day, jours))
 
 
+TUNISIE = (30.1, 37.6, 7.4, 11.7)          # même cadre que le formulaire (assets/annuaire.js)
+
+
+def lire_position(texte):
+    """« 36.80654,10.18157 » -> (36.80654, 10.18157) ; vide -> None ; sinon refus clair (sys.exit, rien n'est modifié)."""
+    t = str(texte or "").strip()
+    if not t:
+        return None
+    m = re.fullmatch(r"\(?\s*(-?\d{1,3}(?:\.\d+)?)\s*[,;/ ]\s*(-?\d{1,3}(?:\.\d+)?)\s*\)?", t)
+    if not m:
+        sys.exit(f"Position « {t} » refusée : écrivez latitude,longitude avec des POINTS pour les décimales, "
+                 "ex. 36.80654,10.18157 (champs lat et lng de l'e-mail du formulaire). Rien n'a été modifié.")
+    la, lo = round(float(m.group(1)), 5), round(float(m.group(2)), 5)
+    if not (TUNISIE[0] < la < TUNISIE[1] and TUNISIE[2] < lo < TUNISIE[3]):
+        sys.exit(f"Position « {t} » refusée : cet endroit n'est pas en Tunisie (latitude d'abord, puis longitude, "
+                 "ex. 36.80654,10.18157). Rien n'a été modifié.")
+    return la, lo
+
+
 def toutes_fiches():
     ids = set()
     for f in ["osm.json", "manuels.json", "inscrits.json", "importes.json"]:
@@ -49,11 +71,12 @@ def main():
     a.add_argument("--action", required=True, choices=["essai", "paye", "verifiee", "arret"])
     a.add_argument("--fiche", default="")
     a.add_argument("--mois", type=int, default=12)
-    for k in ["nom", "metier", "gouvernorat", "ville", "telephone"]:
+    for k in ["nom", "metier", "gouvernorat", "ville", "telephone", "position"]:
         a.add_argument("--" + k, default="")
     o = a.parse_args()
     auj = datetime.date.today()
     fiche = o.fiche.strip()
+    pos = lire_position(o.position)            # contrôlée AVANT toute écriture
 
     if not fiche:  # nouvelle fiche donnée par le pro
         metiers = {m["id"]: m for m in CONF["metiers"]}
@@ -68,7 +91,7 @@ def main():
         if not any(f["id"] == fiche for f in ins["fiches"]):
             ins["fiches"].append({"id": fiche, "source": "inscrit", "metier": met, "nom": o.nom.strip(), "nom_ar": None, "gouvernorat": gouv,
                                   "ville": o.ville.strip() or None, "adresse": None, "tel": tel, "site": None, "horaires": None,
-                                  "lat": None, "lon": None, "releve": auj.strftime("%d/%m/%Y")})
+                                  "lat": pos[0] if pos else None, "lon": pos[1] if pos else None, "releve": auj.strftime("%d/%m/%Y")})
             ecrire("inscrits.json", ins)
             print(f"Nouvelle fiche créée : {fiche}")
     elif fiche not in toutes_fiches():
@@ -79,6 +102,9 @@ def main():
     if not p:
         p = {"fiche": fiche}; pros["pros"].append(p)
     p.setdefault("verifiee", auj.isoformat())
+    if pos:                                    # position choisie par l'établissement : prime sur celle d'OpenStreetMap
+        p["lat"], p["lon"] = pos
+        print(f"Position de la fiche : {pos[0]},{pos[1]}")
     if o.action == "verifiee":
         p.setdefault("formule", "gratuite")
     elif o.action == "essai":
