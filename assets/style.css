@@ -259,3 +259,18 @@ html[dir="rtl"] .paie-etapes>li::before{left:auto;right:12px}
 .encadre-pro .btn svg{width:16px;height:16px}
 p.contacts-mois{margin:12px 0 0;font-weight:700;font-size:14px;color:var(--texte)}
 @media (max-width:420px){.encadre-pro{font-size:13px;padding:8px 10px}.encadre-pro .btn{padding:6px 10px;font-size:13px}}
+/* 03/12/2026 : « Placer ma boutique sur la carte » (formulaires professionnels ; Leaflet chargé au clic) */
+.position{display:flex;flex-direction:column;gap:8px;margin:2px 0 6px}
+.position .btn-position{align-self:flex-start;max-width:100%;padding:10px 14px}
+.position-ok{margin:0;font-weight:800;color:var(--vert);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.lien-retirer{font:inherit;font-size:14px;font-weight:700;background:none;border:0;padding:4px 2px;color:#B3261E;text-decoration:underline;cursor:pointer}
+.position-boite{display:flex;flex-direction:column;gap:8px}
+.position-outils{display:flex;flex-wrap:wrap;gap:8px}
+.position-outils .btn{padding:9px 13px;font-size:14px}
+.position-carte{height:320px;width:100%;border:1px solid var(--ligne);border-radius:12px;overflow:hidden;background:#E8EEF3;z-index:0}
+.position-statut{font-weight:700;color:var(--texte)}
+.epingle{background:none;border:0}
+.epingle svg{width:32px;height:40px;fill:var(--p);stroke:#fff;stroke-width:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.epingle circle{fill:#fff;stroke:none}
+.position-carte .leaflet-control-attribution{font-size:11px;color:#333;background:rgba(255,255,255,.85)}
+.position-carte .leaflet-control-attribution a{color:#0B57A4}

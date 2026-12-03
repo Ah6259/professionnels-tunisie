@@ -545,6 +545,7 @@ else {
     ["statistiques anonymes (GoatCounter, recherches sans résultat)", /recherche-vide@/.test(ajs), /GoatCounter[\s\S]*mots cherchés sans résultat/],
     ["clics vers l'espace professionnels comptés (AN.4)", /data-inscription/.test(ajs), /clics vers l'espace professionnels/],
     ["contacts du mois sur la fiche (AN.1)", /contacts\.json/.test(lire("tools/construire.mjs")), /Contacts du mois<\/strong>[\s\S]*mois précédent/],
+    ["position sur la carte (formulaires professionnels)", /data-position/.test(ins), /Position sur la carte<\/strong>[\s\S]*facultatif/],
     ["encadré « C'est votre établissement ? » (AN.2)", /class="encadre-pro"/.test(fiches), /Encadré « C'est votre établissement/]];
   const manque = FONCTIONS.filter(([, sur, re]) => sur && !re.test(ap)).map(([n]) => n);
   check(`page « Comment fonctionne le site ? » à jour : chaque fonction du site y est expliquée (${FONCTIONS.filter(f => f[1]).length} fonctions)` + (manque.length ? " — manque : " + manque.join(", ") : ""),
@@ -552,6 +553,55 @@ else {
   check("page « Comment fonctionne le site ? » : titre h1 (FR + AR), lien sur l'accueil et dans le pied de page de toutes les pages",
     /<h1><span data-l="fr">Comment fonctionne le site\u00a0\?<\/span><span data-l="ar">كيف يعمل الموقع؟<\/span><\/h1>/.test(ap)
     && /class="lien-comment"><a href="a-propos\/">/.test(acc) && /a-propos\/">\$\{T\("Comment fonctionne le site/.test(pjs) && /<footer id="pied">/.test(acc) && /<footer id="pied">/.test(ap)); }
+
+// 03/12/2026 (Ahmed : « oui ajoute-le ») : « Placer ma boutique sur la carte » sous l'adresse des formulaires professionnels.
+// Bouton FR + AR, Leaflet (copie locale, BSD) jamais dans les pages (chargé au clic seulement), lat / lng envoyés SEULEMENT si choisis.
+{ const ins = lire("inscription/index.html");
+  const blocs = [...ins.matchAll(/<input id="([pd])-adresse"[^>]*>\s*<div class="position" id="\1-position" data-position>/g)].map(m => m[1]);
+  check("carte de position : bouton sous l'adresse du formulaire d'ajout (et du formulaire Pro s'il est ouvert), FR + AR",
+    blocs.includes("d") && (!ins.includes('id="p-adresse"') || blocs.includes("p"))
+    && /<span data-l="fr">Placer ma boutique sur la carte<\/span><span data-l="ar">حدّد مكان محلّك على الخريطة<\/span>/.test(ins));
+  check("carte de position : champs lat / lng cachés et désactivés au départ (rien envoyé sans choix)",
+    (ins.match(/<input type="hidden" name="lat" value="" disabled><input type="hidden" name="lng" value="" disabled>/g) || []).length === blocs.length);
+  check("carte de position : Leaflet copié localement (licence BSD) et jamais chargé par une page (seulement au clic)",
+    ["leaflet.js", "leaflet.css", "LICENSE"].every(f => existsSync(join(root, "assets/leaflet", f))) && /BSD 2-Clause/.test(lire("assets/leaflet/LICENSE"))
+    && pages.every(p => !/assets\/leaflet\//.test(lire(p))));
+  check("carte de position : CSP img-src autorise seulement en plus les tuiles OpenStreetMap", /img-src 'self' data: \S+ https:\/\/tile\.openstreetmap\.org;/.test(ins) && !/unpkg|cdnjs|jsdelivr/.test(ins));
+  if (JSDOM) {
+    const ouvrirIns = async (fauxL) => {
+      const html = ins.replace(/<script[^>]*src="[^"]*"[^>]*><\/script>/g, "");
+      const dom = new JSDOM(html, { runScripts: "outside-only", url: C.url + "inscription/" });
+      const w = dom.window; w.goatcounter = { count: () => {} }; w.fetch = async () => ({ ok: true });
+      if (fauxL) w.L = fauxL;
+      for (const js of ["assets/conf.js", "assets/page.js", "assets/annuaire.js"]) w.eval(lire(js));
+      await new Promise(r => setTimeout(r, 50));
+      return { w, d: w.document };
+    };
+    let { w, d } = await ouvrirIns();
+    const donnees = () => new w.FormData(d.querySelector('form[data-envoi="demande"]'));
+    check("carte de position : Leaflet pas chargé avant le clic", !d.querySelector('script[src*="leaflet"]') && !d.querySelector('link[href*="leaflet"]'));
+    check("carte de position : sans choix, ni lat ni lng dans l'envoi du formulaire", !donnees().has("lat") && !donnees().has("lng"));
+    d.querySelector("#d-position .btn-position").dispatchEvent(new w.Event("click"));
+    await new Promise(r => setTimeout(r, 20));
+    check("carte de position : le clic charge Leaflet (copie locale du site) et ouvre la carte",
+      /assets\/leaflet\/leaflet\.js/.test((d.querySelector('script[src*="leaflet"]') || {}).src || "") && !d.querySelector("#d-position .position-boite").hidden);
+    // faux Leaflet : on simule le toucher de la carte
+    const ev = {}, faux = { map: () => ({ setView() { return this; }, attributionControl: { setPrefix() {} }, on(n, f) { ev[n] = f; }, invalidateSize() {} }),
+      tileLayer: () => ({ addTo() {} }), control: { zoom: () => ({ addTo() { return this; }, remove() {} }) }, divIcon: () => ({}),
+      marker: () => ({ addTo() { return this; }, on() {}, setLatLng() {}, getElement: () => null, remove() {} }) };
+    ({ w, d } = await ouvrirIns(faux));
+    d.querySelector("#d-position .btn-position").dispatchEvent(new w.Event("click"));
+    await new Promise(r => setTimeout(r, 20));
+    if (ev.click) ev.click({ latlng: { lat: 36.8065432, lng: 10.1815678 } });
+    const fd = donnees();
+    check("carte de position : après le choix, lat / lng arrondis à 5 décimales envoyés avec le formulaire, « Position choisie ✓ » visible",
+      fd.get("lat") === "36.80654" && fd.get("lng") === "10.18157" && !d.querySelector("#d-position .position-ok").hidden);
+    d.querySelector(".langue").dispatchEvent(new w.Event("click"));
+    check("carte de position : en arabe, aria-label de la carte et message en arabe (une langue par page)",
+      /الخريطة/.test(d.querySelector("#d-position .position-carte").getAttribute("aria-label") || "") && /الدبوس/.test(d.querySelector("#d-position .position-statut").textContent));
+    d.querySelector("#d-position .lien-retirer").dispatchEvent(new w.Event("click"));
+    check("carte de position : « Retirer » enlève lat / lng de l'envoi", !donnees().has("lat") && !donnees().has("lng") && d.querySelector("#d-position .position-ok").hidden);
+  } }
 
 console.log(ko ? `\n${ko} PROBLÈME(S) sur ${ok + ko} vérifications` : `\nTOUT PASSE (${ok} vérifications)`);
 process.exit(ko ? 1 : 0);

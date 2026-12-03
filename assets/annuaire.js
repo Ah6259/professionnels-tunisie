@@ -192,3 +192,108 @@ document.addEventListener("submit", async e => {
     statut.textContent = T("Envoi impossible pour l'instant. Réessayez plus tard.", "تعذّر الإرسال حاليًا. أعد المحاولة لاحقًا.");
   } finally { bouton.disabled = false; }
 });
+
+/* --- 03/12/2026 (Ahmed : « oui ajoute-le ») : « Placer ma boutique sur la carte » sous l'adresse des formulaires professionnels.
+   Leaflet (copie locale assets/leaflet/, licence BSD) est chargé SEULEMENT au clic (accueil léger, § 58 / § 60) ; tuiles OpenStreetMap
+   avec attribution visible (politique d'usage OSM : pas de préchargement, carte ouverte par une personne). Géolocalisation seulement
+   au clic sur « Ma position ». Position FACULTATIVE : lat / lng (5 décimales) restent désactivés, donc non envoyés, tant que rien n'est choisi. */
+(function () {
+  // centre de chaque gouvernorat (chef-lieu), pour ouvrir la carte au bon endroit
+  const CENTRES = { ariana: [36.862, 10.195], beja: [36.725, 9.182], "ben-arous": [36.753, 10.228], bizerte: [37.274, 9.874], gabes: [33.881, 10.098],
+    gafsa: [34.425, 8.784], jendouba: [36.501, 8.780], kairouan: [35.678, 10.096], kasserine: [35.167, 8.836], kebili: [33.705, 8.969],
+    "le-kef": [36.182, 8.715], mahdia: [35.504, 11.062], "la-manouba": [36.808, 10.097], medenine: [33.354, 10.505], monastir: [35.777, 10.826],
+    nabeul: [36.456, 10.737], sfax: [34.740, 10.760], "sidi-bouzid": [35.038, 9.485], siliana: [36.085, 9.370], sousse: [35.825, 10.636],
+    tataouine: [32.929, 10.451], tozeur: [33.920, 8.134], tunis: [36.806, 10.181], zaghouan: [36.403, 10.143] };
+  const TUNISIE = { c: [34.0, 9.6], z: 6 };
+  const dansTunisie = (la, lo) => la > 30.1 && la < 37.6 && lo > 7.4 && lo < 11.7;
+  const ROND = x => Math.round(x * 1e5) / 1e5;
+  const EPINGLE = '<svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 39s13-12.6 13-23.3A13 13 0 0 0 3 15.7C3 26.4 16 39 16 39z"/><circle cx="16" cy="15.5" r="5"/></svg>';
+  let chargement = null;
+  function chargerLeaflet() {
+    if (window.L && window.L.map) return Promise.resolve(window.L);
+    if (!chargement) chargement = new Promise((ok, ko) => {
+      const s0 = document.querySelector('script[src*="annuaire.js"]'), m = s0 && /[?&]v=([\w-]+)/.exec(s0.getAttribute("src") || "");
+      const v = m ? "?v=" + m[1] : "", base = (document.documentElement.dataset.racine || "") + "assets/leaflet/";
+      const l = document.createElement("link"); l.rel = "stylesheet"; l.href = base + "leaflet.css" + v; document.head.appendChild(l);
+      const s = document.createElement("script"); s.src = base + "leaflet.js" + v;
+      s.addEventListener("load", () => ok(window.L));
+      s.addEventListener("error", () => { chargement = null; s.remove(); ko(new Error("leaflet")); });
+      document.head.appendChild(s);
+    });
+    return chargement;
+  }
+  window.chargerLeaflet = chargerLeaflet;
+
+  function preparer(bloc) {
+    const form = bloc.closest("form"), lat = bloc.querySelector('input[name="lat"]'), lng = bloc.querySelector('input[name="lng"]');
+    const ouvrir = bloc.querySelector(".btn-position"), ok = bloc.querySelector(".position-ok"), boite = bloc.querySelector(".position-boite");
+    const zone = bloc.querySelector(".position-carte"), statut = bloc.querySelector(".position-statut");
+    let carte = null, epingle = null, zoom = null;
+    const dire = (fr, ar) => { statut.dataset.fr = fr; statut.dataset.ar = ar; statut.textContent = T(fr, ar); };
+    const centre = () => {
+      const sel = form && form.querySelector('select[name="gouvernorat"]');
+      const g = sel && ((window.CONF || {}).gouvernorats || []).find(x => x[1] === sel.value);
+      return g && CENTRES[g[0]] ? { c: CENTRES[g[0]], z: 12 } : TUNISIE;
+    };
+    function textes() {                                     // une langue par page (§ 73), aussi pour aria-label et title
+      zone.setAttribute("aria-label", T("Carte : touchez l'endroit de votre établissement", "الخريطة: اضغط على مكان مؤسستك"));
+      if (statut.dataset.fr) statut.textContent = T(statut.dataset.fr, statut.dataset.ar);
+      if (!carte) return;
+      if (zoom) zoom.remove();
+      zoom = L.control.zoom({ zoomInTitle: T("Agrandir", "تكبير"), zoomOutTitle: T("Réduire", "تصغير") }).addTo(carte);
+      const e = epingle && epingle.getElement();
+      if (e) { e.title = T("Votre établissement (déplacez l'épingle)", "مؤسستك (حرّك الدبوس)"); e.setAttribute("aria-label", e.title); }
+    }
+    function poser(ll, centrer) {
+      const la = ROND(ll.lat), lo = ROND(ll.lng);
+      if (!dansTunisie(la, lo)) { dire("Cet endroit est hors de Tunisie : touchez la carte à l'endroit de votre établissement.", "هذا المكان خارج تونس: اضغط على الخريطة في مكان مؤسستك."); return; }
+      lat.value = la.toFixed(5); lng.value = lo.toFixed(5); lat.disabled = lng.disabled = false;
+      if (carte) {
+        if (!epingle) {
+          epingle = L.marker([la, lo], { draggable: true, autoPan: true, icon: L.divIcon({ className: "epingle", html: EPINGLE, iconSize: [32, 40], iconAnchor: [16, 39] }) }).addTo(carte);
+          epingle.on("dragend", () => poser(epingle.getLatLng()));
+        } else epingle.setLatLng([la, lo]);
+        if (centrer) carte.setView([la, lo], 17);
+      }
+      ok.hidden = false; textes();
+      dire("Vous pouvez encore déplacer l'épingle ou toucher un autre endroit.", "يمكنك تحريك الدبوس أو الضغط على مكان آخر.");
+    }
+    function retirer() {
+      lat.value = ""; lng.value = ""; lat.disabled = lng.disabled = true; ok.hidden = true;
+      if (epingle) { epingle.remove(); epingle = null; }
+      delete statut.dataset.fr; statut.textContent = "";
+    }
+    function afficher() {
+      boite.hidden = false; ouvrir.hidden = true;
+      if (carte) { carte.invalidateSize(); return Promise.resolve(); }
+      dire("Chargement de la carte…", "جارٍ تحميل الخريطة…");
+      return chargerLeaflet().then(L => {
+        const depart = lat.disabled ? centre() : { c: [+lat.value, +lng.value], z: 17 };
+        carte = L.map(zone, { zoomControl: false, maxZoom: 19 }).setView(depart.c, depart.z);
+        carte.attributionControl.setPrefix('<a href="https://leafletjs.com" rel="noopener">Leaflet</a>');
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19,
+          attribution: '© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>' }).addTo(carte);
+        carte.on("click", e => poser(e.latlng));
+        if (!lat.disabled) poser({ lat: +lat.value, lng: +lng.value });
+        else { delete statut.dataset.fr; statut.textContent = ""; }
+        textes();
+      }).catch(() => dire("La carte n'a pas pu s'ouvrir (connexion ?). Réessayez plus tard ; la position est facultative.", "تعذّر فتح الخريطة (الاتصال؟). أعد المحاولة لاحقًا؛ تحديد المكان اختياري."));
+    }
+    ouvrir.addEventListener("click", afficher);
+    bloc.querySelector(".btn-fermer-carte").addEventListener("click", () => { boite.hidden = true; ouvrir.hidden = false; ouvrir.focus(); });
+    bloc.querySelector(".lien-retirer").addEventListener("click", retirer);
+    bloc.querySelector(".btn-ma-position").addEventListener("click", () => {
+      if (!navigator.geolocation) { dire("Votre appareil ne donne pas sa position : touchez la carte.", "جهازك لا يعطي موقعه: اضغط على الخريطة."); return; }
+      dire("Recherche de votre position…", "جارٍ تحديد موقعك…");
+      navigator.geolocation.getCurrentPosition(p => afficher().then(() => poser({ lat: p.coords.latitude, lng: p.coords.longitude }, true)),
+        () => dire("Position non disponible (autorisation refusée ?). Touchez la carte à l'endroit de votre établissement.", "الموقع غير متاح (رُفض الإذن؟). اضغط على الخريطة في مكان مؤسستك."),
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+    });
+    const sel = form && form.querySelector('select[name="gouvernorat"]');
+    if (sel) sel.addEventListener("change", () => { if (carte && lat.disabled) { const c = centre(); carte.setView(c.c, c.z); } });
+    if (form) form.addEventListener("reset", () => { retirer(); boite.hidden = true; ouvrir.hidden = false; });
+    document.addEventListener("langue", textes);
+    textes();
+  }
+  document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("[data-position]").forEach(preparer));
+})();

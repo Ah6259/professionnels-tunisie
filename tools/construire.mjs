@@ -104,7 +104,7 @@ const telLisible = t => t ? t.replace(/(\d{2})(\d{3})(\d{3})/, "$1 $2 $3") : "";
 const mobile = t => !!t && /^[2459]/.test(t);                   // portables tunisiens : 2x, 4x, 5x, 9x
 const V = createHash("sha256").update(["assets/style.css", "assets/page.js", "assets/annuaire.js", "assets/avis.js"]
   .map(f => existsSync(join(root, f)) ? readFileSync(join(root, f), "utf8") : "").join("") + JSON.stringify(C)).digest("hex").slice(0, 10);
-const CSP = `default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: ${C.goatcounter}; connect-src 'self' ${C.goatcounter} https://formspree.io; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; upgrade-insecure-requests`;
+const CSP = `default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: ${C.goatcounter} https://tile.openstreetmap.org; connect-src 'self' ${C.goatcounter} https://formspree.io; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; upgrade-insecure-requests`;
 const ICO = {
   tel: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
   wa: '<path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1-1.5 2 1-.5 1.5c-3 0-7-4-7-7l1.5-.5 1 2z"/>',
@@ -510,6 +510,20 @@ const offres = `<section class="offres" id="offres">
       ${OUVERT ? `<a class="btn" href="#pro">${bi("Je m'inscris : 1er mois gratuit", "أسجّل: الشهر الأول مجاني")}</a>` : `<p class="petit"><strong>${bi("Inscriptions Pro : ouverture prochaine.", "تسجيل Pro: يُفتح قريبًا.")}</strong></p>`}
     </div>
   </section>`;
+// 03/12/2026 (Ahmed : « oui ajoute-le ») : sous l'adresse, bouton « Placer ma boutique sur la carte ». La carte (Leaflet, copie LOCALE
+// assets/leaflet/, licence BSD ; tuiles OpenStreetMap, attribution visible) n'est chargée qu'au clic, par annuaire.js : accueil léger (§ 58, § 60).
+// Position FACULTATIVE : les champs cachés lat / lng restent désactivés (donc NON envoyés) tant que le professionnel n'a rien choisi.
+const choixPosition = id => `<div class="position" id="${id}-position" data-position>
+        <button type="button" class="btn clair btn-position">${svg("carte")}${bi("Placer ma boutique sur la carte", "حدّد مكان محلّك على الخريطة")}</button>
+        <p class="position-ok" hidden><span>${bi("Position choisie ✓", "تم تحديد المكان ✓")}</span> <button type="button" class="lien-retirer">${bi("Retirer", "إزالة")}</button></p>
+        <div class="position-boite" hidden>
+          <p class="petit">${bi("Touchez la carte à l'endroit exact de votre établissement, ou déplacez l'épingle. Facultatif.", "اضغط على الخريطة في المكان الدقيق لمؤسستك، أو حرّك الدبوس. اختياري.")}</p>
+          <div class="position-outils"><button type="button" class="btn clair btn-ma-position">${bi("Ma position", "موقعي")}</button><button type="button" class="btn clair btn-fermer-carte">${bi("Fermer la carte", "أغلق الخريطة")}</button></div>
+          <div class="position-carte" dir="ltr"></div>
+          <p class="position-statut petit" role="status" aria-live="polite"></p>
+        </div>
+        <input type="hidden" name="lat" value="" disabled><input type="hidden" name="lng" value="" disabled>
+      </div>`;
 const formPro = `<section class="carte" id="pro">
     <h2>${bi("Inscrire ou vérifier votre établissement", "سجّل مؤسستك أو وثّقها")}</h2>
     <form class="formulaire" data-envoi="pro" action="${C.formspree}" method="POST">
@@ -526,6 +540,7 @@ const formPro = `<section class="carte" id="pro">
       <select id="p-g" name="gouvernorat">${GOUVERNORATS.map(g => `<option value="${g[1]}" data-ar="${esc(g[2])}">${esc(g[1])}</option>`).join("")}</select>
       <label for="p-adresse">${bi("Adresse", "العنوان")}</label>
       <input id="p-adresse" name="adresse" required maxlength="200">
+      ${choixPosition("p")}
       <label for="p-tel">${bi("Téléphone (8 chiffres)", "الهاتف (8 أرقام)")}</label>
       <input id="p-tel" name="telephone" required inputmode="tel" pattern="[0-9 ]{8,11}" maxlength="11">
       <label for="p-wa">${bi("WhatsApp (facultatif)", "واتساب (اختياري)")}</label>
@@ -586,6 +601,7 @@ pages["inscription/"] = tete({ titre: `Professionnels : fiche gratuite et formul
         <input id="d-ville" name="ville" required maxlength="80">
         <label for="d-adresse">${bi("Adresse complète", "العنوان الكامل")}</label>
         <input id="d-adresse" name="adresse" required maxlength="200">
+        ${choixPosition("d")}
         <label for="d-tel">${bi("Téléphone professionnel (8 chiffres)", "الهاتف المهني (8 أرقام)")}</label>
         <input id="d-tel" name="telephone" required inputmode="tel" pattern="[0-9 ]{8,11}" maxlength="11">
         <label for="d-wa">${bi("WhatsApp (facultatif)", "واتساب (اختياري)")}</label>
@@ -651,6 +667,7 @@ const CFS = { fr: `Comment fonctionne le site${NB}?`, ar: "كيف يعمل ال�
     [true, "<strong>Contacts du mois</strong> : sur une fiche, le nombre de demandes de contact (Appeler, WhatsApp, Itinéraire) faites par notre site le mois précédent, compté anonymement. Rien n'est affiché sans chiffre réel du mois précédent.", "<strong>اتصالات الشهر</strong>: في البطاقة، عدد طلبات الاتصال (اتصال، واتساب، الطريق) عبر موقعنا في الشهر السابق، محسوب دون معرفة هوية أحد. لا يُعرض شيء دون رقم حقيقي للشهر السابق."],
     [OUVERT, "<strong>Encadré « C'est votre établissement ? »</strong> : en haut de chaque fiche sans formule Pro, le professionnel peut vérifier sa fiche gratuitement ou passer en tête de son gouvernorat avec la formule Pro.", "<strong>إطار « هذه مؤسستك؟ »</strong>: في أعلى كل بطاقة دون صيغة Pro، يمكن للمهني توثيق بطاقته مجانًا أو تصدّر قائمة ولايته مع صيغة Pro."],
     [true, "<strong>Corriger une fiche</strong> : sous chaque fiche, l'établissement peut demander une correction.", "<strong>تصحيح بطاقة</strong>: تحت كل بطاقة، يمكن للمؤسسة طلب التصحيح."],
+    [true, "<strong>Position sur la carte</strong> : dans les formulaires de l'espace professionnels, sous l'adresse, le bouton « Placer ma boutique sur la carte » ouvre une carte OpenStreetMap (chargée seulement à ce moment) ; le professionnel touche la carte, déplace l'épingle ou utilise « Ma position ». C'est facultatif : la position (latitude, longitude) n'est envoyée que s'il la choisit, et sert seulement à placer sa fiche au bon endroit (bouton Itinéraire).", "<strong>المكان على الخريطة</strong>: في استمارات فضاء المهنيين، تحت العنوان، يفتح زر « حدّد مكان محلّك على الخريطة » خريطة OpenStreetMap (تُحمَّل في تلك اللحظة فقط)؛ يضغط المهني على الخريطة أو يحرّك الدبوس أو يستعمل « موقعي ». هذا اختياري: لا يُرسَل المكان (خط العرض وخط الطول) إلا إذا اختاره، ويُستعمل فقط لوضع بطاقته في المكان الصحيح (زر الطريق)."],
     [true, "<strong>Espace professionnels</strong> : ajouter une fiche gratuite, la vérifier, ou choisir la formule Pro (bouton « Inscription Pro » en haut de chaque page).", "<strong>فضاء المهنيين</strong>: إضافة بطاقة مجانية أو توثيقها أو اختيار صيغة Pro (زر « تسجيل Pro » في أعلى كل صفحة)."],
     [C.metiers.some(m => (m.liens || []).length), "<strong>Voir aussi</strong> : le lien vers l'organisme officiel de la profession (Ordre, chambre, administration).", "<strong>انظر أيضًا</strong>: رابط الهيكل الرسمي للمهنة (هيئة، غرفة، إدارة)."],
     [true, "<strong>Français et arabe</strong> : le bouton « ع » / « Fr » en haut change la langue de tout le site.", "<strong>الفرنسية والعربية</strong>: زر « ع » / « Fr » في الأعلى يغيّر لغة الموقع كله."],

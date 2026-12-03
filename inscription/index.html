@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://prix-eaux-tunisie.goatcounter.com; connect-src 'self' https://prix-eaux-tunisie.goatcounter.com https://formspree.io; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://prix-eaux-tunisie.goatcounter.com https://tile.openstreetmap.org; connect-src 'self' https://prix-eaux-tunisie.goatcounter.com https://formspree.io; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noai, noimageai">
 <title>Professionnels : fiche gratuite et formule Pro</title>
@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=2ea452c33c">
-<link rel="stylesheet" href="../assets/couleurs.css?v=2ea452c33c">
-<script defer src="../assets/conf.js?v=2ea452c33c"></script>
-<script defer src="../assets/page.js?v=2ea452c33c"></script>
-<script defer src="../assets/annuaire.js?v=2ea452c33c"></script>
+<link rel="stylesheet" href="../assets/style.css?v=af9239c122">
+<link rel="stylesheet" href="../assets/couleurs.css?v=af9239c122">
+<script defer src="../assets/conf.js?v=af9239c122"></script>
+<script defer src="../assets/page.js?v=af9239c122"></script>
+<script defer src="../assets/annuaire.js?v=af9239c122"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -97,6 +97,17 @@
       <select id="p-g" name="gouvernorat"><option value="Ariana" data-ar="أريانة">Ariana</option><option value="Béja" data-ar="باجة">Béja</option><option value="Ben Arous" data-ar="بن عروس">Ben Arous</option><option value="Bizerte" data-ar="بنزرت">Bizerte</option><option value="Gabès" data-ar="قابس">Gabès</option><option value="Gafsa" data-ar="قفصة">Gafsa</option><option value="Jendouba" data-ar="جندوبة">Jendouba</option><option value="Kairouan" data-ar="القيروان">Kairouan</option><option value="Kasserine" data-ar="القصرين">Kasserine</option><option value="Kébili" data-ar="قبلي">Kébili</option><option value="Le Kef" data-ar="الكاف">Le Kef</option><option value="Mahdia" data-ar="المهدية">Mahdia</option><option value="La Manouba" data-ar="منوبة">La Manouba</option><option value="Médenine" data-ar="مدنين">Médenine</option><option value="Monastir" data-ar="المنستير">Monastir</option><option value="Nabeul" data-ar="نابل">Nabeul</option><option value="Sfax" data-ar="صفاقس">Sfax</option><option value="Sidi Bouzid" data-ar="سيدي بوزيد">Sidi Bouzid</option><option value="Siliana" data-ar="سليانة">Siliana</option><option value="Sousse" data-ar="سوسة">Sousse</option><option value="Tataouine" data-ar="تطاوين">Tataouine</option><option value="Tozeur" data-ar="توزر">Tozeur</option><option value="Tunis" data-ar="تونس">Tunis</option><option value="Zaghouan" data-ar="زغوان">Zaghouan</option></select>
       <label for="p-adresse"><span data-l="fr">Adresse</span><span data-l="ar">العنوان</span></label>
       <input id="p-adresse" name="adresse" required maxlength="200">
+      <div class="position" id="p-position" data-position>
+        <button type="button" class="btn clair btn-position"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Placer ma boutique sur la carte</span><span data-l="ar">حدّد مكان محلّك على الخريطة</span></button>
+        <p class="position-ok" hidden><span><span data-l="fr">Position choisie ✓</span><span data-l="ar">تم تحديد المكان ✓</span></span> <button type="button" class="lien-retirer"><span data-l="fr">Retirer</span><span data-l="ar">إزالة</span></button></p>
+        <div class="position-boite" hidden>
+          <p class="petit"><span data-l="fr">Touchez la carte à l'endroit exact de votre établissement, ou déplacez l'épingle. Facultatif.</span><span data-l="ar">اضغط على الخريطة في المكان الدقيق لمؤسستك، أو حرّك الدبوس. اختياري.</span></p>
+          <div class="position-outils"><button type="button" class="btn clair btn-ma-position"><span data-l="fr">Ma position</span><span data-l="ar">موقعي</span></button><button type="button" class="btn clair btn-fermer-carte"><span data-l="fr">Fermer la carte</span><span data-l="ar">أغلق الخريطة</span></button></div>
+          <div class="position-carte" dir="ltr"></div>
+          <p class="position-statut petit" role="status" aria-live="polite"></p>
+        </div>
+        <input type="hidden" name="lat" value="" disabled><input type="hidden" name="lng" value="" disabled>
+      </div>
       <label for="p-tel"><span data-l="fr">Téléphone (8 chiffres)</span><span data-l="ar">الهاتف (8 أرقام)</span></label>
       <input id="p-tel" name="telephone" required inputmode="tel" pattern="[0-9 ]{8,11}" maxlength="11">
       <label for="p-wa"><span data-l="fr">WhatsApp (facultatif)</span><span data-l="ar">واتساب (اختياري)</span></label>
@@ -152,6 +163,17 @@
         <input id="d-ville" name="ville" required maxlength="80">
         <label for="d-adresse"><span data-l="fr">Adresse complète</span><span data-l="ar">العنوان الكامل</span></label>
         <input id="d-adresse" name="adresse" required maxlength="200">
+        <div class="position" id="d-position" data-position>
+        <button type="button" class="btn clair btn-position"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Placer ma boutique sur la carte</span><span data-l="ar">حدّد مكان محلّك على الخريطة</span></button>
+        <p class="position-ok" hidden><span><span data-l="fr">Position choisie ✓</span><span data-l="ar">تم تحديد المكان ✓</span></span> <button type="button" class="lien-retirer"><span data-l="fr">Retirer</span><span data-l="ar">إزالة</span></button></p>
+        <div class="position-boite" hidden>
+          <p class="petit"><span data-l="fr">Touchez la carte à l'endroit exact de votre établissement, ou déplacez l'épingle. Facultatif.</span><span data-l="ar">اضغط على الخريطة في المكان الدقيق لمؤسستك، أو حرّك الدبوس. اختياري.</span></p>
+          <div class="position-outils"><button type="button" class="btn clair btn-ma-position"><span data-l="fr">Ma position</span><span data-l="ar">موقعي</span></button><button type="button" class="btn clair btn-fermer-carte"><span data-l="fr">Fermer la carte</span><span data-l="ar">أغلق الخريطة</span></button></div>
+          <div class="position-carte" dir="ltr"></div>
+          <p class="position-statut petit" role="status" aria-live="polite"></p>
+        </div>
+        <input type="hidden" name="lat" value="" disabled><input type="hidden" name="lng" value="" disabled>
+      </div>
         <label for="d-tel"><span data-l="fr">Téléphone professionnel (8 chiffres)</span><span data-l="ar">الهاتف المهني (8 أرقام)</span></label>
         <input id="d-tel" name="telephone" required inputmode="tel" pattern="[0-9 ]{8,11}" maxlength="11">
         <label for="d-wa"><span data-l="fr">WhatsApp (facultatif)</span><span data-l="ar">واتساب (اختياري)</span></label>

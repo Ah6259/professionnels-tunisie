@@ -100,3 +100,5 @@ et du Sud (Béja, Jendouba, Kasserine, Kébili, Siliana, Sidi Bouzid, Tozeur, Za
   écrit en capitales (le visiteur simulé les prend pour un bug : publication bloquée par « Century 21 Infinity »). Page des agences :
   135 fiches. Liste « Sites d'annonces immobilières » : + Mubawab, Menzili, Dari (Plany) ; Tunisiapromo et Location Vacance non mis
   (leurs sites refusent les robots : le contrôle des liens les croirait morts). Lancer la mise à jour à la main : Actions -> maj -> Run.
+
+- **03/12/2026 — position sur la carte** (moteur commun) : bouton « Placer ma boutique sur la carte » sous l'adresse des formulaires professionnels ; Leaflet local chargé au clic, tuiles OpenStreetMap ; lat / lng envoyés seulement si le pro les choisit. Détail : CLAUDE.md du moteur (annuaires/moteur/ de projets-ahmed).
