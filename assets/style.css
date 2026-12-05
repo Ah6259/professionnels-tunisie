@@ -274,3 +274,8 @@ p.contacts-mois{margin:12px 0 0;font-weight:700;font-size:14px;color:var(--texte
 .epingle circle{fill:#fff;stroke:none}
 .position-carte .leaflet-control-attribution{font-size:11px;color:#333;background:rgba(255,255,255,.85)}
 .position-carte .leaflet-control-attribution a{color:#0B57A4}
+/* DESIGN.1 (05/12/2026, règle § 77 : amélioration de voiture.clicvia.com reprise sur tous les sites) : liens du pied de page et
+   « Voir aussi » assez hauts pour le doigt (ils faisaient 19-22 px ; règle : 24 px au moins, 44 conseillé). */
+footer nav{gap:0 16px}
+footer nav a{min-height:44px;display:inline-flex;align-items:center}
+.voir-aussi li a{display:inline-block;min-height:24px;padding:3px 0}

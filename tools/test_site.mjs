@@ -217,6 +217,10 @@ check("aucun secret ni adresse e-mail privée dans le site", ![...pages, "config
 check("Votre avis : e-mail obligatoire (15/10/2026) et confirmation dans la carte (avis-merci)", /<input type="email" id="avis-email" name="email" maxlength="200" autocomplete="email" required>/.test(lire("index.html"))
   && /obligatoire, pour vous répondre/.test(lire("index.html")) && /function merciAvis\(/.test(lire("assets/annuaire.js")) && /Merci ! Votre avis a bien été envoyé/.test(lire("assets/annuaire.js")));
 check("arabe : le champ anti-robot des formulaires garde 1 px de large (sinon la page arabe est décalée à droite)", /\.formulaire input\.piege[^}]*width:1px/.test(lire("assets/style.css")));
+// DESIGN.1 (05/12/2026, règle § 77) : liens du pied de page et « Voir aussi » assez hauts pour le doigt (contrôle commun D6 : 24 px au moins)
+{ const css = lire("assets/style.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  check("DESIGN.1 : liens du pied de page à 44 px à toucher (ils faisaient 22 px)", /footer nav a\{[^}]*min-height:44px[^}]*display:inline-flex/.test(css));
+  check("DESIGN.1 : liens « Voir aussi » d'au moins 24 px à toucher", /\.voir-aussi li a\{[^}]*display:inline-block[^}]*min-height:(2[4-9]|[3-9]\d)px/.test(css)); }
 check("un élément caché (attribut hidden) reste toujours caché, même avec un style d'affichage", /\[hidden\]\{display:none!important\}/.test(lire("assets/style.css")));
 check("filtres : chaque bouton de métier d'une page de gouvernorat a au moins une fiche (jamais de bouton à 0 résultat)", pages.filter(p => p.startsWith("gouvernorat/")).every(p => { const h = lire(p); return [...h.matchAll(/class="puce" data-m="([^"]+)"/g)].every(m => h.includes(`data-m="${m[1]}">`) && new RegExp(`class="fiche-carte[^"]*"[^>]*data-m="${m[1]}"`).test(h)); }));
 // 22/10/2026 (Ahmed) : un seul jeu de boutons de métier par page. Gouvernorat : chaque bouton (avec icône) mène à la page
