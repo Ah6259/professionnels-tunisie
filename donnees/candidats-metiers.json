@@ -1,5 +1,5 @@
 {
-"maj": "2026-12-04",
+"maj": "2026-12-05",
 "source": "© les contributeurs d'OpenStreetMap (ODbL)",
 "candidats": [
 {
@@ -428,7 +428,7 @@
 },
 {
 "osm": "shop=cosmetics",
-"lieux": 42,
+"lieux": 43,
 "joignables": 2,
 "deja": false,
 "sante": false,
