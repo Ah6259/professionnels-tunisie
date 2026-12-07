@@ -405,13 +405,26 @@ else {
   check("professionnels : ancien lien « retirer » -> fiche pré-remplie et « corriger » choisi", ins.d.getElementById("champ-fiche").value === f0.id && ins.d.querySelector('input[name="action"][value="corriger"]').checked);
   {
     const v = await ouvrir("inscription/index.html");
-    v.w.fetch = async () => ({ ok: true });
+    const appels = [];
+    v.w.fetch = async (u, o) => { appels.push([String(u), o]); return { ok: true }; };
     const fd = v.d.querySelector('form[data-envoi="demande"]');
+    const remplir = (n, x) => { const e = fd.querySelector(`[name="${n}"]`); if (e) e.value = x; };
+    remplir("etablissement", "Atelier essai"); remplir("ville", "Sfax"); remplir("adresse", "Route de Tunis"); remplir("telephone", "98123456"); remplir("email", "pro@exemple.tn");
     fd.dispatchEvent(new v.w.Event("submit", { bubbles: true, cancelable: true }));
     await new Promise(r => setTimeout(r, 50));
     const ap = v.d.getElementById("apres-ajout");
     check("ajout gratuit envoyé : l'offre Pro (prix, avantages, sans engagement) et les modes de paiement s'affichent aussitôt", !!ap && !ap.hidden && /(Virement bancaire|D17|IZI|Wafacash)/.test(ap.textContent) && /sans engagement/.test(ap.textContent));
     check("30/11/2026 : fiche proposée par un visiteur comptée avec l'action et l'annuaire (envoi-demande-ajouter@<annuaire>, lu par le tableau de bord)", v.envois.includes(`envoi-demande-ajouter@${C.id}`));
+    // 07/12/2026 : fiche proposée -> carnet de Clicvia + e-mail « Merci d'avoir fait confiance à Clicvia » (service commun api-email.clicvia.com/fiche)
+    const af = appels.find(([u]) => u === "https://api-email.clicvia.com/fiche");
+    let jf = {}; try { jf = JSON.parse(af[1].body); } catch (e) { /* vide */ }
+    check("07/12/2026 : fiche proposée envoyée au carnet de Clicvia (api-email.clicvia.com/fiche, JSON : annuaire, langue, établissement, gouvernorat + arabe, ville, téléphone, e-mail)",
+      !!af && af[1].method === "POST" && af[1].keepalive === true && jf.annuaire === C.id && jf.langue === "fr" && jf.etablissement === "Atelier essai" && jf.ville === "Sfax"
+      && jf.telephone === "98123456" && jf.email === "pro@exemple.tn" && !!jf.gouvernorat && !!jf.gouvernorat_ar && "piege" in jf);
+    check("07/12/2026 : Formspree envoyé AVANT le carnet (Formspree reste la voie principale)", appels.length >= 2 && !/api-email/.test(appels[0][0]));
+    check("07/12/2026 : CSP de la page Professionnels autorise api-email.clicvia.com (connect-src)", /connect-src[^;]*https:\/\/api-email\.clicvia\.com/.test(lire("inscription/index.html")));
+    check("07/12/2026 : « Données personnelles » dit que les coordonnées sont gardées dans le carnet de Clicvia et qu'on vous écrit (Resend)",
+      C.inscriptions_ouvertes !== true || /carnet privé de Clicvia/.test(lire("conditions/index.html")));
   }
   check("ancien lien retrait : seul le message court est demandé (formulaire complet désactivé)", ins.d.getElementById("champs-ajout").disabled && !ins.d.getElementById("champs-autre").disabled);
   const aj = await ouvrir("inscription/index.html");
@@ -633,6 +646,32 @@ else {
     r = lancer("--action", "essai", "--nom", "Nouvelle fiche test", "--metier", m0, "--gouvernorat", "sfax", "--ville", "Sfax", "--telephone", "74000000", "--position", "34.74001,10.76002");
     const ins = JSON.parse(readFileSync(join(tmp, "donnees/inscrits.json"), "utf8")).fiches;
     check("activer-pro : nouvelle fiche créée avec la position (lat / lon)", r.status === 0 && ins.length === 1 && ins[0].lat === 34.74001 && ins[0].lon === 10.76002);
+    // 07/12/2026 : carnet des fiches proposées (variable PREVENIR) -> état envoyé après la publication par tools/prevenir_fiche.py
+    const prev = join(tmp, "prevenir.json");
+    const lancerP = (...a) => spawnSync(PY, [join(tmp, "tools/activer_pro.py"), ...a], { encoding: "utf8", env: { ...process.env, PYTHONUTF8: "1", PREVENIR: prev } });
+    r = lancerP("--action", "verifiee", "--nom", "Atelier carnet", "--metier", m0, "--gouvernorat", "sfax", "--ville", "Sfax", "--telephone", "98 123 456");
+    let pv = existsSync(prev) ? JSON.parse(readFileSync(prev, "utf8")) : {};
+    check("activer-pro : fiche publiée -> état « publiee » pour le carnet (annuaire, téléphone, lien de la fiche)", r.status === 0 && pv.etat === "publiee" && pv.telephone === "98123456"
+      && pv.annuaire === C.id && pv.lien === C.url.replace(/\/$/, "") + "/fiche/" + pv.fiche + "/" && /^ins-sfax-/.test(pv.fiche));
+    rmSync(prev, { force: true });
+    const avantIns = readFileSync(join(tmp, "donnees/inscrits.json"), "utf8"), avantPros = readFileSync(join(tmp, "donnees/pros.json"), "utf8");
+    r = lancerP("--action", "refusee", "--telephone", "22111333");
+    pv = existsSync(prev) ? JSON.parse(readFileSync(prev, "utf8")) : {};
+    check("activer-pro : « refusee » -> état « refusee » pour le carnet, RIEN modifié sur le site", r.status === 0 && pv.etat === "refusee" && pv.telephone === "22111333"
+      && readFileSync(join(tmp, "donnees/inscrits.json"), "utf8") === avantIns && readFileSync(join(tmp, "donnees/pros.json"), "utf8") === avantPros);
+    rmSync(prev, { force: true });
+    r = lancerP("--action", "refusee", "--telephone", "12");
+    check("activer-pro : « refusee » sans téléphone de 8 chiffres refusé clairement", r.status !== 0 && !existsSync(prev));
+    const yml = readFileSync(join(root, ".github/workflows/activer-pro.yml"), "utf8");
+    check("activer-pro.yml : choix « refusee » et dernière étape prevenir_fiche.py (jeton FICHES_JETON) APRÈS la publication",
+      /options: \[essai, paye, verifiee, arret, refusee\]/.test(yml) && yml.indexOf("prevenir_fiche.py") > yml.indexOf("name: Publier") && /FICHES_JETON: \$\{\{ secrets\.FICHES_JETON \}\}/.test(yml));
+    // prevenir_fiche.py : sans jeton = rouge (jamais d'échec en silence) ; sans état = rien à faire
+    cpSync(join(root, "tools/prevenir_fiche.py"), join(tmp, "tools/prevenir_fiche.py"));
+    writeFileSync(prev, JSON.stringify({ annuaire: C.id, telephone: "22111333", etat: "refusee" }));
+    r = spawnSync(PY, [join(tmp, "tools/prevenir_fiche.py")], { encoding: "utf8", env: { ...process.env, PYTHONUTF8: "1", PREVENIR: prev, FICHES_JETON: "" } });
+    check("prevenir_fiche.py : jeton absent = robot rouge avec un message clair", r.status === 1 && /FICHES_JETON/.test(r.stdout));
+    r = spawnSync(PY, [join(tmp, "tools/prevenir_fiche.py")], { encoding: "utf8", env: { ...process.env, PYTHONUTF8: "1", PREVENIR: join(tmp, "absent.json") } });
+    check("prevenir_fiche.py : rien à envoyer = vert", r.status === 0 && /rien à envoyer/.test(r.stdout));
   } catch (e) { check("activer-pro --position : " + e.message, false); }
   finally { rmSync(tmp, { recursive: true, force: true }); } }
 

@@ -160,6 +160,23 @@ function merciAvis(f, statut, mail) {
   try { boite.focus({ preventScroll: true }); boite.scrollIntoView({ behavior: "smooth", block: "center" }); } catch { /* ancien navigateur */ }
 }
 
+/* --- 07/12/2026 (« fais » d'Ahmed) : fiche proposée (« Ajouter une fiche ») -> service commun https://api-email.clicvia.com/fiche :
+   carnet privé de Clicvia + e-mail « Merci d'avoir fait confiance à Clicvia » au visiteur (Ahmed en copie) ; à la publication, le robot
+   activer-pro lui envoie le lien de sa fiche et la formule Pro. JAMAIS bloquant : Formspree reste la voie principale. --- */
+const EMAIL_API_FICHE = "https://api-email.clicvia.com/fiche";
+function envoyerFiche(f) {
+  try {
+    const fd = new FormData(f), d = { annuaire: (window.CONF || {}).id || "", langue: document.documentElement.lang === "ar" ? "ar" : "fr" };
+    ["etablissement", "nom_arabe", "metier", "gouvernorat", "ville", "adresse", "telephone", "whatsapp", "email", "site_web", "horaires", "lat", "lng"]
+      .forEach(k => { d[k] = String(fd.get(k) || "").trim(); });
+    d.specialites = fd.getAll("specialites").map(String).join(", ");
+    const ar = nom => { const o = f.elements[nom] && f.elements[nom].selectedOptions && f.elements[nom].selectedOptions[0]; return (o && o.dataset.ar) || ""; };
+    d.metier_ar = ar("metier"); d.gouvernorat_ar = ar("gouvernorat");
+    d.piege = f._gotcha ? f._gotcha.value : "";
+    fetch(EMAIL_API_FICHE, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d), keepalive: true }).catch(() => {});
+  } catch (e) { /* jamais bloquant */ }
+}
+
 /* --- formulaires : envoi au clic seulement (Formspree), message clair --- */
 document.addEventListener("submit", async e => {
   const f = e.target.closest && e.target.closest("form[data-envoi]");
@@ -179,6 +196,7 @@ document.addEventListener("submit", async e => {
     const rep = await fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } });
     if (!rep.ok) throw new Error(rep.status);
     const formule = new FormData(f).get("formule") || "", action = new FormData(f).get("action") || "";
+    if (f.dataset.envoi === "demande" && action === "ajouter") envoyerFiche(f);
     f.reset(); statut.textContent = T("Merci, c'est envoyé. Nous lisons chaque message.", "شكرًا، تم الإرسال. نقرأ كل رسالة.");
     // 30/11/2026 (Ahmed : « voir le nombre de fiches ajoutées par les visiteurs ») : l'événement dit aussi l'ACTION (ajouter / corriger)
     // et l'ANNUAIRE : « envoi-<formulaire>[-<formule>][-<action>]@<annuaire> », lu chaque matin par le tableau de bord. Rien de personnel.

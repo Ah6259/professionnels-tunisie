@@ -6,12 +6,15 @@ Actions :
   paye      → paiement reçu : Pro prolongé de N mois (12 par défaut) à partir de la fin actuelle (ou d'aujourd'hui)
   verifiee  → fiche gratuite vérifiée par l'établissement (badge « Vérifiée »)
   arret     → fin de la formule Pro (la fiche redevient gratuite, jamais supprimée)
+  refusee   → fiche proposée par un visiteur REFUSÉE (07/12/2026) : seulement notée dans le carnet de Clicvia (--telephone), rien ne change sur le site
+Carnet des fiches proposées (07/12/2026) : si la variable PREVENIR est donnée (robot activer-pro), le script y écrit l'état à envoyer au
+carnet (publiee + lien de la fiche, ou refusee) ; tools/prevenir_fiche.py l'envoie APRÈS la publication -> e-mail n° 2 au visiteur.
 Nouvelle fiche (le pro n'est pas encore dans l'annuaire) : laisser --fiche vide et donner --nom, --metier, --gouvernorat,
 --ville, --telephone → la fiche est créée dans donnees/inscrits.json (source « inscrit »).
 Position (03/12/2026, facultative) : --position "36.80654,10.18157" (latitude,longitude copiées de l'e-mail du formulaire,
 champs lat et lng) → gardée dans donnees/pros.json (et dans la nouvelle fiche) : la fiche reçoit son épingle et son bouton
 Itinéraire. Format faux ou endroit hors de Tunisie = refus clair, rien n'est modifié. Vide = comme avant."""
-import argparse, datetime, json, pathlib, re, sys, unicodedata
+import argparse, datetime, json, os, pathlib, re, sys, unicodedata
 
 sys.stdout.reconfigure(encoding="utf-8")
 RACINE = pathlib.Path(__file__).resolve().parent.parent
@@ -66,15 +69,42 @@ def toutes_fiches():
     return ids
 
 
+def fiche_par_id(fiche):
+    for f in ["osm.json", "manuels.json", "inscrits.json", "importes.json"]:
+        for x in lire(f, {"fiches": []}).get("fiches", []):
+            if x.get("id") == fiche:
+                return x
+    return {}
+
+
+def prevenir(etat, telephone, fiche=""):
+    """État pour le carnet des fiches proposées, envoyé après la publication par tools/prevenir_fiche.py (robot activer-pro)."""
+    chemin = os.environ.get("PREVENIR")
+    tel = re.sub(r"\D", "", str(telephone or ""))[-8:]
+    if not chemin or len(tel) != 8:
+        return
+    d = {"annuaire": CONF["id"], "telephone": tel, "etat": etat}
+    if etat == "publiee":
+        d.update({"fiche": fiche, "lien": CONF["url"].rstrip("/") + "/fiche/" + fiche + "/"})
+    pathlib.Path(chemin).write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8", newline="\n")
+    print(f"Carnet des fiches proposées : {etat} ({tel}) à envoyer après la publication")
+
+
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument("--action", required=True, choices=["essai", "paye", "verifiee", "arret"])
+    a.add_argument("--action", required=True, choices=["essai", "paye", "verifiee", "arret", "refusee"])
     a.add_argument("--fiche", default="")
     a.add_argument("--mois", type=int, default=12)
     for k in ["nom", "metier", "gouvernorat", "ville", "telephone", "position"]:
         a.add_argument("--" + k, default="")
     o = a.parse_args()
     auj = datetime.date.today()
+    if o.action == "refusee":                  # rien ne change sur le site : seulement le carnet
+        if len(re.sub(r"\D", "", o.telephone)[-8:]) != 8:
+            sys.exit("refusee : donnez le téléphone (8 chiffres) de la fiche proposée")
+        prevenir("refusee", o.telephone)
+        print("refusee → noté pour le carnet (aucun changement sur le site)")
+        return
     fiche = o.fiche.strip()
     pos = lire_position(o.position)            # contrôlée AVANT toute écriture
 
@@ -119,6 +149,8 @@ def main():
         p["formule"] = "gratuite"; p.pop("debut", None); p.pop("fin_paiement", None)
     ecrire("pros.json", pros)
     print(f"{o.action} → {json.dumps(p, ensure_ascii=False)}")
+    if o.action != "arret":
+        prevenir("publiee", o.telephone or fiche_par_id(fiche).get("tel"), fiche)
 
 
 if __name__ == "__main__":
