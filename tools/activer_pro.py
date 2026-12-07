@@ -95,7 +95,8 @@ def main():
     a.add_argument("--action", required=True, choices=["essai", "paye", "verifiee", "arret", "refusee"])
     a.add_argument("--fiche", default="")
     a.add_argument("--mois", type=int, default=12)
-    for k in ["nom", "metier", "gouvernorat", "ville", "telephone", "position"]:
+    # adresse, whatsapp, horaires, site, nom_ar : seulement par le robot fiches-confirmees (§ 79, 07/12/2026), pas par le bouton
+    for k in ["nom", "metier", "gouvernorat", "ville", "telephone", "position", "adresse", "whatsapp", "horaires", "site", "nom_ar"]:
         a.add_argument("--" + k, default="")
     o = a.parse_args()
     auj = datetime.date.today()
@@ -119,8 +120,10 @@ def main():
         fiche = f"ins-{gouv}-{slug(o.nom)[:40]}"
         ins = lire("inscrits.json", {"fiches": []})
         if not any(f["id"] == fiche for f in ins["fiches"]):
-            ins["fiches"].append({"id": fiche, "source": "inscrit", "metier": met, "nom": o.nom.strip(), "nom_ar": None, "gouvernorat": gouv,
-                                  "ville": o.ville.strip() or None, "adresse": None, "tel": tel, "site": None, "horaires": None,
+            site_web = o.site.strip() if re.match(r"^https?://[^\s\"'<>]+$", o.site.strip()) else None
+            ins["fiches"].append({"id": fiche, "source": "inscrit", "metier": met, "nom": o.nom.strip(), "nom_ar": o.nom_ar.strip() or None, "gouvernorat": gouv,
+                                  "ville": o.ville.strip() or None, "adresse": o.adresse.strip() or None, "tel": tel, "site": site_web,
+                                  "horaires": o.horaires.strip() or None,
                                   "lat": pos[0] if pos else None, "lon": pos[1] if pos else None, "releve": auj.strftime("%d/%m/%Y")})
             ecrire("inscrits.json", ins)
             print(f"Nouvelle fiche créée : {fiche}")
@@ -132,6 +135,9 @@ def main():
     if not p:
         p = {"fiche": fiche}; pros["pros"].append(p)
     p.setdefault("verifiee", auj.isoformat())
+    wa = re.sub(r"\D", "", o.whatsapp)[-8:]
+    if len(wa) == 8:
+        p["whatsapp"] = wa
     if pos:                                    # position choisie par l'établissement : prime sur celle d'OpenStreetMap
         p["lat"], p["lon"] = pos
         print(f"Position de la fiche : {pos[0]},{pos[1]}")

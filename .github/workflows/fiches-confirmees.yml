@@ -1,0 +1,55 @@
+# Règle commune § 79 (07/12/2026, « 2 fais » d'Ahmed) : PUBLICATION AUTOMATIQUE des fiches proposées par les visiteurs, APRÈS confirmation
+# de leur e-mail (bouton « Confirmer ma fiche » de l'e-mail n° 1). Chaque heure : lit le carnet de Clicvia (secret FICHES_JETON), publie
+# les fiches confirmées de cet annuaire (tools/publier_confirmees.py -> activer_pro.py verifiee), refait les pages, teste, publie, puis
+# envoie l'e-mail n° 2 (lien de la fiche + formule Pro, Ahmed en copie). Téléphone ou nom déjà dans l'annuaire : PAS publiée, e-mail à Ahmed
+# (geste : activer-pro verifiee ou refusee). Dépôt public : minutes gratuites ; sans fiche confirmée, le passage s'arrête en ~15 s.
+name: fiches-confirmees
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: maj-site
+  cancel-in-progress: false
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Fiches confirmees du carnet
+        id: carnet
+        env:
+          FICHES_JETON: ${{ secrets.FICHES_JETON }}
+          PREVENIR: ${{ runner.temp }}/prevenir.json
+        run: python tools/publier_confirmees.py
+      - uses: actions/setup-node@v4
+        if: steps.carnet.outputs.publiees == 'oui'
+        with: { node-version: "20" }
+      - name: Pages
+        if: steps.carnet.outputs.publiees == 'oui'
+        run: node tools/construire.mjs
+      - name: Tests
+        if: steps.carnet.outputs.publiees == 'oui'
+        run: |
+          npm install --no-save --no-package-lock jsdom
+          node tools/test_site.mjs
+      - name: Publier
+        if: steps.carnet.outputs.publiees == 'oui'
+        run: |
+          git config user.name "robot-annuaire"
+          git config user.email "robot-annuaire@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Fiche(s) proposée(s) confirmée(s) par e-mail : publication automatique (§ 79)"
+          git pull --rebase -X theirs --autostash
+          git push
+      - name: E-mail au visiteur (fiche en ligne)
+        if: steps.carnet.outputs.publiees == 'oui'
+        env:
+          PREVENIR: ${{ runner.temp }}/prevenir.json
+          FICHES_JETON: ${{ secrets.FICHES_JETON }}
+        run: python tools/prevenir_fiche.py

@@ -41,7 +41,14 @@ def main():
     if len(jeton) < 32:
         print("ÉCHEC : secret FICHES_JETON absent du dépôt (carnet des fiches proposées non mis à jour)")
         return 1
-    d = json.loads(pathlib.Path(chemin).read_text(encoding="utf-8"))
+    brut = json.loads(pathlib.Path(chemin).read_text(encoding="utf-8"))
+    code = 0
+    for d in (brut if isinstance(brut, list) else [brut]):    # liste : robot fiches-confirmees (§ 79) ; un seul : activer-pro
+        code |= envoyer(d, jeton)
+    return code
+
+
+def envoyer(d, jeton):
     if d.get("etat") == "publiee" and not page_en_ligne(d["lien"]):
         print(f"ÉCHEC : la page {d['lien']} ne répond pas encore : e-mail n° 2 pas envoyé (relancer activer-pro avec la même fiche)")
         return 1
@@ -55,7 +62,7 @@ def main():
         return 1
     n = rep.get("trouvees", 0)
     if not n:
-        print(f"Carnet : aucune fiche proposée « à vérifier » avec le téléphone {d['telephone']} (fiche ajoutée autrement) : aucun e-mail")
+        print("Carnet : aucune fiche proposée en cours avec ce téléphone (fiche ajoutée autrement) : aucun e-mail")
     else:
         print(f"Carnet : {n} fiche(s) proposée(s) -> {d['etat']}" + (" ; e-mail n° 2 envoyé au visiteur (Ahmed en copie)" if d["etat"] == "publiee" else ""))
     return 0

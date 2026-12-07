@@ -413,6 +413,7 @@ else {
     fd.dispatchEvent(new v.w.Event("submit", { bubbles: true, cancelable: true }));
     await new Promise(r => setTimeout(r, 50));
     const ap = v.d.getElementById("apres-ajout");
+    check("§ 79 : après l'envoi, la page demande de confirmer la fiche par l'e-mail (« Confirmer ma fiche »)", /Confirmer ma fiche/.test(v.d.getElementById("apres-ajout").textContent));
     check("ajout gratuit envoyé : l'offre Pro (prix, avantages, sans engagement) et les modes de paiement s'affichent aussitôt", !!ap && !ap.hidden && /(Virement bancaire|D17|IZI|Wafacash)/.test(ap.textContent) && /sans engagement/.test(ap.textContent));
     check("30/11/2026 : fiche proposée par un visiteur comptée avec l'action et l'annuaire (envoi-demande-ajouter@<annuaire>, lu par le tableau de bord)", v.envois.includes(`envoi-demande-ajouter@${C.id}`));
     // 07/12/2026 : fiche proposée -> carnet de Clicvia + e-mail « Merci d'avoir fait confiance à Clicvia » (service commun api-email.clicvia.com/fiche)
@@ -564,7 +565,8 @@ else {
     ["clics vers l'espace professionnels comptés (AN.4)", /data-inscription/.test(ajs), /clics vers l'espace professionnels/],
     ["contacts du mois sur la fiche (AN.1)", /contacts\.json/.test(lire("tools/construire.mjs")), /Contacts du mois<\/strong>[\s\S]*mois précédent/],
     ["position sur la carte (formulaires professionnels)", /data-position/.test(ins), /Position sur la carte<\/strong>[\s\S]*facultatif/],
-    ["encadré « C'est votre établissement ? » (AN.2)", /class="encadre-pro"/.test(fiches), /Encadré « C'est votre établissement/]];
+    ["encadré « C'est votre établissement ? » (AN.2)", /class="encadre-pro"/.test(fiches), /Encadré « C'est votre établissement/],
+    ["publication automatique après confirmation de l'e-mail (§ 79)", existsSync(join(root, ".github/workflows/fiches-confirmees.yml")), /Confirmer ma fiche/]];
   const manque = FONCTIONS.filter(([, sur, re]) => sur && !re.test(ap)).map(([n]) => n);
   check(`page « Comment fonctionne le site ? » à jour : chaque fonction du site y est expliquée (${FONCTIONS.filter(f => f[1]).length} fonctions)` + (manque.length ? " — manque : " + manque.join(", ") : ""),
     manque.length === 0);
@@ -672,6 +674,39 @@ else {
     check("prevenir_fiche.py : jeton absent = robot rouge avec un message clair", r.status === 1 && /FICHES_JETON/.test(r.stdout));
     r = spawnSync(PY, [join(tmp, "tools/prevenir_fiche.py")], { encoding: "utf8", env: { ...process.env, PYTHONUTF8: "1", PREVENIR: join(tmp, "absent.json") } });
     check("prevenir_fiche.py : rien à envoyer = vert", r.status === 0 && /rien à envoyer/.test(r.stdout));
+    // § 79 (07/12/2026) : publication automatique des fiches confirmées par e-mail — décisions SANS réseau
+    cpSync(join(root, "tools/publier_confirmees.py"), join(tmp, "tools/publier_confirmees.py"));
+    const g0 = "Sfax", met0 = C.metiers[0].fr;
+    const cas = [
+      ["nouvelle", { etablissement: "Atelier Neuf Essai", metier: met0, gouvernorat: g0, ville: "Sfax", adresse: "Rue 1", telephone: "55 444 333", whatsapp: "", lat: "34.74", lng: "10.76" }],
+      ["tel-connu", { etablissement: "Autre Essai", metier: met0, gouvernorat: g0, ville: "Sfax", telephone: "98123456" }],
+      ["wa-connu", { etablissement: "Autre Essai 2", metier: met0, gouvernorat: g0, ville: "Sfax", telephone: "55000001", whatsapp: "98 123 456" }],
+      ["meme-nom", { etablissement: "Atelier carnet", metier: met0, gouvernorat: g0, ville: "Sfax", telephone: "55000002" }],
+      ["metier-inconnu", { etablissement: "Essai 3", metier: "Astronaute", gouvernorat: g0, ville: "Sfax", telephone: "55000003" }],
+      ["gouv-inconnu", { etablissement: "Essai 4", metier: met0, gouvernorat: "Paris", ville: "Paris", telephone: "55000004" }]];
+    const code = "import json,sys; sys.path.insert(0, sys.argv[1]); import publier_confirmees as P; cas=json.loads(sys.argv[2]); c=P.numeros_connus(); i=P.AP.toutes_fiches(); " +
+      "print(json.dumps({n: P.decision({'fiche': f}, c, i) for n, f in cas}))";
+    r = spawnSync(PY, ["-c", code, join(tmp, "tools"), JSON.stringify(cas)], { encoding: "utf8", env: { ...process.env, PYTHONUTF8: "1" } });
+    let dec = {}; try { dec = JSON.parse(r.stdout.trim().split(String.fromCharCode(10)).pop()); } catch (e) { /* vide */ }
+    check("§ 79 : fiche confirmée nouvelle -> publiée par activer_pro verifiee avec adresse, position, gouvernorat en identifiant",
+      dec.nouvelle?.[0] === "publier" && dec.nouvelle[1].includes("verifiee") && dec.nouvelle[1].includes("Rue 1") && dec.nouvelle[1].includes("sfax") && dec.nouvelle[1].includes("34.74,10.76"));
+    check("§ 79 : téléphone ou WhatsApp déjà dans l'annuaire -> attente (Ahmed décide)", dec["tel-connu"]?.[0] === "attente" && dec["wa-connu"]?.[0] === "attente");
+    check("§ 79 : même nom dans le même gouvernorat -> attente (jamais une fiche existante écrasée)", dec["meme-nom"]?.[0] === "attente");
+    check("§ 79 : métier ou gouvernorat inconnu -> attente", dec["metier-inconnu"]?.[0] === "attente" && dec["gouv-inconnu"]?.[0] === "attente");
+    // la publication réelle par activer_pro reprend adresse, WhatsApp, site, horaires
+    r = lancer("--action", "verifiee", "--nom", "Atelier Complet", "--metier", m0, "--gouvernorat", "sfax", "--ville", "Sfax", "--telephone", "55666777",
+      "--adresse", "Route de Gabès km 2", "--whatsapp", "55 666 778", "--horaires", "8h-18h", "--site", "javascript:alert(1)");
+    const nf = JSON.parse(readFileSync(join(tmp, "donnees/inscrits.json"), "utf8")).fiches.find(f => f.nom === "Atelier Complet") || {};
+    const pf = pros().find(p => p.fiche === nf.id) || {};
+    check("§ 79 : la fiche publiée garde adresse, horaires, WhatsApp ; un site web dangereux (javascript:) est refusé", r.status === 0 && nf.adresse === "Route de Gabès km 2"
+      && nf.horaires === "8h-18h" && nf.site === null && pf.whatsapp === "55666778");
+    const ymlC = readFileSync(join(root, ".github/workflows/fiches-confirmees.yml"), "utf8");
+    check("§ 79 : robot fiches-confirmees chaque heure ; pages, tests, publication et e-mail n° 2 seulement s'il y a des fiches publiées",
+      /cron: "\d+ \* \* \* \*"/.test(ymlC) && (ymlC.match(/if: steps\.carnet\.outputs\.publiees == 'oui'/g) || []).length >= 5
+      && ymlC.indexOf("prevenir_fiche.py") > ymlC.indexOf("name: Publier") && /group: maj-site/.test(ymlC));
+    const pc = readFileSync(join(root, "tools/publier_confirmees.py"), "utf8");
+    check("§ 79 : journal public sans données personnelles (publier_confirmees.py n'affiche ni nom, ni téléphone, ni e-mail)",
+      !/print\([^)]*(etablissement|telephone|email|\["fiche"\]\[)/.test(pc) && !/print\(r\.(stdout|stderr)/.test(pc));
   } catch (e) { check("activer-pro --position : " + e.message, false); }
   finally { rmSync(tmp, { recursive: true, force: true }); } }
 
