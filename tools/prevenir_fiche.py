@@ -62,9 +62,10 @@ def envoyer(d, jeton):
         return 1
     n = rep.get("trouvees", 0)
     if not n:
-        print("Carnet : aucune fiche proposée en cours avec ce téléphone (fiche ajoutée autrement) : aucun e-mail")
+        print("Carnet : aucune fiche de ce téléphone dans le carnet (fiche ajoutée autrement) : aucun e-mail")
     else:
-        print(f"Carnet : {n} fiche(s) proposée(s) -> {d['etat']}" + (" ; e-mail n° 2 envoyé au visiteur (Ahmed en copie)" if d["etat"] == "publiee" else ""))
+        print(f"Carnet : {n} fiche(s) proposée(s) -> {d['etat']}" + {"publiee": " ; e-mail n° 2 envoyé au visiteur (Ahmed en copie)",
+              "pro_paye": " ; e-mail n° 3 « formule Pro active » envoyé (Ahmed en copie)"}.get(d["etat"], ""))
     return 0
 
 

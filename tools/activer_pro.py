@@ -77,15 +77,17 @@ def fiche_par_id(fiche):
     return {}
 
 
-def prevenir(etat, telephone, fiche=""):
+def prevenir(etat, telephone, fiche="", fin=""):
     """État pour le carnet des fiches proposées, envoyé après la publication par tools/prevenir_fiche.py (robot activer-pro)."""
     chemin = os.environ.get("PREVENIR")
     tel = re.sub(r"\D", "", str(telephone or ""))[-8:]
     if not chemin or len(tel) != 8:
         return
     d = {"annuaire": CONF["id"], "telephone": tel, "etat": etat}
-    if etat == "publiee":
+    if etat in ("publiee", "pro_paye"):
         d.update({"fiche": fiche, "lien": CONF["url"].rstrip("/") + "/fiche/" + fiche + "/"})
+    if etat == "pro_paye":                    # 08/12/2026 : paiement reçu -> e-mail n° 3 « formule Pro active jusqu'au … »
+        d["fin"] = fin
     pathlib.Path(chemin).write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8", newline="\n")
     print(f"Carnet des fiches proposées : {etat} ({tel}) à envoyer après la publication")
 
@@ -96,7 +98,7 @@ def main():
     a.add_argument("--fiche", default="")
     a.add_argument("--mois", type=int, default=12)
     # adresse, whatsapp, horaires, site, nom_ar : seulement par le robot fiches-confirmees (§ 79, 07/12/2026), pas par le bouton
-    for k in ["nom", "metier", "gouvernorat", "ville", "telephone", "position", "adresse", "whatsapp", "horaires", "site", "nom_ar"]:
+    for k in ["nom", "metier", "gouvernorat", "ville", "telephone", "position", "adresse", "whatsapp", "horaires", "site", "nom_ar", "description"]:
         a.add_argument("--" + k, default="")
     o = a.parse_args()
     auj = datetime.date.today()
@@ -138,6 +140,8 @@ def main():
     wa = re.sub(r"\D", "", o.whatsapp)[-8:]
     if len(wa) == 8:
         p["whatsapp"] = wa
+    if o.description.strip() and not p.get("description"):   # présentation de l'inscription pro (08/12/2026) ; jamais écrasée
+        p["description"] = o.description.strip()[:800]
     if pos:                                    # position choisie par l'établissement : prime sur celle d'OpenStreetMap
         p["lat"], p["lon"] = pos
         print(f"Position de la fiche : {pos[0]},{pos[1]}")
@@ -155,7 +159,9 @@ def main():
         p["formule"] = "gratuite"; p.pop("debut", None); p.pop("fin_paiement", None)
     ecrire("pros.json", pros)
     print(f"{o.action} → {json.dumps(p, ensure_ascii=False)}")
-    if o.action != "arret":
+    if o.action == "paye":
+        prevenir("pro_paye", o.telephone or fiche_par_id(fiche).get("tel"), fiche, p["fin_paiement"])
+    elif o.action != "arret":
         prevenir("publiee", o.telephone or fiche_par_id(fiche).get("tel"), fiche)
 
 

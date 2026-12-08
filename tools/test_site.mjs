@@ -520,7 +520,8 @@ else {
       const dom = new JSDOM(html, { runScripts: "outside-only", url: C.url + `inscription/?fiche=${idEssai}&nom=${encodeURIComponent(essaiNom)}` });
       const w = dom.window, envois = [];
       w.goatcounter = { count: o => envois.push(o.path) };
-      w.fetch = async () => ({ ok: true });
+      const appelsP = [];
+      w.fetch = async (u, o) => { appelsP.push([String(u), o]); return { ok: true }; };
       for (const js of ["assets/conf.js", "assets/page.js", "assets/annuaire.js"]) w.eval(L(js));
       await new Promise(r => setTimeout(r, 50));
       const d = w.document, form = d.querySelector('form[data-envoi="pro"]');
@@ -530,6 +531,13 @@ else {
       form.dispatchEvent(new w.Event("submit", { bubbles: true, cancelable: true }));
       await new Promise(r => setTimeout(r, 50));
       check("après l'envoi : confirmation + coordonnées de paiement visibles, envoi compté (formule pro)", !d.getElementById("apres-pro").hidden && form.hidden && envois.includes(`envoi-pro-pro@${C.id}`));
+      // 08/12/2026 (« oui fais le » d'Ahmed) : l'inscription professionnelle entre dans le circuit § 79 (carnet + e-mail « Confirmer ma fiche »)
+      const apP = appelsP.find(([u]) => u === "https://api-email.clicvia.com/fiche");
+      let jp = {}; try { jp = JSON.parse(apP[1].body); } catch (e) { /* vide */ }
+      check("08/12/2026 : inscription professionnelle envoyée au carnet (type pro, formule Pro, fiche déjà sur le site, annuaire)",
+        !!apP && jp.type === "pro" && jp.formule === "pro" && jp.fiche_existante === idEssai && jp.annuaire === C.id && jp.etablissement === essaiNom && "presentation" in jp);
+      check("08/12/2026 : après l'inscription pro, la page demande de toucher « Confirmer ma fiche » (publication dans l'heure, badge Vérifiée)",
+        /Confirmer ma fiche/.test(d.getElementById("apres-pro").textContent) && /dans l'heure/.test(d.getElementById("apres-pro").textContent));
     }
   } catch (e) { check("simulation de la formule Pro : " + e.message, false); }
   finally { rmSync(tmp, { recursive: true, force: true }); }
@@ -542,6 +550,7 @@ else {
   const fiches = fichesPages.slice(0, 400).map(lire).join("\n"), ins = lire("inscription/index.html");
   const autres = pages.filter(p => p.startsWith("metier/") || p.startsWith("gouvernorat/")).map(lire).join("\n");
   const FONCTIONS = [
+    ["inscription professionnelle confirmée par e-mail (08/12/2026)", /data-envoi="pro"/.test(ins), /inscription d'un professionnel \(formule gratuite ou Pro\)/],
     ["recherche (aussi « au son »)", /id="recherche"/.test(acc), /Recherche<\/strong>[\s\S]*Jerba = Djerba/],
     ["filtre par gouvernorat", /id="choix-g"/.test(acc), /Filtre par gouvernorat/],
     ["carte de la Tunisie", /class="carte-tn"/.test(acc), /Carte de la Tunisie/],
@@ -684,6 +693,14 @@ else {
       ["meme-nom", { etablissement: "Atelier carnet", metier: met0, gouvernorat: g0, ville: "Sfax", telephone: "55000002" }],
       ["metier-inconnu", { etablissement: "Essai 3", metier: "Astronaute", gouvernorat: g0, ville: "Sfax", telephone: "55000003" }],
       ["gouv-inconnu", { etablissement: "Essai 4", metier: met0, gouvernorat: "Paris", ville: "Paris", telephone: "55000004" }]];
+    // 08/12/2026 : inscription PROFESSIONNELLE (type pro) : fiche déjà sur le site reprise seulement avec le même téléphone ; formule Pro -> essai
+    const idCarnet = (JSON.parse(readFileSync(join(tmp, "donnees/inscrits.json"), "utf8")).fiches.find(f => f.nom === "Atelier carnet") || {}).id;
+    const pro = (x) => ({ type: "pro", formule: "gratuite", etablissement: "Pro Essai", metier: met0, gouvernorat: g0, adresse: "Rue 2", presentation: "Spécialiste essai", ...x });
+    cas.push(["pro-meme-tel", pro({ telephone: "98 123 456", fiche_existante: idCarnet })],
+      ["pro-autre-tel", pro({ telephone: "55000009", fiche_existante: idCarnet })],
+      ["pro-introuvable", pro({ telephone: "55000010", fiche_existante: "fiche-qui-n-existe-pas" })],
+      ["pro-essai-nouvelle", pro({ etablissement: "Pro Nouveau Essai", telephone: "55000011", formule: "pro" })],
+      ["pro-deja-pro", pro({ telephone: "55000012", formule: "pro", fiche_existante: id0 })]);
     const code = "import json,sys; sys.path.insert(0, sys.argv[1]); import publier_confirmees as P; cas=json.loads(sys.argv[2]); c=P.numeros_connus(); i=P.AP.toutes_fiches(); " +
       "print(json.dumps({n: P.decision({'fiche': f}, c, i) for n, f in cas}))";
     r = spawnSync(PY, ["-c", code, join(tmp, "tools"), JSON.stringify(cas)], { encoding: "utf8", env: { ...process.env, PYTHONUTF8: "1" } });
@@ -693,6 +710,24 @@ else {
     check("§ 79 : téléphone ou WhatsApp déjà dans l'annuaire -> attente (Ahmed décide)", dec["tel-connu"]?.[0] === "attente" && dec["wa-connu"]?.[0] === "attente");
     check("§ 79 : même nom dans le même gouvernorat -> attente (jamais une fiche existante écrasée)", dec["meme-nom"]?.[0] === "attente");
     check("§ 79 : métier ou gouvernorat inconnu -> attente", dec["metier-inconnu"]?.[0] === "attente" && dec["gouv-inconnu"]?.[0] === "attente");
+    const argsMT = dec["pro-meme-tel"]?.[1] || [];
+    check("08/12/2026 : inscription pro sur une fiche déjà sur le site avec le MÊME téléphone -> publiée (verifiee, --fiche, présentation), jamais une 2e fiche",
+      !!idCarnet && dec["pro-meme-tel"]?.[0] === "publier" && argsMT.includes("verifiee") && argsMT[argsMT.indexOf("--fiche") + 1] === idCarnet && argsMT.includes("Spécialiste essai") && !argsMT.includes("--nom"));
+    check("08/12/2026 : inscription pro sur une fiche avec un AUTRE téléphone, ou fiche introuvable -> attente (Ahmed décide)",
+      dec["pro-autre-tel"]?.[0] === "attente" && dec["pro-introuvable"]?.[0] === "attente");
+    check("08/12/2026 : formule Pro choisie -> publiée en « essai » (1er mois offert à la mise en ligne), même sans ville",
+      dec["pro-essai-nouvelle"]?.[0] === "publier" && dec["pro-essai-nouvelle"][1].includes("essai") && !dec["pro-essai-nouvelle"][1].includes("verifiee"));
+    check("08/12/2026 : fiche déjà en formule Pro -> attente (le mois offert n'est jamais redonné)", dec["pro-deja-pro"]?.[0] === "attente");
+    // paiement reçu (activer-pro paye) -> état pro_paye + date de fin pour l'e-mail n° 3 ; présentation gardée
+    r = lancerP("--action", "paye", "--fiche", idCarnet, "--mois", "12");
+    pv = existsSync(prev) ? JSON.parse(readFileSync(prev, "utf8")) : {};
+    const pCarnet = pros().find(x => x.fiche === idCarnet) || {};
+    check("08/12/2026 : paiement reçu (paye) -> état « pro_paye » pour le carnet avec la date de fin et le lien (e-mail n° 3 « formule Pro active »)",
+      r.status === 0 && pv.etat === "pro_paye" && pv.fin === pCarnet.fin_paiement && /^\d{4}-\d{2}-\d{2}$/.test(pv.fin || "") && pv.lien === C.url.replace(/\/$/, "") + "/fiche/" + idCarnet + "/");
+    rmSync(prev, { force: true });
+    r = lancer("--action", "verifiee", "--fiche", idCarnet, "--description", "Présentation essai");
+    const r2 = lancer("--action", "verifiee", "--fiche", idCarnet, "--description", "Autre texte");
+    check("08/12/2026 : --description gardée dans pros.json, jamais écrasée ensuite", r.status === 0 && r2.status === 0 && (pros().find(x => x.fiche === idCarnet) || {}).description === "Présentation essai");
     // la publication réelle par activer_pro reprend adresse, WhatsApp, site, horaires
     r = lancer("--action", "verifiee", "--nom", "Atelier Complet", "--metier", m0, "--gouvernorat", "sfax", "--ville", "Sfax", "--telephone", "55666777",
       "--adresse", "Route de Gabès km 2", "--whatsapp", "55 666 778", "--horaires", "8h-18h", "--site", "javascript:alert(1)");

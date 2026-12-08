@@ -164,9 +164,14 @@ function merciAvis(f, statut, mail) {
    carnet privé de Clicvia + e-mail « Merci d'avoir fait confiance à Clicvia » au visiteur (Ahmed en copie) ; à la publication, le robot
    activer-pro lui envoie le lien de sa fiche et la formule Pro. JAMAIS bloquant : Formspree reste la voie principale. --- */
 const EMAIL_API_FICHE = "https://api-email.clicvia.com/fiche";
-function envoyerFiche(f) {
+// 08/12/2026 (« oui fais le » d'Ahmed) : aussi l'INSCRIPTION PROFESSIONNELLE (formulaire « pro ») : type, formule, fiche déjà sur le site, présentation
+function envoyerFiche(f, type) {
   try {
     const fd = new FormData(f), d = { annuaire: (window.CONF || {}).id || "", langue: document.documentElement.lang === "ar" ? "ar" : "fr" };
+    if (type === "pro") {
+      d.type = "pro"; d.formule = fd.get("formule") === "pro" ? "pro" : "gratuite";
+      d.fiche_existante = String(fd.get("fiche") || "").trim(); d.presentation = String(fd.get("presentation") || "").trim();
+    }
     ["etablissement", "nom_arabe", "metier", "gouvernorat", "ville", "adresse", "telephone", "whatsapp", "email", "site_web", "horaires", "lat", "lng"]
       .forEach(k => { d[k] = String(fd.get(k) || "").trim(); });
     d.specialites = fd.getAll("specialites").map(String).join(", ");
@@ -197,6 +202,7 @@ document.addEventListener("submit", async e => {
     if (!rep.ok) throw new Error(rep.status);
     const formule = new FormData(f).get("formule") || "", action = new FormData(f).get("action") || "";
     if (f.dataset.envoi === "demande" && action === "ajouter") envoyerFiche(f);
+    if (f.dataset.envoi === "pro") envoyerFiche(f, "pro");
     f.reset(); statut.textContent = T("Merci, c'est envoyé. Nous lisons chaque message.", "شكرًا، تم الإرسال. نقرأ كل رسالة.");
     // 30/11/2026 (Ahmed : « voir le nombre de fiches ajoutées par les visiteurs ») : l'événement dit aussi l'ACTION (ajouter / corriger)
     // et l'ANNUAIRE : « envoi-<formulaire>[-<formule>][-<action>]@<annuaire> », lu chaque matin par le tableau de bord. Rien de personnel.

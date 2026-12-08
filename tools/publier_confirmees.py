@@ -53,6 +53,10 @@ def numeros_connus():
     return vus
 
 
+def tels_de(fiche):
+    return {re.sub(r"\D", "", m)[-8:] for k in ("tel", "whatsapp", "telephone") for m in re.split(r"[;,/]", str(fiche.get(k) or ""))} - {""}
+
+
 def decision(entree, connus, ids):
     """(« publier », arguments d'activer_pro) ou (« attente », raison). Rien n'est écrit ici."""
     f = entree.get("fiche") or {}
@@ -60,6 +64,23 @@ def decision(entree, connus, ids):
     wa = re.sub(r"\D", "", str(f.get("whatsapp") or ""))[-8:]
     if len(tel) != 8:
         return "attente", "téléphone illisible"
+    # 08/12/2026 : inscription PROFESSIONNELLE (type « pro ») : formule Pro = 1er mois offert à la mise en ligne (action essai)
+    action = "essai" if f.get("type") == "pro" and f.get("formule") == "pro" else "verifiee"
+    if action == "essai" and str(f.get("fiche_existante") or "") in ids:
+        p = next((x for x in AP.lire("pros.json", {"pros": []}).get("pros", []) if x.get("fiche") == f.get("fiche_existante")), {})
+        if p.get("formule") == "pro":
+            return "attente", "cette fiche a déjà la formule Pro (ne pas remettre son mois offert)"
+    existante = str(f.get("fiche_existante") or "")
+    if existante:                              # le pro réclame une fiche DÉJÀ sur le site : publiée seule si c'est le même téléphone
+        if existante not in ids:
+            return "attente", "fiche réclamée introuvable"
+        siens = tels_de(AP.fiche_par_id(existante))
+        if not siens:
+            return "attente", "fiche réclamée sans téléphone à comparer"
+        if tel not in siens and wa not in siens:
+            return "attente", "fiche réclamée avec un autre téléphone"
+        return "publier", ["--action", action, "--fiche", existante, "--telephone", tel, "--whatsapp", wa,
+                           "--description", str(f.get("presentation") or "")]
     if tel in connus or (len(wa) == 8 and wa in connus):
         return "attente", "téléphone déjà dans l'annuaire"
     metiers = {m["id"]: m for m in AP.CONF["metiers"]}
@@ -75,9 +96,10 @@ def decision(entree, connus, ids):
     if f"ins-{gouv}-{AP.slug(nom)[:40]}" in ids:
         return "attente", "même nom déjà dans ce gouvernorat"
     pos = f"{f['lat']},{f['lng']}" if f.get("lat") and f.get("lng") else ""
-    args = ["--action", "verifiee", "--nom", nom, "--metier", met, "--gouvernorat", gouv, "--ville", str(f.get("ville") or ""),
+    args = ["--action", action, "--nom", nom, "--metier", met, "--gouvernorat", gouv, "--ville", str(f.get("ville") or ""),
             "--telephone", tel, "--adresse", str(f.get("adresse") or ""), "--whatsapp", wa, "--horaires", str(f.get("horaires") or ""),
-            "--site", str(f.get("site_web") or ""), "--nom_ar", str(f.get("nom_arabe") or ""), "--position", pos]
+            "--site", str(f.get("site_web") or ""), "--nom_ar", str(f.get("nom_arabe") or ""), "--position", pos,
+            "--description", str(f.get("presentation") or "")]
     return "publier", args
 
 
