@@ -1,0 +1,20 @@
+{
+ "fiches": [
+  {
+   "id": "ins-nabeul-gannouchi-rent-a-car",
+   "source": "inscrit",
+   "metier": "location-voiture",
+   "nom": "Gannouchi Rent a Car",
+   "nom_ar": null,
+   "gouvernorat": "nabeul",
+   "ville": "Hammamet",
+   "adresse": "Avenue des Nations Unies, Hammamet 8050",
+   "tel": "98626308",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "releve": "08/12/2026"
+  }
+ ]
+}
