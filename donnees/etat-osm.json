@@ -1,7 +1,7 @@
 {
  "candidats": {
-  "panne_depuis": "2026-12-08",
-  "reussi": "2026-12-07"
+  "panne_depuis": null,
+  "reussi": "2026-12-09"
  },
  "releve": {
   "panne_depuis": null,

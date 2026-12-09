@@ -1,5 +1,5 @@
 {
-"maj": "2026-12-07",
+"maj": "2026-12-09",
 "source": "© les contributeurs d'OpenStreetMap (ODbL)",
 "candidats": [
 {
@@ -367,6 +367,14 @@
 "lieux": 7,
 "joignables": 3,
 "deja": true,
+"sante": false,
+"pas_un_metier": false
+},
+{
+"osm": "office=advertising_agency",
+"lieux": 5,
+"joignables": 3,
+"deja": false,
 "sante": false,
 "pas_un_metier": false
 },
@@ -772,14 +780,6 @@
 },
 {
 "osm": "craft=confectionery",
-"lieux": 3,
-"joignables": 1,
-"deja": false,
-"sante": false,
-"pas_un_metier": false
-},
-{
-"osm": "office=advertising_agency",
 "lieux": 3,
 "joignables": 1,
 "deja": false,
