@@ -19938,6 +19938,22 @@
    "osm": "https://www.openstreetmap.org/way/835475007"
   },
   {
+   "id": "osm-n14461833550",
+   "source": "osm",
+   "metier": "medecin",
+   "nom": "Dr. Khalil OUAGHLANI",
+   "nom_ar": null,
+   "gouvernorat": "medenine",
+   "ville": "حومة السوق",
+   "adresse": "عيادة عدد 3 مجمع  الضياء الطبي",
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 33.875782,
+   "lon": 10.855742,
+   "osm": "https://www.openstreetmap.org/node/14461833550"
+  },
+  {
    "id": "osm-n13606741992",
    "source": "osm",
    "metier": "patisserie",
@@ -47010,22 +47026,6 @@
    "osm": "https://www.openstreetmap.org/node/11140095099"
   },
   {
-   "id": "osm-w117147262",
-   "source": "osm",
-   "metier": "location-voiture",
-   "nom": "3Click Car Hire",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": null,
-   "adresse": null,
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": 36.848562,
-   "lon": 10.217127,
-   "osm": "https://www.openstreetmap.org/way/117147262"
-  },
-  {
    "id": "osm-n11136446212",
    "source": "osm",
    "metier": "coiffure-beaute",
@@ -47213,7 +47213,7 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 36.786812,
+   "lat": 36.786831,
    "lon": 10.192427,
    "osm": "https://www.openstreetmap.org/way/94512487"
   },
@@ -47277,8 +47277,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 36.799994,
-   "lon": 10.188325,
+   "lat": 36.800023,
+   "lon": 10.188334,
    "osm": "https://www.openstreetmap.org/way/100081158"
   },
   {
@@ -47373,8 +47373,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 36.833929,
-   "lon": 10.214577,
+   "lat": 36.833943,
+   "lon": 10.21457,
    "osm": "https://www.openstreetmap.org/way/666529160"
   },
   {
