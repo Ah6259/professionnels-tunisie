@@ -431,7 +431,10 @@ for (const f of FICHES) {
     address: { "@type": "PostalAddress", addressLocality: f.ville || g[1], addressRegion: g[1], addressCountry: "TN", ...(f.adresse ? { streetAddress: f.adresse } : {}) },
     ...(f.tel ? { telephone: "+216" + f.tel } : {}), ...(f.lat ? { geo: { "@type": "GeoCoordinates", latitude: f.lat, longitude: f.lon } } : {}),
     ...(sameAs(f).length ? { sameAs: sameAs(f) } : {}) };
-  const itin = f.lat ? `https://www.openstreetmap.org/directions?to=${f.lat}%2C${f.lon}#map=17/${f.lat}/${f.lon}` : null;
+  // Itinéraire = Google Maps (Ahmed, 09/12/2026 : openstreetmap.org/directions répondait « 429 Too Many Requests »).
+  // TOUTE fiche a son bouton : coordonnées si on les a, sinon recherche sur l'adresse (nom, adresse, ville, gouvernorat), même approximative.
+  const itin = f.lat ? `https://www.google.com/maps/dir/?api=1&destination=${f.lat}%2C${f.lon}`
+    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([f.nom, f.adresse, f.ville, g[1], "Tunisie"].filter(Boolean).join(", "))}`;
   const titre = `${f.nom} — ${m.fr} à ${f.ville || g[1]} : téléphone, adresse | ${C.nom.fr}`;
   pages[`fiche/${f.id}/`] = tete({ titre, desc: `${f.nom}, ${m.fr.toLowerCase()} à ${f.ville || g[1]} (gouvernorat de ${g[1]}) : ${f.tel ? "téléphone, " : ""}adresse et itinéraire. Annuaire gratuit.`, chemin: `fiche/${f.id}/`, racine: "../../", jsonld: [ld] }) + `
 <section class="hero hero-photo">${fondPhoto(photoDe(m), "../../")}<div class="wrap">

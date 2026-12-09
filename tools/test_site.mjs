@@ -141,6 +141,9 @@ check("aucun bouton ni choix « Retirer » (fiches + formulaire)", fichesPages.e
 const nomN = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9؀-ۿ]+/g, " ").trim();
 const distM = (a, b) => Math.hypot((a.lat - b.lat) * 111000, (a.lon - b.lon) * 111000 * Math.cos(a.lat * Math.PI / 180));
 const aUnePage = f => existsSync(join(root, `fiche/${f.id}/index.html`));
+// 09/12/2026 (Ahmed) : CHAQUE fiche a un bouton Itinéraire vers Google Maps (coordonnées, ou adresse si pas de coordonnées) ; plus jamais openstreetmap.org/directions
+check("chaque fiche : bouton Itinéraire vers Google Maps (même sans coordonnées), jamais openstreetmap.org/directions",
+  fichesPages.every(p => { const s = lire(p); return /data-clic="itineraire"/.test(s) && /href="https:\/\/www\.google\.com\/maps\/(dir|search)\/\?api=1&amp;|href="https:\/\/www\.google\.com\/maps\/(dir|search)\/\?api=1&/.test(s) && !s.includes("openstreetmap.org/directions"); }));
 const publiees = [...osm, ...manuels, ...inscrits, ...importes].filter(aUnePage);
 const avecPage = attendues.filter(aUnePage);
 const sansPage = attendues.filter(f => !aUnePage(f));
@@ -497,7 +500,7 @@ else {
     check("fiche Pro : présentation, spécialités, WhatsApp de la formule", fe.includes("Présentation test") && fe.includes("Spécialité test") && fe.includes("wa.me/21698000000"));
     const ff = L(`fiche/${idFini}/index.html`);
     check("Pro non payé après le mois gratuit : redevient gratuite TOUTE SEULE, sans être supprimée", !/class="badge pro"/.test(ff) && accueil.includes(`class="fiche-carte" href="fiche/${idFini}/"`) && ff.includes(attendues.find(f => f.id === idFini).nom.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")));
-    check("position venue du bouton activer-pro (pros.json) : bouton Itinéraire et JSON-LD vers ces coordonnées", L(`fiche/${idVerif}/index.html`).includes("directions?to=36.81234%2C10.17654") && /"latitude":36.81234,"longitude":10.17654/.test(L(`fiche/${idVerif}/index.html`)));
+    check("position venue du bouton activer-pro (pros.json) : bouton Itinéraire et JSON-LD vers ces coordonnées", L(`fiche/${idVerif}/index.html`).includes("google.com/maps/dir/?api=1&destination=36.81234%2C10.17654") && /"latitude":36.81234,"longitude":10.17654/.test(L(`fiche/${idVerif}/index.html`)));
     check("fiche vérifiée gratuite : badge « Vérifiée » et date", /badge verifiee/.test(L(`fiche/${idVerif}/index.html`)) && L(`fiche/${idVerif}/index.html`).includes("le 2026-10-02"));
     const io = L("inscription/index.html");
     check("inscriptions ouvertes : formulaire Pro (formule, cases d'autorisation et de conditions), page conditions sans renouvellement automatique",
