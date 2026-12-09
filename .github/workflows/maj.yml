@@ -1,13 +1,14 @@
 # Robot de nuit de l'annuaire (moteur commun) — tourne sur GitHub, sans PC.
-# Une fois par mois (le 1er, 3h40 à Tunis), et le lendemain d une panne d OpenStreetMap : relevé → ENREGISTREMENT des données → pages → tests → publication.
+# CHAQUE NUIT depuis le 09/12/2026 (ANN.CROISSANCE, plainte d'Ahmed : « le nombre de fiches n'augmente pas chaque jour » ; avant : le 1er du mois
+# seulement, décision du 10/10/2026 prise quand les minutes comptaient ; les dépôts des annuaires sont PUBLICS = minutes gratuites) :
+# relevé → ENREGISTREMENT des données → pages → tests → publication. Garde : rouge si plus de 3 jours sans relevé ni panne notée.
 # Règle commune (15/10/2026) : les données relevées sont enregistrées AVANT les pages et les tests : un test rouge bloque
 # la publication des pages, jamais la sauvegarde du relevé. Tout reste dans CE robot (GitHub ne garde qu'un robot en attente
 # par groupe de concurrence). En cas d'échec, GitHub envoie un e-mail à Ahmed et le site reste tel quel.
 name: maj
 on:
   schedule:
-    - cron: "40 2 * * *"   # chaque nuit, mais le relevé n'a lieu que le 1er du mois (décision d'Ahmed du 10/10/2026) OU le
-                           # lendemain d'une panne d'OpenStreetMap (02/11/2026) ; les autres nuits le robot s'arrête en 1 minute
+    - cron: "40 2 * * *"   # chaque nuit : relevé OpenStreetMap complet (09/12/2026, ANN.CROISSANCE)
   push:                    # un métier ajouté (routine « nouveau métier », 20/10/2026) -> ses fiches relevées tout de suite
     branches: [main]
     paths: [config.json]
@@ -31,9 +32,19 @@ jobs:
         run: python tools/test_osm_panne.py
       - name: Relevé OpenStreetMap
         id: releve
-        env:
-          SEULEMENT_SI_ATTENDU: ${{ github.event_name == 'schedule' && '1' || '' }}
-        run: python tools/releve_osm.py
+        run: python tools/releve_osm.py   # sans SEULEMENT_SI_ATTENDU : relevé chaque nuit (09/12/2026, ANN.CROISSANCE)
+      - name: Garde du releve quotidien (rouge si plus de 3 jours sans releve ni panne notee)
+        run: |
+          python3 - <<'EOF'
+          import datetime, json, sys
+          e = json.load(open("donnees/etat-osm.json", encoding="utf-8")).get("releve", {})
+          r, p = e.get("reussi"), e.get("panne_depuis")
+          age = (datetime.date.today() - datetime.date.fromisoformat(r)).days if r else 99
+          print(f"Dernier relevé réussi : {r} (il y a {age} jour(s)), panne notée depuis : {p}")
+          if age > 3 and not p:
+              print("::error::Plus de 3 jours sans relevé ni panne notée : le relevé quotidien ne tourne plus (ANN.CROISSANCE, 09/12/2026)")
+              sys.exit(1)
+          EOF
       - name: Reprise des fiches de nos autres annuaires (seulement pour l'annuaire qui les regroupe)
         if: steps.releve.outputs.fait == '1'
         run: |

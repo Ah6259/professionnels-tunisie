@@ -39,6 +39,12 @@ Répondre à Ahmed **en français**, simplement. Règles communes : `../../regle
   publie. Jamais de cours particuliers (la santé est permise depuis le 22/10/2026).
   Depuis le 22/10/2026, elle cherche aussi l'ORGANISME de la profession (lien `"organisme": true` ou `"organisme_aucun"`, voir le
   CLAUDE.md du moteur).
+  **09/12/2026 (ANN.CROISSANCE, plainte d'Ahmed : rien d'ajouté depuis le 29/10)** : la liste `donnees/candidats-metiers.json` n'a plus
+  aucun candidat à 10 fiches joignables ou plus, sauf supermarché (34) et vêtements (16), refusés chaque nuit comme « pas des métiers
+  qu'on appelle » alors que boulangerie, boucherie, pâtisserie, électronique sont déjà là. RÈGLE : un commerce de proximité qu'on
+  appelle ou où l'on se rend (supermarché, vêtements, meubles, librairie, assurance…) EST accepté ; seuil abaissé à **5 fiches
+  joignables** (au lieu de 10) quand plus aucun candidat n'atteint 10 ; seuls `pas_un_metier: true` (ambassades, administrations,
+  sociétés, associations) restent refusés. Le relevé OpenStreetMap (`maj.yml`) tourne maintenant CHAQUE NUIT (plus seulement le 1er).
 
 ## D'où viennent les fiches
 1. `donnees/osm.json` : robot OpenStreetMap (`tools/releve_osm.py`, moteur commun).
