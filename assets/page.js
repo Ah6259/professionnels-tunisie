@@ -44,7 +44,7 @@
     }));
     document.querySelectorAll("option[data-ar]").forEach(o => { o.dataset.fr = o.dataset.fr || o.textContent; o.textContent = T(o.dataset.fr, o.dataset.ar); });
     const tous = document.querySelector('#choix-g option[value=""]');
-    if (tous) tous.textContent = T("Tous les gouvernorats", "كل الولايات");
+    if (tous) tous.textContent = T("Tous", "الكل");          // 08/12/2026 : titre « Gouvernorat » au-dessus, texte court (téléphone)
   }
   function appliquer(l) {
     html.lang = l; html.dir = l === "ar" ? "rtl" : "ltr";

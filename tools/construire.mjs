@@ -215,21 +215,28 @@ function carte(f, racine) {
 </a>`;
 }
 
-// avecPuces = false sur l'accueil (21/10/2026, Ahmed) : les grandes cartes de métier (avec photo) mènent à la page du métier,
-// les petits boutons de métier en double sont retirés. Ils restent sur les pages de gouvernorat (filtre dans le gouvernorat).
-// lienPuce (pages de gouvernorat, 22/10/2026, Ahmed) : chaque bouton de métier (avec icône) MÈNE à la page « ce métier dans ce
-// gouvernorat » ; la liste « Par métier à … » du bas, en double, est retirée.
-function filtres(racine, gouvernoratFixe, liste = FICHES, avecPuces = true, lienPuce = null) {
+// 08/12/2026 (Ahmed : « au lieu de ces boutons, un filtre pour trouver facilement un professionnel dans un gouvernorat, et la recherche
+// en haut ») : UNE barre de filtres en haut de la liste, champs titrés comme l'Immobilier (règle « reprendre ce qui a réussi ») :
+// [Rechercher] [Gouvernorat] [Catégorie] (annuaire à catégories) ou [Métier] (plusieurs métiers). Plus de rangées de boutons
+// (catégories de l'accueil, métiers des pages de gouvernorat). Les pages « métier dans un gouvernorat » restent liées depuis la page
+// du métier et le plan du site. Sous la barre : nombre de résultats + « Afficher 10 / 20 / 50 » (Ahmed, 08/12) ; numéros de page sous la liste.
+function filtres(racine, gouvernoratFixe, liste = FICHES) {
   const nb = Object.fromEntries(C.metiers.map(m => [m.id, liste.filter(f => f.metier === m.id).length]));
   const presents = C.metiers.filter(m => nb[m.id] > 0);
+  const cats = CATS.map(k => ({ ...k, n: liste.filter(f => k.metiers.includes(f.metier)).length })).filter(k => k.n > 0);
+  const champ = (fr, ar, contenu, cls = "") => `<label class="champ${cls}"><span class="champ-titre">${bi(fr, ar)}</span>${contenu}</label>`;
+  const opt = (v, fr, ar, extra = "") => `<option value="${esc(v)}" data-ar="${esc(ar)}"${extra}>${esc(fr)}</option>`;
+  const choixCat = cats.length > 1 ? champ("Catégorie", "الصنف", `<select id="choix-cat">${opt("", "Toutes", "الكل")}${cats.map(k => opt(k.id, `${k.fr} (${k.n})`, `${k.ar} (${k.n})`, ` data-metiers="${esc(k.metiers.join(" "))}"`)).join("")}</select>`)
+    : presents.length > 1 ? champ("Métier", "المهنة", `<select id="choix-m">${opt("", "Tous", "الكل")}${presents.map(m => opt(m.id, `${m.fr_pl} (${nb[m.id]})`, `${m.ar_pl} (${nb[m.id]})`)).join("")}</select>`) : "";
   return `<div class="filtres" id="filtres">
-  <label class="recherche">${svg("loupe")}<input type="search" id="recherche" autocomplete="off" aria-label="Rechercher"></label>
-  ${gouvernoratFixe ? "" : `<select id="choix-g" aria-label="Gouvernorat"><option value="">${esc("Tous les gouvernorats")}</option>${GOUVERNORATS.map(g => `<option value="${g[0]}" data-ar="${esc(g[2])}">${esc(g[1])}</option>`).join("")}</select>`}
-  ${lienPuce && presents.length ? `<div class="puces">${presents.map(m => `<a class="puce" data-m="${m.id}" href="${lienPuce(m)}">${imgMetier(m, racine, 22)}${biO({ fr: m.fr_pl, ar: m.ar_pl })}<span class="n">${nb[m.id]}</span></a>`).join("")}</div>`
-    : avecPuces && presents.length > 1 ? `<div class="puces">${presents.map(m => `<button type="button" class="puce" data-m="${m.id}"${dCat(m.id)}>${imgMetier(m, racine, 22)}${biO({ fr: m.fr_pl, ar: m.ar_pl })}<span class="n">${nb[m.id]}</span></button>`).join("")}</div>` : ""}
+  ${champ("Rechercher", "ابحث", `<span class="recherche">${svg("loupe")}<input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span>`, " champ-recherche")}
+  ${gouvernoratFixe ? "" : champ("Gouvernorat", "الولاية", `<select id="choix-g">${opt("", "Tous", "الكل")}${GOUVERNORATS.map(g => opt(g[0], g[1], g[2])).join("")}</select>`)}
+  ${choixCat}
 </div>
-<p class="compte" id="compte" aria-live="polite"></p>`;
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page">${bi("Afficher", "عرض")} <select id="par-page">${[10, 20, 50].map(n => `<option value="${n}"${n === 20 ? " selected" : ""}>${n}</option>`).join("")}</select></label></div>`;
 }
+// numéros de page sous la liste (remplis par annuaire.js)
+const navPages = `<nav class="pages" id="pages" aria-label="Pages" hidden></nav>`;
 
 // AN.4 (25/11/2026, Ahmed) : chaque lien vers l'inscription porte data-inscription="<endroit>" : annuaire.js compte le clic
 // « clic/inscription-<endroit>@<annuaire> » dans GoatCounter (séparé des contacts clic-tel / whatsapp / itinéraire)
@@ -302,14 +309,13 @@ else if (existsSync(join(root, "assets", "liste-accueil.json"))) rmSync(join(roo
   <figure class="hero-carte">${carteTunisie("", compteG)}<figcaption>${bi("Touchez un gouvernorat", "اضغط على ولاية")}</figcaption></figure>
 </div>${P ? `<div class="wrap">${creditPhoto()}</div>` : ""}</section>
 <main class="wrap">
-  ${CATS.length > 1 ? `<div class="cats" id="cats">${CATS.filter(k => k.metiers.some(id => FICHES.some(f => f.metier === id))).map(k => { const m = C.metiers.find(x => x.id === k.metiers.find(id => FICHES.some(f => f.metier === id))); return `<button type="button" class="cat" data-cat="${k.id}">${imgMetier(m, "", 22)}${biO(k)}</button>`; }).join("")}</div>` : ""}
-  ${C.metiers.length > 1 ? `<div class="metiers">${C.metiers.filter(m => FICHES.some(f => f.metier === m.id)).map(m => `<a class="metier${m.photo ? " avec-photo" : ""}" href="metier/${m.id}/" data-m="${m.id}"${dCat(m.id)}>${m.photo ? `<img class="photo-metier" src="${esc(m.photo.fichier)}" alt="${esc((m.photo.alt || {}).fr || m.fr_pl)}" width="300" height="225" loading="lazy">` : ""}${imgMetier(m, "", 44)}<span>${biO({ fr: m.fr_pl, ar: m.ar_pl })}</span><span class="n">${FICHES.filter(f => f.metier === m.id).length}</span></a>`).join("")}</div>` : ""}
-  ${C.metiers.length === 1 ? blocLiens({ fr: "Voir aussi", ar: "انظر أيضًا" }, C.metiers[0].liens) : "" /* annuaire à un seul métier : pas de page métier, l'organisme est sur l'accueil (22/10/2026) */}
-  ${filtres("", false, FICHES, false)}
+  ${filtres("", false, FICHES)}
   ${notePro(FICHES)}
   <div class="liste protege" id="liste"${FICHES.length > PREMIERES ? ` data-reste="assets/liste-accueil.json?v=${V}" data-total="${FICHES.length}"` : ""}>${FICHES.slice(0, PREMIERES).map(f => carte(f, "")).join("\n")}</div>
-  ${FICHES.length > PREMIERES ? `<p class="voir-tout"><button type="button" class="btn clair" id="voir-tout">${bi(`Voir les ${FICHES.length} fiches`, `عرض ${ISO(FICHES.length)} بطاقة`)}</button></p>` : ""}
+  ${navPages}
   <p class="vide" id="aucun" hidden>${bi("Aucun résultat. Essayez un autre mot ou un autre gouvernorat.", "لا توجد نتيجة. جرّب كلمة أو ولاية أخرى.")}</p>
+  ${C.metiers.length > 1 ? `<h2 class="titre-section">${bi("Tous les métiers", "كل المهن")}</h2><div class="metiers">${C.metiers.filter(m => FICHES.some(f => f.metier === m.id)).map(m => `<a class="metier${m.photo ? " avec-photo" : ""}" href="metier/${m.id}/" data-m="${m.id}"${dCat(m.id)}>${m.photo ? `<img class="photo-metier" src="${esc(m.photo.fichier)}" alt="${esc((m.photo.alt || {}).fr || m.fr_pl)}" width="300" height="225" loading="lazy">` : ""}${imgMetier(m, "", 44)}<span>${biO({ fr: m.fr_pl, ar: m.ar_pl })}</span><span class="n">${FICHES.filter(f => f.metier === m.id).length}</span></a>`).join("")}</div>` : ""}
+  ${C.metiers.length === 1 ? blocLiens({ fr: "Voir aussi", ar: "انظر أيضًا" }, C.metiers[0].liens) : "" /* annuaire à un seul métier : pas de page métier, l'organisme est sur l'accueil (22/10/2026) */}
   ${"" /* liste « Par métier » retirée le 22/10/2026 (Ahmed) : en double des cartes de métier avec photo, qui mènent aux mêmes pages */}
   <h2 class="titre-section">${bi("Par gouvernorat", "حسب الولاية")}</h2>
   <section class="carte">
@@ -337,8 +343,12 @@ for (const [slug, fr, ar] of GOUVERNORATS) {
   <figure class="hero-carte petite">${carteTunisie("../../", compteG, slug)}<figcaption>${bi("Autres gouvernorats : touchez la carte", "ولايات أخرى: اضغط على الخريطة")}</figcaption></figure>
 </div></section>
 <main class="wrap">
-  ${liste.length ? filtres("../../", true, liste, true, AVEC_PAGES_METIER ? m => `../../metier/${m.id}/${slug}/` : null) + notePro(liste) + `<div class="liste protege" id="liste">${liste.map(f => carte(f, "../../")).join("\n")}</div><p class="vide" id="aucun" hidden>${bi("Aucun résultat.", "لا توجد نتيجة.")}</p>`
+  ${liste.length ? filtres("../../", true, liste) + notePro(liste) + `<div class="liste protege" id="liste">${liste.map(f => carte(f, "../../")).join("\n")}</div>${navPages}<p class="vide" id="aucun" hidden>${bi("Aucun résultat.", "لا توجد نتيجة.")}</p>`
     : `<section class="carte appel-vide"><h2>${bi(`Soyez parmi les premiers à ${esc(fr)}`, `كن من الأوائل في ${esc(ar)}`)}</h2><p>${bi(`Aucune fiche pour l'instant dans le gouvernorat de ${esc(fr)}. Vous êtes un professionnel ici, ou vous en connaissez un ? L'ajout est gratuit.`, `لا توجد بطاقة حاليًا في ولاية ${esc(ar)}. هل أنت مهني هنا أو تعرف مهنيًا؟ الإضافة مجانية.`)}</p><a class="btn" href="../../inscription/" data-inscription="gouvernorat-vide">${bi("Ajouter une fiche gratuitement", "أضف بطاقة مجانًا")}</a></section>`}
+  ${AVEC_PAGES_METIER && liste.length ? (() => { const ms = C.metiers.filter(m => liste.some(f => f.metier === m.id)); return ms.length ? `<details class="carte compact par-metier">
+    <summary><h2>${bi(`Par métier à ${esc(fr)}`, `حسب المهنة في ${esc(ar)}`)} <span class="n">${ms.length}</span></h2></summary>
+    <div class="gouvernorats">${ms.map(m => `<a href="../../metier/${m.id}/${slug}/">${biO({ fr: m.fr_pl, ar: m.ar_pl })}<span class="n">${liste.filter(f => f.metier === m.id).length}</span></a>`).join("")}</div>
+  </details>` : ""; })() : "" /* 08/12/2026 : les boutons de métier sont remplacés par la liste « Métier » ; les liens vers « métier dans ce gouvernorat » restent ici, repliés */}
   <section class="carte">
     <h2>${bi("Autres gouvernorats", "ولايات أخرى")}</h2>
     <div class="gouvernorats">${GOUVERNORATS.filter(g => g[0] !== slug).map(g => `<a href="../../gouvernorat/${g[0]}/">${bi(esc(g[1]), esc(g[2]))}<span class="n">${compteG[g[0]]}</span></a>`).join("")}</div>
@@ -373,7 +383,7 @@ function pageMetier({ m, slug, liste, compteMG }) {
 <main class="wrap">
   ${lienRetour(m)}
   ${blocLiens({ fr: "Voir aussi", ar: "انظر أيضًا" }, m.liens)}
-  ${filtres(racine, true, liste)}${notePro(liste)}<div class="liste protege" id="liste">${liste.map(f => carte(f, racine)).join("\n")}</div><p class="vide" id="aucun" hidden>${bi("Aucun résultat.", "لا توجد نتيجة.")}</p>
+  ${filtres(racine, !!slug, liste)}${notePro(liste)}<div class="liste protege" id="liste">${liste.map(f => carte(f, racine)).join("\n")}</div>${navPages}<p class="vide" id="aucun" hidden>${bi("Aucun résultat.", "لا توجد نتيجة.")}</p>
   ${autres.length ? `<section class="carte">
     <h2>${bi(`${esc(m.fr_pl)} dans les autres gouvernorats`, `${esc(m.ar_pl)} في الولايات الأخرى`)}</h2>
     <div class="gouvernorats">${autres.map(x => `<a href="${racine}metier/${m.id}/${x[0]}/">${bi(esc(x[1]), esc(x[2]))}<span class="n">${compteMG[x[0]]}</span></a>`).join("")}</div>
@@ -510,14 +520,18 @@ const offres = `<section class="offres" id="offres">
       ${lienPreuve()}
       <p class="petit">${bi("Le paiement se fait seulement après le mois gratuit. Envoyez ensuite la preuve du paiement par WhatsApp ; une facture vous est adressée.", "يتم الدفع فقط بعد الشهر المجاني. أرسل بعد ذلك إثبات الدفع عبر واتساب؛ تُرسل إليك فاتورة.")}</p>
       </details>
-      ${OUVERT ? `<a class="btn" href="#pro">${bi("Je m'inscris : 1er mois gratuit", "أسجّل: الشهر الأول مجاني")}</a>` : `<p class="petit"><strong>${bi("Inscriptions Pro : ouverture prochaine.", "تسجيل Pro: يُفتح قريبًا.")}</strong></p>`}
+      ${OUVERT ? `<a class="btn" href="#pro" data-formule="pro">${bi("Je m'inscris : 1er mois gratuit", "أسجّل: الشهر الأول مجاني")}</a>` : `<p class="petit"><strong>${bi("Inscriptions Pro : ouverture prochaine.", "تسجيل Pro: يُفتح قريبًا.")}</strong></p>`}
     </div>
   </section>`;
 // 03/12/2026 (Ahmed : « oui ajoute-le ») : sous l'adresse, bouton « Placer ma boutique sur la carte ». La carte (Leaflet, copie LOCALE
 // assets/leaflet/, licence BSD ; tuiles OpenStreetMap, attribution visible) n'est chargée qu'au clic, par annuaire.js : accueil léger (§ 58, § 60).
 // Position FACULTATIVE : les champs cachés lat / lng restent désactivés (donc NON envoyés) tant que le professionnel n'a rien choisi.
+// 08/12/2026 (Ahmed : « une petite carte : le client comprendra qu'il a le choix : écrire son adresse ou placer sa position ») :
+// sous l'adresse, une PETITE carte de la Tunisie (SVG de quelques Ko, aucune tuile, rien à télécharger) où le gouvernorat choisi est
+// marqué ; la toucher ouvre la vraie carte (Leaflet chargé à ce moment-là seulement, § 58 / § 60).
+const miniCarte = `<svg class="mini-tn" viewBox="0 0 232 462" aria-hidden="true" focusable="false"><path class="tn-terre" d="${TN_CONTOUR}"/><ellipse class="tn-terre" cx="${TN_DJERBA[0]}" cy="${TN_DJERBA[1]}" rx="9" ry="6.5"/>${GOUVERNORATS.map(([slug]) => `<circle class="mini-g" data-gouv="${slug}" cx="${TN_POS[slug][0]}" cy="${TN_POS[slug][1]}" r="7"/>`).join("")}</svg>`;
 const choixPosition = id => `<div class="position" id="${id}-position" data-position>
-        <button type="button" class="btn clair btn-position">${svg("carte")}${bi("Placer ma boutique sur la carte", "حدّد مكان محلّك على الخريطة")}</button>
+        <button type="button" class="btn-position apercu-carte">${miniCarte}<span class="apercu-texte"><strong>${bi("Ou touchez la carte", "أو اضغط على الخريطة")}</strong> ${bi("pour placer votre boutique (facultatif)", "لتحديد مكان محلّك (اختياري)")}</span></button>
         <p class="position-ok" hidden><span>${bi("Position choisie ✓", "تم تحديد المكان ✓")}</span> <button type="button" class="lien-retirer">${bi("Retirer", "إزالة")}</button></p>
         <div class="position-boite" hidden>
           <p class="petit">${bi("Touchez la carte à l'endroit exact de votre établissement, ou déplacez l'épingle. Facultatif.", "اضغط على الخريطة في المكان الدقيق لمؤسستك، أو حرّك الدبوس. اختياري.")}</p>
@@ -527,40 +541,9 @@ const choixPosition = id => `<div class="position" id="${id}-position" data-posi
         </div>
         <input type="hidden" name="lat" value="" disabled><input type="hidden" name="lng" value="" disabled>
       </div>`;
-const formPro = `<section class="carte" id="pro">
-    <h2>${bi("Inscrire ou vérifier votre établissement", "سجّل مؤسستك أو وثّقها")}</h2>
-    <form class="formulaire" data-envoi="pro" action="${C.formspree}" method="POST">
-      <fieldset class="choix-action">
-        <legend>${bi("Formule choisie", "الصيغة المختارة")}</legend>
-        <label><input type="radio" name="formule" value="gratuite" checked> ${bi("Fiche gratuite vérifiée", "بطاقة مجانية موثّقة")}</label>
-        <label><input type="radio" name="formule" value="pro"> ${bi(`Formule Pro : 1er mois gratuit, puis `, `صيغة Pro: الشهر الأول مجاني، ثم `)}${prixTexte()}</label>
-      </fieldset>
-      <input type="hidden" name="fiche" id="p-fiche" value="">
-      <label for="p-nom">${bi("Nom de l'établissement", "اسم المؤسسة")}</label>
-      <input id="p-nom" name="etablissement" required maxlength="120">
-      ${metierChoix}
-      <label for="p-g">${bi("Gouvernorat", "الولاية")}</label>
-      <select id="p-g" name="gouvernorat">${GOUVERNORATS.map(g => `<option value="${g[1]}" data-ar="${esc(g[2])}">${esc(g[1])}</option>`).join("")}</select>
-      <label for="p-adresse">${bi("Adresse", "العنوان")}</label>
-      <input id="p-adresse" name="adresse" required maxlength="200">
-      ${choixPosition("p")}
-      <label for="p-tel">${bi("Téléphone (8 chiffres)", "الهاتف (8 أرقام)")}</label>
-      <input id="p-tel" name="telephone" required inputmode="tel" pattern="[0-9 ]{8,11}" maxlength="11">
-      <label for="p-wa">${bi("WhatsApp (facultatif)", "واتساب (اختياري)")}</label>
-      <input id="p-wa" name="whatsapp" inputmode="tel" pattern="[0-9 ]{8,11}" maxlength="11">
-      <label for="p-email">${bi("E-mail (pour vous envoyer la confirmation)", "البريد الإلكتروني (لإرسال التأكيد)")}</label>
-      <input id="p-email" type="email" name="email" required maxlength="200" autocomplete="email">
-      <label for="p-desc">${bi("Présentation et spécialités (facultatif, formule Pro)", "التقديم والاختصاصات (اختياري، صيغة Pro)")}</label>
-      <textarea id="p-desc" name="presentation" maxlength="800" rows="4"></textarea>
-      <label class="case"><input type="checkbox" name="autorise" value="oui" required> ${bi("Je suis le responsable de cet établissement, ou j'ai son autorisation.", "أنا المسؤول عن هذه المؤسسة أو لديّ ترخيص منه.")}</label>
-      <label class="case"><input type="checkbox" name="conditions" value="oui" required> ${bi(`J'accepte les <a href="../conditions/">conditions</a>.`, `أوافق على <a href="../conditions/">الشروط</a>.`)}</label>
-      <input type="hidden" name="site" value="${esc(C.nom.fr)}"><input type="hidden" name="_subject" value="Inscription professionnel — ${esc(C.nom.fr)}">
-      <input type="text" name="_gotcha" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" class="btn">${bi("Envoyer mon inscription", "أرسل تسجيلي")}</button>
-      <p class="statut" role="status" aria-live="polite"></p>
-      <p class="mention">${bi(`Vos coordonnées servent seulement à vérifier et publier votre fiche professionnelle. Vous pouvez les faire corriger ou supprimer à tout moment.${PRO.inpdp ? ` Traitement déclaré à l'INPDP (${esc(PRO.inpdp)}).` : ""}`, `تُستعمل بياناتك فقط للتثبت من بطاقتك المهنية ونشرها. يمكنك طلب تصحيحها أو حذفها في أي وقت.${PRO.inpdp ? ` معالجة مصرّح بها لدى الهيئة الوطنية لحماية المعطيات الشخصية (${esc(PRO.inpdp)}).` : ""}`)}</p>
-    </form>
-    <div class="apres-pro" id="apres-pro" hidden>
+// 08/12/2026 (Ahmed : « pourquoi deux formulaires ? le visiteur sera confondu ») : UN SEUL formulaire « Ajouter ou corriger une fiche » ;
+// le professionnel coche « C'est mon établissement » : choix gratuite vérifiée / Pro + présentation + conditions (même envoi « pro » qu'avant).
+const apresPro = `    <div class="apres-pro" id="apres-pro" hidden>
       <h3>${bi("Merci, votre inscription est bien reçue", "شكرًا، وصلنا تسجيلك")}</h3>
       <p>${bi("Dernière étape : ouvrez l'e-mail que nous venons de vous envoyer et touchez « Confirmer ma fiche et mon e-mail ». Votre fiche est publiée dans l'heure avec le badge « Vérifiée », puis vous recevez son lien. Pour la formule Pro, votre mois gratuit commence à la mise en ligne.", "الخطوة الأخيرة: افتح الرسالة التي أرسلناها إليك للتو واضغط « أؤكد بطاقتي وبريدي ». تُنشر بطاقتك خلال ساعة مع شارة « موثّقة »، ثم يصلك رابطها. بالنسبة لصيغة Pro، يبدأ شهرك المجاني عند النشر.")}</p>
       <p>${bi(`Pour continuer la formule Pro après le mois gratuit (`, `لمواصلة صيغة Pro بعد الشهر المجاني (`)}${prixTexte()}${bi(`), payez par le moyen de votre choix, avec pour motif le nom de votre établissement :`, `)، ادفع بالوسيلة التي تختارها، مع ذكر اسم مؤسستك كسبب للدفع:`)}</p>
@@ -568,7 +551,8 @@ const formPro = `<section class="carte" id="pro">
       ${lienPreuve()}
       <p>${bi("Après le mois gratuit, envoyez la preuve du paiement par WhatsApp. Une facture vous est adressée.", "بعد الشهر المجاني، أرسل إثبات الدفع عبر واتساب. تُرسل إليك فاتورة.")}</p>
     </div>
-  </section>`;
+`;
+
 
 pages["inscription/"] = tete({ titre: `Professionnels : fiche gratuite et formule Pro | ${C.nom.fr}`, desc: `Professionnel : soyez trouvé par les Tunisiens qui vous cherchent. Fiche gratuite sur ${C.nom.fr}, vérifiée par vous, en français et en arabe.`, chemin: "inscription/", racine: "../" }) + `
 <section class="hero"><div class="wrap">
@@ -579,9 +563,9 @@ pages["inscription/"] = tete({ titre: `Professionnels : fiche gratuite et formul
 </div></section>
 <main class="wrap">
   ${offres}
-  ${OUVERT ? formPro : `<p class="note">${bi("La vérification des fiches et la formule Pro ouvriront bientôt. En attendant, vous pouvez déjà demander gratuitement l'ajout ou la correction d'une fiche.", "توثيق البطاقات وصيغة Pro سيُفتحان قريبًا. في الأثناء يمكنك طلب إضافة بطاقة أو تصحيحها مجانًا.")}</p>`}
-  <h2 class="titre-section">${bi("Ajouter ou corriger une fiche (gratuit)", "إضافة بطاقة أو تصحيحها (مجانًا)")}</h2>
-  <section class="carte">
+  ${OUVERT ? "" : `<p class="note">${bi("La vérification des fiches et la formule Pro ouvriront bientôt. En attendant, vous pouvez déjà demander gratuitement l'ajout ou la correction d'une fiche.", "توثيق البطاقات وصيغة Pro سيُفتحان قريبًا. في الأثناء يمكنك طلب إضافة بطاقة أو تصحيحها مجانًا.")}</p>`}
+  <section class="carte" id="pro">
+    <h2>${bi("Ajouter ou corriger une fiche (gratuit)", "إضافة بطاقة أو تصحيحها (مجانًا)")}</h2>
     <form class="formulaire" data-envoi="demande" action="${C.formspree}" method="POST">
       <fieldset class="choix-action">
         <legend>${bi("Votre demande", "طلبك")}</legend>
@@ -596,6 +580,17 @@ pages["inscription/"] = tete({ titre: `Professionnels : fiche gratuite et formul
       <select id="d-g" name="gouvernorat">${GOUVERNORATS.map(g => `<option value="${g[1]}" data-ar="${esc(g[2])}">${esc(g[1])}</option>`).join("")}</select>
       <fieldset class="champs-ajout" id="champs-ajout">
         <legend>${bi("Toutes les informations de la fiche (obligatoire pour un ajout : une fiche incomplète n'est pas publiée)", "كل معلومات البطاقة (إجبارية للإضافة: البطاقة الناقصة لا تُنشر)")}</legend>
+        ${OUVERT ? `<label class="case case-moi"><input type="checkbox" name="mon_etablissement" value="oui" id="d-moi"> <span><strong>${bi("C'est mon établissement", "هذه مؤسستي")}</strong> ${bi("(fiche vérifiée, formule Pro possible)", "(بطاقة موثّقة، مع إمكانية صيغة Pro)")}</span></label>
+        <fieldset class="choix-pro" id="choix-pro" disabled hidden>
+          <fieldset class="choix-action">
+          <legend>${bi("Formule choisie", "الصيغة المختارة")}</legend>
+          <label><input type="radio" name="formule" value="gratuite" checked> ${bi("Fiche gratuite vérifiée", "بطاقة مجانية موثّقة")}</label>
+          <label><input type="radio" name="formule" value="pro"> ${bi(`Formule Pro : 1er mois gratuit, puis `, `صيغة Pro: الشهر الأول مجاني، ثم `)}${prixTexte()}</label>
+          </fieldset>
+          <label for="d-desc">${bi("Présentation et spécialités (facultatif, formule Pro)", "التقديم والاختصاصات (اختياري، صيغة Pro)")}</label>
+          <textarea id="d-desc" name="presentation" maxlength="800" rows="4"></textarea>
+          <label class="case"><input type="checkbox" name="conditions" value="oui" required> ${bi(`J'accepte les <a href="../conditions/">conditions</a>.`, `أوافق على <a href="../conditions/">الشروط</a>.`)}</label>
+        </fieldset>` : ""}
         <label for="d-nom-ar">${bi("Nom en arabe (facultatif)", "الاسم بالعربية (اختياري)")}</label>
         <input id="d-nom-ar" name="nom_arabe" maxlength="120" lang="ar" dir="rtl">
         ${C.metiers.length > 1 ? `<label for="d-metier">${bi("Métier", "المهنة")}</label>
@@ -627,12 +622,13 @@ pages["inscription/"] = tete({ titre: `Professionnels : fiche gratuite et formul
         <label for="d-contact">${bi("Votre téléphone ou e-mail, pour vérifier la demande", "هاتفك أو بريدك الإلكتروني للتثبت من الطلب")}</label>
         <input id="d-contact" name="contact" required maxlength="120">
       </fieldset>
-      <input type="hidden" name="site" value="${esc(C.nom.fr)}"><input type="hidden" name="_subject" value="Demande de fiche — ${esc(C.nom.fr)}">
+      <input type="hidden" name="site" value="${esc(C.nom.fr)}"><input type="hidden" name="_subject" value="Demande de fiche — ${esc(C.nom.fr)}" data-pro="Inscription professionnel — ${esc(C.nom.fr)}">
       <input type="text" name="_gotcha" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit" class="btn">${bi("Envoyer la demande", "إرسال الطلب")}</button>
       <p class="statut" role="status" aria-live="polite"></p>
-      <p class="mention">${bi("Vos coordonnées servent seulement à vérifier la demande ; elles ne sont pas publiées sans votre accord.", "تُستعمل بياناتك للتثبت من الطلب فقط ولا تُنشر دون موافقتك.")}</p>
+      <p class="mention">${bi(`Vos coordonnées servent seulement à vérifier la demande ; elles ne sont pas publiées sans votre accord.${PRO.inpdp ? ` Traitement déclaré à l'INPDP (${esc(PRO.inpdp)}).` : ""}`, `تُستعمل بياناتك للتثبت من الطلب فقط ولا تُنشر دون موافقتك.${PRO.inpdp ? ` معالجة مصرّح بها لدى الهيئة الوطنية لحماية المعطيات الشخصية (${esc(PRO.inpdp)}).` : ""}`)}</p>
     </form>
+    ${OUVERT ? apresPro : ""}
     <div class="apres-pro" id="apres-ajout" hidden>
       <h3>${bi("Merci, votre fiche gratuite est bien demandée", "شكرًا، وصلنا طلب بطاقتك المجانية")}</h3>
       <p>${bi("Dernière étape : ouvrez l'e-mail que nous venons de vous envoyer et touchez « Confirmer ma fiche et mon e-mail ». Elle est publiée dans l'heure, puis vous recevez son lien.", "الخطوة الأخيرة: افتح الرسالة التي أرسلناها إليك للتو واضغط « أؤكد بطاقتي وبريدي ». تُنشر خلال ساعة، ثم يصلك رابطها.")}</p>
@@ -646,7 +642,7 @@ pages["inscription/"] = tete({ titre: `Professionnels : fiche gratuite et formul
       <p><strong>${bi("Modes de paiement (après le mois gratuit) :", "طرق الدفع (بعد الشهر المجاني):")}</strong></p>
       ${listePaiements()}
       ${lienPreuve()}
-      ${OUVERT ? `<a class="btn btn-pro" href="#pro">${bi("Passer à la formule Pro : 1er mois gratuit", "المرور إلى صيغة Pro: الشهر الأول مجاني")}</a>` : `<p class="petit">${bi("Inscriptions Pro : ouverture prochaine, nous vous préviendrons.", "تسجيل Pro: يُفتح قريبًا وسنعلمك.")}</p>`}
+      ${OUVERT ? `<a class="btn btn-pro" href="#pro" data-formule="pro">${bi("Passer à la formule Pro : 1er mois gratuit", "المرور إلى صيغة Pro: الشهر الأول مجاني")}</a>` : `<p class="petit">${bi("Inscriptions Pro : ouverture prochaine, nous vous préviendrons.", "تسجيل Pro: يُفتح قريبًا وسنعلمك.")}</p>`}
     </div>
   </section>
 </main>
@@ -661,17 +657,18 @@ const CFS = { fr: `Comment fonctionne le site${NB}?`, ar: "كيف يعمل ال�
   const src = k => FICHES.some(f => f.source === k);
   const fonctions = [
     [true, "<strong>Recherche</strong> : tapez un nom, une ville ou un quartier ; la recherche reconnaît aussi les écritures proches (Jerba = Djerba).", "<strong>البحث</strong>: اكتب اسمًا أو مدينة أو حيًّا؛ يتعرّف البحث أيضًا على الكتابات القريبة (Jerba = Djerba)."],
-    [true, "<strong>Filtre par gouvernorat</strong> : la liste « Tous les gouvernorats » ne garde que les fiches du gouvernorat choisi.", "<strong>التصفية حسب الولاية</strong>: قائمة « كل الولايات » تُبقي بطاقات الولاية المختارة فقط."],
+    [true, "<strong>Filtre par gouvernorat</strong> : la liste « Gouvernorat » de la barre de recherche ne garde que les fiches du gouvernorat choisi.", "<strong>التصفية حسب الولاية</strong>: قائمة « الولاية » في شريط البحث تُبقي بطاقات الولاية المختارة فقط."],
     [true, "<strong>Carte de la Tunisie</strong> : touchez un gouvernorat sur la carte pour ouvrir sa page ; le nombre de fiches est écrit dans chaque bulle.", "<strong>خريطة تونس</strong>: اضغط على ولاية في الخريطة لفتح صفحتها؛ عدد البطاقات مكتوب في كل دائرة."],
-    [CATS.length > 1, "<strong>Catégories</strong> : les boutons en haut de l'accueil regroupent les métiers d'une même famille.", "<strong>الأصناف</strong>: الأزرار في أعلى الصفحة الرئيسية تجمع المهن من نفس العائلة."],
+    [CATS.length > 1, "<strong>Catégories</strong> : la liste « Catégorie » de la barre de recherche regroupe les métiers d'une même famille.", "<strong>الأصناف</strong>: قائمة « الصنف » في شريط البحث تجمع المهن من نفس العائلة."],
+    [true, "<strong>Afficher 10, 20 ou 50</strong> : choisissez combien de fiches voir à la fois, puis passez d'une page à l'autre avec les numéros sous la liste.", "<strong>عرض 10 أو 20 أو 50</strong>: اختر عدد البطاقات المعروضة في كل مرة، ثم انتقل بين الصفحات بالأرقام تحت القائمة."],
     [AVEC_PAGES_METIER, "<strong>Page de chaque métier</strong> : touchez une carte de métier pour voir ce métier dans toute la Tunisie, puis dans chaque gouvernorat.", "<strong>صفحة كل مهنة</strong>: اضغط على بطاقة مهنة لترى هذه المهنة في كامل تونس ثم في كل ولاية."],
     [true, "<strong>Fiche d'un professionnel</strong> : adresse, horaires et site quand ils sont connus, avec les boutons <strong>Appeler</strong>, <strong>WhatsApp</strong> (numéros de portable) et <strong>Itinéraire</strong> (carte OpenStreetMap).", "<strong>بطاقة المهني</strong>: العنوان والتوقيت والموقع عند توفرها، مع أزرار <strong>اتصال</strong> و<strong>واتساب</strong> (أرقام الجوال) و<strong>الطريق</strong> (خريطة OpenStreetMap)."],
     [true, "<strong>Badges</strong> : « Vérifiée » = l'établissement a confirmé sa fiche ; « Pro » = formule payante, affichée en premier. Les autres fiches sont triées par nom : nous ne classons pas les professionnels.", "<strong>الشارات</strong>: « موثّقة » = أكّدت المؤسسة بطاقتها؛ « Pro » = صيغة مدفوعة تظهر أولًا. البطاقات الأخرى مرتبة حسب الاسم: لا نرتّب المهنيين."],
     [true, "<strong>Contacts du mois</strong> : sur une fiche, le nombre de demandes de contact (Appeler, WhatsApp, Itinéraire) faites par notre site le mois précédent, compté anonymement. Rien n'est affiché sans chiffre réel du mois précédent.", "<strong>اتصالات الشهر</strong>: في البطاقة، عدد طلبات الاتصال (اتصال، واتساب، الطريق) عبر موقعنا في الشهر السابق، محسوب دون معرفة هوية أحد. لا يُعرض شيء دون رقم حقيقي للشهر السابق."],
     [OUVERT, "<strong>Encadré « C'est votre établissement ? »</strong> : en haut de chaque fiche sans formule Pro, le professionnel peut vérifier sa fiche gratuitement ou passer en tête de son gouvernorat avec la formule Pro.", "<strong>إطار « هذه مؤسستك؟ »</strong>: في أعلى كل بطاقة دون صيغة Pro، يمكن للمهني توثيق بطاقته مجانًا أو تصدّر قائمة ولايته مع صيغة Pro."],
     [true, "<strong>Corriger une fiche</strong> : sous chaque fiche, l'établissement peut demander une correction.", "<strong>تصحيح بطاقة</strong>: تحت كل بطاقة، يمكن للمؤسسة طلب التصحيح."],
-    [true, "<strong>Position sur la carte</strong> : dans les formulaires de l'espace professionnels, sous l'adresse, le bouton « Placer ma boutique sur la carte » ouvre une carte OpenStreetMap (chargée seulement à ce moment) ; le professionnel touche la carte, déplace l'épingle ou utilise « Ma position ». C'est facultatif : la position (latitude, longitude) n'est envoyée que s'il la choisit, et sert seulement à placer sa fiche au bon endroit (bouton Itinéraire).", "<strong>المكان على الخريطة</strong>: في استمارات فضاء المهنيين، تحت العنوان، يفتح زر « حدّد مكان محلّك على الخريطة » خريطة OpenStreetMap (تُحمَّل في تلك اللحظة فقط)؛ يضغط المهني على الخريطة أو يحرّك الدبوس أو يستعمل « موقعي ». هذا اختياري: لا يُرسَل المكان (خط العرض وخط الطول) إلا إذا اختاره، ويُستعمل فقط لوضع بطاقته في المكان الصحيح (زر الطريق)."],
-    [true, "<strong>Espace professionnels</strong> : ajouter une fiche gratuite, la vérifier, ou choisir la formule Pro (bouton « Inscription Pro » en haut de chaque page).", "<strong>فضاء المهنيين</strong>: إضافة بطاقة مجانية أو توثيقها أو اختيار صيغة Pro (زر « تسجيل Pro » في أعلى كل صفحة)."],
+    [true, "<strong>Position sur la carte</strong> : dans le formulaire de l'espace professionnels, sous l'adresse, une petite carte de la Tunisie (le gouvernorat choisi y est marqué) : la toucher ouvre une carte OpenStreetMap (chargée seulement à ce moment) ; le professionnel touche la carte, déplace l'épingle ou utilise « Ma position ». C'est facultatif : la position (latitude, longitude) n'est envoyée que s'il la choisit, et sert seulement à placer sa fiche au bon endroit (bouton Itinéraire).", "<strong>المكان على الخريطة</strong>: في استمارة فضاء المهنيين، تحت العنوان، خريطة صغيرة لتونس (الولاية المختارة معلَّمة عليها): الضغط عليها يفتح خريطة OpenStreetMap (لا تُحمَّل إلا عندها)؛ يضغط المهني على الخريطة أو يحرّك الدبوس أو يستعمل « موقعي ». هذا اختياري: لا يُرسل المكان (خط العرض، خط الطول) إلا إذا اختاره، ويُستعمل فقط لوضع بطاقته في المكان الصحيح (زر الطريق)."],
+    [true, "<strong>Espace professionnels</strong> : un seul formulaire « Ajouter ou corriger une fiche » ; le professionnel coche « C'est mon établissement » pour vérifier sa fiche gratuitement ou choisir la formule Pro (bouton « Inscription Pro » en haut de chaque page).", "<strong>فضاء المهنيين</strong>: استمارة واحدة « إضافة بطاقة أو تصحيحها »؛ يختار المهني « هذه مؤسستي » لتوثيق بطاقته مجانًا أو اختيار صيغة Pro (زر « تسجيل Pro » في أعلى كل صفحة)."],
     [C.metiers.some(m => (m.liens || []).length), "<strong>Voir aussi</strong> : le lien vers l'organisme officiel de la profession (Ordre, chambre, administration).", "<strong>انظر أيضًا</strong>: رابط الهيكل الرسمي للمهنة (هيئة، غرفة، إدارة)."],
     [true, "<strong>Français et arabe</strong> : le bouton « ع » / « Fr » en haut change la langue de tout le site.", "<strong>الفرنسية والعربية</strong>: زر « ع » / « Fr » في الأعلى يغيّر لغة الموقع كله."],
     [true, "<strong>Partager</strong> : le bouton de partage en haut envoie le lien du site (avec sa vidéo de présentation) par WhatsApp ou une autre application.", "<strong>المشاركة</strong>: زر المشاركة في الأعلى يرسل رابط الموقع (مع الفيديو التقديمي) عبر واتساب أو تطبيق آخر."],

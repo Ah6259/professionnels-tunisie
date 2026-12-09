@@ -47,7 +47,7 @@ check("accueil, à propos, professionnels et 24 pages de gouvernorat", ["index.h
   const g = opts(acc, "choix-g");
   check("lieux : la liste « Gouvernorat » de l'accueil = les 24 gouvernorats officiels, rien d'autre (valeurs et noms)", !!g && memes(g.map(o => o[0])) && memes(g.map(o => o[1])));
   check("lieux : les pages de gouvernorat = les 24 officiels, rien d'autre", memes(pages.filter(p => /^gouvernorat\/[^/]+\/index\.html$/.test(p)).map(p => p.split("/")[1])));
-  check("lieux : les formulaires (Pro, ajout de fiche) proposent les 24 gouvernorats officiels, rien d'autre", ["p-g", "d-g"].every(id => { const o = opts(ins, id); return !!o && memes(o.map(x => x[1])); }));
+  check("lieux : le formulaire de fiche (unique depuis le 08/12/2026) propose les 24 gouvernorats officiels, rien d'autre", ["d-g"].every(id => { const o = opts(ins, id); return !!o && memes(o.map(x => x[1])); }));
   check("lieux : la carte de l'accueil a une bulle par gouvernorat officiel, rien d'autre", memes([...acc.matchAll(/class="tn-b[^"]*" data-gouv="([^"]+)"/g)].map(m => m[1])));
   check("lieux : chaque page « métier dans un gouvernorat » est dans un gouvernorat officiel", pages.filter(p => /^metier\/[^/]+\/[^/]+\/index\.html$/.test(p)).every(p => OFFICIELS.includes(norm(p.split("/")[2])))); }
 check(`une page par fiche (au plus ${attendues.length} : doublons fusionnés), aucune fiche retirée publiée`, fichesPages.length <= attendues.length && fichesPages.length >= attendues.length * 0.8 && retraits.every(id => !existsSync(join(root, "fiche", id))));
@@ -190,7 +190,7 @@ if (C.categories) {
   check(`catégories de métiers : chaque métier dans UNE seule catégorie (${C.categories.length} catégories, ${C.metiers.length} métiers), noms FR + AR`,
     C.metiers.every(m => ids.filter(i => i === m.id).length === 1) && ids.every(i => C.metiers.some(m => m.id === i)) &&
     C.categories.every(k => k.id && k.fr && /[؀-ۿ]/.test(k.ar || "") && k.metiers.length));
-  check("catégories de métiers : rangée de boutons sur l'accueil", (lire("index.html").match(/<button type="button" class="cat" data-cat=/g) || []).length >= 2);
+  check("catégories de métiers : liste « Catégorie » dans la barre de filtres de l'accueil (08/12/2026)", ((lire("index.html").match(/<select id="choix-cat">[\s\S]*?<\/select>/) || [""])[0].match(/<option value="[^"]+" data-ar=/g) || []).length >= 2);
 }
 const photosM = C.metiers.filter(m => m.photo);
 // règle d'Ahmed : une vraie photo par métier (oubli relevé le 09/10/2026 : architecte, déménagement, aluminium sans photo)
@@ -222,13 +222,18 @@ check("arabe : le champ anti-robot des formulaires garde 1 px de large (sinon la
   check("DESIGN.1 : liens du pied de page à 44 px à toucher (ils faisaient 22 px)", /footer nav a\{[^}]*min-height:44px[^}]*display:inline-flex/.test(css));
   check("DESIGN.1 : liens « Voir aussi » d'au moins 24 px à toucher", /\.voir-aussi li a\{[^}]*display:inline-block[^}]*min-height:(2[4-9]|[3-9]\d)px/.test(css)); }
 check("un élément caché (attribut hidden) reste toujours caché, même avec un style d'affichage", /\[hidden\]\{display:none!important\}/.test(lire("assets/style.css")));
-check("filtres : chaque bouton de métier d'une page de gouvernorat a au moins une fiche (jamais de bouton à 0 résultat)", pages.filter(p => p.startsWith("gouvernorat/")).every(p => { const h = lire(p); return [...h.matchAll(/class="puce" data-m="([^"]+)"/g)].every(m => h.includes(`data-m="${m[1]}">`) && new RegExp(`class="fiche-carte[^"]*"[^>]*data-m="${m[1]}"`).test(h)); }));
-// 22/10/2026 (Ahmed) : un seul jeu de boutons de métier par page. Gouvernorat : chaque bouton (avec icône) mène à la page
-// « ce métier dans ce gouvernorat » (qui existe) ; plus de liste « Par métier » en double, ni sur le gouvernorat ni sur l'accueil.
-if (C.metiers.length > 1) check("boutons de métier : sur une page de gouvernorat, chacun mène à « ce métier dans ce gouvernorat » ; aucune liste « Par métier » en double",
-  pages.filter(p => /^gouvernorat\/[^/]+\/index\.html$/.test(p)).every(p => { const h = lire(p), g = p.split("/")[1], b = [...h.matchAll(/class="puce" data-m="([^"]+)"( href="([^"]+)")?/g)];
-    return !h.includes("Par métier à") && (!h.includes('class="fiche-carte') || b.length > 0) && b.every(m => m[3] === `../../metier/${m[1]}/${g}/` && pages.includes(`metier/${m[1]}/${g}/index.html`)); })
-  && !/>Par métier</.test(lire("index.html")));
+// 08/12/2026 (Ahmed : « au lieu de ces boutons, un filtre ; la recherche en haut ») : UNE barre de filtres titrée en haut de la liste,
+// plus aucune rangée de boutons de métier ou de catégorie ; chaque choix de la liste « Métier » / « Catégorie » a au moins une fiche.
+check("filtres : barre unique en haut (Rechercher + Gouvernorat sur l'accueil), plus de boutons de catégorie ni de métier",
+  pages.filter(p => p === "index.html" || p.startsWith("gouvernorat/") || p.startsWith("metier/")).every(p => { const h = lire(p);
+    return !/class="(puce|cat|cats)"/.test(h) && (!h.includes('id="liste"') || (h.indexOf('id="filtres"') > 0 && h.indexOf('id="filtres"') < h.indexOf('id="liste"') && /class="champ-titre"/.test(h) && h.includes('id="pages"'))); })
+  && lire("index.html").includes('id="choix-g"'));
+check("filtres : chaque choix « Métier » d'une page de gouvernorat a au moins une fiche (jamais un choix à 0 résultat)",
+  pages.filter(p => p.startsWith("gouvernorat/")).every(p => { const h = lire(p), sel = (h.match(/<select id="choix-m">[\s\S]*?<\/select>/) || [""])[0];
+    return [...sel.matchAll(/<option value="([^"]+)"/g)].every(m => new RegExp(`class="fiche-carte[^"]*"[^>]*data-m="${m[1]}"`).test(h)); }));
+if (C.metiers.length > 1 && !(C.categories || []).length) check("filtres : page de gouvernorat avec plusieurs métiers -> liste « Métier » ; aucune liste « Par métier » en double",
+  pages.filter(p => /^gouvernorat\/[^/]+\/index\.html$/.test(p)).every(p => { const h = lire(p), ms = new Set([...h.matchAll(/class="fiche-carte[^"]*"[^>]*data-m="([^"]+)"/g)].map(m => m[1]));
+    return ms.size < 2 || h.includes('id="choix-m"'); }) && !/>Par métier</.test(lire("index.html")));
 check("lien vedette vers notre site partenaire EN HAUT (bandeau de l'accueil et des gouvernorats), avec son logo", (C.liens || []).filter(l => l.vedette).every(l => { const a = lire("index.html"), g = lire("gouvernorat/tunis/index.html"); return a.indexOf('class="lien-vedette"') > 0 && a.indexOf('class="lien-vedette"') < a.indexOf("</section>") && g.includes('class="lien-vedette"') && (!l.logo || (existsSync(join(root, l.logo)) && a.includes(l.logo))); }));
 check("liens vers nos autres sites : encadré « Gratuit aussi sur nos sites » sur l'accueil, clic compté", !C.liens || !C.liens.length || (/Gratuit aussi sur nos sites/.test(lire("index.html")) && C.liens.every(l => lire("index.html").includes(`href="${l.url}" data-lien=`))));
 check("arabe : aucun élément placé loin hors de l'écran (sinon la page arabe s'affiche blanche sur téléphone)", !/(left|right)\s*:\s*-\d{3,}px/.test(lire("assets/style.css")));
@@ -300,13 +305,28 @@ else {
   { const reste = d.getElementById("liste").dataset.reste;
     if (fichesPages.length > 24) {
       check("accueil léger : 24 fiches au plus dans la page, le reste dans assets/liste-accueil.json, vrai total affiché",
-        !!reste && d.querySelectorAll(".fiche-carte").length <= 24 && d.getElementById("compte").textContent.startsWith(String(fichesPages.length)) && !!d.getElementById("voir-tout")
+        !!reste && d.querySelectorAll(".fiche-carte").length <= 24 && d.getElementById("compte").textContent.startsWith(String(fichesPages.length)) && !!d.querySelector('#pages button[data-page="2"]')
         && JSON.parse(lire("assets/liste-accueil.json")).total === fichesPages.length);
-      d.getElementById("voir-tout").dispatchEvent(new w.Event("click"));
+      d.querySelector('#pages button[data-page="2"]').dispatchEvent(new w.Event("click", { bubbles: true }));
       await new Promise(r => setTimeout(r, 50));
     } else check("petit annuaire : toutes les fiches dans l'accueil, pas de fichier à charger", !reste && !existsSync(join(root, "assets/liste-accueil.json")));
   }
-  check("accueil : toutes les fiches visibles (après « Voir les N fiches » si la liste est longue)", visibles() === fichesPages.length);
+  check("accueil : toutes les fiches trouvées (après la page 2 si la liste est longue)", visibles() === fichesPages.length);
+  // 08/12/2026 (Ahmed : « afficher les fiches par 10, 20 ou 50 comme le veut le visiteur ») : seulement la page choisie est montrée
+  { const montrees = () => [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden && !c.classList.contains("hors-page"));
+    const par = d.getElementById("par-page"), nav = d.getElementById("pages");
+    for (const n of [10, 50, 20]) {
+      par.value = String(n); par.dispatchEvent(new w.Event("change"));
+      check(`pages : « Afficher ${n} » montre ${n} fiches au plus, page 1, et le bon nombre de numéros de page`,
+        montrees().length === Math.min(n, fichesPages.length) && (fichesPages.length <= n ? nav.hidden : !!nav.querySelector('button[data-page="1"].on') && nav.querySelectorAll("button[data-page]").length >= 2));
+    }
+    if (fichesPages.length > 20) {
+      const premiere = montrees()[0];
+      nav.querySelector('button[data-page="2"]').dispatchEvent(new w.Event("click", { bubbles: true }));
+      check("pages : la page 2 montre les fiches suivantes (aucune de la page 1)", montrees().length > 0 && !montrees().includes(premiere) && !!nav.querySelector('button[data-page="2"].on'));
+      d.getElementById("recherche").value = ""; d.getElementById("recherche").dispatchEvent(new w.Event("input"));
+      check("pages : un filtre changé ramène à la page 1", !!nav.querySelector('button[data-page="1"].on'));
+    } }
   // 21/10/2026 (Ahmed) : chaque grande carte de métier mène à la page du métier (comme la liste « Par métier ») ;
   // plus de petits boutons de métier en double sur l'accueil
   { const cartesM = [...d.querySelectorAll("a.metier[data-m]")];
@@ -316,15 +336,15 @@ else {
       cartesM[0].dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
       check("accueil : un clic sur une carte de métier ne cache aucune fiche (c'est un lien, pas un filtre)", visibles() === fichesPages.length);
     } }
-  { const b = d.querySelector(".cat[data-cat]");
-    if (b) {
-      const k = b.dataset.cat, dans = new Set(C.categories.find(x => x.id === k).metiers);
-      b.dispatchEvent(new w.Event("click"));
+  { const sel = d.getElementById("choix-cat"), o = sel && [...sel.options].find(x => x.value);
+    if (o) {
+      const k = o.value, dans = new Set(C.categories.find(x => x.id === k).metiers);
+      sel.value = k; sel.dispatchEvent(new w.Event("change"));
       const vis = [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden);
       const metiersVis = [...d.querySelectorAll("a.metier[data-m]")].filter(a => !a.hidden);
-      check("accueil : un bouton de catégorie ne garde que les métiers et les fiches de cette catégorie", b.classList.contains("on") && vis.length > 0 && vis.every(c => dans.has(c.dataset.m)) && metiersVis.length > 0 && metiersVis.every(a => dans.has(a.dataset.m)));
-      b.dispatchEvent(new w.Event("click"));
-      check("accueil : un 2e clic sur la catégorie montre tout de nouveau", visibles() === fichesPages.length && [...d.querySelectorAll("a.metier[data-m]")].every(a => !a.hidden));
+      check("accueil : la liste « Catégorie » ne garde que les métiers et les fiches de cette catégorie", vis.length > 0 && vis.every(c => dans.has(c.dataset.m)) && metiersVis.length > 0 && metiersVis.every(a => dans.has(a.dataset.m)));
+      sel.value = ""; sel.dispatchEvent(new w.Event("change"));
+      check("accueil : « Toutes les catégories » montre tout de nouveau", visibles() === fichesPages.length && [...d.querySelectorAll("a.metier[data-m]")].every(a => !a.hidden));
     } }
   const g = attendues[0].gouvernorat;
   d.getElementById("choix-g").value = g; d.getElementById("choix-g").dispatchEvent(new w.Event("change"));
@@ -449,7 +469,7 @@ else {
   check("page Inscription Pro : accroche « Gagnez en visibilité » + profil référencé en arabe et en français, dans le gouvernorat", /Gagnez en visibilité/.test(ins) && /Rendez votre profil accessible et référencé en ligne, en arabe et en français, dans votre gouvernorat/.test(ins));
   check("professionnels : offre gratuite + formule Pro avec 1er mois gratuit et prix affichés", /class="offre pro"/.test(ins) && /mois offert/.test(ins) && /pour toujours/.test(ins) && /jamais supprimée/.test(ins) && /Sans engagement au-delà d'un an/.test(ins));
   if (C.inscriptions_ouvertes !== true) check("inscriptions fermées (pas de déclaration INPDP) : ni formulaire Pro, ni coordonnées de paiement, ni page conditions",
-    !/data-envoi="pro"/.test(ins) && !/id="apres-pro"/.test(ins) && !existsSync(join(root, "conditions", "index.html")));
+    !/id="choix-pro"/.test(ins) && !/id="apres-pro"/.test(ins) && !existsSync(join(root, "conditions", "index.html")));
   else check("inscriptions ouvertes : accord ou déclaration INPDP noté, au moins un moyen de paiement, WhatsApp pour la preuve", !!(C.pro && (C.pro.inpdp || C.pro.inpdp_accord) && ((C.pro.virement && C.pro.virement.rib) || (C.pro.autres_paiements || []).length) && C.pro.whatsapp_preuve));
   // simulation complète dans une copie temporaire : inscriptions ouvertes, un Pro en essai, un Pro expiré, une fiche vérifiée
   const { mkdtempSync, cpSync, writeFileSync, rmSync } = await import("fs");
@@ -481,7 +501,7 @@ else {
     check("fiche vérifiée gratuite : badge « Vérifiée » et date", /badge verifiee/.test(L(`fiche/${idVerif}/index.html`)) && L(`fiche/${idVerif}/index.html`).includes("le 2026-10-02"));
     const io = L("inscription/index.html");
     check("inscriptions ouvertes : formulaire Pro (formule, cases d'autorisation et de conditions), page conditions sans renouvellement automatique",
-      /data-envoi="pro"/.test(io) && /name="formule" value="pro"/.test(io) && /name="autorise"[^>]*required/.test(io) && /name="conditions"[^>]*required/.test(io) && /aucun renouvellement automatique/.test(L("conditions/index.html")));
+      /id="choix-pro"/.test(io) && /name="formule" value="pro"/.test(io) && /name="autorise"[^>]*required/.test(io) && /name="conditions"[^>]*required/.test(io) && /aucun renouvellement automatique/.test(L("conditions/index.html")));
     check("coordonnées de paiement (virement + D17) dans le bouton « Paiement » de l'offre Pro ET dans la confirmation après l'envoi", ["00 000 0000000000000 00", "D17", "99 999 999"].every(x => io.slice(io.indexOf('<details class="paiement"'), io.indexOf("paie-confiance")).includes(x)) && /<div class="apres-pro" id="apres-pro" hidden>[\s\S]*00 000 0000000000000 00/.test(io) && /href="#pro"/.test(io));
     check("fiche non Pro : lien « Vérifiez votre fiche gratuitement » vers le formulaire Pro", L(`fiche/${idVerif}/index.html`).includes(`inscription/?fiche=${idVerif}&amp;nom=`));
     // AN.2 (25/11/2026) : encadré du professionnel EN HAUT de la fiche (sous le nom), à la place de l'ancien lien du bas
@@ -517,7 +537,7 @@ else {
     check("jamais « meilleur » dans l'espace professionnels", !/meilleur/i.test(io.replace(/n'écrivons jamais qu'un établissement est « le meilleur »/g, "")) && !/meilleur/i.test(L("conditions/index.html").replace(/« le meilleur »/g, "")));
     if (JSDOM) {
       const html = io.replace(/<script[^>]*src="[^"]*"[^>]*><\/script>/g, "");
-      const dom = new JSDOM(html, { runScripts: "outside-only", url: C.url + `inscription/?fiche=${idEssai}&nom=${encodeURIComponent(essaiNom)}` });
+      const dom = new JSDOM(html, { runScripts: "outside-only", url: C.url + `inscription/?fiche=${idEssai}&nom=${encodeURIComponent(essaiNom)}#pro` });
       const w = dom.window, envois = [];
       w.goatcounter = { count: o => envois.push(o.path) };
       const appelsP = [];
@@ -525,7 +545,13 @@ else {
       for (const js of ["assets/conf.js", "assets/page.js", "assets/annuaire.js"]) w.eval(L(js));
       await new Promise(r => setTimeout(r, 50));
       const d = w.document, form = d.querySelector('form[data-envoi="pro"]');
-      check("formulaire Pro : fiche et nom pré-remplis depuis le lien de la fiche", d.getElementById("p-fiche").value === idEssai && d.getElementById("p-nom").value === essaiNom);
+      // 08/12/2026 (Ahmed : « pourquoi deux formulaires ? ») : UN formulaire ; « Vérifier ma fiche » (#pro) coche « C'est mon établissement »
+      check("formulaire unique : un seul formulaire de fiche sur la page, « C'est mon établissement » cochée par le lien de la fiche, choix Pro visible",
+        d.querySelectorAll('form[data-envoi="pro"], form[data-envoi="demande"]').length === 1 && !!form && d.getElementById("d-moi").checked && !d.getElementById("choix-pro").hidden && !d.getElementById("choix-pro").disabled);
+      check("formulaire Pro : fiche et nom pré-remplis depuis le lien de la fiche", d.getElementById("champ-fiche").value === idEssai && d.getElementById("d-nom").value === essaiNom);
+      d.getElementById("d-moi").checked = false; d.getElementById("d-moi").dispatchEvent(new w.Event("change"));
+      check("formulaire unique : case décochée -> simple demande (choix Pro caché et non envoyé)", form.dataset.envoi === "demande" && d.getElementById("choix-pro").disabled && !new w.FormData(form).has("formule"));
+      d.getElementById("d-moi").checked = true; d.getElementById("d-moi").dispatchEvent(new w.Event("change"));
       check("confirmation cachée avant l'envoi", d.getElementById("apres-pro").hidden);
       form.querySelector('input[value="pro"]').checked = true;
       form.dispatchEvent(new w.Event("submit", { bubbles: true, cancelable: true }));
@@ -550,11 +576,11 @@ else {
   const fiches = fichesPages.slice(0, 400).map(lire).join("\n"), ins = lire("inscription/index.html");
   const autres = pages.filter(p => p.startsWith("metier/") || p.startsWith("gouvernorat/")).map(lire).join("\n");
   const FONCTIONS = [
-    ["inscription professionnelle confirmée par e-mail (08/12/2026)", /data-envoi="pro"/.test(ins), /inscription d'un professionnel \(formule gratuite ou Pro\)/],
+    ["inscription professionnelle confirmée par e-mail (08/12/2026)", /id="choix-pro"/.test(ins), /inscription d'un professionnel \(formule gratuite ou Pro\)/],
     ["recherche (aussi « au son »)", /id="recherche"/.test(acc), /Recherche<\/strong>[\s\S]*Jerba = Djerba/],
     ["filtre par gouvernorat", /id="choix-g"/.test(acc), /Filtre par gouvernorat/],
     ["carte de la Tunisie", /class="carte-tn"/.test(acc), /Carte de la Tunisie/],
-    ["catégories de métiers", /class="cats"/.test(acc), /Catégories<\/strong>/],
+    ["catégories de métiers", /id="choix-cat"/.test(acc), /Catégories<\/strong>/],
     ["pages par métier", existsSync(join(root, "metier")), /Page de chaque métier/],
     ["bouton Appeler", /data-clic="tel"/.test(fiches), /Appeler/],
     ["bouton WhatsApp", /data-clic="whatsapp"/.test(fiches), /WhatsApp<\/strong>/],
@@ -587,9 +613,10 @@ else {
 // Bouton FR + AR, Leaflet (copie locale, BSD) jamais dans les pages (chargé au clic seulement), lat / lng envoyés SEULEMENT si choisis.
 { const ins = lire("inscription/index.html");
   const blocs = [...ins.matchAll(/<input id="([pd])-adresse"[^>]*>\s*<div class="position" id="\1-position" data-position>/g)].map(m => m[1]);
-  check("carte de position : bouton sous l'adresse du formulaire d'ajout (et du formulaire Pro s'il est ouvert), FR + AR",
-    blocs.includes("d") && (!ins.includes('id="p-adresse"') || blocs.includes("p"))
-    && /<span data-l="fr">Placer ma boutique sur la carte<\/span><span data-l="ar">حدّد مكان محلّك على الخريطة<\/span>/.test(ins));
+  // 08/12/2026 (Ahmed : « une petite carte ») : une PETITE carte de la Tunisie (SVG, aucune tuile) à toucher, sous l'adresse, FR + AR
+  check("carte de position : petite carte à toucher sous l'adresse du formulaire unique, FR + AR, sans image à télécharger",
+    blocs.length === 1 && blocs[0] === "d" && /<button type="button" class="btn-position apercu-carte"><svg class="mini-tn"/.test(ins)
+    && (ins.match(/class="mini-g"/g) || []).length === 24 && /<span data-l="fr">Ou touchez la carte<\/span><span data-l="ar">أو اضغط على الخريطة<\/span>/.test(ins));
   check("carte de position : champs lat / lng cachés et désactivés au départ (rien envoyé sans choix)",
     (ins.match(/<input type="hidden" name="lat" value="" disabled><input type="hidden" name="lng" value="" disabled>/g) || []).length === blocs.length);
   check("carte de position : Leaflet copié localement (licence BSD) et jamais chargé par une page (seulement au clic)",

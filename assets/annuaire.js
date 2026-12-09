@@ -12,26 +12,36 @@ const son = s => (" " + sansAccent(s).replace(/[^a-z0-9\u0600-\u06ff]+/g, " ") +
 const compter = (path, title) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); } catch (e) {} };
 
 /* --- recherche et filtres --- */
+// 08/12/2026 (Ahmed) : UNE barre de filtres en haut ([Rechercher] [Gouvernorat] [Catégorie ou Métier]) au lieu des rangées de boutons ;
+// fiches affichées par 10, 20 ou 50 au choix du visiteur (« Afficher », gardé sur l'appareil) + numéros de page sous la liste.
+// Une fiche qui ne correspond pas au filtre a l'attribut hidden ; une fiche hors de la page affichée a la classe « hors-page ».
 document.addEventListener("DOMContentLoaded", () => {
   const liste = document.getElementById("liste");
   if (!liste) return;
   let cartes = [...liste.querySelectorAll(".fiche-carte")];
   // 19/11/2026 (accueil léger, CV.3) : l'accueil ne contient que les premières fiches ; le reste (data-reste) est chargé au 1er geste
-  // (recherche, gouvernorat, catégorie, « Voir les N fiches ») puis le filtre est rejoué. Sans réseau : les fiches affichées restent.
-  const reste = liste.dataset.reste, total = +liste.dataset.total || 0, voirTout = document.getElementById("voir-tout");
+  // (recherche, gouvernorat, catégorie, page suivante, « Afficher 50 ») puis le filtre est rejoué. Sans réseau : les fiches affichées restent.
+  const reste = liste.dataset.reste, total = +liste.dataset.total || 0;
   let charge = !reste, enCours = null;
   const charger = () => {
     if (charge) return Promise.resolve();
     if (!enCours) enCours = fetch(reste).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
       liste.insertAdjacentHTML("beforeend", d.html);
       cartes = [...liste.querySelectorAll(".fiche-carte")]; charge = true;
-      if (voirTout) voirTout.parentNode.hidden = true;
       filtrer();
     }).catch(() => { enCours = null; });
     return enCours;
   };
   const champ = document.getElementById("recherche"), choixG = document.getElementById("choix-g"), compte = document.getElementById("compte");
-  let metier = "", cat = "", attente = 0;
+  const choixCat = document.getElementById("choix-cat"), choixM = document.getElementById("choix-m");
+  const choixPar = document.getElementById("par-page"), nav = document.getElementById("pages");
+  // catégorie de chaque métier : lue dans la liste « Catégorie » (data-metiers)
+  const catDe = {};
+  if (choixCat) [...choixCat.options].forEach(o => (o.dataset.metiers || "").split(" ").filter(Boolean).forEach(m => { catDe[m] = o.value; }));
+  let attente = 0, page = 1;
+  let parPage = 20;
+  try { const v = +localStorage.getItem("annuaire-par-page"); if ([10, 20, 50].includes(v)) parPage = v; } catch (e) { /* stockage fermé */ }
+  if (choixPar) choixPar.value = String(parPage);
   const cherches = new Set();
   const depart = new URLSearchParams(location.search);
   if (choixG && depart.get("g")) choixG.value = depart.get("g");
@@ -39,21 +49,50 @@ document.addEventListener("DOMContentLoaded", () => {
   // filtre aussi une page qui n'a pas de menu des gouvernorats
   const gLien = !choixG && /^[a-z-]{2,20}$/.test(depart.get("g") || "") ? depart.get("g") : "";
   if (champ && depart.get("q")) champ.value = String(depart.get("q")).slice(0, 60);
+  if (choixM && depart.get("m")) choixM.value = depart.get("m");
+  const B = (fr, ar, extra = "") => `<button type="button"${extra}>${T(fr, ar)}</button>`;
+  function dessinerPages(nbPages) {
+    if (!nav) return;
+    nav.hidden = nbPages < 2;
+    if (nbPages < 2) { nav.innerHTML = ""; return; }
+    const nums = [...new Set([1, page - 1, page, page + 1, nbPages])].filter(n => n >= 1 && n <= nbPages).sort((a, b) => a - b);
+    let h = page > 1 ? B("‹ Précédent", "‹ السابق", ` data-page="${page - 1}" class="pg-prec"`) : "", avant = 0;
+    for (const n of nums) {
+      if (avant && n > avant + 1) h += '<span class="pg-trou" aria-hidden="true">…</span>';
+      h += `<button type="button" data-page="${n}"${n === page ? ' aria-current="page" class="on"' : ""}>${n}</button>`;
+      avant = n;
+    }
+    if (page < nbPages) h += B("Suivant ›", "التالي ›", ` data-page="${page + 1}" class="pg-suiv"`);
+    nav.innerHTML = h;
+    nav.setAttribute("aria-label", T("Pages", "الصفحات"));
+  }
   function filtrer() {
     const mots = son(champ ? champ.value : "").trim().split(" ").filter(Boolean);
     if (mots.length && mots[mots.length - 1].length > 1) mots[mots.length - 1] = mots[mots.length - 1].replace(/[ea]+$/, "");   // mot en cours de frappe
-    const g = choixG ? choixG.value : gLien;
-    let n = 0;
+    const g = choixG ? choixG.value : gLien, cat = choixCat ? choixCat.value : "", metier = choixM ? choixM.value : "";
+    const trouves = [];
     for (const c of cartes) {
       const ok = (!g || c.dataset.g === g) && (!metier || c.dataset.m === metier) && (!cat || catDe[c.dataset.m] === cat) && mots.every(m => son(c.dataset.cherche).includes(m));
-      c.hidden = !ok; if (ok) n++;
+      c.hidden = !ok; if (ok) trouves.push(c);
     }
+    let n = trouves.length;
     const filtre = !!(g || metier || cat || mots.length);
     if (!charge && filtre) charger();                            // le résultat complet arrive dès que la liste est là
     if (!charge && !filtre) n = total;                           // accueil sans filtre : le vrai nombre de fiches
+    // pages : seulement les fiches de la page choisie ; page au-delà de ce qui est chargé = chargement du reste
+    const nbPages = Math.max(1, Math.ceil(n / parPage));
+    if (page > nbPages) page = nbPages;
+    const debut = (page - 1) * parPage;
+    if (!charge && debut + parPage > trouves.length) charger();
+    trouves.forEach((c, i) => c.classList.toggle("hors-page", i < debut || i >= debut + parPage));
+    dessinerPages(nbPages);
+    // « Afficher 10 / 20 / 50 » caché quand il y a 10 fiches ou moins : le choix ne changerait rien (09/12/2026)
+    if (choixPar) { const l = choixPar.closest(".par-page"); if (l) l.hidden = n <= 10; }
     const vide = document.getElementById("aucun"); if (vide) vide.hidden = n > 0 || !charge;
     // la carte suit le filtre (règle commune § 11.11, 18/10/2026) : le gouvernorat choisi est entouré sur la carte de l'accueil
     if (choixG) document.querySelectorAll(".carte-tn .tn-b[data-gouv]").forEach(b => b.classList.toggle("actif", b.dataset.gouv === g));
+    // grandes cartes de métier (accueil) : seulement celles de la catégorie choisie
+    document.querySelectorAll("a.metier[data-m]").forEach(x => { x.hidden = !!cat && catDe[x.dataset.m] !== cat; });
     // recherche sans résultat : comptée UNE fois par mot, 1,5 s après la dernière frappe (13/10/2026). Le robot privé de relevé
     // en fait la liste « ce que les visiteurs cherchent et ne trouvent pas » ; seul le mot est compté, rien de personnel.
     clearTimeout(attente);
@@ -63,28 +102,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 1500);
     if (compte) compte.textContent = T(`${n} résultat${n > 1 ? "s" : ""}`, `${n} نتيجة`);
   }
-  if (champ) { champ.addEventListener("input", filtrer); champ.addEventListener("focus", charger, { once: true }); }
-  if (voirTout) voirTout.addEventListener("click", () => { voirTout.disabled = true; charger().then(() => { voirTout.disabled = false; }); });
-  if (choixG) choixG.addEventListener("change", filtrer);
-  const choisir = m => {
-    metier = m;
-    document.querySelectorAll(".puce").forEach(x => x.classList.toggle("on", x.dataset.m === metier));
-    filtrer();
-  };
-  // petits boutons (pages de gouvernorat) : un 2e clic retire le filtre.
-  // Les grandes cartes de métier de l'accueil sont de vrais liens vers la page du métier (21/10/2026) : aucun filtre ici.
-  document.querySelectorAll(".puce").forEach(b => b.addEventListener("click", () => choisir(metier === b.dataset.m ? "" : b.dataset.m)));
-  // catégories (rangée de boutons au-dessus des métiers) : ne montrent que les métiers et les fiches de la catégorie ;
-  // un 2e clic sur la même catégorie montre tout (08/10/2026)
-  const catDe = {};
-  document.querySelectorAll("[data-m][data-cat]").forEach(x => { catDe[x.dataset.m] = x.dataset.cat; });
-  const choisirCat = k => {
-    cat = k;
-    document.querySelectorAll(".cat").forEach(x => x.classList.toggle("on", x.dataset.cat === cat));
-    document.querySelectorAll("a.metier[data-m], .puce").forEach(x => { x.hidden = !!cat && x.dataset.cat !== cat; });
-    if (metier && cat && catDe[metier] !== cat) choisir(""); else filtrer();
-  };
-  document.querySelectorAll(".cat[data-cat]").forEach(b => b.addEventListener("click", () => choisirCat(cat === b.dataset.cat ? "" : b.dataset.cat)));
+  const nouveau = () => { page = 1; filtrer(); };                // un filtre changé : retour à la page 1
+  if (champ) { champ.addEventListener("input", nouveau); champ.addEventListener("focus", charger, { once: true }); }
+  [choixG, choixCat, choixM].forEach(s => s && s.addEventListener("change", nouveau));
+  if (choixPar) choixPar.addEventListener("change", () => {
+    parPage = [10, 20, 50].includes(+choixPar.value) ? +choixPar.value : 20;
+    try { localStorage.setItem("annuaire-par-page", String(parPage)); } catch (e) { /* stockage fermé */ }
+    nouveau();
+  });
+  if (nav) nav.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("button[data-page]");
+    if (!b) return;
+    page = +b.dataset.page; filtrer();
+    const haut = document.getElementById("filtres") || liste;
+    try { haut.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) { /* ancien navigateur */ }
+  });
   const ph = () => { if (champ) champ.placeholder = T("Nom, ville, quartier…", "الاسم، المدينة، الحي…"); filtrer(); };
   document.addEventListener("langue", ph); ph();
 });
@@ -118,20 +150,38 @@ document.addEventListener("DOMContentLoaded", () => {
   const q = new URLSearchParams(location.search), id = (q.get("fiche") || "").replace(/[^a-z0-9-]/gi, "").slice(0, 40);
   const action = q.get("action"), nom = (q.get("nom") || "").slice(0, 120);
   if (id) { champ.value = id; const p = document.getElementById("fiche-choisie"); p.hidden = false; p.textContent = T("Fiche concernée : ", "البطاقة المعنية: ") + id; }
-  // formulaire Pro (lien « Vérifiez votre fiche » d'une fiche) : même fiche, nom pré-rempli
-  const pf = document.getElementById("p-fiche"), pn = document.getElementById("p-nom");
-  if (pf && id) pf.value = id;
-  if (pn && nom) pn.value = nom;
+  // 08/12/2026 (Ahmed : « deux formulaires, le visiteur sera confondu ») : UN formulaire ; le lien « Vérifier ma fiche » d'une fiche
+  // (#pro) coche « C'est mon établissement » et remplit le nom
+  const dn = document.getElementById("d-nom");
+  if (dn && nom) dn.value = nom;
   const r = document.querySelector(`input[name="action"][value="${action === "corriger" || action === "retirer" ? "corriger" : "ajouter"}"]`);
   if (r) r.checked = true;
   // ajout = formulaire complet ; correction / retrait = message court (un fieldset désactivé n'est ni vérifié ni envoyé)
   const ajout = document.getElementById("champs-ajout"), autre = document.getElementById("champs-autre");
+  const form = champ.closest("form"), moi = document.getElementById("d-moi"), choixPro = document.getElementById("choix-pro");
+  const sujet = form && form.querySelector('input[name="_subject"]');
+  if (sujet) sujet.dataset.demande = sujet.value;
   const basculer = () => {
     const a = (document.querySelector('input[name="action"]:checked') || {}).value === "ajouter";
     if (ajout) { ajout.disabled = !a; ajout.hidden = !a; }
     if (autre) { autre.disabled = a; autre.hidden = a; }
+    const pro = a && !!moi && moi.checked;                      // envoi « pro » : même chemin qu'avant (carnet + e-mail « Confirmer »)
+    if (choixPro) { choixPro.disabled = !pro; choixPro.hidden = !pro; }
+    if (form) form.dataset.envoi = pro ? "pro" : "demande";
+    if (sujet) sujet.value = pro ? sujet.dataset.pro : sujet.dataset.demande;
   };
   document.querySelectorAll('input[name="action"]').forEach(x => x.addEventListener("change", basculer));
+  if (moi) moi.addEventListener("change", basculer);
+  if (form) form.addEventListener("reset", () => setTimeout(basculer, 0));
+  // « Je m'inscris », « Passer à la formule Pro », « Vérifier ma fiche » (#pro) : formulaire d'ajout, case cochée, Pro choisi si demandé
+  const versPro = formule => {
+    if (!moi) return;
+    const r = document.querySelector('input[name="action"][value="ajouter"]'); if (r) r.checked = true;
+    moi.checked = true; basculer();
+    if (formule) { const f = document.querySelector(`#choix-pro input[name="formule"][value="${formule}"]`); if (f) f.checked = true; }
+  };
+  document.querySelectorAll('a[href="#pro"]').forEach(a => a.addEventListener("click", () => versPro(a.dataset.formule || "")));
+  if (location.hash === "#pro" && action !== "corriger" && action !== "retirer") versPro("");
   basculer();
   // spécialités : 5 au plus
   document.addEventListener("change", e => {
@@ -200,7 +250,7 @@ document.addEventListener("submit", async e => {
   try {
     const rep = await fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } });
     if (!rep.ok) throw new Error(rep.status);
-    const formule = new FormData(f).get("formule") || "", action = new FormData(f).get("action") || "";
+    const formule = new FormData(f).get("formule") || "", action = f.dataset.envoi === "demande" ? new FormData(f).get("action") || "" : "";   // « envoi-pro-<formule> » inchangé (tableau de bord)
     if (f.dataset.envoi === "demande" && action === "ajouter") envoyerFiche(f);
     if (f.dataset.envoi === "pro") envoyerFiche(f, "pro");
     f.reset(); statut.textContent = T("Merci, c'est envoyé. Nous lisons chaque message.", "شكرًا، تم الإرسال. نقرأ كل رسالة.");
@@ -314,7 +364,13 @@ document.addEventListener("submit", async e => {
         { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
     });
     const sel = form && form.querySelector('select[name="gouvernorat"]');
-    if (sel) sel.addEventListener("change", () => { if (carte && lat.disabled) { const c = centre(); carte.setView(c.c, c.z); } });
+    // 08/12/2026 : petite carte sous l'adresse : le gouvernorat choisi y est marqué
+    const marquer = () => {
+      const g = sel && ((window.CONF || {}).gouvernorats || []).find(x => x[1] === sel.value);
+      bloc.querySelectorAll(".mini-g").forEach(c => c.classList.toggle("actif", !!g && c.dataset.gouv === g[0]));
+    };
+    if (sel) sel.addEventListener("change", () => { marquer(); if (carte && lat.disabled) { const c = centre(); carte.setView(c.c, c.z); } });
+    marquer();
     if (form) form.addEventListener("reset", () => { retirer(); boite.hidden = true; ouvrir.hidden = false; });
     document.addEventListener("langue", textes);
     textes();

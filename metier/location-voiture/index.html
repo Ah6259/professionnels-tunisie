@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=400096cbb7">
-<link rel="stylesheet" href="../../assets/couleurs.css?v=400096cbb7">
-<script defer src="../../assets/conf.js?v=400096cbb7"></script>
-<script defer src="../../assets/page.js?v=400096cbb7"></script>
-<script defer src="../../assets/annuaire.js?v=400096cbb7"></script>
+<link rel="stylesheet" href="../../assets/style.css?v=b9cd9dedfa">
+<link rel="stylesheet" href="../../assets/couleurs.css?v=b9cd9dedfa">
+<script defer src="../../assets/conf.js?v=b9cd9dedfa"></script>
+<script defer src="../../assets/page.js?v=b9cd9dedfa"></script>
+<script defer src="../../assets/annuaire.js?v=b9cd9dedfa"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -45,11 +45,11 @@
   
   
   <div class="filtres" id="filtres">
-  <label class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" aria-label="Rechercher"></label>
-  
+  <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
+  <label class="champ"><span class="champ-titre"><span data-l="fr">Gouvernorat</span><span data-l="ar">الولاية</span></span><select id="choix-g"><option value="" data-ar="الكل">Tous</option><option value="ariana" data-ar="أريانة">Ariana</option><option value="beja" data-ar="باجة">Béja</option><option value="ben-arous" data-ar="بن عروس">Ben Arous</option><option value="bizerte" data-ar="بنزرت">Bizerte</option><option value="gabes" data-ar="قابس">Gabès</option><option value="gafsa" data-ar="قفصة">Gafsa</option><option value="jendouba" data-ar="جندوبة">Jendouba</option><option value="kairouan" data-ar="القيروان">Kairouan</option><option value="kasserine" data-ar="القصرين">Kasserine</option><option value="kebili" data-ar="قبلي">Kébili</option><option value="le-kef" data-ar="الكاف">Le Kef</option><option value="mahdia" data-ar="المهدية">Mahdia</option><option value="la-manouba" data-ar="منوبة">La Manouba</option><option value="medenine" data-ar="مدنين">Médenine</option><option value="monastir" data-ar="المنستير">Monastir</option><option value="nabeul" data-ar="نابل">Nabeul</option><option value="sfax" data-ar="صفاقس">Sfax</option><option value="sidi-bouzid" data-ar="سيدي بوزيد">Sidi Bouzid</option><option value="siliana" data-ar="سليانة">Siliana</option><option value="sousse" data-ar="سوسة">Sousse</option><option value="tataouine" data-ar="تطاوين">Tataouine</option><option value="tozeur" data-ar="توزر">Tozeur</option><option value="tunis" data-ar="تونس">Tunis</option><option value="zaghouan" data-ar="زغوان">Zaghouan</option></select></label>
   
 </div>
-<p class="compte" id="compte" aria-live="polite"></p><div class="liste protege" id="liste"><a class="fiche-carte" href="../../fiche/osm-n4972592523/" data-cherche="Auto école Saber Hannachi مدرسة تعليم السياقة صابر حناشي Abou alkacem achabbi Gafsa قفصة Location de voitures كراء السيارات location voiture voitures louer auto loueur rent a car كراء سيارة سيارات كرا طوموبيل kiraa karhba kra" data-g="gafsa" data-m="location-voiture">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../fiche/osm-n4972592523/" data-cherche="Auto école Saber Hannachi مدرسة تعليم السياقة صابر حناشي Abou alkacem achabbi Gafsa قفصة Location de voitures كراء السيارات location voiture voitures louer auto loueur rent a car كراء سيارة سيارات كرا طوموبيل kiraa karhba kra" data-g="gafsa" data-m="location-voiture">
   <img class="ill-metier" src="../../assets/metiers/location-voiture.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Auto école Saber Hannachi <span class="fc-ar" lang="ar">مدرسة تعليم السياقة صابر حناشي</span></span>
   
@@ -138,7 +138,7 @@
   
   <span class="fc-adresse">شارع الحبيب بورقيبة</span>
   
-</a></div><p class="vide" id="aucun" hidden><span data-l="fr">Aucun résultat.</span><span data-l="ar">لا توجد نتيجة.</span></p>
+</a></div><nav class="pages" id="pages" aria-label="Pages" hidden></nav><p class="vide" id="aucun" hidden><span data-l="fr">Aucun résultat.</span><span data-l="ar">لا توجد نتيجة.</span></p>
   <section class="carte">
     <h2><span data-l="fr">Loueurs de voitures dans les autres gouvernorats</span><span data-l="ar">وكالات كراء السيارات في الولايات الأخرى</span></h2>
     <div class="gouvernorats"><a href="../../metier/location-voiture/ben-arous/"><span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span><span class="n">1</span></a><a href="../../metier/location-voiture/gafsa/"><span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span><span class="n">1</span></a><a href="../../metier/location-voiture/monastir/"><span data-l="fr">Monastir</span><span data-l="ar">المنستير</span><span class="n">1</span></a><a href="../../metier/location-voiture/nabeul/"><span data-l="fr">Nabeul</span><span data-l="ar">نابل</span><span class="n">4</span></a><a href="../../metier/location-voiture/tunis/"><span data-l="fr">Tunis</span><span data-l="ar">تونس</span><span class="n">2</span></a></div>
