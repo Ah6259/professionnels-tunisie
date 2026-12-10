@@ -4,8 +4,8 @@
   "reussi": "2026-12-10"
  },
  "oat": {
-  "erreur": "https://www.oat.tn/ : <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
-  "panne": "10/12/2026"
+  "nombre": 2118,
+  "reussi": "2026-12-10"
  },
  "ona": {
   "nombre": 523,
