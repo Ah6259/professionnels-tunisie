@@ -2110,6 +2110,31 @@
         "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
         "source": "https://commons.wikimedia.org/w/index.php?curid=189044295"
       }
+    },
+    {
+      "id": "supermarche",
+      "osm": [
+        "shop=supermarket"
+      ],
+      "fr": "Supermarché",
+      "fr_pl": "Supermarchés",
+      "ar": "سوبر ماركت",
+      "ar_pl": "محلات السوبر ماركت",
+      "mots": "supermarché supermarche super marché courses épicerie grande surface hypermarché alimentation superette market سوبر ماركت مغازة أسواق ممتازة بقالة مساحة كبرى",
+      "organisme_aucun": "10/12/2026 : chambre syndicale des grandes surfaces (UTICA) sans site officiel trouvé",
+      "photo": {
+        "fichier": "assets/metiers-photos/supermarche.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Chariot de supermarché vide",
+          "ar": "عربة تسوق فارغة في سوبر ماركت"
+        },
+        "auteur": "safaritravelplus",
+        "licence": "CC0",
+        "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=115816705"
+      }
     }
   ],
   "categories": [
@@ -2219,6 +2244,14 @@
       "metiers": [
         "boucherie",
         "boulangerie"
+      ]
+    },
+    {
+      "id": "commerces",
+      "fr": "Commerces",
+      "ar": "المحلات التجارية",
+      "metiers": [
+        "supermarche"
       ]
     }
   ],
