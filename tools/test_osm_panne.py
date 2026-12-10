@@ -25,4 +25,25 @@ e, c, m = O.decider(e, "candidats", False, "2026-12-22", True)
 assert c == 1 and "ÉCHEC" in m, "panne de leur côté depuis 30 jours : rouge"
 e, c, m = O.decider({"candidats": {"panne_depuis": "2026-11-22"}}, "candidats", False, "2026-11-24", False)
 assert c == 1, "autre erreur (de notre côté) : toujours rouge après 2 jours"
-print("OK : règle de panne passagère d'OpenStreetMap (12 vérifications)")
+
+# 10/12/2026 : serveurs de secours (le PC d'Ahmed est banni d'overpass-api.de) : au moins 3 serveurs, TOUS essayés en 10 essais
+essayes = {O.SERVEURS[0] if i % 2 == 0 else O.SERVEURS[1 + (i // 2) % (len(O.SERVEURS) - 1)] for i in range(10)}
+assert len(O.SERVEURS) >= 3 and essayes == set(O.SERVEURS), f"serveurs Overpass de secours non essayés : {set(O.SERVEURS) - essayes}"
+assert any("kumi" in s or "private.coffee" in s for s in O.SERVEURS), "serveur de secours overpass.kumi.systems / private.coffee absent"
+
+# 10/12/2026 : panne OSM (fait = 0) ne doit plus sauter la reprise, les listes officielles, les pages, les tests ni la publication
+import pathlib  # noqa: E402
+yml = (pathlib.Path(__file__).resolve().parent.parent / ".github" / "workflows" / "maj.yml").read_text(encoding="utf-8")
+etapes = {b.split("\n", 1)[0].strip(): b for b in yml.split("      - name: ")[1:]}
+def etape(debut):
+    return next(v for k, v in etapes.items() if k.startswith(debut))
+assert "outputs.fait == '1'" not in yml, "une étape de maj.yml dépend encore du seul relevé OSM (fait == 1)"
+for nom in ("Reprise des fiches", "Listes officielles des Ordres", "Enregistrer les données", "Pages"):
+    assert "if:" not in etape(nom).split("run:")[0], f"étape « {nom} » conditionnelle : elle doit tourner même si OSM est en panne"
+for nom in ("Tests", "Visiteur simule", "Publier les pages"):
+    assert "steps.chg.outputs.change == 'oui'" in etape(nom), f"étape « {nom} » : doit tourner dès que quelque chose a changé"
+chg = etape("Quelque chose a-t-il change")
+assert "steps.releve.outputs.fait" in chg and "steps.donnees.outputs.enregistre" in chg and "git status --porcelain" in chg
+assert 'OSM_ROUGE=1' in etape("Relevé OpenStreetMap") and "sys.exit" not in etape("Garde du releve"), "la panne OSM arrête encore le robot"
+assert "if: always()" in etape("OpenStreetMap en panne trop longtemps") and "OSM_ROUGE" in etape("OpenStreetMap en panne trop longtemps")
+print("OK : règle de panne passagère d'OpenStreetMap (12 vérifications) + serveurs de secours + robot maj complet malgré la panne OSM")

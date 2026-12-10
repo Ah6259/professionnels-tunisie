@@ -5,6 +5,10 @@
 # Règle commune (15/10/2026) : les données relevées sont enregistrées AVANT les pages et les tests : un test rouge bloque
 # la publication des pages, jamais la sauvegarde du relevé. Tout reste dans CE robot (GitHub ne garde qu'un robot en attente
 # par groupe de concurrence). En cas d'échec, GitHub envoie un e-mail à Ahmed et le site reste tel quel.
+# 10/12/2026 : PANNE OSM ≠ ROBOT ARRÊTÉ. Avant, un relevé OpenStreetMap en panne (fait = 0) sautait AUSSI la reprise des autres annuaires,
+# les listes officielles, les pages et la publication (config.json ou manuels.json changés restaient invisibles). Désormais : anciennes fiches
+# OSM gardées, tout le reste tourne ; tests + publication dès que quelque chose a changé (étape « Quelque chose a-t-il change »). Les rouges
+# (OSM, garde, listes officielles) sont rendus à la FIN, après la publication. Bloqué par tools/test_osm_panne.py.
 name: maj
 on:
   schedule:
@@ -28,25 +32,26 @@ jobs:
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
         with: { node-version: "20" }
-      - name: Règle de panne passagère d'OpenStreetMap (test)
-        run: python tools/test_osm_panne.py
+      - name: Règle de panne passagère d'OpenStreetMap et des listes officielles (tests)
+        run: |
+          python tools/test_osm_panne.py
+          if [ -f tools/test_ordres_etat.py ]; then python tools/test_ordres_etat.py; fi
       - name: Relevé OpenStreetMap
         id: releve
-        run: python tools/releve_osm.py   # sans SEULEMENT_SI_ATTENDU : relevé chaque nuit (09/12/2026, ANN.CROISSANCE)
+        run: python tools/releve_osm.py || echo "OSM_ROUGE=1" >> "$GITHUB_ENV"   # rouge à la fin : la panne OSM n'arrête plus le reste (10/12/2026)
       - name: Garde du releve quotidien (rouge si plus de 3 jours sans releve ni panne notee)
         run: |
           python3 - <<'EOF'
-          import datetime, json, sys
+          import datetime, json, os, sys
           e = json.load(open("donnees/etat-osm.json", encoding="utf-8")).get("releve", {})
           r, p = e.get("reussi"), e.get("panne_depuis")
           age = (datetime.date.today() - datetime.date.fromisoformat(r)).days if r else 99
           print(f"Dernier relevé réussi : {r} (il y a {age} jour(s)), panne notée depuis : {p}")
           if age > 3 and not p:
               print("::error::Plus de 3 jours sans relevé ni panne notée : le relevé quotidien ne tourne plus (ANN.CROISSANCE, 09/12/2026)")
-              sys.exit(1)
+              open(os.environ["GITHUB_ENV"], "a").write("OSM_ROUGE=1\n")   # rouge à la fin, après la publication
           EOF
       - name: Reprise des fiches de nos autres annuaires (seulement pour l'annuaire qui les regroupe)
-        if: steps.releve.outputs.fait == '1'
         run: |
           if [ -f tools/importer_annuaires.py ]; then python tools/importer_annuaires.py; fi
       - name: Listes officielles des Ordres (releve tous les 28 jours, regle 82 du 10/12/2026)
@@ -56,6 +61,7 @@ jobs:
             python tools/import_ordres.py || echo "ORDRES_ROUGE=1" >> "$GITHUB_ENV"   # rouge à la fin, après l'enregistrement et la publication
           fi
       - name: Enregistrer les données relevées (avant les pages et les tests)
+        id: donnees
         run: |
           git config user.name "robot-annuaire"
           git config user.email "robot-annuaire@users.noreply.github.com"
@@ -65,24 +71,32 @@ jobs:
           if [ -f donnees/etat-ordres.json ]; then git add donnees/manuels.json donnees/etat-ordres.json; fi   # listes officielles (règle § 82)
           if git diff --cached --quiet; then echo "Données inchangées : rien à enregistrer"; exit 0; fi
           git commit -q -m "Relevé OpenStreetMap enregistré ($(date -u +%d/%m/%Y))"
+          echo "enregistre=oui" >> "$GITHUB_OUTPUT"
           for i in 1 2 3 4 5; do
             git pull -q --rebase -X theirs --autostash && git push -q && { echo "Données enregistrées"; exit 0; }
             echo "Envoi refusé ou réseau en panne, nouvel essai dans $((i * 10)) s"; sleep $((i * 10))
           done
           echo "ÉCHEC : données non enregistrées"; exit 1
       - name: Pages
-        if: steps.releve.outputs.fait == '1'
         run: node tools/construire.mjs
+      - name: Quelque chose a-t-il change (releve OSM, donnees enregistrees, config ou pages)
+        id: chg
+        run: |
+          if [ "${{ steps.releve.outputs.fait }}" = "1" ] || [ "${{ steps.donnees.outputs.enregistre }}" = "oui" ] || [ -n "$(git status --porcelain)" ]; then
+            echo "change=oui" >> "$GITHUB_OUTPUT"; echo "Changement : tests puis publication"
+          else
+            echo "change=non" >> "$GITHUB_OUTPUT"; echo "Rien de changé : ni tests ni publication"
+          fi
       - name: Tests
-        if: steps.releve.outputs.fait == '1'
+        if: steps.chg.outputs.change == 'oui'
         run: |
           npm install --no-save --no-package-lock jsdom
           node tools/test_site.mjs
       - name: Visiteur simule (téléphone de 390 px, recherches et fiche comme un visiteur)
-        if: steps.releve.outputs.fait == '1'
+        if: steps.chg.outputs.change == 'oui'
         run: python3 tools/visiteur_simule.py
       - name: Publier les pages (seulement si les tests sont passés)
-        if: steps.releve.outputs.fait == '1'
+        if: steps.chg.outputs.change == 'oui'
         run: |
           git add -A
           git diff --cached --quiet || git commit -m "Mise à jour automatique des fiches ($(date -u +%d/%m/%Y))"
@@ -95,3 +109,7 @@ jobs:
         if: always()
         run: |
           if [ "${ORDRES_ROUGE:-}" = "1" ]; then echo "::error::Liste officielle d'un Ordre non relevée depuis plus de 40 jours (voir l'étape Listes officielles)"; exit 1; fi
+      - name: OpenStreetMap en panne trop longtemps (rouge rendu apres la publication)
+        if: always()
+        run: |
+          if [ "${OSM_ROUGE:-}" = "1" ]; then echo "::error::Relevé OpenStreetMap en échec (voir les étapes Relevé et Garde) ; anciennes fiches gardées, reste du site publié"; exit 1; fi

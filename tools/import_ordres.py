@@ -34,6 +34,7 @@ import io
 import json
 import pathlib
 import re
+import ssl
 import sys
 import time
 import unicodedata
@@ -51,6 +52,13 @@ RELEVE = AUJOURDHUI.strftime("%d/%m/%Y")
 FORCE = "--force" in sys.argv
 HORS_LIGNE = pathlib.Path(sys.argv[sys.argv.index("--hors-ligne") + 1]) if "--hors-ligne" in sys.argv else None
 JOURS = 28
+RETARD_MAX = 40   # jours sans relevé réussi (ou depuis le 1er essai d'une source jamais relevée) avant le rouge
+# 10/12/2026 (robot maj de Professionnels rouge) : www.oat.tn n'envoie pas le certificat intermédiaire Sectigo (chaîne incomplète). Windows
+# le télécharge seul (le relevé marchait sur le PC), Linux / GitHub NON -> « CERTIFICATE_VERIFY_FAILED », 0 architecte jamais relevé.
+# Les intermédiaires manquants des sites officiels sont joints dans tools/certificats/*.crt (vérification TLS gardée, jamais désactivée).
+CONTEXTE_TLS = ssl.create_default_context()
+for _pem in sorted((pathlib.Path(__file__).resolve().parent / "certificats").glob("*.crt")):
+    CONTEXTE_TLS.load_verify_locations(str(_pem))
 
 GOUV = {  # nom (fr/ar, sans accents, minuscules) -> identifiant du moteur
     "ariana": "ariana", "beja": "beja", "ben arous": "ben-arous", "benarous": "ben-arous", "binarous": "ben-arous", "bizerte": "bizerte",
@@ -120,7 +128,7 @@ def lire_url(url, binaire=False, essais=3):
     err = None
     for i in range(essais):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=90) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=90, context=CONTEXTE_TLS) as r:
                 b = r.read()
             return b if binaire else b.decode("utf-8", "replace")
         except Exception as e:  # réseau, 5xx : on réessaie
@@ -563,6 +571,16 @@ PREFIXES = {"onat": "off-onat-", "mj-notaire": "off-mj-notaire-", "mj-huissier":
 SEULEMENT = set(sys.argv[sys.argv.index("--seulement") + 1].split(",")) if "--seulement" in sys.argv else None
 
 
+def en_retard(e, aujourdhui):
+    """Vrai retard (10/12/2026) : plus de RETARD_MAX jours depuis le dernier relevé réussi ; pour une source JAMAIS relevée, depuis son
+    1er essai (« essai_depuis »). Avant : une source neuve en panne passagère était rouge dès le 1er jour (oat, 10/12/2026)."""
+    e = e or {}
+    depuis = e.get("reussi") or e.get("essai_depuis")
+    if not depuis:
+        return False   # jamais essayée : le relevé de ce passage l'essaie (et note essai_depuis s'il échoue)
+    return (aujourdhui - datetime.date.fromisoformat(depuis)).days > RETARD_MAX
+
+
 def lire_json(p, defaut):
     try:
         return json.loads(p.read_text(encoding="utf-8"))
@@ -607,11 +625,13 @@ def principal():
         except Exception as e:
             print(f"{nom} : PANNE ({e}) -> anciennes fiches gardées")
             etat[nom] = {**(etat.get(nom) or {}), "panne": RELEVE, "erreur": str(e)[:200]}
+            etat[nom].setdefault("essai_depuis", AUJOURDHUI.isoformat())
             continue
         avant = len(officielles[nom])
         if avant and len(nouvelles) < avant / 2:
             print(f"{nom} : {len(nouvelles)} fiches contre {avant} la dernière fois (chute de plus de moitié) -> anciennes gardées")
             etat[nom] = {**(etat.get(nom) or {}), "panne": RELEVE, "erreur": f"chute {avant} -> {len(nouvelles)}"}
+            etat[nom].setdefault("essai_depuis", AUJOURDHUI.isoformat())
             continue
         anciens_releves = {f["id"]: f.get("releve") for f in officielles[nom]}
         for f in nouvelles:   # date de 1re apparition gardée si la fiche n'a pas changé (pas de faux « mis à jour »)
@@ -643,13 +663,16 @@ def principal():
     manuels["fiches"] = autres + gardees
     MANUELS.write_text(json.dumps(manuels, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
-    vieilles = [n for n in sources if n not in attente_metier and (SEULEMENT is None or n in SEULEMENT) and (not (etat.get(n) or {}).get("reussi")
-                or (AUJOURDHUI - datetime.date.fromisoformat(etat[n]["reussi"])).days > 40)]
+    vieilles = [n for n in sources if n not in attente_metier and (SEULEMENT is None or n in SEULEMENT) and en_retard(etat.get(n), AUJOURDHUI)]
+    for n in sources:   # panne en cours mais pas encore un vrai retard : dit dans le journal, sans rouge
+        if n not in vieilles and (etat.get(n) or {}).get("panne"):
+            print(f"::warning::{n} : panne depuis le {etat[n]['panne']} ({etat[n].get('erreur', '')[:120]}), anciennes fiches gardées ; "
+                  f"rouge seulement après {RETARD_MAX} jours sans relevé réussi")
     joignables = sum(1 for f in gardees if f.get("tel") or f.get("adresse"))
     print(f"Listes officielles : {len(gardees)} fiches gardées ({joignables} avec téléphone ou adresse), {doublons} doublons écartés, "
           f"retraits respectés : {len([f for f in gardees if f['id'] in retraits])} (le moteur les cache)")
     if vieilles:   # jamais d'échec en silence : une liste non relevée depuis plus de 40 jours rend le robot rouge
-        print(f"::error::Listes officielles sans relevé réussi depuis plus de 40 jours : {', '.join(vieilles)}")
+        print(f"::error::Listes officielles sans relevé réussi depuis plus de {RETARD_MAX} jours : {', '.join(vieilles)}")
         sys.exit(1)
 
 
