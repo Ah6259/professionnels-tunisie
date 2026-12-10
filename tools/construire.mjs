@@ -302,13 +302,26 @@ const compteG = Object.fromEntries(GOUVERNORATS.map(g => [g[0], FICHES.filter(f 
 const metierPl = C.metiers.length === 1 ? C.metiers[0] : { fr_pl: "professionnels", ar_pl: "مهنيين" };
 
 // accueil
-// 19/11/2026 (Ahmed, CV.3 « accueils lourds ») : l'accueil de Professionnels écrivait ses 1 565 fiches (1,8 Mo, 26 000 éléments, 1 600 images) :
-// 9 s avant d'être utilisable sur un téléphone moyen. Seules les PREMIERES fiches sont dans la page ; les autres sont dans
-// assets/liste-accueil.json (même HTML), chargé au 1er geste (recherche, gouvernorat, catégorie, « Voir les N fiches ») — modèle de
-// l'Immobilier (17/11). Les fiches restent toutes liées depuis les pages de gouvernorat et de métier, et dans le plan du site.
-const PREMIERES = 24;
-if (FICHES.length > PREMIERES) writeFileSync(join(root, "assets", "liste-accueil.json"), JSON.stringify({ total: FICHES.length, html: FICHES.slice(PREMIERES).map(f => carte(f, "")).join("\n") }), "utf8");
-else if (existsSync(join(root, "assets", "liste-accueil.json"))) rmSync(join(root, "assets", "liste-accueil.json"));
+// 19/11/2026 (Ahmed, CV.3 « accueils lourds ») : l'accueil de Professionnels écrivait ses 1 565 fiches (1,8 Mo) : 9 s avant d'être
+// utilisable sur un téléphone moyen -> seules les PREMIERES fiches dans la page, le reste chargé au 1er geste.
+// 10/12/2026 (ANN.LISTE-LEGERE, avant les 9 290 avocats de l'ONAT) : le reste n'est plus UN gros fichier de cartes (3,5 Mo) mais un
+// PETIT INDEX (gouvernorat, métier, nom + ville + adresse ; les mots du métier et du gouvernorat une seule fois) pour chercher et
+// compter, et les cartes en PAQUETS de 50 chargés seulement pour la page affichée (10 / 20 / 50). Même chose sur toute page à longue
+// liste (gouvernorat, métier, métier dans un gouvernorat). Fichiers : assets/liste/ (accueil) ou <page>/liste/ : index.json + c<k>.json.
+const PREMIERES = 24, PAQUET = 50;
+const fichiersListes = {};          // chemin depuis la racine -> contenu, écrits APRÈS l'effacement des anciennes pages
+function listeHtml(liste, racine, dossier) {
+  if (liste.length <= PREMIERES) return `<div class="liste protege" id="liste">${liste.map(f => carte(f, racine)).join("\n")}</div>`;
+  const reste = liste.slice(PREMIERES), base = dossier ? dossier + "liste/" : "assets/liste/";
+  const index = JSON.stringify({ total: liste.length, paquet: PAQUET,
+    g: Object.fromEntries([...new Set(reste.map(f => f.gouvernorat))].map(x => [x, [G[x][1], G[x][2]].join(" ")])),
+    m: Object.fromEntries([...new Set(reste.map(f => f.metier))].map(x => [x, [M[x].fr, M[x].ar, M[x].mots].filter(Boolean).join(" ")])),
+    f: reste.map(f => [f.gouvernorat, f.metier, [f.nom, f.nom_ar, f.ville, f.adresse].filter(Boolean).join(" ")]) });
+  fichiersListes[base + "index.json"] = index;
+  for (let k = 0; k * PAQUET < reste.length; k++) fichiersListes[base + `c${k}.json`] = JSON.stringify(reste.slice(k * PAQUET, (k + 1) * PAQUET).map(f => carte(f, racine)));
+  const h = createHash("sha256").update(index).digest("hex").slice(0, 10);
+  return `<div class="liste protege" id="liste" data-reste="${racine}${base}index.json?v=${h}" data-total="${liste.length}">${liste.slice(0, PREMIERES).map(f => carte(f, racine)).join("\n")}</div>`;
+}
 {
   const ld = [{ "@context": "https://schema.org", "@type": "WebSite", name: C.nom.fr, url: URL_SITE, inLanguage: ["fr", "ar"] }];
   pages[""] = tete({ titre: `${C.titre_accueil.fr} | ${C.nom.fr}`, desc: C.description, chemin: "", racine: "", jsonld: ld }) + `
@@ -326,7 +339,7 @@ else if (existsSync(join(root, "assets", "liste-accueil.json"))) rmSync(join(roo
 <main class="wrap">
   ${filtres("", false, FICHES)}
   ${notePro(FICHES)}
-  <div class="liste protege" id="liste"${FICHES.length > PREMIERES ? ` data-reste="assets/liste-accueil.json?v=${V}" data-total="${FICHES.length}"` : ""}>${FICHES.slice(0, PREMIERES).map(f => carte(f, "")).join("\n")}</div>
+  ${listeHtml(FICHES, "", "")}
   ${navPages}
   <p class="vide" id="aucun" hidden>${bi("Aucun résultat. Essayez un autre mot ou un autre gouvernorat.", "لا توجد نتيجة. جرّب كلمة أو ولاية أخرى.")}</p>
   ${C.metiers.length > 1 ? `<h2 class="titre-section">${bi("Tous les métiers", "كل المهن")}</h2>${CATS.length > 1 ? arbreMetiers() : `<div class="metiers">${C.metiers.filter(m => FICHES.some(f => f.metier === m.id)).map(carteMetier).join("")}</div>`}` : ""}
@@ -358,7 +371,7 @@ for (const [slug, fr, ar] of GOUVERNORATS) {
   <figure class="hero-carte petite">${carteTunisie("../../", compteG, slug)}<figcaption>${bi("Autres gouvernorats : touchez la carte", "ولايات أخرى: اضغط على الخريطة")}</figcaption></figure>
 </div></section>
 <main class="wrap">
-  ${liste.length ? filtres("../../", true, liste) + notePro(liste) + `<div class="liste protege" id="liste">${liste.map(f => carte(f, "../../")).join("\n")}</div>${navPages}<p class="vide" id="aucun" hidden>${bi("Aucun résultat.", "لا توجد نتيجة.")}</p>`
+  ${liste.length ? filtres("../../", true, liste) + notePro(liste) + `${listeHtml(liste, "../../", `gouvernorat/${slug}/`)}${navPages}<p class="vide" id="aucun" hidden>${bi("Aucun résultat.", "لا توجد نتيجة.")}</p>`
     : `<section class="carte appel-vide"><h2>${bi(`Soyez parmi les premiers à ${esc(fr)}`, `كن من الأوائل في ${esc(ar)}`)}</h2><p>${bi(`Aucune fiche pour l'instant dans le gouvernorat de ${esc(fr)}. Vous êtes un professionnel ici, ou vous en connaissez un ? L'ajout est gratuit.`, `لا توجد بطاقة حاليًا في ولاية ${esc(ar)}. هل أنت مهني هنا أو تعرف مهنيًا؟ الإضافة مجانية.`)}</p><a class="btn" href="../../inscription/" data-inscription="gouvernorat-vide">${bi("Ajouter une fiche gratuitement", "أضف بطاقة مجانًا")}</a></section>`}
   ${AVEC_PAGES_METIER && liste.length ? (() => { const ms = C.metiers.filter(m => liste.some(f => f.metier === m.id)); return ms.length ? `<details class="carte compact par-metier">
     <summary><h2>${bi(`Par métier à ${esc(fr)}`, `حسب المهنة في ${esc(ar)}`)} <span class="n">${ms.length}</span></h2></summary>
@@ -398,7 +411,7 @@ function pageMetier({ m, slug, liste, compteMG }) {
 <main class="wrap">
   ${lienRetour(m)}
   ${blocLiens({ fr: "Voir aussi", ar: "انظر أيضًا" }, m.liens)}
-  ${filtres(racine, !!slug, liste)}${notePro(liste)}<div class="liste protege" id="liste">${liste.map(f => carte(f, racine)).join("\n")}</div>${navPages}<p class="vide" id="aucun" hidden>${bi("Aucun résultat.", "لا توجد نتيجة.")}</p>
+  ${filtres(racine, !!slug, liste)}${notePro(liste)}${listeHtml(liste, racine, chemin)}${navPages}<p class="vide" id="aucun" hidden>${bi("Aucun résultat.", "لا توجد نتيجة.")}</p>
   ${autres.length ? `<section class="carte">
     <h2>${bi(`${esc(m.fr_pl)} dans les autres gouvernorats`, `${esc(m.ar_pl)} في الولايات الأخرى`)}</h2>
     <div class="gouvernorats">${autres.map(x => `<a href="${racine}metier/${m.id}/${x[0]}/">${bi(esc(x[1]), esc(x[2]))}<span class="n">${compteMG[x[0]]}</span></a>`).join("")}</div>
@@ -751,6 +764,9 @@ for (const [chemin, html] of Object.entries(pages)) {
   const d = join(root, chemin); mkdirSync(d, { recursive: true });
   writeFileSync(join(d, "index.html"), html, "utf8");
 }
+// listes légères (ANN.LISTE-LEGERE, 10/12/2026) : l'ancien gros fichier et l'ancien dossier de l'accueil sont effacés, puis réécrits
+for (const vieux of ["assets/liste-accueil.json", "assets/liste"]) if (existsSync(join(root, vieux))) rmSync(join(root, vieux), { recursive: true, force: true });
+for (const [chemin, contenu] of Object.entries(fichiersListes)) { mkdirSync(dirname(join(root, chemin)), { recursive: true }); writeFileSync(join(root, chemin), contenu, "utf8"); }
 // page 404 COMMUNE (17/11/2026, outils communs/page-404 du dépôt projets-ahmed, copiée dans tools/404-modele.html et 404.js du moteur) :
 // avant, GitHub montrait sa page anglaise ; celle-ci cherche d'abord l'adresse sur nos sites (« Recherche de la page… »).
 writeFileSync(join(root, "404.html"), readFileSync(join(root, "tools", "404-modele.html"), "utf8")

@@ -18,19 +18,38 @@ const compter = (path, title) => { try { if (window.goatcounter && window.goatco
 document.addEventListener("DOMContentLoaded", () => {
   const liste = document.getElementById("liste");
   if (!liste) return;
-  let cartes = [...liste.querySelectorAll(".fiche-carte")];
-  // 19/11/2026 (accueil léger, CV.3) : l'accueil ne contient que les premières fiches ; le reste (data-reste) est chargé au 1er geste
-  // (recherche, gouvernorat, catégorie, page suivante, « Afficher 50 ») puis le filtre est rejoué. Sans réseau : les fiches affichées restent.
+  // chaque fiche de la liste = { g, m, cherche, el } ; el = la carte dans la page (null tant que son paquet n'est pas chargé)
+  const entree = c => ({ g: c.dataset.g, m: c.dataset.m, cherche: c.dataset.cherche, el: c });
+  let cartes = [...liste.querySelectorAll(".fiche-carte")].map(entree), autres = [], paquet = 50;
+  // 19/11/2026 (accueil léger, CV.3) : la page ne contient que les premières fiches ; le reste est chargé au 1er geste (recherche,
+  // gouvernorat, catégorie, page suivante, « Afficher 50 ») puis le filtre est rejoué. Sans réseau : les fiches affichées restent.
+  // 10/12/2026 (ANN.LISTE-LEGERE) : le « reste » est un PETIT INDEX (gouvernorat, métier, texte cherché) ; les cartes arrivent par
+  // paquets de 50 (c<k>.json à côté de l'index), seulement ceux de la page affichée.
   const reste = liste.dataset.reste, total = +liste.dataset.total || 0;
   let charge = !reste, enCours = null;
   const charger = () => {
     if (charge) return Promise.resolve();
     if (!enCours) enCours = fetch(reste).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
-      liste.insertAdjacentHTML("beforeend", d.html);
-      cartes = [...liste.querySelectorAll(".fiche-carte")]; charge = true;
+      paquet = d.paquet || 50;
+      autres = d.f.map((x, k) => ({ g: x[0], m: x[1], cherche: x[2] + " " + (d.g[x[0]] || "") + " " + (d.m[x[1]] || ""), el: null, k }));
+      cartes = cartes.concat(autres); charge = true;
       filtrer();
     }).catch(() => { enCours = null; });
     return enCours;
+  };
+  const paquets = {};
+  const chargerPaquet = k => {
+    if (!paquets[k]) paquets[k] = fetch(reste.replace(/index\.json/, "c" + k + ".json")).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(htmls => {
+      const modele = document.createElement("template");
+      for (let j = 0; j < paquet; j++) {
+        const e = autres[k * paquet + j];
+        if (!e || e.el) continue;
+        if (typeof htmls[j] !== "string") { e.manque = true; continue; }       // index et paquet pas de la même version : pas de boucle
+        modele.innerHTML = htmls[j].trim(); e.el = modele.content.firstElementChild; e.el.hidden = true; liste.appendChild(e.el);
+      }
+      filtrer();
+    }).catch(() => { delete paquets[k]; });
+    return paquets[k];
   };
   const champ = document.getElementById("recherche"), choixG = document.getElementById("choix-g"), compte = document.getElementById("compte");
   const choixCat = document.getElementById("choix-cat"), choixM = document.getElementById("choix-m");
@@ -94,8 +113,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const g = choixG ? choixG.value : gLien, cat = choixCat ? choixCat.value : "", metier = choixM ? choixM.value : "";
     const trouves = [];
     for (const c of cartes) {
-      const ok = (!g || c.dataset.g === g) && (!metier || c.dataset.m === metier) && (!cat || catDe[c.dataset.m] === cat) && mots.every(m => son(c.dataset.cherche).includes(m));
-      c.hidden = !ok; if (ok) trouves.push(c);
+      const ok = (!g || c.g === g) && (!metier || c.m === metier) && (!cat || catDe[c.m] === cat) && (!mots.length || mots.every(m => (c.s || (c.s = son(c.cherche))).includes(m)));
+      if (c.el) c.el.hidden = !ok;
+      if (ok) trouves.push(c);
     }
     let n = trouves.length;
     const filtre = !!(g || metier || cat || mots.length);
@@ -106,7 +126,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (page > nbPages) page = nbPages;
     const debut = (page - 1) * parPage;
     if (!charge && debut + parPage > trouves.length) charger();
-    trouves.forEach((c, i) => c.classList.toggle("hors-page", i < debut || i >= debut + parPage));
+    trouves.forEach((c, i) => { if (c.el) c.el.classList.toggle("hors-page", i < debut || i >= debut + parPage); });
+    // cartes de la page affichée : paquets manquants chargés, puis remises dans l'ordre de la liste
+    const montrees = trouves.slice(debut, debut + parPage);
+    new Set(montrees.filter(c => !c.el && !c.manque).map(c => Math.floor(c.k / paquet))).forEach(chargerPaquet);
+    montrees.forEach(c => { if (c.el) liste.appendChild(c.el); });
+    liste.dataset.n = String(n);
     dessinerPages(nbPages);
     // « Afficher 10 / 20 / 50 » caché quand il y a 10 fiches ou moins : le choix ne changerait rien (09/12/2026)
     if (choixPar) { const l = choixPar.closest(".par-page"); if (l) l.hidden = n <= 10; }

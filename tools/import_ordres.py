@@ -5,7 +5,7 @@
   python tools/import_ordres.py --hors-ligne DOSSIER   (essai avec des fichiers déjà téléchargés, sans réseau)
 
 Sources (choisies par config.json -> id de l'annuaire) :
-  avocats-notaires-tunisie : Ordre national des avocats (avocat.org.tn/annuaire, tableau public, 20 avocats par page ; EN ATTENTE, voir EN_ATTENTE)
+  avocats-notaires-tunisie : Ordre national des avocats (avocat.org.tn/annuaire, tableau public, 20 avocats par page ; actif depuis le 10/12/2026, ANN.LISTE-LEGERE)
                              + ministère de la Justice : tableaux des notaires (عدول الإشهاد), huissiers (عدول منفذون),
                                traducteurs assermentés (PDF par tribunal de 1re instance, justice.gov.tn id=367, 366, 369)
   comptables-tunisie       : Ordre des Experts Comptables (oect.org.tn, recherche publique de l'annuaire des membres)
@@ -553,8 +553,8 @@ METIERS_SOURCE = {"mj-expert": {"expert-judiciaire"}, "mj-liquidateur": {"liquid
 # Sources prêtes mais EN ATTENTE (10/12/2026) : trop de fiches pour l'accueil actuel du moteur (toute la liste est chargée au 1er geste :
 # 9 290 avocats = ~12 Mo et ~150 000 éléments sur un téléphone, contre la règle § 60). À activer (retirer d'ici) quand le moteur n'affichera
 # que la page visible (ANN.LISTE-LEGERE de la liste de travail). Le relevé a été essayé : 9 290 avocats lus, 5 935 nouveaux après doublons.
-EN_ATTENTE = {"onat": "ANN.LISTE-LEGERE : accueil du moteur à alléger avant 9 290 fiches de plus",
-              "cnam": "ANN.LISTE-LEGERE : 19 000 médecins, dentistes, kinés et pharmacies (CNAM) à afficher page par page d'abord"}
+# 10/12/2026 : ONAT ACTIVÉ (liste légère du moteur en place : petit index + paquets de 50 cartes pour la page affichée).
+EN_ATTENTE = {"cnam": "ANN.LISTE-LEGERE : 19 000 médecins, dentistes, kinés et pharmacies (CNAM) à afficher page par page d'abord"}
 PREFIXES = {"onat": "off-onat-", "mj-notaire": "off-mj-notaire-", "mj-huissier": "off-mj-huissier-", "mj-traducteur": "off-mj-traducteur-",
             "oect": "off-oect-", "oat": "off-oat-", "mj-expert": "off-mj-expert-", "mj-liquidateur": "off-mj-liquidateur-",
             "mj-legiste": "off-mj-legiste-", "ona": "off-ona-",

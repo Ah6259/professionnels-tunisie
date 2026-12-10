@@ -233,10 +233,10 @@ check("filtres : barre unique en haut (Rechercher + Gouvernorat sur l'accueil), 
     return !/class="(puce|cat|cats)"/.test(h) && (!h.includes('id="liste"') || (h.indexOf('id="filtres"') > 0 && h.indexOf('id="filtres"') < h.indexOf('id="liste"') && /class="champ-titre"/.test(h) && h.includes('id="pages"'))); })
   && lire("index.html").includes('id="choix-g"'));
 check("filtres : chaque choix « Métier » d'une page de gouvernorat a au moins une fiche (jamais un choix à 0 résultat)",
-  pages.filter(p => p.startsWith("gouvernorat/")).every(p => { const h = lire(p), sel = (h.match(/<select id="choix-m">[\s\S]*?<\/select>/) || [""])[0];
+  pages.filter(p => p.startsWith("gouvernorat/")).every(p => { const h = listeComplete(lire, p), sel = (h.match(/<select id="choix-m">[\s\S]*?<\/select>/) || [""])[0];
     return [...sel.matchAll(/<option value="([^"]+)"/g)].every(m => new RegExp(`class="fiche-carte[^"]*"[^>]*data-m="${m[1]}"`).test(h)); }));
 if (C.metiers.length > 1 && !(C.categories || []).length) check("filtres : page de gouvernorat avec plusieurs métiers -> liste « Métier » ; aucune liste « Par métier » en double",
-  pages.filter(p => /^gouvernorat\/[^/]+\/index\.html$/.test(p)).every(p => { const h = lire(p), ms = new Set([...h.matchAll(/class="fiche-carte[^"]*"[^>]*data-m="([^"]+)"/g)].map(m => m[1]));
+  pages.filter(p => /^gouvernorat\/[^/]+\/index\.html$/.test(p)).every(p => { const h = listeComplete(lire, p), ms = new Set([...h.matchAll(/class="fiche-carte[^"]*"[^>]*data-m="([^"]+)"/g)].map(m => m[1]));
     return ms.size < 2 || h.includes('id="choix-m"'); }) && !/>Par métier</.test(lire("index.html")));
 check("lien vedette vers notre site partenaire EN HAUT (bandeau de l'accueil et des gouvernorats), avec son logo", (C.liens || []).filter(l => l.vedette).every(l => { const a = lire("index.html"), g = lire("gouvernorat/tunis/index.html"); return a.indexOf('class="lien-vedette"') > 0 && a.indexOf('class="lien-vedette"') < a.indexOf("</section>") && g.includes('class="lien-vedette"') && (!l.logo || (existsSync(join(root, l.logo)) && a.includes(l.logo))); }));
 check("liens vers nos autres sites : encadré « Gratuit aussi sur nos sites » sur l'accueil, clic compté", !C.liens || !C.liens.length || (/Gratuit aussi sur nos sites/.test(lire("index.html")) && C.liens.every(l => lire("index.html").includes(`href="${l.url}" data-lien=`))));
@@ -256,8 +256,15 @@ const man = JSON.parse(lire("manifest.webmanifest"));
 check("manifeste : id unique du site, icônes présentes", man.id === BASE && man.icons.every(i => existsSync(join(root, i.src))) && existsSync(join(root, "assets/icons/apple-touch-icon.png")) && existsSync(join(root, "assets/logo.svg")));
 const sm = lire("sitemap.xml");
 check("plan du site : toutes les pages", pages.every(p => sm.includes(C.url + p.replace(/index\.html$/, ""))));
-// accueil complet = la page + le reste de la liste chargé au 1er geste (assets/liste-accueil.json, accueil léger du 19/11/2026)
-function accueilComplet(L) { let h = L("index.html"); try { h += JSON.parse(L("assets/liste-accueil.json")).html; } catch { /* petit annuaire : tout est dans la page */ } return h; }
+// liste complète d'une page = la page + toutes les cartes des paquets chargés à la demande (liste légère, ANN.LISTE-LEGERE du 10/12/2026 :
+// <page>/liste/index.json + c<k>.json ; accueil : assets/liste/)
+function listeComplete(L, p) {
+  let h = L(p); const r = (h.match(/id="liste" data-reste="([^"?]+)/) || [])[1];
+  if (r) { const base = r.replace(/^(\.\.\/)+/, "").replace(/index\.json$/, ""), i = JSON.parse(L(base + "index.json"));
+    for (let k = 0; k * i.paquet < i.f.length; k++) h += "\n" + JSON.parse(L(base + `c${k}.json`)).join("\n"); }
+  return h;
+}
+function accueilComplet(L) { return listeComplete(L, "index.html"); }
 // pages « métier » et « métier dans un gouvernorat » (visibilité Google, 08/10/2026)
 if (C.metiers.length > 1) {
   const paires = {};
@@ -266,7 +273,7 @@ if (C.metiers.length > 1) {
   const pagesMG = pages.filter(p => /^metier\/[^/]+\/[^/]+\/index\.html$/.test(p));
   check(`pages « métier » (${metiersAvec.length}) et « métier dans un gouvernorat » (${Object.keys(paires).length}) : une par combinaison qui a des fiches, jamais de page vide, dans le plan du site`,
     metiersAvec.length > 1 && metiersAvec.every(m => pages.includes(`metier/${m}/index.html`)) && pagesMG.length === Object.keys(paires).length &&
-    Object.entries(paires).every(([k, n]) => pages.includes(`metier/${k}/index.html`) && (lire(`metier/${k}/index.html`).match(/class="fiche-carte/g) || []).length === n && sm.includes(`${C.url}metier/${k}/`)));
+    Object.entries(paires).every(([k, n]) => pages.includes(`metier/${k}/index.html`) && (listeComplete(lire, `metier/${k}/index.html`).match(/class="fiche-carte/g) || []).length === n && sm.includes(`${C.url}metier/${k}/`)));
   const [k0] = Object.keys(paires), m0 = C.metiers.find(m => m.id === k0.split("/")[0]), p0 = lire(`metier/${k0}/index.html`);
   check("page « métier dans un gouvernorat » : titre « <métier> à <gouvernorat> », FR + AR, liens vers les autres gouvernorats de ce métier",
     p0.includes(`<title>${m0.fr_pl} à `) && p0.includes('data-l="ar"') && p0.includes(`href="../../../metier/${m0.id}/"`));
@@ -304,29 +311,32 @@ else {
   };
   let { w, d } = await ouvrir("index.html");
   check("accueil : en-tête et pied fabriqués (nom du site, crédit OpenStreetMap)", d.getElementById("entete").textContent.includes(C.nom.fr) && /OpenStreetMap/.test(d.getElementById("pied").textContent));
-  const visibles = () => [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden).length;
+  // nombre de fiches trouvées (liste légère : les cartes hors de la page affichée ne sont pas toutes chargées) ; tic = attendre les paquets
+  const visibles = () => +d.getElementById("liste").dataset.n, tic = () => new Promise(r => setTimeout(r, 30));
   // 19/11/2026 (accueil léger, CV.3) : au départ seulement les premières fiches, mais le VRAI total affiché ; « Voir les N fiches » charge le reste
   { const reste = d.getElementById("liste").dataset.reste;
     if (fichesPages.length > 24) {
-      check("accueil léger : 24 fiches au plus dans la page, le reste dans assets/liste-accueil.json, vrai total affiché",
+      const ix = JSON.parse(lire("assets/liste/index.json"));
+      check("liste légère : 24 fiches au plus dans la page, un petit index (assets/liste/index.json) et des paquets de cartes, vrai total affiché",
         !!reste && d.querySelectorAll(".fiche-carte").length <= 24 && d.getElementById("compte").textContent.startsWith(String(fichesPages.length)) && !!d.querySelector('#pages button[data-page="2"]')
-        && JSON.parse(lire("assets/liste-accueil.json")).total === fichesPages.length);
+        && ix.total === fichesPages.length && ix.f.length === fichesPages.length - 24 && !existsSync(join(root, "assets/liste-accueil.json")));
       d.querySelector('#pages button[data-page="2"]').dispatchEvent(new w.Event("click", { bubbles: true }));
       await new Promise(r => setTimeout(r, 50));
-    } else check("petit annuaire : toutes les fiches dans l'accueil, pas de fichier à charger", !reste && !existsSync(join(root, "assets/liste-accueil.json")));
+    } else check("petit annuaire : toutes les fiches dans l'accueil, pas de fichier à charger", !reste && !existsSync(join(root, "assets/liste")));
   }
   check("accueil : toutes les fiches trouvées (après la page 2 si la liste est longue)", visibles() === fichesPages.length);
   // 08/12/2026 (Ahmed : « afficher les fiches par 10, 20 ou 50 comme le veut le visiteur ») : seulement la page choisie est montrée
   { const montrees = () => [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden && !c.classList.contains("hors-page"));
     const par = d.getElementById("par-page"), nav = d.getElementById("pages");
     for (const n of [10, 50, 20]) {
-      par.value = String(n); par.dispatchEvent(new w.Event("change"));
+      par.value = String(n); par.dispatchEvent(new w.Event("change")); await tic();
       check(`pages : « Afficher ${n} » montre ${n} fiches au plus, page 1, et le bon nombre de numéros de page`,
         montrees().length === Math.min(n, fichesPages.length) && (fichesPages.length <= n ? nav.hidden : !!nav.querySelector('button[data-page="1"].on') && nav.querySelectorAll("button[data-page]").length >= 2));
     }
     if (fichesPages.length > 20) {
       const premiere = montrees()[0];
-      nav.querySelector('button[data-page="2"]').dispatchEvent(new w.Event("click", { bubbles: true }));
+      nav.querySelector('button[data-page="2"]').dispatchEvent(new w.Event("click", { bubbles: true })); await tic();
+      check("liste légère : la page 2 est montrée avec ses cartes chargées à la demande, dans l'ordre de la liste", montrees().length === Math.min(20, fichesPages.length - 20) && montrees().every((c, i, a) => !i || a[i - 1].compareDocumentPosition(c) & 4));
       check("pages : la page 2 montre les fiches suivantes (aucune de la page 1)", montrees().length > 0 && !montrees().includes(premiere) && !!nav.querySelector('button[data-page="2"].on'));
       d.getElementById("recherche").value = ""; d.getElementById("recherche").dispatchEvent(new w.Event("input"));
       check("pages : un filtre changé ramène à la page 1", !!nav.querySelector('button[data-page="1"].on'));
@@ -343,24 +353,24 @@ else {
   { const sel = d.getElementById("choix-cat"), o = sel && [...sel.options].find(x => x.value);
     if (o) {
       const k = o.value, dans = new Set(C.categories.find(x => x.id === k).metiers);
-      sel.value = k; sel.dispatchEvent(new w.Event("change"));
-      const vis = [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden);
+      sel.value = k; sel.dispatchEvent(new w.Event("change")); await tic();
+      const nCat = visibles(), vis = [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden);
       const metiersVis = [...d.querySelectorAll("a.metier[data-m]")].filter(a => !a.hidden);
       check("accueil : la liste « Catégorie » ne garde que les métiers et les fiches de cette catégorie", vis.length > 0 && vis.every(c => dans.has(c.dataset.m)) && metiersVis.length > 0 && metiersVis.every(a => dans.has(a.dataset.m)));
       // 10/12/2026 (ANN.FILTRE) : la liste « Métier » ne propose plus que les métiers de la catégorie choisie
       const sm = d.getElementById("choix-m"), opts = sm ? [...sm.options].filter(x => x.value) : [];
       check("filtre catégorie -> métier : la catégorie choisie ne laisse que SES métiers dans la liste « Métier »", !!sm && opts.length > 0 && opts.every(x => dans.has(x.value)));
       if (opts.length) {
-        sm.value = opts[0].value; sm.dispatchEvent(new w.Event("change"));
+        sm.value = opts[0].value; sm.dispatchEvent(new w.Event("change")); await tic();
         const v2 = [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden);
-        check("filtre catégorie -> métier : le métier choisi ne garde que ses fiches", v2.length > 0 && v2.length <= vis.length && v2.every(c => c.dataset.m === opts[0].value));
+        check("filtre catégorie -> métier : le métier choisi ne garde que ses fiches", v2.length > 0 && visibles() <= nCat && v2.every(c => c.dataset.m === opts[0].value));
         sm.value = ""; sm.dispatchEvent(new w.Event("change"));
       }
       sel.value = ""; sel.dispatchEvent(new w.Event("change"));
       check("accueil : « Toutes les catégories » montre tout de nouveau", visibles() === fichesPages.length && [...d.querySelectorAll("a.metier[data-m]")].every(a => !a.hidden));
       const groupes = sm ? [...sm.querySelectorAll("optgroup")] : [];
       check("filtre catégorie -> métier : sans catégorie, la liste « Métier » montre TOUS les métiers présents, groupés par catégorie", groupes.length === [...sel.options].filter(x => x.value).length
-        && new Set([...sm.options].filter(x => x.value).map(x => x.value)).size === new Set([...d.querySelectorAll(".fiche-carte")].map(c => c.dataset.m)).size);
+        && new Set([...sm.options].filter(x => x.value).map(x => x.value)).size === new Set([...accueilComplet(lire).matchAll(/class="fiche-carte[^"]*"[^>]*data-m="([^"]+)"/g)].map(x => x[1])).size);
       const autre = [...sm.options].find(x => x.value && !dans.has(x.value));
       if (autre) { sm.value = autre.value; sm.dispatchEvent(new w.Event("change"));
         check("filtre catégorie -> métier : un métier choisi seul choisit aussi sa catégorie", sel.value === C.categories.find(x => x.metiers.includes(autre.value)).id && sm.value === autre.value);
@@ -369,7 +379,7 @@ else {
         d.querySelectorAll("details.groupe-cat").length === groupes.length && !/<details class="groupe-cat"[^>]* open/.test(lire("index.html")) && [...d.querySelectorAll("details.groupe-cat")].every(x => x.querySelector("summary .gc-n") && x.querySelector("a.metier")));
     } }
   const g = attendues[0].gouvernorat;
-  d.getElementById("choix-g").value = g; d.getElementById("choix-g").dispatchEvent(new w.Event("change"));
+  d.getElementById("choix-g").value = g; d.getElementById("choix-g").dispatchEvent(new w.Event("change")); await tic();
   check("accueil : le filtre par gouvernorat ne garde que ce gouvernorat", visibles() > 0 && [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden).every(c => c.dataset.g === g));
   check("accueil : la carte suit le filtre (le gouvernorat choisi, et lui seul, est entouré sur la carte — règle § 11.11)", (() => { const a = [...d.querySelectorAll(".carte-tn .tn-b.actif")]; return a.length === 1 && a[0].dataset.gouv === g; })());
   { const ch = d.getElementById("recherche"), sel = d.getElementById("choix-g"); sel.value = ""; sel.dispatchEvent(new w.Event("change"));
