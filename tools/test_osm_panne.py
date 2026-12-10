@@ -48,4 +48,21 @@ assert 'OSM_ROUGE=1' in etape("Relevé OpenStreetMap") and "sys.exit" not in eta
 import re  # noqa: E402
 assert int(re.search(r"timeout-minutes: (\d+)", yml).group(1)) >= 45, "maj.yml : moins de 45 min, coupé si OSM prend ses 20 min + tests"
 assert "if: always()" in etape("OpenStreetMap en panne trop longtemps") and "OSM_ROUGE" in etape("OpenStreetMap en panne trop longtemps")
+# 10/12/2026 (défauts croissance-autoecoles / croissance-mariage : rien d'ajouté depuis le 23/10) : le relevé OSM nocturne marchait,
+# mais ne cherchait que les étiquettes (49 auto-écoles, inchangées) ; les établissements mal étiquetés mais bien nommés (« Pâtisserie X »
+# en shop=bakery, « Salon de coiffure » sans étiquette…) étaient ignorés. Un annuaire SANS liste officielle (import_ordres.py) cherche
+# donc aussi PAR LE NOM : chaque métier a son expression "noms" (valide, jamais vide), reprise dans la requête Overpass.
+import json  # noqa: E402
+_site = pathlib.Path(__file__).resolve().parent.parent
+_conf = json.loads((_site / "config.json").read_text(encoding="utf-8"))
+_ordres = (pathlib.Path(__file__).resolve().parent / "import_ordres.py")
+_officiel = _ordres.exists() and f'"{_conf.get("id")}": {{' in _ordres.read_text(encoding="utf-8").split("SOURCES = {", 1)[-1].split("\n}", 1)[0]
+for _m in _conf["metiers"]:
+    if _m.get("noms"):
+        _rx = re.compile(_m["noms"], re.I)
+        assert not _rx.search(""), f"métier {_m['id']} : expression « noms » qui trouve n'importe quoi"
+        assert "\\" not in _m["noms"] and '"' not in _m["noms"], f"métier {_m['id']} : « noms » avec \\ ou guillemet (requête Overpass cassée)"
+    elif not _officiel and _conf.get("id") != "professionnels-tunisie" and _m.get("osm"):
+        raise AssertionError(f"métier {_m['id']} : pas d'expression « noms » alors que l'annuaire n'a que OpenStreetMap (ANN.CROISSANCE, 10/12/2026)")
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 print("OK : règle de panne passagère d'OpenStreetMap (12 vérifications) + serveurs de secours + robot maj complet malgré la panne OSM")

@@ -25,7 +25,7 @@ concurrency:
 jobs:
   maj:
     runs-on: ubuntu-latest
-    timeout-minutes: 50   # 10/12/2026 : relevé OSM jusqu'à 20 min (budget) + listes officielles + pages + tests (~12 min) : 30 min ne suffisaient plus
+    timeout-minutes: 60   # 10/12/2026 : relevé OSM jusqu'à 20 min (budget) + listes officielles + pages + tests (18 min avec 8 847 fiches) : 30 min ne suffisaient plus (1er essai coupé), 42 min mesurées
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
