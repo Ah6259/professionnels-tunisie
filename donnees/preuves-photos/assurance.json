@@ -1,0 +1,130 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:Anast-Yates Insurance Agency.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Anast-Yates_Insurance_Agency.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "91464374": {
+     "pageid": 91464374,
+     "ns": 6,
+     "title": "File:Anast-Yates Insurance Agency.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 1842781,
+       "width": 3023,
+       "height": 2565,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Anast-Yates_Insurance_Agency.jpg/1280px-Anast-Yates_Insurance_Agency.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 1018,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Anast-Yates_Insurance_Agency.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Anast-Yates_Insurance_Agency.jpg/1280px-Anast-Yates_Insurance_Agency.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 1018,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Anast-Yates_Insurance_Agency.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Anast-Yates_Insurance_Agency.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Anast-Yates_Insurance_Agency.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/91464374",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2020-06-22 22:59:52",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Anast-Yates Insurance Agency",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Self-published work|Files with coordinates missing SDC location of creation|June 2020 in Ohio|Buildings in Findlay, Ohio|Economy of Findlay, Ohio",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "GPSLatitude": {
+         "value": "41.039219",
+         "source": "commons-desc-page"
+        },
+        "GPSLongitude": {
+         "value": "-83.654244",
+         "source": "commons-desc-page"
+        },
+        "GPSMapDatum": {
+         "value": "WGS-84",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "Anast-Yates Insurance Agency in Findlay, Ohio",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2020-06-17 19:11:44",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:Mbrickn\" title=\"User:Mbrickn\">Mbrickn</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY 4.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution 4.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by/4.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-4.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

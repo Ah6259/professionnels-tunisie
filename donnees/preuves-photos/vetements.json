@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:Traditional Clothe Store.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Traditional_Clothe_Store.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "95696387": {
+     "pageid": 95696387,
+     "ns": 6,
+     "title": "File:Traditional Clothe Store.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 16443178,
+       "width": 6016,
+       "height": 4000,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Traditional_Clothe_Store.jpg/1280px-Traditional_Clothe_Store.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 798,
+       "responsiveUrls": {
+        "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Traditional_Clothe_Store.jpg/3840px-Traditional_Clothe_Store.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Traditional_Clothe_Store.jpg/1280px-Traditional_Clothe_Store.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 798,
+        "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Traditional_Clothe_Store.jpg/3840px-Traditional_Clothe_Store.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Traditional_Clothe_Store.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Traditional_Clothe_Store.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/95696387",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2020-11-01 00:59:44",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Traditional Clothe Store",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Self-published work|Clothing shops in Tunisia|Images from Medina Stories 2020|Shops in Sousse|Uploaded via Campaign:MedinaStories|MedinaStories 2020 Sousse",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "Shop of traditional clothe for men",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2020-10-15 17:40:29",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:Hamed_Gamaoun\" class=\"mw-redirect\" title=\"User:Hamed Gamaoun\">Hamed Gamaoun</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY-SA 4.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution-Share Alike 4.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by-sa/4.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-sa-4.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

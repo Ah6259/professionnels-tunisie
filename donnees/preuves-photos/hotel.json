@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:Hotel Hasdrubal Hammamet (15932683082).jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Hotel_Hasdrubal_Hammamet_(15932683082).jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "73916803": {
+     "pageid": 73916803,
+     "ns": 6,
+     "title": "File:Hotel Hasdrubal Hammamet (15932683082).jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 8312167,
+       "width": 4288,
+       "height": 2848,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Hotel_Hasdrubal_Hammamet_%2815932683082%29.jpg/1280px-Hotel_Hasdrubal_Hammamet_%2815932683082%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 797,
+       "responsiveUrls": {
+        "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Hotel_Hasdrubal_Hammamet_%2815932683082%29.jpg/3840px-Hotel_Hasdrubal_Hammamet_%2815932683082%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Hotel_Hasdrubal_Hammamet_%2815932683082%29.jpg/1280px-Hotel_Hasdrubal_Hammamet_%2815932683082%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 797,
+        "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Hotel_Hasdrubal_Hammamet_%2815932683082%29.jpg/3840px-Hotel_Hasdrubal_Hammamet_%2815932683082%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Hotel_Hasdrubal_Hammamet_%2815932683082%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Hotel_Hasdrubal_Hammamet_(15932683082).jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/73916803",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2018-10-27 21:14:34",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Hotel Hasdrubal Hammamet (15932683082)",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Arecaceae in Tunisia|2013 in Hammamet|Gardens in Hammamet|Flickr images reviewed by FlickreviewR 2|Tunisia photographs taken on 2013-03-24|Hotel Hasdrubal Thalassa & Spa Yasmine Hammamet|Trees in Hammamet",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "Hotel Hasdrubal Hammamet",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2013-03-24 12:11",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/t_abdelmoumen/15932683082/\">Hotel Hasdrubal Hammamet</a>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/11085937@N02\">Citizen59</a> from Tunis, Tunisie",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY-SA 2.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution-Share Alike 2.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by-sa/2.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-sa-2.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

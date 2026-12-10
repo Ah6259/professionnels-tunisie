@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:X-ray Room.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:X-ray_Room.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "15806508": {
+     "pageid": 15806508,
+     "ns": 6,
+     "title": "File:X-ray Room.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 2582764,
+       "width": 3264,
+       "height": 2448,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/X-ray_Room.jpg/1280px-X-ray_Room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 900,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/6/65/X-ray_Room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/X-ray_Room.jpg/1280px-X-ray_Room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 900,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/6/65/X-ray_Room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/X-ray_Room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:X-ray_Room.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/15806508",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2011-07-16 02:07:14",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "X-ray Room",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Radiology equipment|X-ray equipment|Medical X-ray radiography|Self-published work",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "X-ray room at allied health college.",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2011-07-15",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Rtstudents&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Rtstudents (page does not exist)\">Rtstudents</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY-SA 3.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution-Share Alike 3.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by-sa/3.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-sa-3.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

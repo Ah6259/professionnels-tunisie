@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:Tiler.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Tiler.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "64400164": {
+     "pageid": 64400164,
+     "ns": 6,
+     "title": "File:Tiler.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 3183166,
+       "width": 3456,
+       "height": 2304,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Tiler.jpg/1280px-Tiler.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 800,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/0/03/Tiler.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Tiler.jpg/1280px-Tiler.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 800,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/0/03/Tiler.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Tiler.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Tiler.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/64400164",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2017-11-28 00:58:10",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Tiler",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Tilers|Self-published work|Images from Wiki Loves Africa 2017|Men at work in Morocco|Images from Wiki Loves Africa 2017 to check|Uploaded via Campaign:wlafrica|Morocco photographs taken on 2015-09-10|Images from Wiki Loves Africa 2017 in Morocco|Ceramic tiles from Morocco",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "This is an image of \"African people at work\" from",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2015-09-10 12:50:58",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Adinmas&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Adinmas (page does not exist)\">Lahoucine Boukhanchouch</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY-SA 4.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution-Share Alike 4.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by-sa/4.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-sa-4.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

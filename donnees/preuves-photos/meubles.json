@@ -1,0 +1,130 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:HK SKD TKO LOHAS Park mall shop SimplyLife Furniture Store sofa seats June 2021 SS2 02.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:HK_SKD_TKO_LOHAS_Park_mall_shop_SimplyLife_Furniture_Store_sofa_seats_June_2021_SS2_02.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "107331911": {
+     "pageid": 107331911,
+     "ns": 6,
+     "title": "File:HK SKD TKO LOHAS Park mall shop SimplyLife Furniture Store sofa seats June 2021 SS2 02.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 3829664,
+       "width": 4128,
+       "height": 3096,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/HK_SKD_TKO_LOHAS_Park_mall_shop_SimplyLife_Furniture_Store_sofa_seats_June_2021_SS2_02.jpg/1280px-HK_SKD_TKO_LOHAS_Park_mall_shop_SimplyLife_Furniture_Store_sofa_seats_June_2021_SS2_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 900,
+       "responsiveUrls": {
+        "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/HK_SKD_TKO_LOHAS_Park_mall_shop_SimplyLife_Furniture_Store_sofa_seats_June_2021_SS2_02.jpg/3840px-HK_SKD_TKO_LOHAS_Park_mall_shop_SimplyLife_Furniture_Store_sofa_seats_June_2021_SS2_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/HK_SKD_TKO_LOHAS_Park_mall_shop_SimplyLife_Furniture_Store_sofa_seats_June_2021_SS2_02.jpg/1280px-HK_SKD_TKO_LOHAS_Park_mall_shop_SimplyLife_Furniture_Store_sofa_seats_June_2021_SS2_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 900,
+        "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/HK_SKD_TKO_LOHAS_Park_mall_shop_SimplyLife_Furniture_Store_sofa_seats_June_2021_SS2_02.jpg/3840px-HK_SKD_TKO_LOHAS_Park_mall_shop_SimplyLife_Furniture_Store_sofa_seats_June_2021_SS2_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/HK_SKD_TKO_LOHAS_Park_mall_shop_SimplyLife_Furniture_Store_sofa_seats_June_2021_SS2_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:HK_SKD_TKO_LOHAS_Park_mall_shop_SimplyLife_Furniture_Store_sofa_seats_June_2021_SS2_02.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/107331911",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2021-07-08 03:40:12",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "HK SKD TKO LOHAS Park mall shop SimplyLife Furniture Store sofa seats June 2021 SS2 02",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Self-published work|Hong Kong photographs taken on 2021-06-04|Files with coordinates missing SDC location of creation|June 2021 in Lohas Park|Shops in LOHAS Park|The Lohas, Hong Kong - Shops|2021 in The Lohas, Hong Kong|SimplyLife Furniture, Hong Kong|SimplyLife Furniture, The LOHAS Mall",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "GPSLatitude": {
+         "value": "22.294570",
+         "source": "commons-desc-page"
+        },
+        "GPSLongitude": {
+         "value": "114.270409",
+         "source": "commons-desc-page"
+        },
+        "GPSMapDatum": {
+         "value": "WGS-84",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "HK SKD TKO <a href=\"https://en.wikipedia.org/wiki/LOHAS_Park\" class=\"extiw\" title=\"en:LOHAS Park\">en:LOHAS Park</a> mall shop in June 2021",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2021-06-04 20:51:07",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:ShAfudi_KWONGM\" title=\"User:ShAfudi KWONGM\">ShAfudi KWONGM</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY-SA 4.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution-Share Alike 4.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by-sa/4.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-sa-4.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

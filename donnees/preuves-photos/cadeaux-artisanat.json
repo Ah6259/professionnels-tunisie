@@ -1,0 +1,120 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:Pottery 1.JPG",
+ "page": "https://commons.wikimedia.org/wiki/File:Pottery_1.JPG",
+ "reponse_api": {
+  "continue": {
+   "iistart": "2014-03-15T14:19:01Z",
+   "continue": "||"
+  },
+  "query": {
+   "pages": {
+    "31617734": {
+     "pageid": 31617734,
+     "ns": 6,
+     "title": "File:Pottery 1.JPG",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 2165594,
+       "width": 2304,
+       "height": 3456,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Pottery_1.JPG/1280px-Pottery_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 1800,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/3/38/Pottery_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Pottery_1.JPG/1280px-Pottery_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 1800,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/3/38/Pottery_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Pottery_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Pottery_1.JPG",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/31617734",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2014-03-16 10:45:27",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Pottery 1",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Taken with Canon EOS 600D|Self-published work|Ceramics of Tunisia|Ceilings in Tunisia|Shops in Monastir",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "Photo of pottery taken from a bazaar in the medina of Monastir - Tunisia",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2014-03-09 14:11:31",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:Vivaystn\" title=\"User:Vivaystn\">Vivaystn</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY-SA 3.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution-Share Alike 3.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by-sa/3.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-sa-3.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

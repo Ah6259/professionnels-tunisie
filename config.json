@@ -1387,13 +1387,18 @@
     {
       "id": "couturier",
       "osm": [
-        "shop=tailor"
+        "shop=tailor",
+        "shop=fabric",
+        "shop=sewing",
+        "shop=haberdashery",
+        "craft=tailor",
+        "craft=dressmaker"
       ],
       "fr": "Couturier / tailleur",
-      "fr_pl": "Couturiers et tailleurs",
+      "fr_pl": "Couturiers, tailleurs, tissus et mercerie",
       "ar": "خيّاط",
-      "ar_pl": "الخيّاطون",
-      "mots": "couturier couturiere tailleur retouche retouches couture robe costume habit sewing tailor خياط خياطة تفصيل خياط نساء خياط رجال khayet khayat couture",
+      "ar_pl": "الخيّاطون والأقمشة",
+      "mots": "couturier couturiere tailleur retouche retouches couture robe costume habit sewing tailor خياط خياطة تفصيل خياط نساء خياط رجال khayet khayat couture tissus mercerie fil boutons rideaux tissu قماش خرازة",
       "photo": {
         "fichier": "assets/metiers-photos/couturier.webp",
         "largeur": 600,
@@ -2135,34 +2140,1789 @@
         "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "source": "https://commons.wikimedia.org/w/index.php?curid=115816705"
       }
+    },
+    {
+      "id": "epicerie",
+      "osm": [
+        "shop=convenience"
+      ],
+      "fr": "Épicerie",
+      "fr_pl": "Épiceries et alimentation générale",
+      "ar": "عطّار",
+      "ar_pl": "العطّارة والمواد الغذائية",
+      "mots": "épicerie alimentation générale superette supérette attar hanout عطار مواد غذائية بقالة",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/epicerie.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : épiceries et alimentation générale",
+          "ar": "صورة توضيحية: العطّارة والمواد الغذائية"
+        },
+        "auteur": "Fares rjeibi",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=64032964"
+      }
+    },
+    {
+      "id": "primeur",
+      "osm": [
+        "shop=greengrocer"
+      ],
+      "fr": "Primeur",
+      "fr_pl": "Fruits et légumes",
+      "ar": "خضّار",
+      "ar_pl": "الخضر والغلال",
+      "mots": "primeur fruits légumes marchand de légumes خضار غلال خضرة",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/primeur.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : fruits et légumes",
+          "ar": "صورة توضيحية: الخضر والغلال"
+        },
+        "auteur": "Casey Hugelfink",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=107376536"
+      }
+    },
+    {
+      "id": "fruits-secs",
+      "osm": [
+        "shop=nuts",
+        "shop=dried_fruit",
+        "shop=confectionery",
+        "shop=chocolate"
+      ],
+      "fr": "Fruits secs et confiserie (hammas)",
+      "fr_pl": "Fruits secs et confiserie (hammas)",
+      "ar": "حمّاص وحلويات",
+      "ar_pl": "الحمّاصة والحلويات",
+      "mots": "fruits secs hammas hamas amandes cacahuètes pistaches graines glibettes حماص فواكه جافة لوز بوفريوة قلوب confiserie bonbons chocolat chocolatier dragées حلويات شكلاطة",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "affiner": {
+        "de": [
+          "epicerie",
+          "tabac-journaux",
+          "bazar"
+        ],
+        "noms": "hamm?as|حمّ?اص|fruits secs|graines|glibet|بوفريوة"
+      },
+      "photo": {
+        "fichier": "assets/metiers-photos/fruits-secs.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : fruits secs (hammas)",
+          "ar": "صورة توضيحية: الحمّاصة والفواكه الجافة"
+        },
+        "auteur": "E4024",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=61921344"
+      }
+    },
+    {
+      "id": "epices",
+      "osm": [
+        "shop=spices",
+        "shop=deli",
+        "shop=coffee",
+        "shop=tea",
+        "shop=dairy",
+        "shop=cheese"
+      ],
+      "fr": "Épicerie fine : épices, café, fromages",
+      "fr_pl": "Épiceries fines : épices, café, fromages",
+      "ar": "توابل وقهوة وأجبان",
+      "ar_pl": "محلات التوابل والقهوة والأجبان",
+      "mots": "épices harissa épicerie fine terroir huile d'olive توابل هريسة عولة café torréfaction moulu thé épices قهوة شاي محمصة laiterie lait fromage yaourt lben ricotta لبن حليب جبن",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/epices.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : épices et produits du terroir",
+          "ar": "صورة توضيحية: التوابل ومنتجات الجهة"
+        },
+        "auteur": "Cimoi",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=6900520"
+      }
+    },
+    {
+      "id": "restaurant",
+      "osm": [
+        "amenity=restaurant"
+      ],
+      "fr": "Restaurant",
+      "fr_pl": "Restaurants",
+      "ar": "مطعم",
+      "ar_pl": "المطاعم",
+      "mots": "restaurant resto couscous poisson grillade مطعم أكلة",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/restaurant.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : restaurants",
+          "ar": "صورة توضيحية: المطاعم"
+        },
+        "auteur": "Laurhim",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=165102120"
+      }
+    },
+    {
+      "id": "cafe",
+      "osm": [
+        "amenity=cafe",
+        "amenity=ice_cream",
+        "shop=ice_cream"
+      ],
+      "fr": "Café, salon de thé, glacier",
+      "fr_pl": "Cafés, salons de thé et glaciers",
+      "ar": "مقهى ومثلّجات",
+      "ar_pl": "المقاهي وقاعات الشاي والمثلّجات",
+      "mots": "café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/cafe.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : cafés et salons de thé",
+          "ar": "صورة توضيحية: المقاهي وقاعات الشاي"
+        },
+        "auteur": "Shixart1985",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=187311898"
+      }
+    },
+    {
+      "id": "fast-food",
+      "osm": [
+        "amenity=fast_food"
+      ],
+      "fr": "Fast-food",
+      "fr_pl": "Fast-foods et sandwicheries",
+      "ar": "أكلة خفيفة",
+      "ar_pl": "محلات الأكلة الخفيفة",
+      "mots": "fast-food sandwich pizza chapati libanais makloub casse-croûte كسكروت ملاوي مقلوب بيتزا",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/fast-food.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : fast-foods et sandwicheries",
+          "ar": "صورة توضيحية: محلات الأكلة الخفيفة"
+        },
+        "auteur": "Vis M",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=114277866"
+      }
+    },
+    {
+      "id": "vetements",
+      "osm": [
+        "shop=clothes",
+        "shop=boutique",
+        "shop=fashion",
+        "shop=second_hand",
+        "shop=charity"
+      ],
+      "fr": "Vêtements",
+      "fr_pl": "Vêtements et friperies",
+      "ar": "ملابس",
+      "ar_pl": "محلات الملابس والفريب",
+      "mots": "vêtements habits prêt-à-porter boutique mode robe ملابس حوايج friperie fripe vêtements d'occasion seconde main فريب ملابس مستعملة",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/vetements.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : magasins de vêtements",
+          "ar": "صورة توضيحية: محلات الملابس"
+        },
+        "auteur": "Hamed Gamaoun",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=95696387"
+      }
+    },
+    {
+      "id": "chaussures",
+      "osm": [
+        "shop=shoes"
+      ],
+      "fr": "Chaussures",
+      "fr_pl": "Magasins de chaussures",
+      "ar": "أحذية",
+      "ar_pl": "محلات الأحذية",
+      "mots": "chaussures souliers baskets sabots صباط أحذية",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/chaussures.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : magasins de chaussures",
+          "ar": "صورة توضيحية: محلات الأحذية"
+        },
+        "auteur": "Tomascastelazo",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=73712878"
+      }
+    },
+    {
+      "id": "bijouterie",
+      "osm": [
+        "shop=jewelry",
+        "shop=jewellery"
+      ],
+      "fr": "Bijouterie",
+      "fr_pl": "Bijouteries",
+      "ar": "صائغ",
+      "ar_pl": "الصاغة",
+      "mots": "bijouterie bijoux or argent bijoutier صايغ ذهب فضة مصوغ",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/bijouterie.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : bijouteries",
+          "ar": "صورة توضيحية: الصاغة"
+        },
+        "auteur": "Pos Lam Wrowury Uemkpoa",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=106592597"
+      }
+    },
+    {
+      "id": "librairie-papeterie",
+      "osm": [
+        "shop=books",
+        "shop=stationery"
+      ],
+      "fr": "Librairie-papeterie",
+      "fr_pl": "Librairies et papeteries",
+      "ar": "مكتبة",
+      "ar_pl": "المكتبات",
+      "mots": "librairie papeterie livres fournitures scolaires cartable stylos مكتبة كتب أدوات مدرسية",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/librairie-papeterie.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : librairies et papeteries",
+          "ar": "صورة توضيحية: المكتبات"
+        },
+        "auteur": "Bretwa",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=86089199"
+      }
+    },
+    {
+      "id": "tabac-journaux",
+      "osm": [
+        "shop=tobacco",
+        "shop=newsagent",
+        "shop=kiosk"
+      ],
+      "fr": "Tabac et journaux",
+      "fr_pl": "Tabacs, kiosques et journaux",
+      "ar": "كشك",
+      "ar_pl": "الأكشاك والدخان والجرائد",
+      "mots": "tabac kiosque journaux cigarettes recharge cartes téléphoniques كشك دخان جرائد",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/tabac-journaux.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : tabacs, kiosques et journaux",
+          "ar": "صورة توضيحية: الأكشاك والدخان والجرائد"
+        },
+        "auteur": "athenswalk",
+        "licence": "CC0",
+        "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=34898725"
+      }
+    },
+    {
+      "id": "cosmetique-parfumerie",
+      "osm": [
+        "shop=cosmetics",
+        "shop=perfumery",
+        "shop=chemist"
+      ],
+      "fr": "Cosmétique et parfumerie",
+      "fr_pl": "Cosmétiques et parfumeries",
+      "ar": "عطورات",
+      "ar_pl": "محلات العطورات والتجميل",
+      "mots": "cosmétique parfum parfumerie maquillage droguerie produits de beauté عطورات عطر مواد تجميل",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/cosmetique-parfumerie.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : cosmétiques et parfumeries",
+          "ar": "صورة توضيحية: محلات العطورات والتجميل"
+        },
+        "auteur": "Krishna Chaitanya Velaga",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=50049974"
+      }
+    },
+    {
+      "id": "jouets",
+      "osm": [
+        "shop=toys",
+        "shop=baby_goods"
+      ],
+      "fr": "Jouets et articles pour bébé",
+      "fr_pl": "Jouets et articles pour bébé",
+      "ar": "لعب أطفال",
+      "ar_pl": "محلات لعب الأطفال",
+      "mots": "jouets enfants bébé poussette لعب أطفال رضيع",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/jouets.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : jouets et articles pour bébé",
+          "ar": "صورة توضيحية: محلات لعب الأطفال"
+        },
+        "auteur": "Syced",
+        "licence": "CC0",
+        "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=147127194"
+      }
+    },
+    {
+      "id": "articles-sport",
+      "osm": [
+        "shop=sports",
+        "shop=outdoor"
+      ],
+      "fr": "Articles de sport",
+      "fr_pl": "Magasins de sport",
+      "ar": "أدوات رياضية",
+      "ar_pl": "محلات الأدوات الرياضية",
+      "mots": "sport articles de sport maillot ballon chaussures de sport رياضة أدوات رياضية",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/articles-sport.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : magasins de sport",
+          "ar": "صورة توضيحية: محلات الأدوات الرياضية"
+        },
+        "auteur": "Syced",
+        "licence": "CC0",
+        "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=202952480"
+      }
+    },
+    {
+      "id": "bazar",
+      "osm": [
+        "shop=variety_store",
+        "shop=houseware",
+        "shop=general"
+      ],
+      "fr": "Bazar et articles ménagers",
+      "fr_pl": "Bazars et articles ménagers",
+      "ar": "بازار",
+      "ar_pl": "البازارات والأواني المنزلية",
+      "mots": "bazar articles ménagers vaisselle ustensiles plastique tout à 1 dinar بازار أواني منزلية ماعون",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/bazar.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : bazars et articles ménagers",
+          "ar": "صورة توضيحية: البازارات والأواني المنزلية"
+        },
+        "auteur": "Kgbo",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=46858066"
+      }
+    },
+    {
+      "id": "centre-commercial",
+      "osm": [
+        "shop=mall",
+        "shop=department_store"
+      ],
+      "fr": "Centre commercial",
+      "fr_pl": "Centres commerciaux",
+      "ar": "مركز تجاري",
+      "ar_pl": "المراكز التجارية",
+      "mots": "centre commercial mall galerie grand magasin مركز تجاري مول",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/centre-commercial.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : centres commerciaux",
+          "ar": "صورة توضيحية: المراكز التجارية"
+        },
+        "auteur": "Mohatatou",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=65222867"
+      }
+    },
+    {
+      "id": "cadeaux-artisanat",
+      "osm": [
+        "shop=gift",
+        "shop=craft",
+        "shop=art",
+        "shop=souvenir",
+        "shop=pottery",
+        "craft=handicraft"
+      ],
+      "fr": "Cadeaux et artisanat",
+      "fr_pl": "Cadeaux, artisanat et souvenirs",
+      "ar": "هدايا وصناعات تقليدية",
+      "ar_pl": "محلات الهدايا والصناعات التقليدية",
+      "mots": "cadeaux artisanat souvenirs poterie tapis cuivre هدايا صناعات تقليدية تذكارات",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/cadeaux-artisanat.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : cadeaux, artisanat et souvenirs",
+          "ar": "صورة توضيحية: محلات الهدايا والصناعات التقليدية"
+        },
+        "auteur": "Vivaystn",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=31617734"
+      }
+    },
+    {
+      "id": "animalerie",
+      "osm": [
+        "shop=pet",
+        "shop=pet_grooming"
+      ],
+      "fr": "Animalerie",
+      "fr_pl": "Animaleries",
+      "ar": "حيوانات أليفة",
+      "ar_pl": "محلات الحيوانات الأليفة",
+      "mots": "animalerie animaux chat chien oiseaux croquettes حيوانات أليفة قطط كلاب عصافير",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/animalerie.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : animaleries",
+          "ar": "صورة توضيحية: محلات الحيوانات الأليفة"
+        },
+        "auteur": "Saishna96",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=170226050"
+      }
+    },
+    {
+      "id": "fleuriste",
+      "osm": [
+        "shop=florist",
+        "shop=garden_centre"
+      ],
+      "fr": "Fleuriste et jardinerie",
+      "fr_pl": "Fleuristes et jardineries",
+      "ar": "زهور",
+      "ar_pl": "محلات الزهور والمشاتل",
+      "mots": "fleuriste fleurs bouquet jardinerie plantes pépinière زهور ورد مشتلة نباتات",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/fleuriste.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : fleuristes et jardineries",
+          "ar": "صورة توضيحية: محلات الزهور والمشاتل"
+        },
+        "auteur": "Gkm563",
+        "licence": "CC0",
+        "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=204590174"
+      }
+    },
+    {
+      "id": "velos",
+      "osm": [
+        "shop=bicycle"
+      ],
+      "fr": "Vélos",
+      "fr_pl": "Magasins de vélos",
+      "ar": "دراجات",
+      "ar_pl": "محلات الدراجات",
+      "mots": "vélo bicyclette réparation vélo بسكلات دراجة",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/velos.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : magasins de vélos",
+          "ar": "صورة توضيحية: محلات الدراجات"
+        },
+        "auteur": "Aykhan Zayedzadeh",
+        "licence": "CC BY 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=166317145"
+      }
+    },
+    {
+      "id": "instruments-musique",
+      "osm": [
+        "shop=musical_instrument",
+        "shop=music"
+      ],
+      "fr": "Instruments de musique",
+      "fr_pl": "Instruments de musique",
+      "ar": "آلات موسيقية",
+      "ar_pl": "محلات الآلات الموسيقية",
+      "mots": "instruments de musique guitare oud darbouka آلات موسيقية عود دربوكة",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/instruments-musique.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : instruments de musique",
+          "ar": "صورة توضيحية: محلات الآلات الموسيقية"
+        },
+        "auteur": "Grandmaster Huon",
+        "licence": "CC0",
+        "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=157469015"
+      }
+    },
+    {
+      "id": "quincaillerie",
+      "osm": [
+        "shop=hardware",
+        "shop=doityourself",
+        "shop=paint",
+        "shop=trade",
+        "shop=building_materials",
+        "shop=tiles",
+        "shop=bathroom_furnishing"
+      ],
+      "fr": "Quincaillerie, droguerie, matériaux",
+      "fr_pl": "Quincailleries, drogueries et matériaux",
+      "ar": "خردوات ومواد بناء",
+      "ar_pl": "محلات الخردوات والدروقري ومواد البناء",
+      "mots": "quincaillerie droguerie outils peinture visserie bricolage clous robinetterie دروقري أدوات حديد سباغة matériaux de construction ciment carrelage sanitaire faïence briques مواد بناء جليز سيراميك",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/quincaillerie.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : quincailleries et drogueries",
+          "ar": "صورة توضيحية: محلات الخردوات والدروقري"
+        },
+        "auteur": "Pittigrilli",
+        "licence": "CC BY 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=141390850"
+      }
+    },
+    {
+      "id": "meubles",
+      "osm": [
+        "shop=furniture",
+        "shop=bed",
+        "shop=kitchen"
+      ],
+      "fr": "Meubles",
+      "fr_pl": "Magasins de meubles",
+      "ar": "أثاث",
+      "ar_pl": "محلات الأثاث",
+      "mots": "meubles mobilier salon chambre à coucher cuisine literie matelas أثاث موبيليا صالون مطبخ",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/meubles.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : magasins de meubles",
+          "ar": "صورة توضيحية: محلات الأثاث"
+        },
+        "auteur": "ShAfudi KWONGM",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=107331911"
+      }
+    },
+    {
+      "id": "electromenager",
+      "osm": [
+        "shop=appliance",
+        "shop=electrical"
+      ],
+      "fr": "Électroménager",
+      "fr_pl": "Électroménager et matériel électrique",
+      "ar": "أجهزة كهرومنزلية",
+      "ar_pl": "محلات الأجهزة الكهرومنزلية",
+      "mots": "électroménager frigo machine à laver télé cuisinière matériel électrique أجهزة كهرومنزلية ثلاجة",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/electromenager.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : électroménager et matériel électrique",
+          "ar": "صورة توضيحية: محلات الأجهزة الكهرومنزلية"
+        },
+        "auteur": "Stilfehler",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=145048014"
+      }
+    },
+    {
+      "id": "decoration",
+      "osm": [
+        "shop=interior_decoration",
+        "shop=curtain",
+        "shop=carpet",
+        "shop=lighting",
+        "shop=frame",
+        "craft=upholsterer"
+      ],
+      "fr": "Décoration",
+      "fr_pl": "Décoration, tapissiers, rideaux et tapis",
+      "ar": "ديكور",
+      "ar_pl": "الديكور والتنجيد والستائر والزرابي",
+      "mots": "décoration rideaux tapis luminaire lustre cadre ديكور ستائر زرابي tapissier rembourrage salon matelas منجد تنجيد",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/decoration.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : décoration, rideaux et tapis",
+          "ar": "صورة توضيحية: محلات الديكور والستائر"
+        },
+        "auteur": "Lluis Satorre Gonzalez",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=12223082"
+      }
+    },
+    {
+      "id": "macon-carreleur",
+      "osm": [
+        "craft=builder",
+        "craft=tiler",
+        "craft=plasterer",
+        "craft=stonemason",
+        "craft=metal_construction",
+        "craft=blacksmith",
+        "craft=welder"
+      ],
+      "fr": "Maçon, carreleur, ferronnier",
+      "fr_pl": "Maçons, carreleurs et ferronniers",
+      "ar": "بنّاء وحدّاد",
+      "ar_pl": "البناؤون والجليزية والحدادة",
+      "mots": "maçon carreleur plâtrier marbrier marbre construction بناء جليزي رخام ferronnier forgeron soudeur fer forgé portail grille حداد لحام",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/macon-carreleur.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : maçons, carreleurs et marbriers",
+          "ar": "صورة توضيحية: البناؤون والجليزية والرخام"
+        },
+        "auteur": "Lahoucine Boukhanchouch",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=64400164"
+      }
+    },
+    {
+      "id": "veterinaire",
+      "osm": [
+        "amenity=veterinary"
+      ],
+      "fr": "Vétérinaire",
+      "fr_pl": "Vétérinaires",
+      "ar": "بيطري",
+      "ar_pl": "الأطباء البياطرة",
+      "mots": "vétérinaire véto animaux بيطري طبيب بيطري",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/veterinaire.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : vétérinaires",
+          "ar": "صورة توضيحية: الأطباء البياطرة"
+        },
+        "auteur": "Андрей Романенко",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=117022265"
+      }
+    },
+    {
+      "id": "laboratoire",
+      "osm": [
+        "healthcare=laboratory",
+        "healthcare=sample_collection"
+      ],
+      "fr": "Laboratoire d'analyses",
+      "fr_pl": "Laboratoires d'analyses",
+      "ar": "مخبر تحاليل",
+      "ar_pl": "مخابر التحاليل",
+      "mots": "laboratoire analyses médicales prise de sang biologie مخبر تحاليل",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/laboratoire.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : laboratoires d'analyses",
+          "ar": "صورة توضيحية: مخابر التحاليل"
+        },
+        "auteur": "Frankincense Diala",
+        "licence": "CC0",
+        "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=142730486"
+      }
+    },
+    {
+      "id": "kinesitherapeute",
+      "osm": [
+        "healthcare=physiotherapist"
+      ],
+      "fr": "Kinésithérapeute",
+      "fr_pl": "Kinésithérapeutes",
+      "ar": "مختص في العلاج الطبيعي",
+      "ar_pl": "المختصون في العلاج الطبيعي",
+      "mots": "kinésithérapeute kiné rééducation physiothérapie علاج طبيعي ترويض",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/kinesitherapeute.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : kinésithérapeutes",
+          "ar": "صورة توضيحية: المختصون في العلاج الطبيعي"
+        },
+        "auteur": "Happi Raphael",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=104554369"
+      }
+    },
+    {
+      "id": "materiel-medical",
+      "osm": [
+        "shop=medical_supply",
+        "shop=hearing_aids",
+        "shop=herbalist",
+        "shop=nutrition_supplements",
+        "shop=health_food"
+      ],
+      "fr": "Parapharmacie, matériel médical",
+      "fr_pl": "Parapharmacies et matériel médical",
+      "ar": "شبه صيدلية ومعدات طبية",
+      "ar_pl": "شبه الصيدليات والمعدات الطبية والأعشاب",
+      "mots": "matériel médical orthopédie fauteuil roulant appareil auditif معدات طبية سماعات herboriste plantes médicinales produits naturels bio عشاب أعشاب طبية",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/materiel-medical.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : matériel médical et appareils auditifs",
+          "ar": "صورة توضيحية: محلات المعدات الطبية"
+        },
+        "auteur": "Za3ini",
+        "licence": "CC0",
+        "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=142126149"
+      }
+    },
+    {
+      "id": "pressing",
+      "osm": [
+        "shop=dry_cleaning",
+        "shop=laundry",
+        "amenity=laundry"
+      ],
+      "fr": "Pressing et laverie",
+      "fr_pl": "Pressings et laveries",
+      "ar": "مصبغة",
+      "ar_pl": "المصابغ",
+      "mots": "pressing laverie nettoyage à sec repassage blanchisserie مصبغة تنظيف",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/pressing.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : pressings et laveries",
+          "ar": "صورة توضيحية: المصابغ"
+        },
+        "auteur": "Anamenth",
+        "licence": "CC0",
+        "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=175405520"
+      }
+    },
+    {
+      "id": "cordonnier",
+      "osm": [
+        "shop=shoe_repair",
+        "craft=shoemaker",
+        "craft=key_cutter",
+        "shop=watches",
+        "craft=watchmaker",
+        "shop=repair"
+      ],
+      "fr": "Cordonnier, horloger, réparations",
+      "fr_pl": "Cordonniers, horlogers et réparations",
+      "ar": "إسكافي وساعاتي",
+      "ar_pl": "الإسكافيون والساعاتية والتصليح",
+      "mots": "cordonnier réparation chaussures clés minute خراز إسكافي horloger montres réparation montre pile ساعاتي ساعات réparation",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/cordonnier.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : cordonniers et clés minute",
+          "ar": "صورة توضيحية: الإسكافيون"
+        },
+        "auteur": "Nassauer27",
+        "licence": "CC0",
+        "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=44737462"
+      }
+    },
+    {
+      "id": "imprimerie-photocopie",
+      "osm": [
+        "shop=copyshop",
+        "craft=printer",
+        "shop=printing",
+        "craft=signmaker",
+        "amenity=internet_cafe"
+      ],
+      "fr": "Imprimerie, photocopie, publinet",
+      "fr_pl": "Imprimeries, photocopies et publinets",
+      "ar": "مطبعة ونادي إنترنت",
+      "ar_pl": "المطابع والنسخ ونوادي الإنترنت",
+      "mots": "imprimerie photocopie impression tirage enseigne cartes de visite مطبعة نسخ طباعة cybercafé publinet internet impression نادي إنترنت بيبلينات",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/imprimerie-photocopie.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : imprimeries, photocopies et enseignes",
+          "ar": "صورة توضيحية: المطابع والنسخ"
+        },
+        "auteur": "TeWeBs",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=86392481"
+      }
+    },
+    {
+      "id": "assurance",
+      "osm": [
+        "office=insurance"
+      ],
+      "fr": "Assurance",
+      "fr_pl": "Agences d'assurance",
+      "ar": "تأمين",
+      "ar_pl": "وكالات التأمين",
+      "mots": "assurance assureur agence assurance auto habitation تأمين",
+      "liens": [
+        {
+          "url": "https://www.cga.gov.tn/",
+          "fr": "CGA — Comité général des assurances",
+          "ar": "الهيئة العامة للتأمين",
+          "note": {
+            "fr": "l'autorité qui agrée et contrôle les compagnies et intermédiaires d'assurance",
+            "ar": "الهيكل الذي يرخّص لشركات ووسطاء التأمين ويراقبهم"
+          },
+          "organisme": true
+        }
+      ],
+      "photo": {
+        "fichier": "assets/metiers-photos/assurance.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : agences d'assurance",
+          "ar": "صورة توضيحية: وكالات التأمين"
+        },
+        "auteur": "Mbrickn",
+        "licence": "CC BY 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=91464374"
+      }
+    },
+    {
+      "id": "banque",
+      "osm": [
+        "amenity=bank",
+        "amenity=bureau_de_change",
+        "amenity=money_transfer"
+      ],
+      "fr": "Banque, change",
+      "fr_pl": "Banques, change et transfert",
+      "ar": "بنك",
+      "ar_pl": "البنوك والصرف",
+      "mots": "banque agence bancaire bureau de change transfert d'argent western union بنك صرف تحويل أموال",
+      "liens": [
+        {
+          "url": "https://www.bct.gov.tn/",
+          "fr": "BCT — Banque centrale de Tunisie",
+          "ar": "البنك المركزي التونسي",
+          "note": {
+            "fr": "l'autorité qui agrée et contrôle les banques et les bureaux de change",
+            "ar": "الهيكل الذي يرخّص للبنوك ومكاتب الصرف ويراقبها"
+          },
+          "organisme": true
+        }
+      ],
+      "photo": {
+        "fichier": "assets/metiers-photos/banque.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : banques, change et transfert",
+          "ar": "صورة توضيحية: البنوك والصرف"
+        },
+        "auteur": "Alan Tennyson",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=89798971"
+      }
+    },
+    {
+      "id": "publicite-evenementiel",
+      "osm": [
+        "office=advertising_agency",
+        "office=event_management"
+      ],
+      "fr": "Publicité et événementiel",
+      "fr_pl": "Agences de publicité et d'événementiel",
+      "ar": "إشهار",
+      "ar_pl": "وكالات الإشهار والتظاهرات",
+      "mots": "publicité agence de communication marketing événementiel إشهار اتصال",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/publicite-evenementiel.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : agences de publicité et d'événementiel",
+          "ar": "صورة توضيحية: وكالات الإشهار والتظاهرات"
+        },
+        "auteur": "Tyler A. McNeil",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=105184063"
+      }
+    },
+    {
+      "id": "bureau-etudes",
+      "osm": [
+        "office=engineer",
+        "office=surveyor",
+        "office=geodesist"
+      ],
+      "fr": "Ingénieur, géomètre",
+      "fr_pl": "Bureaux d'études et géomètres",
+      "ar": "مكتب دراسات",
+      "ar_pl": "مكاتب الدراسات والمهندسون والمساحون",
+      "mots": "bureau d'études ingénieur géomètre topographe مهندس مساح مكتب دراسات",
+      "liens": [
+        {
+          "url": "https://www.oit.org.tn/",
+          "fr": "OIT — Ordre des ingénieurs tunisiens",
+          "ar": "عمادة المهندسين التونسيين",
+          "note": {
+            "fr": "l'Ordre professionnel des ingénieurs (bureaux d'études)",
+            "ar": "الهيئة المهنية للمهندسين (مكاتب الدراسات)"
+          },
+          "organisme": true
+        }
+      ],
+      "photo": {
+        "fichier": "assets/metiers-photos/bureau-etudes.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : bureaux d'études et géomètres",
+          "ar": "صورة توضيحية: مكاتب الدراسات والمهندسون والمساحون"
+        },
+        "auteur": "Random Guy of the Century",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=32790671"
+      }
+    },
+    {
+      "id": "emploi-coworking",
+      "osm": [
+        "office=employment_agency",
+        "office=coworking"
+      ],
+      "fr": "Emploi et coworking",
+      "fr_pl": "Agences d'emploi et coworking",
+      "ar": "تشغيل",
+      "ar_pl": "مكاتب التشغيل والعمل المشترك",
+      "mots": "agence d'emploi intérim recrutement coworking bureau partagé تشغيل توظيف",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/emploi-coworking.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : agences d'emploi et coworking",
+          "ar": "صورة توضيحية: مكاتب التشغيل والعمل المشترك"
+        },
+        "auteur": "JustWritingHere",
+        "licence": "CC0",
+        "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=200381495"
+      }
+    },
+    {
+      "id": "operateurs-telecom",
+      "osm": [
+        "shop=telecommunication",
+        "office=telecommunication"
+      ],
+      "fr": "Boutique télécom",
+      "fr_pl": "Boutiques télécom (opérateurs)",
+      "ar": "اتصالات",
+      "ar_pl": "وكالات الاتصالات",
+      "mots": "opérateur télécom recharge internet box carte sim boutique téléphone اتصالات شريحة",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/operateurs-telecom.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : boutiques télécom (opérateurs)",
+          "ar": "صورة توضيحية: وكالات الاتصالات"
+        },
+        "auteur": "Piotrus",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=104175277"
+      }
+    },
+    {
+      "id": "hopital",
+      "osm": [
+        "healthcare=hospital",
+        "amenity=hospital"
+      ],
+      "fr": "Hôpital",
+      "fr_pl": "Hôpitaux",
+      "ar": "مستشفى",
+      "ar_pl": "المستشفيات",
+      "mots": "hôpital hopital urgences CHU hôpital régional مستشفى استعجالي",
+      "organisme_aucun": "10/12/2026 : site du ministère de la Santé injoignable ce jour depuis nos robots (à revérifier)",
+      "photo": {
+        "fichier": "assets/metiers-photos/hopital.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Façade d'un hôpital régional en Tunisie",
+          "ar": "واجهة مستشفى جهوي في تونس"
+        },
+        "auteur": "Sami Mlouhi",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=69512684"
+      }
+    },
+    {
+      "id": "creche",
+      "osm": [
+        "amenity=kindergarten",
+        "amenity=childcare"
+      ],
+      "fr": "Crèche, jardin d'enfants",
+      "fr_pl": "Crèches et jardins d'enfants",
+      "ar": "روضة أطفال",
+      "ar_pl": "رياض الأطفال والمحاضن",
+      "mots": "crèche jardin d'enfants garderie maternelle روضة محضنة أطفال",
+      "organisme_aucun": "10/12/2026 : commerce ou artisan sans Ordre ; chambre syndicale de l'UTICA sans page propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/creche.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Bâtiment d'un jardin d'enfants",
+          "ar": "مبنى روضة أطفال"
+        },
+        "auteur": "Prosperosity",
+        "licence": "CC BY 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=128827124"
+      }
+    },
+    {
+      "id": "expert-judiciaire",
+      "osm": [],
+      "fr": "Expert judiciaire",
+      "fr_pl": "Experts judiciaires",
+      "ar": "خبير عدلي",
+      "ar_pl": "الخبراء العدليون",
+      "mots": "expert judiciaire expertise tribunal خبير عدلي اختبار",
+      "liens": [
+        {
+          "url": "https://www.justice.gov.tn/",
+          "fr": "Ministère de la Justice",
+          "ar": "وزارة العدل",
+          "note": {
+            "fr": "liste officielle des experts judiciaires",
+            "ar": "القائمة الرسمية للخبراء العدليين"
+          },
+          "organisme": true
+        }
+      ],
+      "photo": {
+        "fichier": "assets/metiers-photos/expert-judiciaire.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : experts judiciaires",
+          "ar": "صورة توضيحية: الخبراء العدليون"
+        },
+        "auteur": "Stéphane Magnenat",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=3991790"
+      }
+    },
+    {
+      "id": "liquidateur",
+      "osm": [],
+      "fr": "Liquidateur, mandataire judiciaire",
+      "fr_pl": "Liquidateurs, mandataires et administrateurs judiciaires",
+      "ar": "مصفّي",
+      "ar_pl": "المصفّون والمؤتمنون والمتصرفون القضائيون",
+      "mots": "liquidateur mandataire de justice syndic administrateur judiciaire faillite مصفي مؤتمن متصرف قضائي",
+      "liens": [
+        {
+          "url": "https://www.justice.gov.tn/",
+          "fr": "Ministère de la Justice",
+          "ar": "وزارة العدل",
+          "note": {
+            "fr": "liste officielle des mandataires de justice",
+            "ar": "القائمة الرسمية لمساعدي القضاء"
+          },
+          "organisme": true
+        }
+      ],
+      "photo": {
+        "fichier": "assets/metiers-photos/liquidateur.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : liquidateurs, mandataires et administrateurs judiciaires",
+          "ar": "صورة توضيحية: المصفّون والمؤتمنون والمتصرفون القضائيون"
+        },
+        "auteur": "Haynes, Gipson and Dunning, compiler",
+        "licence": "Public domain",
+        "licence_url": "https://commons.wikimedia.org/wiki/File:Court_cases_(folder_2_of_3)_-_DPLA_-_f6481c663b579947cf10af7ec09e5c0c_(page_179).jpg",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=173599485"
+      }
+    },
+    {
+      "id": "medecin-legiste",
+      "osm": [],
+      "fr": "Médecin légiste",
+      "fr_pl": "Médecins légistes",
+      "ar": "طبيب شرعي",
+      "ar_pl": "الأطباء الشرعيون",
+      "mots": "médecin légiste médecine légale certificat طبيب شرعي طب شرعي",
+      "liens": [
+        {
+          "url": "https://www.justice.gov.tn/",
+          "fr": "Ministère de la Justice",
+          "ar": "وزارة العدل",
+          "note": {
+            "fr": "liste officielle des médecins légistes",
+            "ar": "القائمة الرسمية للأطباء الشرعيين"
+          },
+          "organisme": true
+        }
+      ],
+      "photo": {
+        "fichier": "assets/metiers-photos/medecin-legiste.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : médecins légistes",
+          "ar": "صورة توضيحية: الأطباء الشرعيون"
+        },
+        "auteur": "APK",
+        "licence": "CC BY 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=186337910"
+      }
+    },
+    {
+      "id": "hotel",
+      "osm": [
+        "tourism=hotel",
+        "tourism=guest_house",
+        "tourism=hostel"
+      ],
+      "fr": "Hôtel, maison d'hôtes",
+      "fr_pl": "Hôtels et maisons d'hôtes",
+      "ar": "نزل",
+      "ar_pl": "النزل ودور الضيافة",
+      "mots": "hôtel hotel maison d'hôtes auberge chambre nuit نزل فندق دار ضيافة",
+      "liens": [
+        {
+          "url": "https://www.tourisme.gov.tn/",
+          "fr": "Ministère du Tourisme",
+          "ar": "وزارة السياحة",
+          "note": {
+            "fr": "le ministère qui classe et autorise les hôtels",
+            "ar": "الوزارة التي تصنّف النزل وترخّص لها"
+          },
+          "organisme": true
+        }
+      ],
+      "photo": {
+        "fichier": "assets/metiers-photos/hotel.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : hôtels et maisons d'hôtes",
+          "ar": "صورة توضيحية: النزل ودور الضيافة"
+        },
+        "auteur": "Citizen59 from Tunis, Tunisie",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=73916803"
+      }
+    },
+    {
+      "id": "hammam",
+      "osm": [
+        "amenity=public_bath"
+      ],
+      "fr": "Hammam",
+      "fr_pl": "Hammams",
+      "ar": "حمّام",
+      "ar_pl": "الحمّامات",
+      "mots": "hammam bain maure bain turc حمام",
+      "organisme_aucun": "10/12/2026 : pas d'Ordre ni d'organisme avec un site propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/hammam.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : hammams",
+          "ar": "صورة توضيحية: الحمّامات"
+        },
+        "auteur": "Aymen FANTAR",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=51068659"
+      }
+    },
+    {
+      "id": "poissonnerie",
+      "osm": [
+        "shop=seafood"
+      ],
+      "fr": "Poissonnerie",
+      "fr_pl": "Poissonneries",
+      "ar": "حوّات",
+      "ar_pl": "بائعو السمك",
+      "mots": "poissonnerie poisson fruits de mer حوات سمك",
+      "organisme_aucun": "10/12/2026 : pas d'Ordre ni d'organisme avec un site propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/poissonnerie.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : poissonneries",
+          "ar": "صورة توضيحية: بائعو السمك"
+        },
+        "auteur": "Touzrimounir",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=36385074"
+      }
+    },
+    {
+      "id": "ambulance",
+      "osm": [
+        "amenity=ambulance_station",
+        "emergency=ambulance_station"
+      ],
+      "fr": "Ambulance",
+      "fr_pl": "Ambulances",
+      "ar": "إسعاف",
+      "ar_pl": "سيارات الإسعاف",
+      "mots": "ambulance transport sanitaire urgence إسعاف نقل صحي",
+      "organisme_aucun": "10/12/2026 : pas d'Ordre ni d'organisme avec un site propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/ambulance.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : ambulances",
+          "ar": "صورة توضيحية: سيارات الإسعاف"
+        },
+        "auteur": "Habib M'henni",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=26136036"
+      }
+    },
+    {
+      "id": "centre-medical",
+      "osm": [
+        "healthcare=centre"
+      ],
+      "fr": "Centre médical",
+      "fr_pl": "Centres médicaux et de santé",
+      "ar": "مركز طبي",
+      "ar_pl": "المراكز الطبية ومراكز الصحة",
+      "mots": "centre médical centre de santé polyclinique dispensaire مركز صحة مستوصف",
+      "organisme_aucun": "10/12/2026 : pas d'Ordre ni d'organisme avec un site propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/centre-medical.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : centres médicaux et de santé",
+          "ar": "صورة توضيحية: المراكز الطبية ومراكز الصحة"
+        },
+        "auteur": "Kolforn",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=113353617"
+      }
+    },
+    {
+      "id": "grossiste",
+      "osm": [
+        "shop=wholesale"
+      ],
+      "fr": "Grossiste",
+      "fr_pl": "Grossistes",
+      "ar": "تاجر جملة",
+      "ar_pl": "تجار الجملة",
+      "mots": "grossiste gros vente en gros dépôt تاجر جملة بالجملة",
+      "organisme_aucun": "10/12/2026 : pas d'Ordre ni d'organisme avec un site propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/grossiste.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : grossistes",
+          "ar": "صورة توضيحية: تجار الجملة"
+        },
+        "auteur": "U.S. Department of Agriculture",
+        "licence": "Public domain",
+        "licence_url": "https://commons.wikimedia.org/wiki/File:A_warehouse_full_of_USAID_goods_-_20110826-FS-LSC-0046_-_Flickr_-_USDAgov.jpg",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=17801787"
+      }
+    },
+    {
+      "id": "pompes-funebres",
+      "osm": [
+        "shop=funeral_directors",
+        "amenity=funeral_hall"
+      ],
+      "fr": "Pompes funèbres",
+      "fr_pl": "Pompes funèbres",
+      "ar": "خدمات الجنائز",
+      "ar_pl": "خدمات الجنائز",
+      "mots": "pompes funèbres funérailles enterrement جنازة دفن",
+      "organisme_aucun": "10/12/2026 : pas d'Ordre ni d'organisme avec un site propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/pompes-funebres.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : pompes funèbres",
+          "ar": "صورة توضيحية: خدمات الجنائز"
+        },
+        "auteur": "Peachyeung316",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=103576671"
+      }
+    },
+    {
+      "id": "radiologie",
+      "osm": [
+        "healthcare=radiology"
+      ],
+      "fr": "Radiologie",
+      "fr_pl": "Centres de radiologie et d'imagerie",
+      "ar": "أشعة",
+      "ar_pl": "مراكز الأشعة والتصوير الطبي",
+      "mots": "radiologie radio scanner IRM échographie imagerie médicale أشعة سكانر",
+      "organisme_aucun": "10/12/2026 : pas d'Ordre ni d'organisme avec un site propre vérifiable (à rechercher plus tard)",
+      "noms": "radiolog|imagerie m[ée]dicale|أشعة",
+      "photo": {
+        "fichier": "assets/metiers-photos/radiologie.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : centres de radiologie et d'imagerie",
+          "ar": "صورة توضيحية: مراكز الأشعة والتصوير الطبي"
+        },
+        "auteur": "Rtstudents",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=15806508"
+      }
+    },
+    {
+      "id": "centre-dialyse",
+      "osm": [
+        "healthcare=dialysis"
+      ],
+      "fr": "Centre de dialyse",
+      "fr_pl": "Centres de dialyse",
+      "ar": "مركز تصفية الدم",
+      "ar_pl": "مراكز تصفية الدم",
+      "mots": "dialyse hémodialyse rein تصفية الدم كلى",
+      "organisme_aucun": "10/12/2026 : pas d'Ordre ni d'organisme avec un site propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/centre-dialyse.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : centres de dialyse",
+          "ar": "صورة توضيحية: مراكز تصفية الدم"
+        },
+        "auteur": "Виталий Поспелов at ru.wikipedia",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=7812187"
+      }
+    },
+    {
+      "id": "orthophoniste",
+      "osm": [
+        "healthcare=speech_therapist"
+      ],
+      "fr": "Orthophoniste",
+      "fr_pl": "Orthophonistes",
+      "ar": "مختص في تقويم النطق",
+      "ar_pl": "المختصون في تقويم النطق",
+      "mots": "orthophoniste orthophonie parole langage تقويم النطق",
+      "organisme_aucun": "10/12/2026 : pas d'Ordre ni d'organisme avec un site propre vérifiable (à rechercher plus tard)",
+      "photo": {
+        "fichier": "assets/metiers-photos/orthophoniste.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : orthophonistes",
+          "ar": "صورة توضيحية: المختصون في تقويم النطق"
+        },
+        "auteur": "WOKANDAPIX",
+        "licence": "CC0",
+        "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=74019048"
+      }
+    },
+    {
+      "id": "enseignement-superieur-prive",
+      "osm": [],
+      "noms": "(universit[ée]|[ée]cole sup[ée]rieure|institut sup[ée]rieur|facult[ée]).{0,40}priv|priv[ée]e?.{0,20}(universit|sup[ée]rieur)|جامعة.{0,20}خاصة|(المدرسة|المعهد) العالي?ة?.{0,30}الخاص",
+      "fr": "Enseignement supérieur privé",
+      "fr_pl": "Universités et écoles supérieures privées",
+      "ar": "تعليم عالٍ خاص",
+      "ar_pl": "الجامعات والمدارس العليا الخاصة",
+      "mots": "université privée école supérieure privée institut supérieur privé études supérieures جامعة خاصة تعليم عالي خاص",
+      "liens": [
+        {
+          "url": "https://www.mes.tn/",
+          "fr": "Ministère de l'Enseignement supérieur",
+          "ar": "وزارة التعليم العالي والبحث العلمي",
+          "note": {
+            "fr": "le ministère qui agrée les établissements privés",
+            "ar": "الوزارة التي تعتمد المؤسسات الخاصة"
+          },
+          "organisme": true
+        }
+      ],
+      "photo": {
+        "fichier": "assets/metiers-photos/enseignement-superieur-prive.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : universités et écoles supérieures privées",
+          "ar": "صورة توضيحية: الجامعات والمدارس العليا الخاصة"
+        },
+        "auteur": "Paul The Writer",
+        "licence": "CC0",
+        "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=195826269"
+      }
+    },
+    {
+      "id": "ecole-privee",
+      "osm": [],
+      "noms": "([ée]cole|lyc[ée]e|coll[èe]ge|institut|مدرسة|معهد).{0,40}(priv|خاص)|(priv[ée]e?) .{0,10}([ée]cole|lyc[ée]e)|montessori|international school|[ée]cole internationale",
+      "fr": "École privée",
+      "fr_pl": "Écoles, collèges et lycées privés",
+      "ar": "مدرسة خاصة",
+      "ar_pl": "المدارس والمعاهد الخاصة",
+      "mots": "école privée collège privé lycée privé primaire inscription مدرسة خاصة معهد خاص",
+      "liens": [
+        {
+          "url": "https://www.education.gov.tn/",
+          "fr": "Ministère de l'Éducation",
+          "ar": "وزارة التربية",
+          "note": {
+            "fr": "le ministère qui autorise les écoles privées",
+            "ar": "الوزارة التي ترخّص للمدارس الخاصة"
+          },
+          "organisme": true
+        }
+      ],
+      "photo": {
+        "fichier": "assets/metiers-photos/ecole-privee.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : écoles, collèges et lycées privés",
+          "ar": "صورة توضيحية: المدارس والمعاهد الخاصة"
+        },
+        "auteur": "Escuela16de17",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=51939867"
+      }
+    },
+    {
+      "id": "centre-formation",
+      "osm": [
+        "amenity=training"
+      ],
+      "noms": "centre (de )?formation|مركز (ال)?تكوين|training cent(er|re)",
+      "fr": "Centre de formation",
+      "fr_pl": "Centres de formation professionnelle",
+      "ar": "مركز تكوين",
+      "ar_pl": "مراكز التكوين المهني",
+      "mots": "centre de formation formation professionnelle stage diplôme مركز تكوين تكوين مهني",
+      "liens": [
+        {
+          "url": "https://www.emploi.gov.tn/",
+          "fr": "Ministère de l'Emploi et de la Formation professionnelle",
+          "ar": "وزارة التشغيل والتكوين المهني",
+          "note": {
+            "fr": "le ministère qui agrée les centres de formation privés",
+            "ar": "الوزارة التي تعتمد مراكز التكوين الخاصة"
+          },
+          "organisme": true
+        }
+      ],
+      "photo": {
+        "fichier": "assets/metiers-photos/centre-formation.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : centres de formation professionnelle",
+          "ar": "صورة توضيحية: مراكز التكوين المهني"
+        },
+        "auteur": "Neboysha87",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=87502523"
+      }
+    },
+    {
+      "id": "cours-langues",
+      "osm": [
+        "amenity=language_school"
+      ],
+      "noms": "centre (de |des )?langues|language (center|centre|school)|[ée]cole de langues|(مركز|مدرسة).{0,10}(ال)?لغات",
+      "fr": "Cours de langues",
+      "fr_pl": "Centres et cours de langues",
+      "ar": "دروس اللغات",
+      "ar_pl": "مراكز ودروس اللغات",
+      "mots": "cours de langues anglais français allemand italien langue étrangère دروس لغات انقليزية",
+      "liens": [
+        {
+          "url": "https://www.emploi.gov.tn/",
+          "fr": "Ministère de l'Emploi et de la Formation professionnelle",
+          "ar": "وزارة التشغيل والتكوين المهني",
+          "note": {
+            "fr": "le ministère qui agrée les centres de formation privés",
+            "ar": "الوزارة التي تعتمد مراكز التكوين الخاصة"
+          },
+          "organisme": true
+        }
+      ],
+      "photo": {
+        "fichier": "assets/metiers-photos/cours-langues.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : centres et cours de langues",
+          "ar": "صورة توضيحية: مراكز ودروس اللغات"
+        },
+        "auteur": "Obaid Raza",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=36182720"
+      }
+    },
+    {
+      "id": "cours-soutien",
+      "osm": [
+        "amenity=prep_school"
+      ],
+      "noms": "cours de soutien|soutien scolaire|دروس (ال)?دعم|دروس خصوصية",
+      "fr": "Cours de soutien",
+      "fr_pl": "Cours de soutien scolaire",
+      "ar": "دروس الدعم",
+      "ar_pl": "دروس الدعم المدرسي",
+      "mots": "cours de soutien soutien scolaire révision bac دروس دعم دروس خصوصية باكالوريا",
+      "liens": [
+        {
+          "url": "https://www.education.gov.tn/",
+          "fr": "Ministère de l'Éducation",
+          "ar": "وزارة التربية",
+          "note": {
+            "fr": "le ministère qui autorise les écoles privées",
+            "ar": "الوزارة التي ترخّص للمدارس الخاصة"
+          },
+          "organisme": true
+        }
+      ],
+      "photo": {
+        "fichier": "assets/metiers-photos/cours-soutien.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : cours de soutien scolaire",
+          "ar": "صورة توضيحية: دروس الدعم المدرسي"
+        },
+        "auteur": "Preply.com Images",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=112411194"
+      }
     }
   ],
   "categories": [
     {
       "id": "juridique",
-      "fr": "Juridique et comptable",
-      "ar": "القانون والمحاسبة",
+      "fr": "Juridique, comptable et assurance",
+      "ar": "القانون والمحاسبة والتأمين",
       "metiers": [
         "avocat",
         "notaire",
         "huissier",
         "traducteur",
         "comptable",
-        "conseiller-fiscal"
+        "conseiller-fiscal",
+        "assurance",
+        "expert-judiciaire",
+        "liquidateur"
       ]
     },
     {
-      "id": "fetes",
-      "fr": "Fêtes et beauté",
-      "ar": "الأفراح والتجميل",
+      "id": "alimentation",
+      "fr": "Alimentation",
+      "ar": "التغذية",
       "metiers": [
-        "salle-des-fetes",
-        "photographe",
-        "traiteur",
+        "epicerie",
+        "supermarche",
+        "boulangerie",
         "patisserie",
-        "coiffure-beaute",
-        "couturier",
-        "salle-de-sport"
+        "boucherie",
+        "primeur",
+        "fruits-secs",
+        "epices",
+        "poissonnerie"
+      ]
+    },
+    {
+      "id": "restauration",
+      "fr": "Restaurants, cafés et hôtels",
+      "ar": "المطاعم والمقاهي والنزل",
+      "metiers": [
+        "restaurant",
+        "cafe",
+        "fast-food",
+        "hotel"
+      ]
+    },
+    {
+      "id": "boutiques",
+      "fr": "Magasins et boutiques",
+      "ar": "المحلات التجارية",
+      "metiers": [
+        "vetements",
+        "chaussures",
+        "bijouterie",
+        "librairie-papeterie",
+        "tabac-journaux",
+        "jouets",
+        "articles-sport",
+        "bazar",
+        "centre-commercial",
+        "cadeaux-artisanat",
+        "animalerie",
+        "fleuriste",
+        "instruments-musique",
+        "grossiste"
       ]
     },
     {
@@ -2177,7 +3937,13 @@
         "peintre",
         "climatisation",
         "serrurier",
+        "macon-carreleur",
+        "quincaillerie",
+        "meubles",
+        "electromenager",
+        "decoration",
         "architecte",
+        "bureau-etudes",
         "agence-immobiliere"
       ]
     },
@@ -2212,7 +3978,8 @@
         "station-service",
         "visite-technique",
         "motos",
-        "radiateurs-auto"
+        "radiateurs-auto",
+        "velos"
       ]
     },
     {
@@ -2221,6 +3988,7 @@
       "ar": "الهاتف والإعلامية",
       "metiers": [
         "reparation-telephone",
+        "operateurs-telecom",
         "informatique",
         "electronique"
       ]
@@ -2234,24 +4002,67 @@
         "dentiste",
         "clinique",
         "pharmacie",
-        "opticien"
+        "opticien",
+        "laboratoire",
+        "kinesitherapeute",
+        "materiel-medical",
+        "veterinaire",
+        "hopital",
+        "medecin-legiste",
+        "ambulance",
+        "centre-medical",
+        "radiologie",
+        "centre-dialyse",
+        "orthophoniste"
       ]
     },
     {
-      "id": "alimentation",
-      "fr": "Alimentation",
-      "ar": "التغذية",
+      "id": "beaute",
+      "fr": "Beauté et bien-être",
+      "ar": "التجميل والعناية",
       "metiers": [
-        "boucherie",
-        "boulangerie"
+        "coiffure-beaute",
+        "cosmetique-parfumerie",
+        "salle-de-sport",
+        "hammam"
       ]
     },
     {
-      "id": "commerces",
-      "fr": "Commerces",
-      "ar": "المحلات التجارية",
+      "id": "fetes",
+      "fr": "Fêtes et mariage",
+      "ar": "الأفراح",
       "metiers": [
-        "supermarche"
+        "salle-des-fetes",
+        "photographe",
+        "traiteur"
+      ]
+    },
+    {
+      "id": "education",
+      "fr": "Éducation et formation",
+      "ar": "التعليم والتكوين",
+      "metiers": [
+        "creche",
+        "enseignement-superieur-prive",
+        "ecole-privee",
+        "centre-formation",
+        "cours-langues",
+        "cours-soutien"
+      ]
+    },
+    {
+      "id": "services",
+      "fr": "Services du quotidien",
+      "ar": "خدمات يومية",
+      "metiers": [
+        "couturier",
+        "pressing",
+        "cordonnier",
+        "imprimerie-photocopie",
+        "banque",
+        "publicite-evenementiel",
+        "emploi-coworking",
+        "pompes-funebres"
       ]
     }
   ],

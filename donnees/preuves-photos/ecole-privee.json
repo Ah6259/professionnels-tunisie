@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:3A 665.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:3A_665.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "51939867": {
+     "pageid": 51939867,
+     "ns": 6,
+     "title": "File:3A 665.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 1102216,
+       "width": 2560,
+       "height": 1536,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/3A_665.jpg/1280px-3A_665.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 720,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/6/61/3A_665.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/3A_665.jpg/1280px-3A_665.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 720,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/6/61/3A_665.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/3A_665.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:3A_665.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/51939867",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2016-09-30 14:47:23",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "3A 665",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Self-published work|Classrooms in Argentina|Desks in Argentina|Empty classrooms",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "Aula de 1°A - Planta baja",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2016-09-30",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Escuela16de17&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Escuela16de17 (page does not exist)\">Escuela16de17</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY-SA 4.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution-Share Alike 4.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by-sa/4.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-sa-4.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

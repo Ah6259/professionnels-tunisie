@@ -1,0 +1,118 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:Court cases (folder 2 of 3) - DPLA - f6481c663b579947cf10af7ec09e5c0c (page 179).jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Court_cases_(folder_2_of_3)_-_DPLA_-_f6481c663b579947cf10af7ec09e5c0c_(page_179).jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "173599485": {
+     "pageid": 173599485,
+     "ns": 6,
+     "title": "File:Court cases (folder 2 of 3) - DPLA - f6481c663b579947cf10af7ec09e5c0c (page 179).jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 739463,
+       "width": 3000,
+       "height": 1943,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Court_cases_%28folder_2_of_3%29_-_DPLA_-_f6481c663b579947cf10af7ec09e5c0c_%28page_179%29.jpg/1280px-Court_cases_%28folder_2_of_3%29_-_DPLA_-_f6481c663b579947cf10af7ec09e5c0c_%28page_179%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 777,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Court_cases_%28folder_2_of_3%29_-_DPLA_-_f6481c663b579947cf10af7ec09e5c0c_%28page_179%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Court_cases_%28folder_2_of_3%29_-_DPLA_-_f6481c663b579947cf10af7ec09e5c0c_%28page_179%29.jpg/1280px-Court_cases_%28folder_2_of_3%29_-_DPLA_-_f6481c663b579947cf10af7ec09e5c0c_%28page_179%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 777,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Court_cases_%28folder_2_of_3%29_-_DPLA_-_f6481c663b579947cf10af7ec09e5c0c_%28page_179%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Court_cases_%28folder_2_of_3%29_-_DPLA_-_f6481c663b579947cf10af7ec09e5c0c_%28page_179%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Court_cases_(folder_2_of_3)_-_DPLA_-_f6481c663b579947cf10af7ec09e5c0c_(page_179).jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/173599485",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2025-08-26 05:55:24",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "<div class=\"fn\">\nCourt cases (folder 2 of 3)</div>",
+         "source": "commons-desc-page"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "PD US|Media contributed by the Digital Public Library of America|Media contributed by Colorado State University Libraries|Artworks without Wikidata item|Media contributed by the Plains to Peaks Collective|Information field template with formatting|Digital Public Library of America files missing required SDC statements|Digital Public Library of America files missing creator",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Artist": {
+         "value": "Haynes, Gipson and Dunning, compiler",
+         "source": "commons-desc-page"
+        },
+        "ImageDescription": {
+         "value": "<div class=\"description\">\nDocuments relate to cases of involving the Union Colony and the Union Bank.</div>",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "1871-1878; undated",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "This file was contributed to Wikimedia Commons by <a href=\"https://www.wikidata.org/wiki/Q110673471\" class=\"extiw\" title=\"d:Q110673471\"><span title=\"academic library system at the Colorado State University\">Colorado State University Libraries</span></a> as part of a cooperation project. The donation was facilitated by the <a href=\"https://en.wikipedia.org/wiki/Digital_Public_Library_of_America\" class=\"extiw\" title=\"w:Digital Public Library of America\">Digital Public Library of America</a>.<span style=\"text-align:left\">\n<ul><li><a rel=\"nofollow\" class=\"external text\" href=\"https://hdl.handle.net/10217/02.0001101\">Record in source catalog</a></li>\n<li>DPLA identifier: <a rel=\"nofollow\" class=\"external text\" href=\"https://dp.la/item/f6481c663b579947cf10af7ec09e5c0c\">f6481c663b579947cf10af7ec09e5c0c</a></li></ul>\n</span>",
+         "source": "commons-desc-page"
+        },
+        "Permission": {
+         "value": "This image might not be in the public domain outside of the United States; this especially applies in the countries and areas that do not apply the <a href=\"https://en.wikipedia.org/wiki/rule_of_the_shorter_term\" class=\"extiw\" title=\"w:rule of the shorter term\">rule of the shorter term</a> for US works, such as Canada, Mainland China (not Hong Kong or Macao), Germany, Mexico, and Switzerland. The creator and year of publication are essential information and must be provided. See <a href=\"https://en.wikipedia.org/wiki/Wikipedia:Public_domain\" class=\"extiw\" title=\"w:Wikipedia:Public domain\">Wikipedia:Public domain</a> and <a href=\"https://en.wikipedia.org/wiki/Wikipedia:Copyrights\" class=\"extiw\" title=\"w:Wikipedia:Copyrights\">Wikipedia:Copyrights</a> for more details.",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseShortName": {
+         "value": "Public domain",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Public domain",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "false",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Copyrighted": {
+         "value": "False",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "pd",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:Sklep medyczny Szamotuły.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Sklep_medyczny_Szamotu%C5%82y.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "142126149": {
+     "pageid": 142126149,
+     "ns": 6,
+     "title": "File:Sklep medyczny Szamotuły.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 287269,
+       "width": 1600,
+       "height": 1204,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Sklep_medyczny_Szamotu%C5%82y.jpg/1280px-Sklep_medyczny_Szamotu%C5%82y.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 903,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/0/06/Sklep_medyczny_Szamotu%C5%82y.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Sklep_medyczny_Szamotu%C5%82y.jpg/1280px-Sklep_medyczny_Szamotu%C5%82y.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 903,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/0/06/Sklep_medyczny_Szamotu%C5%82y.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Sklep_medyczny_Szamotu%C5%82y.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Sklep_medyczny_Szamotu%C5%82y.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/142126149",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2023-12-13 18:48:53",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Sklep medyczny Szamotuły",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "CC-Zero|Self-published work|Medical supplies|Medical supply shop",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "Sklep medyczny Szamotuły",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2023-12-13",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Za3ini&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Za3ini (page does not exist)\">Za3ini</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Zero, Public Domain Dedication",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "false",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

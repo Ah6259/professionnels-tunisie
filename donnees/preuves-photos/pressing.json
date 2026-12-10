@@ -1,0 +1,120 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:Modern dry cleaning shop inside a mall 2025.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Modern_dry_cleaning_shop_inside_a_mall_2025.jpg",
+ "reponse_api": {
+  "continue": {
+   "iistart": "2025-09-22T04:20:43Z",
+   "continue": "||"
+  },
+  "query": {
+   "pages": {
+    "175405520": {
+     "pageid": 175405520,
+     "ns": 6,
+     "title": "File:Modern dry cleaning shop inside a mall 2025.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 1076190,
+       "width": 2515,
+       "height": 2657,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Modern_dry_cleaning_shop_inside_a_mall_2025.jpg/1280px-Modern_dry_cleaning_shop_inside_a_mall_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 1268,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/6/64/Modern_dry_cleaning_shop_inside_a_mall_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Modern_dry_cleaning_shop_inside_a_mall_2025.jpg/1280px-Modern_dry_cleaning_shop_inside_a_mall_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 1268,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/6/64/Modern_dry_cleaning_shop_inside_a_mall_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Modern_dry_cleaning_shop_inside_a_mall_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Modern_dry_cleaning_shop_inside_a_mall_2025.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/175405520",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2025-09-22 04:35:21",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Modern dry cleaning shop inside a mall 2025",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "CC-Zero|Dry cleaning|Self-published work",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "A modern dry cleaning shop inside a mall. There is a dry cleaning machine (Realstar, used with perc), washers/dryers, a stain removal station with chemicals and a fumehood.",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2025-09-21",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:Anamenth\" title=\"User:Anamenth\">Anamenth</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Zero, Public Domain Dedication",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "false",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

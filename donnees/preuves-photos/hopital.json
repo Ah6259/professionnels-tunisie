@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:Hospital of Bargou - مستشفى برڨو - Hôpital de Bargou photo1.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Hospital_of_Bargou_-_%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89_%D8%A8%D8%B1%DA%A8%D9%88_-_H%C3%B4pital_de_Bargou_photo1.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "69512684": {
+     "pageid": 69512684,
+     "ns": 6,
+     "title": "File:Hospital of Bargou - مستشفى برڨو - Hôpital de Bargou photo1.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 2525316,
+       "width": 3456,
+       "height": 2304,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Hospital_of_Bargou_-_%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89_%D8%A8%D8%B1%DA%A8%D9%88_-_H%C3%B4pital_de_Bargou_photo1.jpg/1280px-Hospital_of_Bargou_-_%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89_%D8%A8%D8%B1%DA%A8%D9%88_-_H%C3%B4pital_de_Bargou_photo1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 800,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Hospital_of_Bargou_-_%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89_%D8%A8%D8%B1%DA%A8%D9%88_-_H%C3%B4pital_de_Bargou_photo1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Hospital_of_Bargou_-_%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89_%D8%A8%D8%B1%DA%A8%D9%88_-_H%C3%B4pital_de_Bargou_photo1.jpg/1280px-Hospital_of_Bargou_-_%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89_%D8%A8%D8%B1%DA%A8%D9%88_-_H%C3%B4pital_de_Bargou_photo1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 800,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Hospital_of_Bargou_-_%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89_%D8%A8%D8%B1%DA%A8%D9%88_-_H%C3%B4pital_de_Bargou_photo1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Hospital_of_Bargou_-_%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89_%D8%A8%D8%B1%DA%A8%D9%88_-_H%C3%B4pital_de_Bargou_photo1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Hospital_of_Bargou_-_%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89_%D8%A8%D8%B1%DA%A8%D9%88_-_H%C3%B4pital_de_Bargou_photo1.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/69512684",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2018-05-28 17:00:24",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Hospital of Bargou - مستشفى برڨو - Hôpital de Bargou photo1",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Hospitals in Tunisia|Bargou|Self-published work|Scooters in Tunisia|Buildings with flags of Tunisia in Tunisia",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "Siliana, Tunisia",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2018-02-04 14:11:30",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:Sami_Mlouhi\" title=\"User:Sami Mlouhi\">Sami Mlouhi</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY-SA 4.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution-Share Alike 4.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by-sa/4.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-sa-4.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

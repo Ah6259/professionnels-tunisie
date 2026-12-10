@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:Perfume bottles at a store in Ooty.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Perfume_bottles_at_a_store_in_Ooty.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "50049974": {
+     "pageid": 50049974,
+     "ns": 6,
+     "title": "File:Perfume bottles at a store in Ooty.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 4548777,
+       "width": 3648,
+       "height": 2736,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Perfume_bottles_at_a_store_in_Ooty.jpg/1280px-Perfume_bottles_at_a_store_in_Ooty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 900,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/0/07/Perfume_bottles_at_a_store_in_Ooty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Perfume_bottles_at_a_store_in_Ooty.jpg/1280px-Perfume_bottles_at_a_store_in_Ooty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 900,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/0/07/Perfume_bottles_at_a_store_in_Ooty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Perfume_bottles_at_a_store_in_Ooty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Perfume_bottles_at_a_store_in_Ooty.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/50049974",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2016-07-10 04:00:55",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Perfume bottles at a store in Ooty",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Perfume shops|Self-published work|Shops in Udhagamandalam|Groups of scent bottles",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "Different flavors of perfume placed in store near the railway station at a store in Ooty.",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2013-04-15 15:48:21",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:Krishna_Chaitanya_Velaga\" title=\"User:Krishna Chaitanya Velaga\">Krishna Chaitanya Velaga</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY-SA 4.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution-Share Alike 4.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by-sa/4.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-sa-4.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

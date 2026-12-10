@@ -1,0 +1,130 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:Toy store in Hiroo.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Toy_store_in_Hiroo.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "147127194": {
+     "pageid": 147127194,
+     "ns": 6,
+     "title": "File:Toy store in Hiroo.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 4292645,
+       "width": 3360,
+       "height": 3072,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Toy_store_in_Hiroo.jpg/1280px-Toy_store_in_Hiroo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 1097,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Toy_store_in_Hiroo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Toy_store_in_Hiroo.jpg/1280px-Toy_store_in_Hiroo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 1097,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Toy_store_in_Hiroo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Toy_store_in_Hiroo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Toy_store_in_Hiroo.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/147127194",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2024-04-06 04:16:53",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Toy store in Hiroo",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "CC-Zero|Hiroo, Tokyo|Self-published work|Toy shops in Japan|Uploaded with Mobile/Android|Files with coordinates missing SDC location of creation|Shops in Shibuya|Shibuya photographs taken on 2024-04-06|Shops in Japan photographed in 2024",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "GPSLatitude": {
+         "value": "35.649683",
+         "source": "commons-desc-page"
+        },
+        "GPSLongitude": {
+         "value": "139.720136",
+         "source": "commons-desc-page"
+        },
+        "GPSMapDatum": {
+         "value": "WGS-84",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "「おもちゃのたまや」 (<a href=\"//commons.wikimedia.org/wiki/Category:Shibuya\" title=\"Category:Shibuya\">渋谷区</a><a href=\"//commons.wikimedia.org/wiki/Category:Hiroo,_Tokyo\" title=\"Category:Hiroo, Tokyo\">広尾</a>五丁目1番24号)",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "6 April 2024, 11:27",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:Syced\" title=\"User:Syced\">Syced</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Zero, Public Domain Dedication",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "false",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

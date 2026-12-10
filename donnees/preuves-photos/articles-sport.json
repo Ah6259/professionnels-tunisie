@@ -1,0 +1,130 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:Football items signed by famous players, at Soccer Shop Kamo in Harajuku (10776).jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Football_items_signed_by_famous_players,_at_Soccer_Shop_Kamo_in_Harajuku_(10776).jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "202952480": {
+     "pageid": 202952480,
+     "ns": 6,
+     "title": "File:Football items signed by famous players, at Soccer Shop Kamo in Harajuku (10776).jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 6275067,
+       "width": 4000,
+       "height": 3000,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Football_items_signed_by_famous_players%2C_at_Soccer_Shop_Kamo_in_Harajuku_%2810776%29.jpg/1280px-Football_items_signed_by_famous_players%2C_at_Soccer_Shop_Kamo_in_Harajuku_%2810776%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 900,
+       "responsiveUrls": {
+        "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Football_items_signed_by_famous_players%2C_at_Soccer_Shop_Kamo_in_Harajuku_%2810776%29.jpg/3840px-Football_items_signed_by_famous_players%2C_at_Soccer_Shop_Kamo_in_Harajuku_%2810776%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Football_items_signed_by_famous_players%2C_at_Soccer_Shop_Kamo_in_Harajuku_%2810776%29.jpg/1280px-Football_items_signed_by_famous_players%2C_at_Soccer_Shop_Kamo_in_Harajuku_%2810776%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 900,
+        "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Football_items_signed_by_famous_players%2C_at_Soccer_Shop_Kamo_in_Harajuku_%2810776%29.jpg/3840px-Football_items_signed_by_famous_players%2C_at_Soccer_Shop_Kamo_in_Harajuku_%2810776%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Football_items_signed_by_famous_players%2C_at_Soccer_Shop_Kamo_in_Harajuku_%2810776%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Football_items_signed_by_famous_players,_at_Soccer_Shop_Kamo_in_Harajuku_(10776).jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/202952480",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2026-11-08 08:26:13",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Football items signed by famous players, at Soccer Shop Kamo in Harajuku (10776)",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "CC-Zero|Association football boots|Reo Hatate|Self-published work|Shop windows in Japan|Uploaded with Mobile/Android|Files with coordinates missing SDC location of creation|2026 in Harajuku|Mizuno footwear|Shibuya photographs taken on 2026-11-08|Soccer Shop Kamo",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "GPSLatitude": {
+         "value": "35.671267",
+         "source": "commons-desc-page"
+        },
+        "GPSLongitude": {
+         "value": "139.703078",
+         "source": "commons-desc-page"
+        },
+        "GPSMapDatum": {
+         "value": "WGS-84",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "Football items signed by famous players, at Soccer Shop Kamo in Harajuku <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"//commons.wikimedia.org/wiki/File:Football_items_signed_by_famous_players,_at_Soccer_Shop_Kamo_in_Harajuku_(10776).jpg#ooui-php-4\" title=\"Edit this at Structured Data on Commons\"><img alt=\"Edit this at Structured Data on Commons\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "8 November 2026",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:Syced\" title=\"User:Syced\">Syced</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Zero, Public Domain Dedication",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "false",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

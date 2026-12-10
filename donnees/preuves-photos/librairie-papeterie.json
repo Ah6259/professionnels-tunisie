@@ -1,0 +1,130 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:Books in a bookshop at Paris - 2020- 01-17.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Books_in_a_bookshop_at_Paris_-_2020-_01-17.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "86089199": {
+     "pageid": 86089199,
+     "ns": 6,
+     "title": "File:Books in a bookshop at Paris - 2020- 01-17.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 5433847,
+       "width": 4032,
+       "height": 3024,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Books_in_a_bookshop_at_Paris_-_2020-_01-17.jpg/1280px-Books_in_a_bookshop_at_Paris_-_2020-_01-17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 900,
+       "responsiveUrls": {
+        "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Books_in_a_bookshop_at_Paris_-_2020-_01-17.jpg/3840px-Books_in_a_bookshop_at_Paris_-_2020-_01-17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Books_in_a_bookshop_at_Paris_-_2020-_01-17.jpg/1280px-Books_in_a_bookshop_at_Paris_-_2020-_01-17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 900,
+        "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Books_in_a_bookshop_at_Paris_-_2020-_01-17.jpg/3840px-Books_in_a_bookshop_at_Paris_-_2020-_01-17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Books_in_a_bookshop_at_Paris_-_2020-_01-17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Books_in_a_bookshop_at_Paris_-_2020-_01-17.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/86089199",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2020-01-19 16:48:22",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Books in a bookshop at Paris - 2020- 01-17",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Self-published work|Files with coordinates missing SDC location of creation (48° N, 2° E)|Bookshop shelves",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "GPSLatitude": {
+         "value": "48.870833",
+         "source": "commons-desc-page"
+        },
+        "GPSLongitude": {
+         "value": "2.370556",
+         "source": "commons-desc-page"
+        },
+        "GPSMapDatum": {
+         "value": "WGS-84",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "Books in a bookshop at Paris - 2020- 01-17.",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2020-01-17 19:21:06",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:Bretwa\" title=\"User:Bretwa\">Bretwa</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY-SA 4.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution-Share Alike 4.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by-sa/4.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-sa-4.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

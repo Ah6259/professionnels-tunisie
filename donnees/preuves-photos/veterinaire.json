@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:Veterinary clinic in Madona.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Veterinary_clinic_in_Madona.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "117022265": {
+     "pageid": 117022265,
+     "ns": 6,
+     "title": "File:Veterinary clinic in Madona.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 1927488,
+       "width": 2592,
+       "height": 1944,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Veterinary_clinic_in_Madona.jpg/1280px-Veterinary_clinic_in_Madona.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 900,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/3/32/Veterinary_clinic_in_Madona.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Veterinary_clinic_in_Madona.jpg/1280px-Veterinary_clinic_in_Madona.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 900,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/3/32/Veterinary_clinic_in_Madona.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Veterinary_clinic_in_Madona.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Veterinary_clinic_in_Madona.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/117022265",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2022-04-19 14:35:34",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Veterinary clinic in Madona",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Self-published work|Latvia photographs taken on 2022-04-19|Veterinary clinics in Latvia|Parcel lockers in Latvia|Photographs of the national flag of Latvia in Latvia|Buildings in Madona|Raiņa iela (Madona)|Omniva parcel lockers",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "Veterinary clinic in Madona (Raiņa street 34)",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2022-04-19 12:07:14",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9_%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%D0%B5%D0%BD%D0%BA%D0%BE\" title=\"User:Андрей Романенко\">Андрей Романенко</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY-SA 4.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution-Share Alike 4.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by-sa/4.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-sa-4.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

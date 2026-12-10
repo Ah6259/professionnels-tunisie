@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:Kairouan épices.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Kairouan_%C3%A9pices.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "6900520": {
+     "pageid": 6900520,
+     "ns": 6,
+     "title": "File:Kairouan épices.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 3297409,
+       "width": 3072,
+       "height": 2304,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Kairouan_%C3%A9pices.jpg/1280px-Kairouan_%C3%A9pices.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 900,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Kairouan_%C3%A9pices.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Kairouan_%C3%A9pices.jpg/1280px-Kairouan_%C3%A9pices.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 900,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Kairouan_%C3%A9pices.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Kairouan_%C3%A9pices.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Kairouan_%C3%A9pices.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/6900520",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2009-05-30 11:44:13",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Kairouan épices",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "GFDL|Taken with Sony DSC-W55|CC-BY-SA-3.0,2.5,2.0,1.0|License migration redundant|Self-published work|April 2009 in Tunisia|2009 in Kairouan|Spice markets in Tunisia|Product displays at markets|Food shops in Kairouan",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "Épices dans une boutique de la médina de Kairouan (Tunisie)",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2009-04-13",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:Cimoi\" title=\"User:Cimoi\">Cimoi</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY-SA 3.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution-Share Alike 3.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by-sa/3.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-sa-3.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

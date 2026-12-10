@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:Large Household Appliances in a Home Improvement Store in California, in 2024 (06).jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Large_Household_Appliances_in_a_Home_Improvement_Store_in_California,_in_2024_(06).jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "145048014": {
+     "pageid": 145048014,
+     "ns": 6,
+     "title": "File:Large Household Appliances in a Home Improvement Store in California, in 2024 (06).jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 2160157,
+       "width": 3264,
+       "height": 2448,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Large_Household_Appliances_in_a_Home_Improvement_Store_in_California%2C_in_2024_%2806%29.jpg/1280px-Large_Household_Appliances_in_a_Home_Improvement_Store_in_California%2C_in_2024_%2806%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 900,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Large_Household_Appliances_in_a_Home_Improvement_Store_in_California%2C_in_2024_%2806%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Large_Household_Appliances_in_a_Home_Improvement_Store_in_California%2C_in_2024_%2806%29.jpg/1280px-Large_Household_Appliances_in_a_Home_Improvement_Store_in_California%2C_in_2024_%2806%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 900,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Large_Household_Appliances_in_a_Home_Improvement_Store_in_California%2C_in_2024_%2806%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Large_Household_Appliances_in_a_Home_Improvement_Store_in_California%2C_in_2024_%2806%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Large_Household_Appliances_in_a_Home_Improvement_Store_in_California,_in_2024_(06).jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/145048014",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2024-02-05 21:08:32",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Large Household Appliances in a Home Improvement Store in California, in 2024 (06)",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Dishwashers|Self-published work|Kitchen appliances in the United States|Stainless steel kitchen appliances|Household appliances in California",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "This image is part of a series of images taken to the purpose of giving a brief overview of which household appliance styles and colors are mainstream at this point of time.",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2024-02-05 11:29:18",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:Stilfehler\" title=\"User:Stilfehler\">Stilfehler</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY-SA 4.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution-Share Alike 4.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by-sa/4.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-sa-4.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:Workshop at Regional Vocational Training Centre in Knjaževac 03.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Workshop_at_Regional_Vocational_Training_Centre_in_Knja%C5%BEevac_03.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "87502523": {
+     "pageid": 87502523,
+     "ns": 6,
+     "title": "File:Workshop at Regional Vocational Training Centre in Knjaževac 03.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 1034811,
+       "width": 3264,
+       "height": 1836,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Workshop_at_Regional_Vocational_Training_Centre_in_Knja%C5%BEevac_03.jpg/1280px-Workshop_at_Regional_Vocational_Training_Centre_in_Knja%C5%BEevac_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 675,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Workshop_at_Regional_Vocational_Training_Centre_in_Knja%C5%BEevac_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Workshop_at_Regional_Vocational_Training_Centre_in_Knja%C5%BEevac_03.jpg/1280px-Workshop_at_Regional_Vocational_Training_Centre_in_Knja%C5%BEevac_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 675,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Workshop_at_Regional_Vocational_Training_Centre_in_Knja%C5%BEevac_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Workshop_at_Regional_Vocational_Training_Centre_in_Knja%C5%BEevac_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Workshop_at_Regional_Vocational_Training_Centre_in_Knja%C5%BEevac_03.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/87502523",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2020-02-27 13:21:32",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Workshop at Regional Vocational Training Centre in Knjaževac 03",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Self-published work|WMRS Educational program, Regional Vocational Training Centre in Knjaževac",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "Workshop at Regional Vocational Training Centre in Knjaževac",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2020-02-26 13:29:19",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:Neboysha87\" title=\"User:Neboysha87\">Neboysha87</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY-SA 4.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution-Share Alike 4.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by-sa/4.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-sa-4.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

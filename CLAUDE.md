@@ -12,7 +12,7 @@
 > **Ce site** : https://ah6259.github.io/professionnels-tunisie/ — annuaire gratuit qui REGROUPE les métiers de nos 4 annuaires
 > spécialisés (auto-écoles, avocats/notaires/huissiers/traducteurs, comptables/conseillers fiscaux, mariage) et ajoute 13 métiers
 > d'artisans et de services. Couleur vert sobre (#2E6B4E), icône mallette. Les 4 annuaires spécialisés continuent à vivre séparément.
-> Pas de cours particuliers. **Santé ajoutée le 22/10/2026 (décision d'Ahmed)** : médecins, dentistes, cliniques et chirurgie,
+> **Écoles privées, enseignement supérieur privé, centres de formation, cours de langues et de soutien AJOUTÉS le 10/12/2026 (« écoles oui » d'Ahmed ; avant : pas de cours particuliers)**. **Santé ajoutée le 22/10/2026 (décision d'Ahmed)** : médecins, dentistes, cliniques et chirurgie,
 > pharmacies (catégorie « Santé », avec les opticiens) ; liens vers l'Ordre et les sites médicaux connus en « Voir aussi ».
 > Étape suivante prévue : notre propre liste de médecins classée par spécialité (les spécialités sont rarement dans OpenStreetMap).
 
@@ -30,13 +30,12 @@ Répondre à Ahmed **en français**, simplement. Règles communes : `../../regle
 - Images des métiers : `assets/metiers/<id>.svg` (48 × 48, fond pastel, aplats, accent doré) ; celles des 12 métiers repris viennent
   des annuaires d'origine.
 
-- **Catégories** (`config.json` → `categories`, 08/10/2026) : 5 boutons sur l'accueil (juridique et comptable, fêtes et beauté,
-  maison et travaux, voiture et transport, téléphone et informatique). Chaque métier est dans UNE seule catégorie (testé) :
+- **Catégories** (`config.json` → `categories`, 08/10/2026 ; 12 catégories et filtre à deux niveaux depuis le 10/12/2026, voir plus bas). Chaque métier est dans UNE seule catégorie (testé) :
   tout nouveau métier doit être ajouté à une catégorie (ou à une nouvelle catégorie, nom FR + AR).
 - **Un nouveau métier par jour** (demande d'Ahmed, 08/10/2026) : routine cloud `professionnels-nouveau-metier` (2h30, heure de
   Tunis, avant le relevé OpenStreetMap de 3h40). Elle choisit un métier absent, vérifie dans OpenStreetMap qu'il existe en Tunisie
   avec assez de fiches joignables, l'ajoute (étiquettes OSM, noms FR + AR, mots de recherche, catégorie, image SVG), teste et
-  publie. Jamais de cours particuliers (la santé est permise depuis le 22/10/2026).
+  publie. Écoles privées, formation, cours de langues et de soutien permis depuis le 10/12/2026 (« écoles oui » d'Ahmed), comme la santé depuis le 22/10/2026 ; les écoles PUBLIQUES restent exclues (pas un commerce).
   Depuis le 22/10/2026, elle cherche aussi l'ORGANISME de la profession (lien `"organisme": true` ou `"organisme_aucun"`, voir le
   CLAUDE.md du moteur).
   **09/12/2026 (ANN.CROISSANCE, plainte d'Ahmed : rien d'ajouté depuis le 29/10)** : la liste `donnees/candidats-metiers.json` n'a plus
@@ -45,6 +44,20 @@ Répondre à Ahmed **en français**, simplement. Règles communes : `../../regle
   appelle ou où l'on se rend (supermarché, vêtements, meubles, librairie, assurance…) EST accepté ; seuil abaissé à **5 fiches
   joignables** (au lieu de 10) quand plus aucun candidat n'atteint 10 ; seuls `pas_un_metier: true` (ambassades, administrations,
   sociétés, associations) restent refusés. Le relevé OpenStreetMap (`maj.yml`) tourne maintenant CHAQUE NUIT (plus seulement le 1er).
+
+- **10/12/2026 (ANN.METIERS + ANN.FILTRE, « oui » d'Ahmed)** : Professionnels contient TOUT métier, artisan ou commerce qu'OpenStreetMap connaît
+  en Tunisie avec au moins 5 fiches PUBLIABLES (nom + téléphone ou adresse). Liste des métiers ajoutés ce jour : voir `config.json` (et
+  `liste de ce qu'on va developper.md`, ANN.METIERS). `tools/candidats_metiers.py` lit maintenant aussi `healthcare=*` et les `amenity=*`
+  qui sont des commerces (restaurant, café, vétérinaire, banque, hammam…) et compte les `publiables` (ce que le site publie vraiment).
+  **Arbre des catégories** (`config.json` → `categories`, filtre Catégorie -> « Métier ou commerce » du moteur) : Juridique, comptable et
+  assurance ; Alimentation ; Restaurants, cafés et hôtels ; Magasins et boutiques ; Maison et travaux ; Voiture et transport ; Téléphone et
+  informatique ; Santé ; Beauté et bien-être ; Fêtes et mariage ; Éducation et formation (crèches, écoles privées, supérieur privé, formation,
+  langues, soutien ; 10/12/2026) ; Services du quotidien. **Tout nouveau métier va dans UNE de ces
+  catégories** (test qui bloque) ; nouvelle catégorie seulement si aucune ne convient (nom FR + AR). « Hammas » (fruits secs) : reconnus
+  aussi par leur NOM (`affiner` du métier fruits-secs) quand OpenStreetMap les range en épicerie / kiosque / confiserie / bazar.
+  **Consigne de la routine `professionnels-nouveau-metier`** : candidat = `max(joignables, publiables) >= 5`, pas `pas_un_metier` ;
+  photo par `tools/photo_metier.py`, image `assets/metiers/<id>.svg` À PARTIR D'UNE ICÔNE TABLER (MIT) sur fond pastel + trait doré
+  (jamais dessinée à la main), organisme § 42, catégorie de l'arbre ci-dessus.
 
 ## D'où viennent les fiches
 1. `donnees/osm.json` : robot OpenStreetMap (`tools/releve_osm.py`, moteur commun).

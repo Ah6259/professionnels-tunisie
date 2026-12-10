@@ -1,0 +1,113 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:Land Surveyor.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Land_Surveyor.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "32790671": {
+     "pageid": 32790671,
+     "ns": 6,
+     "title": "File:Land Surveyor.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 311783,
+       "width": 1264,
+       "height": 876,
+       "thumburl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Land_Surveyor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+       "thumbwidth": 1200,
+       "thumbheight": 832,
+       "thumbattribs": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Land_Surveyor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 832
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Land_Surveyor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Land_Surveyor.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/32790671",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2014-05-15 13:45:00",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Land Surveyor",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Self-published work|Total stations on tripods|Nikon surveying instruments|Land surveyors",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "A land surveyor from EHRA Engineering: Land Surveying using survey equipment out in the field.",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2014-05-08 13:49:23",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Random_Guy_of_the_Century&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Random Guy of the Century (page does not exist)\">Random Guy of the Century</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY-SA 3.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution-Share Alike 3.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by-sa/3.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-sa-3.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

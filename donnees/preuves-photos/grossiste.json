@@ -1,0 +1,113 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:A warehouse full of USAID goods - 20110826-FS-LSC-0046 - Flickr - USDAgov.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:A_warehouse_full_of_USAID_goods_-_20110826-FS-LSC-0046_-_Flickr_-_USDAgov.jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "17801787": {
+     "pageid": 17801787,
+     "ns": 6,
+     "title": "File:A warehouse full of USAID goods - 20110826-FS-LSC-0046 - Flickr - USDAgov.jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 7821111,
+       "width": 4928,
+       "height": 3264,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/A_warehouse_full_of_USAID_goods_-_20110826-FS-LSC-0046_-_Flickr_-_USDAgov.jpg/1280px-A_warehouse_full_of_USAID_goods_-_20110826-FS-LSC-0046_-_Flickr_-_USDAgov.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 795,
+       "responsiveUrls": {
+        "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/A_warehouse_full_of_USAID_goods_-_20110826-FS-LSC-0046_-_Flickr_-_USDAgov.jpg/3840px-A_warehouse_full_of_USAID_goods_-_20110826-FS-LSC-0046_-_Flickr_-_USDAgov.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/A_warehouse_full_of_USAID_goods_-_20110826-FS-LSC-0046_-_Flickr_-_USDAgov.jpg/1280px-A_warehouse_full_of_USAID_goods_-_20110826-FS-LSC-0046_-_Flickr_-_USDAgov.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 795,
+        "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/A_warehouse_full_of_USAID_goods_-_20110826-FS-LSC-0046_-_Flickr_-_USDAgov.jpg/3840px-A_warehouse_full_of_USAID_goods_-_20110826-FS-LSC-0046_-_Flickr_-_USDAgov.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/A_warehouse_full_of_USAID_goods_-_20110826-FS-LSC-0046_-_Flickr_-_USDAgov.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:A_warehouse_full_of_USAID_goods_-_20110826-FS-LSC-0046_-_Flickr_-_USDAgov.jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/17801787",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2011-12-26 04:21:27",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "A warehouse full of USAID goods - 20110826-FS-LSC-0046 - Flickr - USDAgov",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Taken with Nikon D7000|United States Agency for International Development|2011 in Miami|PD USDA|Flickr images reviewed by FlickreviewR|Files from Flickr with bad file names|Files from U.S. Department of Agriculture Flickr stream|Photographs by the U.S. Department of Agriculture with bad file names",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "Crowley Logistics in Miami, FL on Friday, August 26, 2011 is one of three U.S. Agency for International Development (USAID) shipping and logistics facilities in the nation. In times of emergency humanitarian relief aid, they can respond with supplies delivered to aircraft at Miami International Airport within two hours. They utilize articulating forklifts, which hinge in the middle to store and retrieve pallets of supplies through narrow aisle ways.  This allows for a higher density of stored supplies in the warehouse.  Pallets of supplies are stacked three levels high. USAID provides humanitarian assistance through the Office of U.S. Foreign Disaster Assistance (OFDA). OFDA is the lead U.S. Government (USG) office charged with providing and coordinating USG humanitarian assistance in response to international emergencies and disasters.  To achieve this, USAID works in cooperation with other USG offices such as the U.S. Department of Agriculture (USDA), and international humanitarian experts. The USDA provides food assistance to support emergency feeding programs in countries experiencing food shortages due to drought and civil conflict. USDA Photo by Lance Cheung.",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2011-08-26 15:01",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/usdagov/6098229518/\">20110826-FS-LSC-0046</a>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/41284017@N08\">U.S. Department of Agriculture</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "Public domain",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Public domain",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "false",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Copyrighted": {
+         "value": "False",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "pd",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

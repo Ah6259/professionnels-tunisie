@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-10",
+ "titre": "File:Mobile phone shop in South Korea 2021 (inside).jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:Mobile_phone_shop_in_South_Korea_2021_(inside).jpg",
+ "reponse_api": {
+  "batchcomplete": "",
+  "query": {
+   "pages": {
+    "104175277": {
+     "pageid": 104175277,
+     "ns": 6,
+     "title": "File:Mobile phone shop in South Korea 2021 (inside).jpg",
+     "imagerepository": "local",
+     "imageinfo": [
+      {
+       "size": 220704,
+       "width": 1343,
+       "height": 1007,
+       "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Mobile_phone_shop_in_South_Korea_2021_%28inside%29.jpg/1280px-Mobile_phone_shop_in_South_Korea_2021_%28inside%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "thumbwidth": 1200,
+       "thumbheight": 900,
+       "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Mobile_phone_shop_in_South_Korea_2021_%28inside%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+       },
+       "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Mobile_phone_shop_in_South_Korea_2021_%28inside%29.jpg/1280px-Mobile_phone_shop_in_South_Korea_2021_%28inside%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1200,
+        "height": 900,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Mobile_phone_shop_in_South_Korea_2021_%28inside%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+       },
+       "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Mobile_phone_shop_in_South_Korea_2021_%28inside%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+       "descriptionurl": "https://commons.wikimedia.org/wiki/File:Mobile_phone_shop_in_South_Korea_2021_(inside).jpg",
+       "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/104175277",
+       "extmetadata": {
+        "DateTime": {
+         "value": "2021-04-23 07:06:38",
+         "source": "mediawiki-metadata",
+         "hidden": ""
+        },
+        "ObjectName": {
+         "value": "Mobile phone shop in South Korea 2021 (inside)",
+         "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+         "value": 1.2,
+         "source": "extension",
+         "hidden": ""
+        },
+        "Categories": {
+         "value": "Self-published work|Mobile phone shops in South Korea",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "Assessments": {
+         "value": "",
+         "source": "commons-categories",
+         "hidden": ""
+        },
+        "ImageDescription": {
+         "value": "Mobile phone shops like this are very common South Korea.",
+         "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+         "value": "2021-04-14",
+         "source": "commons-desc-page"
+        },
+        "Credit": {
+         "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+         "source": "commons-desc-page"
+        },
+        "Artist": {
+         "value": "<a href=\"//commons.wikimedia.org/wiki/User:Piotrus\" title=\"User:Piotrus\">Piotrus</a>",
+         "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+         "value": "CC BY-SA 4.0",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "UsageTerms": {
+         "value": "Creative Commons Attribution-Share Alike 4.0",
+         "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+         "value": "true",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "LicenseUrl": {
+         "value": "https://creativecommons.org/licenses/by-sa/4.0",
+         "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+         "value": "True",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "Restrictions": {
+         "value": "",
+         "source": "commons-desc-page",
+         "hidden": ""
+        },
+        "License": {
+         "value": "cc-by-sa-4.0",
+         "source": "commons-templates",
+         "hidden": ""
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}
