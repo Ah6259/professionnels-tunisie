@@ -12,7 +12,7 @@
 > **Ce site** : https://ah6259.github.io/professionnels-tunisie/ — annuaire gratuit qui REGROUPE les métiers de nos 4 annuaires
 > spécialisés (auto-écoles, avocats/notaires/huissiers/traducteurs, comptables/conseillers fiscaux, mariage) et ajoute 13 métiers
 > d'artisans et de services. Couleur vert sobre (#2E6B4E), icône mallette. Les 4 annuaires spécialisés continuent à vivre séparément.
-> **Écoles privées, enseignement supérieur privé, centres de formation, cours de langues et de soutien AJOUTÉS le 10/12/2026 (« écoles oui » d'Ahmed ; avant : pas de cours particuliers)**. **Santé ajoutée le 22/10/2026 (décision d'Ahmed)** : médecins, dentistes, cliniques et chirurgie,
+> **Écoles privées, enseignement supérieur privé, centres de formation, cours de langues et de soutien AJOUTÉS le 10/12/2026 (« écoles oui » d'Ahmed ; avant : pas de cours particuliers ; mots étude / cours privé ajoutés (Ahmed 10/12))**. **Santé ajoutée le 22/10/2026 (décision d'Ahmed)** : médecins, dentistes, cliniques et chirurgie,
 > pharmacies (catégorie « Santé », avec les opticiens) ; liens vers l'Ordre et les sites médicaux connus en « Voir aussi ».
 > Étape suivante prévue : notre propre liste de médecins classée par spécialité (les spécialités sont rarement dans OpenStreetMap).
 
