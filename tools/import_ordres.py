@@ -1,6 +1,7 @@
 """Listes OFFICIELLES des Ordres et organismes -> fiches de l'annuaire (règle § 82, ANN.ORDRES, oui d'Ahmed du 10/12/2026).
   python tools/import_ordres.py            (depuis le dossier du site ; robot maj.yml : relevé seulement si le dernier a plus de 28 jours)
   python tools/import_ordres.py --force    (relevé tout de suite)
+  python tools/import_ordres.py --force --seulement ona,cnam-labos   (seulement ces sources ; les autres gardent leurs fiches)
   python tools/import_ordres.py --hors-ligne DOSSIER   (essai avec des fichiers déjà téléchargés, sans réseau)
 
 Sources (choisies par config.json -> id de l'annuaire) :
@@ -8,7 +9,13 @@ Sources (choisies par config.json -> id de l'annuaire) :
                              + ministère de la Justice : tableaux des notaires (عدول الإشهاد), huissiers (عدول منفذون),
                                traducteurs assermentés (PDF par tribunal de 1re instance, justice.gov.tn id=367, 366, 369)
   comptables-tunisie       : Ordre des Experts Comptables (oect.org.tn, recherche publique de l'annuaire des membres)
+                             + 10/12 (ANN.METIERS, oui d'Ahmed) : experts judiciaires (id=472), liquidateurs / mandataires / syndics (id=281),
+                               médecins légistes et du dommage corporel (id=282) -> EN ATTENTE des métiers expert-judiciaire, liquidateur,
+                               medecin-legiste dans config.json (METIERS_SOURCE : rien n'est relevé, rien n'est rouge avant)
   professionnels-tunisie   : Ordre des Architectes (oat.tn, « Tableau de l'Ordre », PDF publié chaque année, architectes libéraux)
+                             + Office National de l'Artisanat (artisanat.nat.tn, liste des entreprises artisanales, ~520) -> cadeaux-artisanat
+                             + CNAM, prestataires conventionnés (catalog.data.gov.tn, licence ouverte, août 2023, sans téléphone) :
+                               laboratoires d'analyses (cnam-labos) ; médecins, dentistes, kinés, pharmacies (cnam, ~19 000) EN ATTENTE
   (Professionnels reçoit aussi les fiches officielles des 4 autres annuaires par tools/importer_annuaires.py.)
 Refusées ou impossibles (10/12/2026) : Ordre des Comptables CCT (cct.tn répond 406 aux robots : on ne force pas),
   Ordre des médecins (site en panne, 503), pharmaciens CNOPT (aucune liste publique), médecins dentistes (annuaire en JavaScript
@@ -321,18 +328,239 @@ def source_oat():
     return fiches
 
 
+# ---------- 10/12/2026 (ANN.METIERS) : auxiliaires de justice dont les PDF utilisent des polices « (cid:N) » ----------
+def dedoubler(mot):
+    """Lettres écrites 2, 3 ou 4 fois (texte en gras dans le PDF) : « ففتتااههللاا » -> « فتاهلا »."""
+    for k in (4, 3, 2):
+        if len(mot) >= 2 * k and len(mot) % k == 0 and all(len(set(mot[i:i + k])) == 1 for i in range(0, len(mot), k)):
+            return mot[::k]
+    return mot
+
+
+def nettoyer_cid(c):
+    if c is None:
+        return None
+    c = re.sub(r"\(cid:\d+\)", " ", c).replace("ـ", "")
+    return "\n".join(" ".join(dedoubler(m) for m in l.split()) for l in c.split("\n"))
+
+
+NOM_AR_PROPRE = re.compile(r"[ء-ي]{2,}( [ء-ي]{2,})+")   # un mot d'une seule lettre = lettre perdue à la lecture
+ADRESSE_PROPRE = re.compile(r"[ء-ي0-9 ,./°()'-]+")
+
+
+def adresse_lisible(a):
+    """Adresse gardée seulement si aucune lettre n'a été mal lue (lettres latines parasites, mots aux lettres doublées)."""
+    a = propre(a)
+    if not a or not ADRESSE_PROPRE.fullmatch(a) or any(re.search(r"(..)\1", m) and len(m) > 5 or re.fullmatch(r"(.)\1|.", m)
+                                                       for m in a.split() if not m.isdigit() and m not in "-/.,"):
+        return None
+    return a
+
+
+def gouv_texte(t):
+    """Dernier nom de gouvernorat (en arabe) cité dans une adresse."""
+    meilleur, pos = None, -1
+    for k, v in GOUV.items():
+        if not k.isascii():
+            i = (t or "").rfind(k)
+            if i > pos:
+                meilleur, pos = v, i
+    return meilleur
+
+
+def lam_alef(t):
+    """Ligatures lues à l'envers dans ces PDF : « امل » -> « الم » (début de mot), « اال » -> « الا », « جالل » -> « جلال » (fin de mot)."""
+    t = re.sub(r"(^| )امل", r"\1الم", t or "")
+    t = re.sub(r"(^| )اال", r"\1الا", t)
+    return re.sub(r"(\S)الل(?= |$)", r"\1لال", t)
+
+
+def lire_pdf_auxiliaires(octets):
+    """Tableaux du ministère : en-tête cherché, colonnes nom / adresse / téléphone / spécialité / cour d'appel ; polices cid nettoyées."""
+    import pdfplumber
+    lignes, cols, specialite = [], None, None
+    with pdfplumber.open(io.BytesIO(octets)) as pdf:
+        for page in pdf.pages:
+            for table in page.extract_tables():
+                for r in table:
+                    r = [nettoyer_cid(c) for c in r]
+                    c2 = colonnes(r)
+                    if c2:
+                        cols = c2
+                        cols.update({"circ": i for i, c in enumerate(r) if c and "استئناف" in arabe(c)})
+                        continue
+                    if not cols:
+                        continue
+                    r = r + [None] * 3
+                    pris, ici = set(), {}
+                    for k in ("nom", "tel", "adresse", "specialite", "circ"):   # cellule fusionnée : valeur parfois une colonne à côté de l'en-tête
+                        if k in cols:
+                            i = next((j for j in (cols[k], cols[k] - 1, cols[k] + 1) if 0 <= j < len(r) and r[j] and j not in pris), cols[k])
+                            ici[k] = i
+                            pris.add(i)
+                    nom = lam_alef(arabe(r[ici["nom"]]))
+                    if "specialite" in ici and r[ici["specialite"]]:
+                        specialite = propre(arabe(r[ici["specialite"]]))
+                    if not nom or not NOM_AR_PROPRE.fullmatch(nom):
+                        continue   # nom mal lu (lettre perdue ou remplacée par un signe) : fiche non reprise plutôt que fausse
+                    autres = [c for i, c in enumerate(r) if i not in (ici["nom"], ici["adresse"])]
+                    lignes.append({"nom": nom, "adresse": lam_alef(arabe(r[ici["adresse"]])),
+                                   "tel": telephone(r[ici["tel"]], *autres) or "",
+                                   "specialite": specialite if "specialite" in ici else None,
+                                   "circ": arabe(r[ici["circ"]]) if "circ" in ici else None})
+    return lignes
+
+
+AUXILIAIRES = {  # source -> (page du ministère, mot dans le nom des PDF, métier, préfixe, spécialité par PDF)
+    "mj-expert": ("https://www.justice.gov.tn/index.php?id=472", "experts_judiciaires/", "expert-judiciaire", None),
+    "mj-liquidateur": ("https://www.justice.gov.tn/index.php?id=281", "Liquidateurs_administrateurs_judiciaires/", "liquidateur",
+                       {"mosafine": "مصف ومؤتمن عدلي", "falsa": "أمين فلسة ومتصرف قضائي"}),
+    "mj-legiste": ("https://www.justice.gov.tn/index.php?id=282", "Medecins_legistes", "medecin-legiste",
+                   {"med_legiste": "طب شرعي", "med-": "تقدير الضرر البدني"}),
+}
+
+
+def source_auxiliaires(nom_source):
+    page_url, dossier, metier, specs = AUXILIAIRES[nom_source]
+    page = lire_url(page_url)
+    pdfs = sorted({p for p in re.findall(r'href="([^"]+\.pdf)"', page) if dossier in p
+                   and not re.search(r"/(L_|A_|D_|loi|Arrete|manuel)", p, re.I)})
+    if specs:
+        pdfs = [p for p in pdfs if any(k in p.rsplit("/", 1)[-1] for k in specs)]
+    fiches, index = [], {}
+    for p in pdfs:
+        url = urllib.parse.urljoin("https://www.justice.gov.tn/", htmlmod.unescape(p))
+        fichier = url.rsplit("/", 1)[-1]
+        g_fichier = gouv_fichier(fichier) if metier == "expert-judiciaire" else None
+        spec_pdf = next((v for k, v in (specs or {}).items() if k in fichier), None)
+        try:
+            lignes = lire_pdf_auxiliaires(lire_url(url, binaire=True))
+        except Exception as e:
+            print(f"  {metier} : {url} illisible ({e})")
+            continue
+        for l in lignes:
+            g = g_fichier or gouv_texte(l["adresse"]) or gouvernorat(l.get("circ") or "")
+            if not g:
+                continue
+            spec = l.get("specialite") or spec_pdf
+            cle = (cle_nom(l["nom"]), g)
+            if cle in index:   # même personne dans deux listes (mandataire ET syndic) : une fiche, deux spécialités
+                f = index[cle]
+                if spec and spec not in f.setdefault("specialites", []):
+                    f["specialites"].append(spec)
+                continue
+            f = {"id": f"off-{nom_source}-{g}-{court_hash(cle_nom(l['nom']))}", "source": "officiel", "metier": metier,
+                 "nom": l["nom"], "nom_ar": None, "gouvernorat": g, "ville": GOUV_FR[g], "adresse": adresse_lisible(l["adresse"]),
+                 "tel": telephone(l["tel"]), "site": None, "horaires": None, "lat": None, "lon": None,
+                 "source_url": url, "releve": RELEVE, "source_nom": MJ_NOM, **({"specialites": [spec]} if spec else {})}
+            index[cle] = f
+            fiches.append(f)
+    return fiches
+
+
+# ---------- CNAM : prestataires de soins conventionnés (portail national des données ouvertes, licence ouverte) ----------
+CNAM_URL = "https://catalog.data.gov.tn/dataset/liste-des-prestataires-de-soins-conventionnes"
+CNAM_API = "https://catalog.data.gov.tn/api/3/action/datastore_search?resource_id=f4493093-7a8d-4424-86dc-a5347fba0686&limit=1000&offset={}&filters={}"
+# Cliniques NON reprises : la CNAM les note au nom de chaque médecin conventionné (une clinique = plusieurs fausses fiches).
+CNAM_METIER = {"LABORATOIRE D'ANALYSES": "laboratoire",
+               "CABINET MEDICAL INDIVIDUEL": "medecin", "CABINET MEDICAL DE GROUPE": "medecin", "CABINET DE CHIRURGIE DENTAIRE": "dentiste",
+               "CABINET DE KINESITHERAPIE": "kinesitherapeute", "OFFICINE DE JOUR": "pharmacie", "OFFICINE DE NUIT": "pharmacie"}
+CNAM_SPECIALITE = {"MEDECIN DENTISTE": "dentiste", "PHYSIOTHERAPIE": "kinesitherapeute"}   # la spécialité prime sur la catégorie
+CNAM_NOM = {"laboratoire": ("Laboratoire d'analyses", "مخبر تحاليل"), "medecin": ("Dr", "د."),
+            "dentiste": ("Dr", "د."), "kinesitherapeute": ("Kinésithérapeute", "مختص في العلاج الطبيعي"), "pharmacie": ("Pharmacie", "صيدلية")}
+
+
+def source_cnam(metiers_voulus):
+    fiches = []
+    for cat, metier_cat in CNAM_METIER.items():
+        if metier_cat not in metiers_voulus and not (metier_cat == "medecin" and metiers_voulus & {"dentiste", "kinesitherapeute"}):
+            continue
+        offset = 0
+        while True:
+            d = json.loads(lire_url(CNAM_API.format(offset, urllib.parse.quote(json.dumps({"CATEGORIE_PRESTATAIRE": cat})))))["result"]
+            for x in d["records"]:
+                metier = CNAM_SPECIALITE.get(x.get("SPECIALITE"), metier_cat)   # 2 882 dentistes notés « cabinet médical individuel »
+                if metier not in metiers_voulus:
+                    continue
+                g = gouvernorat(x.get("GOUVERNORAT") or "")
+                personne = propre(f"{x.get('PRENOM') or ''} {x.get('NOM') or ''}".title())
+                if not g or not personne:
+                    continue
+                avant = CNAM_NOM[metier][0]
+                nom = f"{avant} {personne}" if avant else personne
+                cp = str(x.get("CODE_POSTAL") or "").split(".")[0]
+                adresse = " ".join(p for p in [propre((x.get("ADRESSE") or "").title()), cp if cp.isdigit() else None,
+                                               propre((x.get("LOCALITE") or "").title())] if p)
+                spec = propre((x.get("SPECIALITE") or "").capitalize())
+                fiches.append({"id": f"off-cnam-{metier}-{g}-{court_hash(cle_nom(personne), adresse)}", "source": "officiel", "metier": metier,
+                               "nom": nom, "nom_ar": None, "gouvernorat": g, "ville": propre((x.get("LOCALITE") or "").title()) or GOUV_FR[g],
+                               "adresse": adresse or None, "tel": None, "site": None, "horaires": None, "lat": None, "lon": None,
+                               "source_url": CNAM_URL, "releve": RELEVE,
+                               "source_nom": {"fr": "la CNAM (prestataires conventionnés, données ouvertes publiées en 2023)",
+                                              "ar": "الصندوق الوطني للتأمين على المرض (مقدمو الخدمات الصحية المتعاقدون، بيانات مفتوحة 2023)"},
+                               **({"specialites": [spec]} if spec and metier in ("medecin", "laboratoire") else {})})
+            offset += 1000
+            if offset >= d.get("total", 0) or not d["records"]:
+                break
+            time.sleep(1)
+    return fiches
+
+
+# ---------- Office National de l'Artisanat : liste des entreprises artisanales (artisanat.nat.tn) ----------
+def source_ona():
+    fiches, start, vus = [], 0, set()
+    while True:
+        h = lire_url(f"https://artisanat.nat.tn/annuaire/ets?view=artisants&start={start}")
+        corps = h[h.find("<tbody"):h.find("</tbody>")]
+        rangs = re.findall(r"<tr>(.*?)</tr>", corps, re.S)
+        nouveaux = 0
+        for rg in rangs:
+            c = [propre(htmlmod.unescape(re.sub(r"<[^>]+>", " ", x))) for x in re.findall(r"<td[^>]*>(.*?)</td>", rg, re.S)]
+            if len(c) < 8 or not (c[0] or "").isdigit() or c[0] in vus:
+                continue
+            vus.add(c[0])
+            nouveaux += 1
+            g = gouvernorat(c[5] or "") or gouv_texte(c[4] or "")
+            if not g or not c[1]:
+                continue
+            fiches.append({"id": f"off-ona-{c[0]}", "source": "officiel", "metier": "cadeaux-artisanat", "nom": c[1], "nom_ar": None,
+                           "gouvernorat": g, "ville": GOUV_FR[g], "adresse": c[4], "tel": telephone(c[6], c[7]), "site": None,
+                           "horaires": None, "lat": None, "lon": None,
+                           "source_url": f"https://artisanat.nat.tn/annuaire/ets?view=artisant&id={c[0]}", "releve": RELEVE,
+                           "source_nom": {"fr": "l'Office National de l'Artisanat", "ar": "الديوان الوطني للصناعات التقليدية"},
+                           **({"specialites": [re.sub(r"\s+-\s+([^-]+)$", lambda m: "" if gouvernorat(m.group(1)) else m.group(0), c[3])]}
+                              if c[3] else {})})
+        if not nouveaux or start > 5000:
+            break
+        start += 20
+        time.sleep(1)
+    return fiches
+
+
 SOURCES = {
     "avocats-notaires-tunisie": {"onat": source_onat, "mj-notaire": lambda: source_justice("notaire"),
-                                 "mj-huissier": lambda: source_justice("huissier"), "mj-traducteur": lambda: source_justice("traducteur")},
+                                 "mj-huissier": lambda: source_justice("huissier"), "mj-traducteur": lambda: source_justice("traducteur"),
+                                 "mj-expert": lambda: source_auxiliaires("mj-expert"),
+                                 "mj-liquidateur": lambda: source_auxiliaires("mj-liquidateur"),
+                                 "mj-legiste": lambda: source_auxiliaires("mj-legiste")},
     "comptables-tunisie": {"oect": source_oect},
-    "professionnels-tunisie": {"oat": source_oat},
+    "professionnels-tunisie": {"oat": source_oat, "ona": source_ona,
+                               "cnam-labos": lambda: source_cnam({"laboratoire"}),
+                               "cnam": lambda: source_cnam({"medecin", "dentiste", "kinesitherapeute", "pharmacie"})},
 }
+# Métiers de chaque source : une source dont AUCUN métier n'est encore dans config.json attend (pas relevée, pas rouge).
+METIERS_SOURCE = {"mj-expert": {"expert-judiciaire"}, "mj-liquidateur": {"liquidateur"}, "mj-legiste": {"medecin-legiste"}}
 # Sources prêtes mais EN ATTENTE (10/12/2026) : trop de fiches pour l'accueil actuel du moteur (toute la liste est chargée au 1er geste :
 # 9 290 avocats = ~12 Mo et ~150 000 éléments sur un téléphone, contre la règle § 60). À activer (retirer d'ici) quand le moteur n'affichera
 # que la page visible (ANN.LISTE-LEGERE de la liste de travail). Le relevé a été essayé : 9 290 avocats lus, 5 935 nouveaux après doublons.
-EN_ATTENTE = {"onat": "ANN.LISTE-LEGERE : accueil du moteur à alléger avant 9 290 fiches de plus"}
+EN_ATTENTE = {"onat": "ANN.LISTE-LEGERE : accueil du moteur à alléger avant 9 290 fiches de plus",
+              "cnam": "ANN.LISTE-LEGERE : 19 000 médecins, dentistes, kinés et pharmacies (CNAM) à afficher page par page d'abord"}
 PREFIXES = {"onat": "off-onat-", "mj-notaire": "off-mj-notaire-", "mj-huissier": "off-mj-huissier-", "mj-traducteur": "off-mj-traducteur-",
-            "oect": "off-oect-", "oat": "off-oat-"}
+            "oect": "off-oect-", "oat": "off-oat-", "mj-expert": "off-mj-expert-", "mj-liquidateur": "off-mj-liquidateur-",
+            "mj-legiste": "off-mj-legiste-", "ona": "off-ona-",
+            "cnam-labos": ("off-cnam-laboratoire-",),
+            "cnam": ("off-cnam-medecin-", "off-cnam-dentiste-", "off-cnam-kinesitherapeute-", "off-cnam-pharmacie-")}
+SEULEMENT = set(sys.argv[sys.argv.index("--seulement") + 1].split(",")) if "--seulement" in sys.argv else None
 
 
 def lire_json(p, defaut):
@@ -362,7 +590,14 @@ def principal():
     anciennes = manuels["fiches"]
     autres = [f for f in anciennes if not f["id"].startswith("off-")]
     officielles = {k: [f for f in anciennes if f["id"].startswith(p)] for k, p in PREFIXES.items() if k in sources}
+    attente_metier = set()
     for nom, fonction in sources.items():
+        if METIERS_SOURCE.get(nom) and not (METIERS_SOURCE[nom] & metiers):
+            print(f"{nom} : en attente du métier {', '.join(sorted(METIERS_SOURCE[nom]))} dans config.json (ANN.METIERS)")
+            attente_metier.add(nom)
+            continue
+        if SEULEMENT is not None and nom not in SEULEMENT:
+            continue   # --seulement a,b : les autres sources gardent leurs fiches sans relevé
         dernier = (etat.get(nom) or {}).get("reussi")
         if not FORCE and dernier and (AUJOURDHUI - datetime.date.fromisoformat(dernier)).days < JOURS:
             print(f"{nom} : relevé du {dernier}, prochain dans {JOURS - (AUJOURDHUI - datetime.date.fromisoformat(dernier)).days} jour(s)")
@@ -408,8 +643,8 @@ def principal():
     manuels["fiches"] = autres + gardees
     MANUELS.write_text(json.dumps(manuels, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
-    vieilles = [n for n in sources if not (etat.get(n) or {}).get("reussi")
-                or (AUJOURDHUI - datetime.date.fromisoformat(etat[n]["reussi"])).days > 40]
+    vieilles = [n for n in sources if n not in attente_metier and (SEULEMENT is None or n in SEULEMENT) and (not (etat.get(n) or {}).get("reussi")
+                or (AUJOURDHUI - datetime.date.fromisoformat(etat[n]["reussi"])).days > 40)]
     joignables = sum(1 for f in gardees if f.get("tel") or f.get("adresse"))
     print(f"Listes officielles : {len(gardees)} fiches gardées ({joignables} avec téléphone ou adresse), {doublons} doublons écartés, "
           f"retraits respectés : {len([f for f in gardees if f['id'] in retraits])} (le moteur les cache)")
