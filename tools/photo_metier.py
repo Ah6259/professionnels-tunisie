@@ -24,7 +24,10 @@ def lire(url, essais=5):
 def meta(ii):
     m = ii.get("extmetadata", {})
     val = lambda k: re.sub(r"<[^>]+>", "", m.get(k, {}).get("value", "")).strip()
-    return val("LicenseShortName"), m.get("LicenseUrl", {}).get("value", ""), val("Artist") or "auteur inconnu"
+    # 10/12/2026 : l'auteur Commons peut contenir un long texte avec son e-mail (Kolforn@gmail.com) -> test « aucune adresse
+    # e-mail privée » rouge : on garde la 1re ligne, sans adresse e-mail, 80 caractères au plus.
+    auteur = re.sub(r"\s*\(?[\w.%+-]+@[\w-]+\.[\w.]+\)?", "", (val("Artist").splitlines() or [""])[0]).strip()[:80]
+    return val("LicenseShortName"), m.get("LicenseUrl", {}).get("value", ""), auteur or "auteur inconnu"
 
 
 def libre(licence): return bool(re.search(r"CC0|CC BY|Public domain|Domaine public", licence, re.I)) and not re.search(r"NC|ND", licence)

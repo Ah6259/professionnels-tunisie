@@ -50,6 +50,28 @@ document.addEventListener("DOMContentLoaded", () => {
   const gLien = !choixG && /^[a-z-]{2,20}$/.test(depart.get("g") || "") ? depart.get("g") : "";
   if (champ && depart.get("q")) champ.value = String(depart.get("q")).slice(0, 60);
   if (choixM && depart.get("m")) choixM.value = depart.get("m");
+  // 10/12/2026 (ANN.FILTRE, Ahmed) : CATÉGORIE -> MÉTIER (sous-catégorie), comme les annuaires de référence. La liste « Métier » est
+  // reconstruite (les options cachées ne marchent pas sur iPhone) : catégorie choisie = seulement ses métiers ; sans catégorie = tous les
+  // métiers groupés par catégorie. Un métier choisi seul choisit aussi sa catégorie. Lien ?cat=<catégorie> accepté.
+  const tousM = choixM ? [...choixM.querySelectorAll("option")].filter(o => o.value).map(o => ({ v: o.value, fr: o.dataset.fr || o.textContent, ar: o.dataset.ar || "", cat: o.dataset.cat || "" })) : [];
+  const groupesM = choixM ? [...choixM.querySelectorAll("optgroup")].map(g => ({ cat: g.dataset.cat || "", fr: g.dataset.fr || g.label, ar: g.dataset.ar || "" })) : [];
+  tousM.forEach(x => { if (x.cat) catDe[x.v] = x.cat; });
+  const nouvelleOption = x => { const o = document.createElement("option"); o.value = x.v; o.dataset.fr = x.fr; o.dataset.ar = x.ar; o.textContent = T(x.fr, x.ar); return o; };
+  function remplirMetiers() {
+    if (!choixM || !choixCat || !groupesM.length) return;
+    const cat = choixCat.value, garde = choixM.value, premiere = choixM.options[0];
+    choixM.textContent = ""; choixM.appendChild(premiere);
+    if (cat) tousM.filter(x => x.cat === cat).forEach(x => choixM.appendChild(nouvelleOption(x)));
+    else groupesM.forEach(g => {
+      const og = document.createElement("optgroup"); og.dataset.cat = g.cat; og.dataset.fr = g.fr; og.dataset.ar = g.ar; og.label = T(g.fr, g.ar);
+      tousM.filter(x => x.cat === g.cat).forEach(x => og.appendChild(nouvelleOption(x))); choixM.appendChild(og);
+    });
+    choixM.value = tousM.some(x => x.v === garde && (!cat || x.cat === cat)) ? garde : "";
+  }
+  if (choixCat && depart.get("cat") && [...choixCat.options].some(o => o.value === depart.get("cat"))) choixCat.value = depart.get("cat");
+  if (choixCat && choixM && choixM.value && catDe[choixM.value]) choixCat.value = catDe[choixM.value];
+  remplirMetiers();
+  document.addEventListener("langue", () => { if (choixM) choixM.querySelectorAll("optgroup").forEach(g => { g.label = T(g.dataset.fr, g.dataset.ar); }); });
   const B = (fr, ar, extra = "") => `<button type="button"${extra}>${T(fr, ar)}</button>`;
   function dessinerPages(nbPages) {
     if (!nav) return;
@@ -93,6 +115,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (choixG) document.querySelectorAll(".carte-tn .tn-b[data-gouv]").forEach(b => b.classList.toggle("actif", b.dataset.gouv === g));
     // grandes cartes de métier (accueil) : seulement celles de la catégorie choisie
     document.querySelectorAll("a.metier[data-m]").forEach(x => { x.hidden = !!cat && catDe[x.dataset.m] !== cat; });
+    // arbre « Tous les métiers » (10/12/2026) : seulement la catégorie choisie, ouverte
+    document.querySelectorAll("details.groupe-cat[data-cat]").forEach(x => { x.hidden = !!cat && x.dataset.cat !== cat; if (cat && x.dataset.cat === cat) x.open = true; });
     // recherche sans résultat : comptée UNE fois par mot, 1,5 s après la dernière frappe (13/10/2026). Le robot privé de relevé
     // en fait la liste « ce que les visiteurs cherchent et ne trouvent pas » ; seul le mot est compté, rien de personnel.
     clearTimeout(attente);
@@ -104,7 +128,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   const nouveau = () => { page = 1; filtrer(); };                // un filtre changé : retour à la page 1
   if (champ) { champ.addEventListener("input", nouveau); champ.addEventListener("focus", charger, { once: true }); }
-  [choixG, choixCat, choixM].forEach(s => s && s.addEventListener("change", nouveau));
+  if (choixCat) choixCat.addEventListener("change", () => { remplirMetiers(); nouveau(); });
+  if (choixM) choixM.addEventListener("change", () => {
+    if (choixCat && choixM.value && catDe[choixM.value] && choixCat.value !== catDe[choixM.value]) { choixCat.value = catDe[choixM.value]; remplirMetiers(); }
+    nouveau();
+  });
+  if (choixG) choixG.addEventListener("change", nouveau);
   if (choixPar) choixPar.addEventListener("change", () => {
     parPage = [10, 20, 50].includes(+choixPar.value) ? +choixPar.value : 20;
     try { localStorage.setItem("annuaire-par-page", String(parPage)); } catch (e) { /* stockage fermé */ }

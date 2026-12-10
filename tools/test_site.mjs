@@ -162,7 +162,8 @@ check("fiche : téléphone en lien tel:+216 et WhatsApp seulement pour un portab
   const sansOrg = C.metiers.filter(m => !(m.liens || []).some(l => l.organisme && /^https:\/\//.test(l.url) && l.fr && /[؀-ۿ]/.test(l.ar || "")) && !/^\d\d\/\d\d\/20\d\d : ./.test(m.organisme_aucun || ""));
   check(`organisme de la profession cherché pour chaque métier (lien "organisme": true, ou "organisme_aucun": "date : raison") ${sansOrg.map(m => m.id).join(" ")}`, !sansOrg.length);
   const orgs = C.metiers.flatMap(m => (m.liens || []).filter(l => l.organisme).map(l => [m.id, l.url]));
-  check("organismes affichés : sur la page du métier, ou sur l'accueil d'un annuaire à un seul métier", orgs.every(([id, u]) => lire(C.metiers.length === 1 ? "index.html" : `metier/${id}/index.html`).includes(`href="${u.replace(/&/g, "&amp;")}"`)));
+  // 10/12/2026 : un métier sans aucune fiche publiée n'a pas de page (elle viendra avec la 1re fiche) : contrôlé seulement s'il a sa page
+  check("organismes affichés : sur la page du métier, ou sur l'accueil d'un annuaire à un seul métier", orgs.filter(([id]) => C.metiers.length === 1 || existsSync(join(root, `metier/${id}/index.html`))).every(([id, u]) => lire(C.metiers.length === 1 ? "index.html" : `metier/${id}/index.html`).includes(`href="${u.replace(/&/g, "&amp;")}"`)));
 }
 // 21/10/2026 (Ahmed : « dans la page des agences ajoute aussi GPAI.tn ») : liens « Voir aussi » d'un métier (config.json : metiers[].liens)
 { const mL = C.metiers.find(m => (m.liens || []).length && parMetierPage(m.id));
@@ -346,8 +347,26 @@ else {
       const vis = [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden);
       const metiersVis = [...d.querySelectorAll("a.metier[data-m]")].filter(a => !a.hidden);
       check("accueil : la liste « Catégorie » ne garde que les métiers et les fiches de cette catégorie", vis.length > 0 && vis.every(c => dans.has(c.dataset.m)) && metiersVis.length > 0 && metiersVis.every(a => dans.has(a.dataset.m)));
+      // 10/12/2026 (ANN.FILTRE) : la liste « Métier » ne propose plus que les métiers de la catégorie choisie
+      const sm = d.getElementById("choix-m"), opts = sm ? [...sm.options].filter(x => x.value) : [];
+      check("filtre catégorie -> métier : la catégorie choisie ne laisse que SES métiers dans la liste « Métier »", !!sm && opts.length > 0 && opts.every(x => dans.has(x.value)));
+      if (opts.length) {
+        sm.value = opts[0].value; sm.dispatchEvent(new w.Event("change"));
+        const v2 = [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden);
+        check("filtre catégorie -> métier : le métier choisi ne garde que ses fiches", v2.length > 0 && v2.length <= vis.length && v2.every(c => c.dataset.m === opts[0].value));
+        sm.value = ""; sm.dispatchEvent(new w.Event("change"));
+      }
       sel.value = ""; sel.dispatchEvent(new w.Event("change"));
       check("accueil : « Toutes les catégories » montre tout de nouveau", visibles() === fichesPages.length && [...d.querySelectorAll("a.metier[data-m]")].every(a => !a.hidden));
+      const groupes = sm ? [...sm.querySelectorAll("optgroup")] : [];
+      check("filtre catégorie -> métier : sans catégorie, la liste « Métier » montre TOUS les métiers présents, groupés par catégorie", groupes.length === [...sel.options].filter(x => x.value).length
+        && new Set([...sm.options].filter(x => x.value).map(x => x.value)).size === new Set([...d.querySelectorAll(".fiche-carte")].map(c => c.dataset.m)).size);
+      const autre = [...sm.options].find(x => x.value && !dans.has(x.value));
+      if (autre) { sm.value = autre.value; sm.dispatchEvent(new w.Event("change"));
+        check("filtre catégorie -> métier : un métier choisi seul choisit aussi sa catégorie", sel.value === C.categories.find(x => x.metiers.includes(autre.value)).id && sm.value === autre.value);
+        sel.value = ""; sel.dispatchEvent(new w.Event("change")); sm.value = ""; sm.dispatchEvent(new w.Event("change")); }
+      check("arbre « Tous les métiers » : une partie repliée par catégorie (titre + nombres, § 66), chaque métier présent dedans",
+        d.querySelectorAll("details.groupe-cat").length === groupes.length && !/<details class="groupe-cat"[^>]* open/.test(lire("index.html")) && [...d.querySelectorAll("details.groupe-cat")].every(x => x.querySelector("summary .gc-n") && x.querySelector("a.metier")));
     } }
   const g = attendues[0].gouvernorat;
   d.getElementById("choix-g").value = g; d.getElementById("choix-g").dispatchEvent(new w.Event("change"));
@@ -363,7 +382,7 @@ else {
     const diff = paires.filter(([x, y]) => nb(x) !== nb(y));
     check("recherche « au son » : deux écritures d'un même lieu donnent le même nombre de fiches " + JSON.stringify(diff), !diff.length && (!v || nb(v) > 0));
     ch.value = ""; ch.dispatchEvent(new w.Event("input")); sel.value = g; sel.dispatchEvent(new w.Event("change")); }
-  const champ = d.getElementById("recherche"); champ.value = "zzzzqqq"; champ.dispatchEvent(new w.Event("input"));
+  const champ = d.getElementById("recherche"); champ.value = "xqzxqzxqz"; champ.dispatchEvent(new w.Event("input"));
   check("accueil : recherche sans résultat → message « Aucun résultat »", visibles() === 0 && !d.getElementById("aucun").hidden);
   check("recherche sans résultat : comptée pour le relevé des demandes (événement recherche-vide@<annuaire>/mot, une fois par mot)", /recherche-vide@\$\{/.test(lire("assets/annuaire.js")) && /cherches\.has\(mot\)/.test(lire("assets/annuaire.js")));
   d.querySelector(".langue").dispatchEvent(new w.Event("click"));
@@ -583,7 +602,7 @@ else {
     ["recherche (aussi « au son »)", /id="recherche"/.test(acc), /Recherche<\/strong>[\s\S]*Jerba = Djerba/],
     ["filtre par gouvernorat", /id="choix-g"/.test(acc), /Filtre par gouvernorat/],
     ["carte de la Tunisie", /class="carte-tn"/.test(acc), /Carte de la Tunisie/],
-    ["catégories de métiers", /id="choix-cat"/.test(acc), /Catégories<\/strong>/],
+    ["catégories de métiers -> métiers (10/12/2026)", /id="choix-cat"/.test(acc), /Catégories et métiers<\/strong>[\s\S]*Métier ou commerce/],
     ["pages par métier", existsSync(join(root, "metier")), /Page de chaque métier/],
     ["bouton Appeler", /data-clic="tel"/.test(fiches), /Appeler/],
     ["bouton WhatsApp", /data-clic="whatsapp"/.test(fiches), /WhatsApp<\/strong>/],

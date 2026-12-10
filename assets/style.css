@@ -307,3 +307,13 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
 /* pages « métier dans ce gouvernorat » : liste repliée (§ 66) sous la liste des fiches (08/12/2026) */
 .par-metier>summary{cursor:pointer;display:flex;align-items:center;gap:8px}.par-metier>summary h2{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:18px}
 .par-metier>summary h2 .n{background:var(--p-clair);color:var(--p);border-radius:999px;padding:0 9px;font-size:13px}.par-metier[open]>summary{margin-bottom:10px}
+/* 10/12/2026 (ANN.FILTRE) : 4 champs Rechercher / Gouvernorat / Catégorie / Métier ; arbre des métiers replié par catégorie (§ 66) */
+@media (min-width:760px){.filtres.filtres-4{grid-template-columns:2fr 1fr 1fr 1.3fr}}
+@media (max-width:420px){.filtres .champ-metier{grid-column:1/-1}}
+.arbre-metiers{display:grid;gap:8px;margin:0 0 14px}
+.groupe-cat{background:var(--carte);border:1px solid var(--ligne);border-radius:14px;box-shadow:var(--ombre)}
+.groupe-cat>summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;min-height:48px;padding:8px 14px;font-weight:800}
+.groupe-cat>summary:focus-visible{outline:3px solid var(--p);outline-offset:2px;border-radius:14px}
+.groupe-cat .gc-n{font-size:13px;font-weight:700;color:var(--doux)}
+.groupe-cat[open]>summary{border-bottom:1px solid var(--ligne)}
+.groupe-cat>.metiers{padding:10px;margin:0}

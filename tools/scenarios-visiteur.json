@@ -75,6 +75,46 @@
   "croissant": true
  },
  {
+  "page": "",
+  "nom": "catégorie (Juridique, comptable et assurance) puis métier (Comptables et experts-comptables) : nombre de résultats",
+  "etapes": [
+   {
+    "sel": "#choix-cat",
+    "valeur": "juridique"
+   },
+   {
+    "sel": "#choix-m",
+    "valeur": "comptable"
+   }
+  ],
+  "lire": "#compte",
+  "groupe": "categorie",
+  "ordre": 1,
+  "croissant": true
+ },
+ {
+  "page": "",
+  "nom": "catégorie (Juridique, comptable et assurance) : nombre de résultats",
+  "etapes": [
+   {
+    "sel": "#choix-cat",
+    "valeur": "juridique"
+   }
+  ],
+  "lire": "#compte",
+  "groupe": "categorie",
+  "ordre": 2,
+  "croissant": true
+ },
+ {
+  "page": "",
+  "nom": "accueil sans filtre (catégories) : nombre total de fiches",
+  "lire": "#compte",
+  "groupe": "categorie",
+  "ordre": 3,
+  "croissant": true
+ },
+ {
   "page": "gouvernorat/gafsa/",
   "nom": "page du gouvernorat (Gafsa) : nombre de fiches affiché",
   "lire": ".hero .intro"

@@ -226,12 +226,18 @@ function filtres(racine, gouvernoratFixe, liste = FICHES) {
   const cats = CATS.map(k => ({ ...k, n: liste.filter(f => k.metiers.includes(f.metier)).length })).filter(k => k.n > 0);
   const champ = (fr, ar, contenu, cls = "") => `<label class="champ${cls}"><span class="champ-titre">${bi(fr, ar)}</span>${contenu}</label>`;
   const opt = (v, fr, ar, extra = "") => `<option value="${esc(v)}" data-ar="${esc(ar)}"${extra}>${esc(fr)}</option>`;
-  const choixCat = cats.length > 1 ? champ("Catégorie", "الصنف", `<select id="choix-cat">${opt("", "Toutes", "الكل")}${cats.map(k => opt(k.id, `${k.fr} (${k.n})`, `${k.ar} (${k.n})`, ` data-metiers="${esc(k.metiers.join(" "))}"`)).join("")}</select>`)
-    : presents.length > 1 ? champ("Métier", "المهنة", `<select id="choix-m">${opt("", "Tous", "الكل")}${presents.map(m => opt(m.id, `${m.fr_pl} (${nb[m.id]})`, `${m.ar_pl} (${nb[m.id]})`)).join("")}</select>`) : "";
-  return `<div class="filtres" id="filtres">
+  // 10/12/2026 (ANN.FILTRE, Ahmed) : CATÉGORIE -> MÉTIER (sous-catégorie), comme les annuaires de référence (Pages Jaunes : secteur ->
+  // rubrique ; Yelp / Google Maps : catégorie -> sous-catégorie). La liste « Métier » est groupée par catégorie (optgroup) ; une catégorie
+  // choisie ne garde que SES métiers (annuaire.js reconstruit la liste) ; un métier choisi seul choisit aussi sa catégorie.
+  const optM = m => opt(m.id, `${m.fr_pl} (${nb[m.id]})`, `${m.ar_pl} (${nb[m.id]})`, CATS.length ? ` data-cat="${esc(catDe(m.id))}"` : "");
+  const choixCat = cats.length > 1 ? champ("Catégorie", "الصنف", `<select id="choix-cat">${opt("", "Toutes", "الكل")}${cats.map(k => opt(k.id, `${k.fr} (${k.n})`, `${k.ar} (${k.n})`, ` data-metiers="${esc(k.metiers.join(" "))}"`)).join("")}</select>`) : "";
+  const choixM = presents.length > 1 ? champ(cats.length > 1 ? "Métier ou commerce" : "Métier", cats.length > 1 ? "المهنة أو المحل" : "المهنة", `<select id="choix-m">${opt("", "Tous", "الكل")}${cats.length > 1
+    ? cats.map(k => { const ms = presents.filter(m => k.metiers.includes(m.id)); return ms.length ? `<optgroup label="${esc(k.fr)}" data-ar="${esc(k.ar)}" data-cat="${esc(k.id)}">${ms.map(optM).join("")}</optgroup>` : ""; }).join("")
+    : presents.map(optM).join("")}</select>`, cats.length > 1 ? " champ-metier" : "") : "";
+  return `<div class="filtres${cats.length > 1 ? " filtres-4" : ""}" id="filtres">
   ${champ("Rechercher", "ابحث", `<span class="recherche">${svg("loupe")}<input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span>`, " champ-recherche")}
   ${gouvernoratFixe ? "" : champ("Gouvernorat", "الولاية", `<select id="choix-g">${opt("", "Tous", "الكل")}${GOUVERNORATS.map(g => opt(g[0], g[1], g[2])).join("")}</select>`)}
-  ${choixCat}
+  ${choixCat}${choixM}
 </div>
 <div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page">${bi("Afficher", "عرض")} <select id="par-page">${[10, 20, 50].map(n => `<option value="${n}"${n === 20 ? " selected" : ""}>${n}</option>`).join("")}</select></label></div>`;
 }
@@ -281,6 +287,15 @@ function carteTunisie(racine, comptes, actif = "") {
 }
 
 const blocLiens = (titre, liens) => (liens || []).length ? `<section class="carte voir-aussi"><h2>${bi(esc(titre.fr), esc(titre.ar || titre.fr))}</h2><ul>${liens.map(l => `<li><a href="${esc(l.url)}" rel="noopener" target="_blank">${bi(esc(l.fr), esc(l.ar || l.fr))}</a>${l.note ? ` — ${bi(esc(l.note.fr), esc(l.note.ar || l.note.fr))}` : ""}</li>`).join("")}</ul></section>` : "";
+// grande carte d'un métier (accueil) : mène à la page du métier (21/10/2026)
+const carteMetier = m => `<a class="metier${m.photo ? " avec-photo" : ""}" href="metier/${m.id}/" data-m="${m.id}"${dCat(m.id)}>${m.photo ? `<img class="photo-metier" src="${esc(m.photo.fichier)}" alt="${esc((m.photo.alt || {}).fr || m.fr_pl)}" width="300" height="225" loading="lazy">` : ""}${imgMetier(m, "", 44)}<span>${biO({ fr: m.fr_pl, ar: m.ar_pl })}</span><span class="n">${FICHES.filter(f => f.metier === m.id).length}</span></a>`;
+// 10/12/2026 (ANN.FILTRE) : « Tous les métiers » rangés en ARBRE catégorie -> métiers, chaque catégorie repliée (titre + nombres, § 66) ;
+// les photos d'une catégorie repliée ne sont pas chargées (loading=lazy) : accueil léger au téléphone (§ 60)
+const arbreMetiers = () => `<div class="arbre-metiers">${CATS.map(k => {
+  const ms = C.metiers.filter(m => k.metiers.includes(m.id) && FICHES.some(f => f.metier === m.id));
+  const n = FICHES.filter(f => k.metiers.includes(f.metier)).length;
+  return ms.length ? `<details class="groupe-cat" data-cat="${esc(k.id)}"><summary><span class="gc-nom">${biO(k)}</span><span class="gc-n">${bi(`${ms.length}${NB}métier${ms.length > 1 ? "s" : ""} · ${n}${NB}fiches`, `${ISO(ms.length)} مهنة · ${ISO(n)} بطاقة`)}</span></summary><div class="metiers">${ms.map(carteMetier).join("")}</div></details>` : "";
+}).join("")}</div>`;
 /* ---------------- pages ---------------- */
 const pages = {};
 const compteG = Object.fromEntries(GOUVERNORATS.map(g => [g[0], FICHES.filter(f => f.gouvernorat === g[0]).length]));
@@ -314,7 +329,7 @@ else if (existsSync(join(root, "assets", "liste-accueil.json"))) rmSync(join(roo
   <div class="liste protege" id="liste"${FICHES.length > PREMIERES ? ` data-reste="assets/liste-accueil.json?v=${V}" data-total="${FICHES.length}"` : ""}>${FICHES.slice(0, PREMIERES).map(f => carte(f, "")).join("\n")}</div>
   ${navPages}
   <p class="vide" id="aucun" hidden>${bi("Aucun résultat. Essayez un autre mot ou un autre gouvernorat.", "لا توجد نتيجة. جرّب كلمة أو ولاية أخرى.")}</p>
-  ${C.metiers.length > 1 ? `<h2 class="titre-section">${bi("Tous les métiers", "كل المهن")}</h2><div class="metiers">${C.metiers.filter(m => FICHES.some(f => f.metier === m.id)).map(m => `<a class="metier${m.photo ? " avec-photo" : ""}" href="metier/${m.id}/" data-m="${m.id}"${dCat(m.id)}>${m.photo ? `<img class="photo-metier" src="${esc(m.photo.fichier)}" alt="${esc((m.photo.alt || {}).fr || m.fr_pl)}" width="300" height="225" loading="lazy">` : ""}${imgMetier(m, "", 44)}<span>${biO({ fr: m.fr_pl, ar: m.ar_pl })}</span><span class="n">${FICHES.filter(f => f.metier === m.id).length}</span></a>`).join("")}</div>` : ""}
+  ${C.metiers.length > 1 ? `<h2 class="titre-section">${bi("Tous les métiers", "كل المهن")}</h2>${CATS.length > 1 ? arbreMetiers() : `<div class="metiers">${C.metiers.filter(m => FICHES.some(f => f.metier === m.id)).map(carteMetier).join("")}</div>`}` : ""}
   ${C.metiers.length === 1 ? blocLiens({ fr: "Voir aussi", ar: "انظر أيضًا" }, C.metiers[0].liens) : "" /* annuaire à un seul métier : pas de page métier, l'organisme est sur l'accueil (22/10/2026) */}
   ${"" /* liste « Par métier » retirée le 22/10/2026 (Ahmed) : en double des cartes de métier avec photo, qui mènent aux mêmes pages */}
   <h2 class="titre-section">${bi("Par gouvernorat", "حسب الولاية")}</h2>
@@ -662,7 +677,7 @@ const CFS = { fr: `Comment fonctionne le site${NB}?`, ar: "كيف يعمل ال�
     [true, "<strong>Recherche</strong> : tapez un nom, une ville ou un quartier ; la recherche reconnaît aussi les écritures proches (Jerba = Djerba).", "<strong>البحث</strong>: اكتب اسمًا أو مدينة أو حيًّا؛ يتعرّف البحث أيضًا على الكتابات القريبة (Jerba = Djerba)."],
     [true, "<strong>Filtre par gouvernorat</strong> : la liste « Gouvernorat » de la barre de recherche ne garde que les fiches du gouvernorat choisi.", "<strong>التصفية حسب الولاية</strong>: قائمة « الولاية » في شريط البحث تُبقي بطاقات الولاية المختارة فقط."],
     [true, "<strong>Carte de la Tunisie</strong> : touchez un gouvernorat sur la carte pour ouvrir sa page ; le nombre de fiches est écrit dans chaque bulle.", "<strong>خريطة تونس</strong>: اضغط على ولاية في الخريطة لفتح صفحتها؛ عدد البطاقات مكتوب في كل دائرة."],
-    [CATS.length > 1, "<strong>Catégories</strong> : la liste « Catégorie » de la barre de recherche regroupe les métiers d'une même famille.", "<strong>الأصناف</strong>: قائمة « الصنف » في شريط البحث تجمع المهن من نفس العائلة."],
+    [CATS.length > 1, "<strong>Catégories et métiers</strong> : comme dans les grands annuaires, on choisit d'abord une catégorie (Alimentation, Maison et travaux, Voiture…), puis la liste « Métier ou commerce » ne propose plus que les métiers de cette catégorie (ex. Alimentation : épicerie, boulangerie, boucherie, fruits secs…). On peut aussi choisir directement un métier : sa catégorie se choisit seule. En bas de l'accueil, « Tous les métiers » range chaque métier dans sa catégorie (parties repliées : touchez une catégorie pour l'ouvrir).", "<strong>الأصناف والمهن</strong>: كما في الأدلة الكبرى، تختار أولًا صنفًا (التغذية، المنزل والأشغال، السيارة…)، ثم لا تعرض قائمة « المهنة أو المحل » إلا مهن هذا الصنف (مثلًا التغذية: العطّارة، المخابز، الجزّارون، الحمّاصة…). يمكنك أيضًا اختيار مهنة مباشرة فيُختار صنفها وحده. وفي أسفل الصفحة الرئيسية، « كل المهن » ترتّب كل مهنة في صنفها (أجزاء مطويّة: اضغط على صنف لفتحه)."],
     [true, "<strong>Afficher 10, 20 ou 50</strong> : choisissez combien de fiches voir à la fois, puis passez d'une page à l'autre avec les numéros sous la liste.", "<strong>عرض 10 أو 20 أو 50</strong>: اختر عدد البطاقات المعروضة في كل مرة، ثم انتقل بين الصفحات بالأرقام تحت القائمة."],
     [AVEC_PAGES_METIER, "<strong>Page de chaque métier</strong> : touchez une carte de métier pour voir ce métier dans toute la Tunisie, puis dans chaque gouvernorat.", "<strong>صفحة كل مهنة</strong>: اضغط على بطاقة مهنة لترى هذه المهنة في كامل تونس ثم في كل ولاية."],
     [true, "<strong>Fiche d'un professionnel</strong> : adresse, horaires et site quand ils sont connus, avec les boutons <strong>Appeler</strong>, <strong>WhatsApp</strong> (numéros de portable) et <strong>Itinéraire</strong> (carte OpenStreetMap).", "<strong>بطاقة المهني</strong>: العنوان والتوقيت والموقع عند توفرها، مع أزرار <strong>اتصال</strong> و<strong>واتساب</strong> (أرقام الجوال) و<strong>الطريق</strong> (خريطة OpenStreetMap)."],
@@ -812,6 +827,14 @@ pagesVideo(root, {
       { page: `metier/${m.id}/${g[0]}/`, nom: `métier (${m.fr_pl}) + gouvernorat (${g[1]}) : nombre de résultats`, lire: "#compte", groupe: "metier", ordre: 1, croissant: true },
       { page: `metier/${m.id}/`, nom: `métier (${m.fr_pl}) dans toute la Tunisie (page du métier) : nombre de résultats`, lire: "#compte", groupe: "metier", ordre: 2, croissant: true },
       { page: "", nom: "accueil sans filtre (métiers) : nombre total de fiches", lire: "#compte", groupe: "metier", ordre: 3, croissant: true });
+    // 10/12/2026 (ANN.FILTRE) : catégorie puis métier (sous-catégorie) : le métier ne donne jamais plus que sa catégorie
+    if (CATS.length > 1 && catDe(m.id)) {
+      const k = CATS.find(x => x.id === catDe(m.id));
+      sc.push(
+        { page: "", nom: `catégorie (${k.fr}) puis métier (${m.fr_pl}) : nombre de résultats`, etapes: [{ sel: "#choix-cat", valeur: k.id }, { sel: "#choix-m", valeur: m.id }], lire: "#compte", groupe: "categorie", ordre: 1, croissant: true },
+        { page: "", nom: `catégorie (${k.fr}) : nombre de résultats`, etapes: [{ sel: "#choix-cat", valeur: k.id }], lire: "#compte", groupe: "categorie", ordre: 2, croissant: true },
+        { page: "", nom: "accueil sans filtre (catégories) : nombre total de fiches", lire: "#compte", groupe: "categorie", ordre: 3, croissant: true });
+    }
     sc.push(
       { page: `gouvernorat/${g[0]}/`, nom: `page du gouvernorat (${g[1]}) : nombre de fiches affiché`, lire: ".hero .intro" },
       { page: `fiche/${f1.id}/`, nom: `fiche d'un professionnel (${f1.nom}) : bouton « Appeler » avec le numéro`, lire: '.fiche a[data-clic="tel"]' });
