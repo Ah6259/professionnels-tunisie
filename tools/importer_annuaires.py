@@ -151,8 +151,7 @@ def main():
         for f in source:
             if not f or not f.get("id") or f.get("metier") not in metiers or f["id"] in retraits:
                 continue
-            if f["id"].startswith("off-"):   # listes officielles des Ordres (§ 82, 10/12/2026) : restent dans leur annuaire tant que
-                continue                     # l'accueil du moteur charge toute la liste (ANN.LISTE-LEGERE) ; à reprendre ensuite
+            # listes officielles des Ordres (§ 82) : reprises ici aussi depuis le 10/12/2026 (liste légère du moteur, ANN.LISTE-LEGERE)
             if f.get("source") == "osm" and f["id"] in locaux:   # même objet OpenStreetMap déjà relevé ici
                 continue
             if f.get("source_url") and page(f["source_url"]) in nos_pages:   # même page publique déjà dans nos fiches « web »
