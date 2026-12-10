@@ -49,6 +49,12 @@ jobs:
         if: steps.releve.outputs.fait == '1'
         run: |
           if [ -f tools/importer_annuaires.py ]; then python tools/importer_annuaires.py; fi
+      - name: Listes officielles des Ordres (releve tous les 28 jours, regle 82 du 10/12/2026)
+        run: |
+          if [ -f tools/import_ordres.py ]; then
+            pip install -q pdfplumber
+            python tools/import_ordres.py || echo "ORDRES_ROUGE=1" >> "$GITHUB_ENV"   # rouge à la fin, après l'enregistrement et la publication
+          fi
       - name: Enregistrer les données relevées (avant les pages et les tests)
         run: |
           git config user.name "robot-annuaire"
@@ -56,6 +62,7 @@ jobs:
           git add donnees/osm.json
           if [ -f donnees/etat-osm.json ]; then git add donnees/etat-osm.json; fi   # panne passagère notée (02/11/2026)
           if [ -f donnees/importes.json ]; then git add donnees/importes.json; fi
+          if [ -f donnees/etat-ordres.json ]; then git add donnees/manuels.json donnees/etat-ordres.json; fi   # listes officielles (règle § 82)
           if git diff --cached --quiet; then echo "Données inchangées : rien à enregistrer"; exit 0; fi
           git commit -q -m "Relevé OpenStreetMap enregistré ($(date -u +%d/%m/%Y))"
           for i in 1 2 3 4 5; do
@@ -84,3 +91,7 @@ jobs:
             echo "Envoi refusé ou réseau en panne, nouvel essai dans $((i * 10)) s"; sleep $((i * 10))
           done
           echo "ÉCHEC : pages non publiées"; exit 1
+      - name: Listes officielles en retard (rouge si une liste n'a pas ete relevee depuis plus de 40 jours)
+        if: always()
+        run: |
+          if [ "${ORDRES_ROUGE:-}" = "1" ]; then echo "::error::Liste officielle d'un Ordre non relevée depuis plus de 40 jours (voir l'étape Listes officielles)"; exit 1; fi
