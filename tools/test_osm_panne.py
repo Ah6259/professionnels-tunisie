@@ -45,5 +45,7 @@ for nom in ("Tests", "Visiteur simule", "Publier les pages"):
 chg = etape("Quelque chose a-t-il change")
 assert "steps.releve.outputs.fait" in chg and "steps.donnees.outputs.enregistre" in chg and "git status --porcelain" in chg
 assert 'OSM_ROUGE=1' in etape("Relevé OpenStreetMap") and "sys.exit" not in etape("Garde du releve"), "la panne OSM arrête encore le robot"
+import re  # noqa: E402
+assert int(re.search(r"timeout-minutes: (\d+)", yml).group(1)) >= 45, "maj.yml : moins de 45 min, coupé si OSM prend ses 20 min + tests"
 assert "if: always()" in etape("OpenStreetMap en panne trop longtemps") and "OSM_ROUGE" in etape("OpenStreetMap en panne trop longtemps")
 print("OK : règle de panne passagère d'OpenStreetMap (12 vérifications) + serveurs de secours + robot maj complet malgré la panne OSM")
