@@ -95,13 +95,34 @@ def _hote(u):
     return re.sub(r"^https?://(www\.)?", "", (u or "").lower()).split("/")[0]
 
 
+def manuels_distants(depot):
+    """Fiches manuelles d'un autre annuaire : en morceaux depuis le 11/12/2026 (§ 84, tools/manuels.py), sinon l'ancien fichier unique."""
+    index = telecharger(depot, "manuels/index.json", obligatoire=False)
+    if index is None:
+        return (telecharger(depot, "manuels.json", obligatoire=False) or {}).get("fiches", [])
+    par_id = {}
+    for k in range(index.get("nb_morceaux", 16)):
+        for f in (telecharger(depot, f"manuels/fiches-{k:02d}.json", obligatoire=False) or {}).get("fiches", []):
+            par_id[f["id"]] = f
+    return [par_id[i] for i in index.get("ordre", []) if i in par_id]
+
+
+def manuels_locaux():
+    if not (RACINE / "donnees" / "manuels" / "index.json").exists():
+        p = RACINE / "donnees" / "manuels.json"
+        return json.loads(p.read_text(encoding="utf-8")).get("fiches", []) if p.exists() else []
+    sys.path.insert(0, str(RACINE / "tools"))
+    import manuels
+    return manuels.lire(RACINE / "donnees").get("fiches", [])
+
+
 def locaux_infos():
     """(sites, numéros) des fiches déjà présentes ici (OpenStreetMap, pages publiques) : pas de doublon."""
     sites, tels = set(), set()
     for nom in ("osm.json", "manuels.json"):
         p = RACINE / "donnees" / nom
-        if p.exists():
-            for f in json.loads(p.read_text(encoding="utf-8")).get("fiches", []):
+        if nom == "manuels.json" or p.exists():
+            for f in (manuels_locaux() if nom == "manuels.json" else json.loads(p.read_text(encoding="utf-8")).get("fiches", [])):
                 if f.get("site"):
                     sites.add(_hote(f["site"]))
                 if f.get("tel"):
@@ -163,14 +184,14 @@ def main():
     locaux = {f["id"] for f in json.loads((RACINE / "donnees" / "osm.json").read_text(encoding="utf-8")).get("fiches", [])} \
         if (RACINE / "donnees" / "osm.json").exists() else set()
     page = lambda u: (u or "").lower().replace("://facebook.com", "://www.facebook.com").rstrip("/#")
-    nos_pages = {page(f.get("source_url")) for f in json.loads((RACINE / "donnees" / "manuels.json").read_text(encoding="utf-8")).get("fiches", [])}         if (RACINE / "donnees" / "manuels.json").exists() else set()
+    nos_pages = {page(f.get("source_url")) for f in manuels_locaux()}
     nos_pages.discard("")
     ancien = json.loads(SORTIE.read_text(encoding="utf-8")) if SORTIE.exists() else {"fiches": []}
     fiches, bilan, panne = [], [], False
     for depot, prefixe in ANNUAIRES.items():
         try:
             retraits = set((telecharger(depot, "retraits.json", obligatoire=False) or {}).get("ids", []))
-            source = (telecharger(depot, "manuels.json", obligatoire=False) or {}).get("fiches", []) + telecharger(depot, "osm.json").get("fiches", [])
+            source = manuels_distants(depot) + telecharger(depot, "osm.json").get("fiches", [])
             if not source:
                 raise RuntimeError("aucune fiche (réponse vide)")
         except Exception as e:
