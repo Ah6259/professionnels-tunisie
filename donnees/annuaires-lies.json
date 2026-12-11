@@ -2,12 +2,12 @@
  "https://avocats.clicvia.com/": {
   "maj": "2026-12-11",
   "metiers": {
-   "avocat": 9263,
+   "avocat": 9260,
    "huissier": 955,
    "notaire": 1097,
    "traducteur": 510
   },
-  "total": 11849
+  "total": 11846
  },
  "https://comptables.clicvia.com/": {
   "maj": "2026-12-11",
