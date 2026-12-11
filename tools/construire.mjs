@@ -110,6 +110,16 @@ for (const f of gardees) if (f.site) {
 export const aUnContact = f => !!(f.tel || f.whatsapp || adresseExacte(f.adresse, [f.ville, ...(G[f.gouvernorat] || []).slice(1)]) || ETAT_PROS[f.id]);
 const vides = gardees.filter(f => !aUnContact(f)).length;
 if (vides) console.log(`(${vides} fiche(s) sans téléphone ni adresse exacte non publiées, § 82.9)`);
+/* FICHES SANS PAGE INDIVIDUELLE (A.11 d'Ahmed, 11/12/2026, annuaire des entreprises) : config.fiches_sans_page = préfixes d'identifiants
+   (ex. « off-innorpi- ») ; une telle fiche SANS téléphone ni WhatsApp (ni Pro, ni vérifiée) n'a pas de page fiche/<id>/ : sa carte, dans les
+   listes, montre nom, activité, adresse, source et le bouton Itinéraire. Dès qu'un téléphone arrive (inscription du pro), elle a sa page.
+   But : rester sous ~1 Go (GitHub Pages) avec des dizaines de milliers de sociétés. Test qui bloque « fiches sans page » de test_site.mjs. */
+const PREF_SANS_PAGE = C.fiches_sans_page || [];
+export const sansPage = f => PREF_SANS_PAGE.some(p => String(f.id).startsWith(p)) && !f.tel && !f.whatsapp && !f.pro && !f.verifiee && !ETAT_PROS[f.id];
+// Itinéraire = Google Maps (Ahmed, 09/12/2026 : openstreetmap.org/directions répondait « 429 Too Many Requests »).
+// TOUTE fiche a son bouton : coordonnées si on les a, sinon recherche sur l'adresse (nom, adresse, ville, gouvernorat), même approximative.
+const itineraire = f => f.lat ? `https://www.google.com/maps/dir/?api=1&destination=${f.lat}%2C${f.lon}`
+  : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([f.nom, f.adresse, f.ville, (G[f.gouvernorat] || [])[1], "Tunisie"].filter(Boolean).join(", "))}`;
 export const FICHES = gardees.filter(aUnContact)
   .sort((a, b) => (b.pro ? 1 : 0) - (a.pro ? 1 : 0) || a.nom.localeCompare(b.nom, "fr"));
 /* ---------------- 3e niveau : SPÉCIALITÉS (10/12/2026, Ahmed : « des sous-sous-catégories comme pour les médecins », « pour tous les
@@ -247,7 +257,8 @@ function carte(f, racine) {
   const g = G[f.gouvernorat], m = M[f.metier];
   const sp = (f.spec || []).map(k => SPEC[k]);
   const cherche = [f.nom, f.nom_ar, f.ville, f.adresse, g[1], g[2], m.fr, m.ar, m.mots, ...sp.flatMap(s => [s.fr, s.ar])].filter(Boolean).join(" ");
-  return `<a class="fiche-carte${f.pro ? " pro" : ""}" href="${racine}fiche/${f.id}/" data-cherche="${esc(cherche)}" data-g="${f.gouvernorat}" data-m="${f.metier}"${sp.length ? ` data-s="${esc(f.spec.join(" "))}"` : ""}>
+  const sp0 = sansPage(f);
+  return `<${sp0 ? `div class="fiche-carte sans-page" data-fiche="${f.id}"` : `a class="fiche-carte${f.pro ? " pro" : ""}" href="${racine}fiche/${f.id}/"`} data-cherche="${esc(cherche)}" data-g="${f.gouvernorat}" data-m="${f.metier}"${sp.length ? ` data-s="${esc(f.spec.join(" "))}"` : ""}>
   ${imgMetier(m, racine, 34, true)}
   <span class="fc-nom">${esc(f.nom)}${f.nom_ar ? ` <span class="fc-ar" lang="ar">${esc(f.nom_ar)}</span>` : ""}</span>
   ${badges(f)}
@@ -256,7 +267,9 @@ function carte(f, racine) {
   ${f.tel ? `<span class="fc-tel">${svg("tel")}<bdi dir="ltr">${telLisible(f.tel)}</bdi></span>` : ""}
   ${f.adresse ? `<span class="fc-adresse">${esc(f.adresse)}</span>` : ""}
   ${f.site || f.facebook ? `<span class="fc-web">${[f.site ? esc(f.site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "")) : "", f.facebook ? "Facebook" : ""].filter(Boolean).join(" · ")}</span>` : ""}
-</a>`;
+  ${sp0 ? `<span class="fc-source">${bi("Source", "المصدر")} : ${biO(f.source_nom || { fr: f.source, ar: f.source })}</span>
+  <span class="fc-actions"><a class="fc-itin" href="${esc(itineraire(f))}" rel="noopener" data-clic="itineraire">${svg("carte")}${bi("Itinéraire", "الطريق")}</a> <a class="fc-ajout" href="${racine}inscription/?fiche=${f.id}&amp;nom=${encodeURIComponent(f.nom)}#pro" data-inscription="fiche">${bi("C'est votre société ? Ajoutez votre téléphone", "شركتك؟ أضف رقم هاتفك")}</a></span>` : ""}
+</${sp0 ? "div" : "a"}>`;
 }
 
 // 08/12/2026 (Ahmed : « au lieu de ces boutons, un filtre pour trouver facilement un professionnel dans un gouvernorat, et la recherche
@@ -524,17 +537,15 @@ const encadrePro = (f, g) => `<div class="encadre-pro">
     <a class="btn clair" href="../../inscription/?fiche=${f.id}&amp;nom=${encodeURIComponent(f.nom)}#pro" data-inscription="fiche">${svg("ok")}${bi("Vérifier ma fiche", "وثّق بطاقتي")}</a>
   </div>`;
 
-// une page par fiche
+// une page par fiche (sauf les fiches sans page individuelle, voir sansPage)
 for (const f of FICHES) {
+  if (sansPage(f)) continue;
   const g = G[f.gouvernorat], m = M[f.metier];
   const ld = { "@context": "https://schema.org", "@type": C.schema || "LocalBusiness", name: f.nom, url: `${URL_SITE}fiche/${f.id}/`,
     address: { "@type": "PostalAddress", addressLocality: f.ville || g[1], addressRegion: g[1], addressCountry: "TN", ...(f.adresse ? { streetAddress: f.adresse } : {}) },
     ...(f.tel ? { telephone: "+216" + f.tel } : {}), ...(f.lat ? { geo: { "@type": "GeoCoordinates", latitude: f.lat, longitude: f.lon } } : {}),
     ...(sameAs(f).length ? { sameAs: sameAs(f) } : {}) };
-  // Itinéraire = Google Maps (Ahmed, 09/12/2026 : openstreetmap.org/directions répondait « 429 Too Many Requests »).
-  // TOUTE fiche a son bouton : coordonnées si on les a, sinon recherche sur l'adresse (nom, adresse, ville, gouvernorat), même approximative.
-  const itin = f.lat ? `https://www.google.com/maps/dir/?api=1&destination=${f.lat}%2C${f.lon}`
-    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([f.nom, f.adresse, f.ville, g[1], "Tunisie"].filter(Boolean).join(", "))}`;
+  const itin = itineraire(f);
   const titre = `${f.nom} — ${m.fr} à ${f.ville || g[1]} : téléphone, adresse | ${C.nom.fr}`;
   pages[`fiche/${f.id}/`] = tete({ titre, desc: `${f.nom}, ${m.fr.toLowerCase()} à ${f.ville || g[1]} (gouvernorat de ${g[1]}) : ${f.tel ? "téléphone, " : ""}adresse et itinéraire. Annuaire gratuit.`, chemin: `fiche/${f.id}/`, racine: "../../", jsonld: [ld] }) + `
 <section class="hero hero-photo">${fondPhoto(photoDe(m), "../../")}<div class="wrap">
@@ -766,6 +777,7 @@ const CFS = { fr: `Comment fonctionne le site${NB}?`, ar: "كيف يعمل ال�
     [LIES.length > 0, `<strong>Annuaires spécialisés</strong> : ${LIES.map(l => esc(l.fr.toLowerCase())).join(" ; ")} ont leur propre annuaire, plus complet (listes officielles des Ordres) : un encadré sous les filtres y mène avec leur nombre de fiches, et la recherche (« avocat », « comptable ») propose ce lien. Leurs fiches ne sont pas copiées ici, pour qu'il n'y ait jamais deux nombres différents.`, `<strong>الأدلة المختصة</strong>: ${LIES.map(l => esc(l.ar)).join("؛ ")} لها دليلها الخاص الأكثر اكتمالًا (القوائم الرسمية للهيئات): يقود إليه إطار تحت المرشحات مع عدد بطاقاته، ويقترح البحث (« محامي »، « محاسب ») هذا الرابط. لا تُنسخ بطاقاتها هنا حتى لا يظهر عددان مختلفان أبدًا.`],
     [CATS.length > 1 || C.metiers.length > 1 || Object.values(SPECS).some(x => x.length), "<strong>Choix en puces et spécialités</strong> : touchez le champ sous « Gouvernorat » : les catégories (avec leur icône), puis les métiers, puis les spécialités (ex. Santé > Laboratoires > Biochimie ; Banques > BIAT) s'affichent en boutons, chacun avec son nombre de fiches entre parenthèses. Une spécialité n'apparaît que si elle a au moins une fiche ; la petite recherche du panneau reconnaît aussi un mot (« cardiologue ») et dit quand il n'y a pas encore de fiche. Le classement suit les listes officielles (spécialités médicales de la CNAM) et OpenStreetMap ; chaque fiche est rangée seule d'après sa source officielle, ses étiquettes OpenStreetMap et son nom.", "<strong>الاختيار بالأزرار والاختصاصات</strong>: اضغط على الخانة تحت « الولاية »: تظهر الأصناف (مع رمزها)، ثم المهن، ثم الاختصاصات (مثلًا الصحة > المخابر > الكيمياء الحيوية؛ البنوك > البيات) في شكل أزرار، مع عدد البطاقات بين قوسين. لا يظهر اختصاص إلا إذا كانت له بطاقة واحدة على الأقل؛ ويتعرّف البحث الصغير في اللوحة على الكلمة (« طبيب قلب ») ويقول إن لم توجد بطاقة بعد. يتبع الترتيب القوائم الرسمية (اختصاصات الكنام الطبية) وOpenStreetMap؛ وتُرتَّب كل بطاقة وحدها حسب مصدرها الرسمي وعلاماتها في OpenStreetMap واسمها."],
     [true, "<strong>Français ou arabe</strong> : l'accueil, chaque gouvernorat et chaque métier ont une page en français et une page en arabe (adresse commençant par /ar/), chacune entièrement dans sa langue ; le bouton ع / Fr ou le lien « العربية / Français » sous l'en-tête mène à l'autre. Les fiches et l'espace professionnels restent sur une seule page, dans les deux langues.", "<strong>الفرنسية أو العربية</strong>: للصفحة الرئيسية ولكل ولاية ولكل مهنة صفحة بالفرنسية وصفحة بالعربية (عنوانها يبدأ بـ /ar/)، كل واحدة بلغتها كاملة؛ زر ع / Fr أو رابط « العربية / Français » تحت الشريط العلوي ينقلك إلى الأخرى. البطاقات وفضاء المهنيين في صفحة واحدة باللغتين."],
+    [PREF_SANS_PAGE.length > 0, "<strong>Sociétés du registre sans téléphone</strong> : une société reprise d'un registre officiel sans numéro de téléphone a seulement sa carte dans les listes (nom, ville, adresse, source, bouton Itinéraire). Si c'est votre société, touchez « Ajoutez votre téléphone » : dès que le numéro est ajouté, elle a sa propre page.", "<strong>شركات السجل بدون هاتف</strong>: الشركة المأخوذة من سجل رسمي بدون رقم هاتف لها بطاقة في القوائم فقط (الاسم، المدينة، العنوان، المصدر، زر الطريق). إن كانت شركتك، اضغط على « أضف هاتفك »: عند إضافة الرقم تصبح لها صفحتها الخاصة."],
     [true, "<strong>Afficher 10, 20 ou 50</strong> : choisissez combien de fiches voir à la fois, puis passez d'une page à l'autre avec les numéros sous la liste.", "<strong>عرض 10 أو 20 أو 50</strong>: اختر عدد البطاقات المعروضة في كل مرة، ثم انتقل بين الصفحات بالأرقام تحت القائمة."],
     [AVEC_PAGES_METIER, "<strong>Page de chaque métier</strong> : touchez une carte de métier pour voir ce métier dans toute la Tunisie, puis dans chaque gouvernorat.", "<strong>صفحة كل مهنة</strong>: اضغط على بطاقة مهنة لترى هذه المهنة في كامل تونس ثم في كل ولاية."],
     [true, "<strong>Fiche d'un professionnel</strong> : adresse, horaires et site quand ils sont connus, avec les boutons <strong>Appeler</strong>, <strong>WhatsApp</strong> (numéros de portable) et <strong>Itinéraire</strong> (carte OpenStreetMap).", "<strong>بطاقة المهني</strong>: العنوان والتوقيت والموقع عند توفرها، مع أزرار <strong>اتصال</strong> و<strong>واتساب</strong> (أرقام الجوال) و<strong>الطريق</strong> (خريطة OpenStreetMap)."],

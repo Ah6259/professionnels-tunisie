@@ -373,3 +373,9 @@ html[dir="rtl"] .cc-bouton,html[dir="rtl"] .sj-bouton{padding:10px 12px 10px 36p
 .lien-copie{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;margin:0;padding:10px 16px;border-radius:12px;background:#1F2937;color:#fff;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:90vw}
 /* une adresse par langue (A.9, 11/12/2026) : lien lisible sans script vers la page de l'autre langue (Google, Bing) */
 .autre-langue{margin:6px auto 0;text-align:end;font-size:14px}.autre-langue a{display:inline-flex;align-items:center;min-height:32px;padding:0 6px;font-weight:600;color:var(--p-fonce,var(--p))}
+/* fiches sans page individuelle (A.11, 11/12/2026, annuaire des entreprises) : source + Itinéraire + « Ajoutez votre téléphone » dans la carte */
+.fiche-carte.sans-page:hover{border-color:var(--ligne)}
+.fiche-carte>.fc-source{color:var(--doux);font-size:13px}
+.fiche-carte>.fc-actions{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:4px}
+.fc-actions a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;color:var(--p-fonce,var(--p))}
+.fc-actions .fc-ajout{font-weight:600;font-size:14px;color:var(--doux);min-height:44px}

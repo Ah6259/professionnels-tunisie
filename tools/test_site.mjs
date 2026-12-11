@@ -59,6 +59,16 @@ const importes = existsSync(join(root, "donnees/importes.json")) ? JSON.parse(li
 const METIERS_SITE = new Set(C.metiers.map(m => m.id));
 const attendues = [...osm, ...manuels, ...inscrits, ...importes].filter(f => !retraits.includes(f.id) && contact(f) && METIERS_SITE.has(f.metier));
 const fichesPages = pages.filter(p => p.startsWith("fiche/"));
+// 11/12/2026 (A.11, Ahmed) : fiches SANS page individuelle (option fiches_sans_page du config, préfixes d'id) : fiche d'un registre
+// (INNORPI) sans téléphone ni WhatsApp ni formule -> carte dans les listes seulement ; elle a sa page dès qu'un téléphone arrive
+const PREF_SP = C.fiches_sans_page || [];
+const FICHES_PROS = new Set(((existsSync(join(root, "donnees/pros.json")) ? JSON.parse(lire("donnees/pros.json")).pros : []) || []).filter(p => p && p.fiche).map(p => p.fiche));
+const sansPageVoulu = f => PREF_SP.some(p => String(f.id).startsWith(p)) && !f.tel && !f.whatsapp && !f.pro && !f.verifiee && !FICHES_PROS.has(f.id);
+const attPage = attendues.filter(f => !sansPageVoulu(f)), attSP = attendues.filter(sansPageVoulu);
+// cartes sans page publiées (accueil + paquets de la liste légère)
+const nbSP = (lire("index.html").match(/class="fiche-carte sans-page"/g) || []).length
+  + (existsSync(join(root, "assets/liste")) ? readdirSync(join(root, "assets/liste")).filter(n => /^c\d+\.json$/.test(n)).reduce((t, n) => t + (lire(`assets/liste/${n}`).match(/fiche-carte sans-page/g) || []).length, 0) : 0);
+const nbListe = fichesPages.length + nbSP;
 const catDe0 = id => ((C.categories || []).find(k => k.metiers.includes(id)) || {}).id || "";
 const parMetierPage = id => existsSync(join(root, `metier/${id}/index.html`));
 
@@ -78,7 +88,7 @@ check("accueil, à propos, professionnels et 24 pages de gouvernorat", ["index.h
   check("lieux : le formulaire de fiche (unique depuis le 08/12/2026) propose les 24 gouvernorats officiels, rien d'autre", ["d-g"].every(id => { const o = opts(ins, id); return !!o && memes(o.map(x => x[1])); }));
   check("lieux : la carte de l'accueil a une bulle par gouvernorat officiel, rien d'autre", memes([...acc.matchAll(/class="tn-b[^"]*" data-gouv="([^"]+)"/g)].map(m => m[1])));
   check("lieux : chaque page « métier dans un gouvernorat » est dans un gouvernorat officiel", pages.filter(p => /^metier\/[^/]+\/[^/]+\/index\.html$/.test(p)).every(p => OFFICIELS.includes(norm(p.split("/")[2])))); }
-check(`une page par fiche (au plus ${attendues.length} : doublons fusionnés), aucune fiche retirée publiée`, fichesPages.length <= attendues.length && fichesPages.length >= attendues.length * 0.8 && retraits.every(id => !existsSync(join(root, "fiche", id))));
+check(`une page par fiche (au plus ${attPage.length} : doublons fusionnés), aucune fiche retirée publiée`, fichesPages.length <= attPage.length && fichesPages.length >= attPage.length * 0.8 && retraits.every(id => !existsSync(join(root, "fiche", id))));
 check("au moins une fiche (le relevé OpenStreetMap a fonctionné)", attendues.length > 0);
 {
   const vides = fichesPages.filter(p => { const h = lire(p); return !/href="tel:\+216/.test(h) && !/wa\.me\/216/.test(h) && !/<dt><span data-l="fr">Adresse<\/span>/.test(h) && !/badge pro/.test(h); });
@@ -174,7 +184,19 @@ check("chaque fiche : bouton Itinéraire vers Google Maps (même sans coordonné
   fichesPages.every(p => { const s = lire(p); return /data-clic="itineraire"/.test(s) && /href="https:\/\/www\.google\.com\/maps\/(dir|search)\/\?api=1&amp;|href="https:\/\/www\.google\.com\/maps\/(dir|search)\/\?api=1&/.test(s) && !s.includes("openstreetmap.org/directions"); }));
 const publiees = [...osm, ...manuels, ...inscrits, ...importes].filter(aUnePage);
 const avecPage = attendues.filter(aUnePage);
-const sansPage = attendues.filter(f => !aUnePage(f));
+const sansPage = attPage.filter(f => !aUnePage(f));
+check(`fiches sans page (A.11) : aucune fiche de registre sans téléphone n'a de page, chacune a sa carte dans la liste (${nbSP} / au plus ${attSP.length})`,
+  attSP.every(f => !aUnePage(f)) && nbSP <= attSP.length && nbSP >= attSP.length * 0.8 && (PREF_SP.length || nbSP === 0));
+if (attSP.length) {
+  const ex = [lire("index.html"), ...(existsSync(join(root, "assets/liste")) ? readdirSync(join(root, "assets/liste")).filter(n => /^c\d+\.json$/.test(n)).map(n => JSON.parse(lire(`assets/liste/${n}`)).join("\n")) : [])]
+    .join("\n").match(/<div class="fiche-carte sans-page"[\s\S]*?<\/div>/);
+  check("fiches sans page : la carte n'est pas un lien vers une page, montre la source, un bouton Itinéraire Google Maps et « Ajoutez votre téléphone » (formulaire avec la fiche)",
+    !!ex && !/href="[^"]*fiche\//.test(ex[0]) && /fc-source/.test(ex[0]) && /data-clic="itineraire"/.test(ex[0]) && /href="https:\/\/www\.google\.com\/maps\/(dir|search)\//.test(ex[0])
+    && /inscription\/\?fiche=[^"&]+&amp;nom=/.test(ex[0]));
+  // une fiche de registre avec un téléphone a sa page (dès que le téléphone arrive)
+  const avecTel = attendues.filter(f => PREF_SP.some(p => String(f.id).startsWith(p)) && (f.tel || f.whatsapp));
+  check("fiches sans page : une fiche du même registre AVEC téléphone a bien sa page", avecTel.filter(aUnePage).length >= avecTel.length * 0.8);
+}
 check("fiche : toute fiche sans page est un doublon fusionné (même nom à moins de 300 m d'une fiche publiée)", sansPage.every(f => f.lat && publiees.some(g => g.lat && nomN(g.nom) === nomN(f.nom) && distM(g, f) < 300)));
 check("fiche : téléphone en lien tel:+216 et WhatsApp seulement pour un portable", avecPage.filter(f => f.tel).every(f => { const s = lire(`fiche/${f.id}/index.html`); return s.includes(`tel:+216${f.tel}`) && (s.includes(`wa.me/216${f.tel}`) === /^[2459]/.test(f.tel)); }));
 // 21/10/2026 (Ahmed : « ajouter leur site web ou bien Facebook et leur adresse ») : carte de la liste = adresse + site / Facebook ;
@@ -426,28 +448,28 @@ else {
   const visibles = () => +d.getElementById("liste").dataset.n, tic = () => new Promise(r => setTimeout(r, 30));
   // 19/11/2026 (accueil léger, CV.3) : au départ seulement les premières fiches, mais le VRAI total affiché ; « Voir les N fiches » charge le reste
   { const reste = d.getElementById("liste").dataset.reste;
-    if (fichesPages.length > 24) {
+    if (nbListe > 24) {
       const ix = JSON.parse(lire("assets/liste/index.json"));
       check("liste légère : 24 fiches au plus dans la page, un petit index (assets/liste/index.json) et des paquets de cartes, vrai total affiché",
-        !!reste && d.querySelectorAll(".fiche-carte").length <= 24 && d.getElementById("compte").textContent.startsWith(String(fichesPages.length)) && !!d.querySelector('#pages button[data-page="2"]')
-        && ix.total === fichesPages.length && ix.f.length === fichesPages.length - 24 && !existsSync(join(root, "assets/liste-accueil.json")));
+        !!reste && d.querySelectorAll(".fiche-carte").length <= 24 && d.getElementById("compte").textContent.startsWith(String(nbListe)) && !!d.querySelector('#pages button[data-page="2"]')
+        && ix.total === nbListe && ix.f.length === nbListe - 24 && !existsSync(join(root, "assets/liste-accueil.json")));
       d.querySelector('#pages button[data-page="2"]').dispatchEvent(new w.Event("click", { bubbles: true }));
       await new Promise(r => setTimeout(r, 50));
     } else check("petit annuaire : toutes les fiches dans l'accueil, pas de fichier à charger", !reste && !existsSync(join(root, "assets/liste")));
   }
-  check("accueil : toutes les fiches trouvées (après la page 2 si la liste est longue)", visibles() === fichesPages.length);
+  check("accueil : toutes les fiches trouvées (après la page 2 si la liste est longue)", visibles() === nbListe);
   // 08/12/2026 (Ahmed : « afficher les fiches par 10, 20 ou 50 comme le veut le visiteur ») : seulement la page choisie est montrée
   { const montrees = () => [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden && !c.classList.contains("hors-page"));
     const par = d.getElementById("par-page"), nav = d.getElementById("pages");
     for (const n of [10, 50, 20]) {
       par.value = String(n); par.dispatchEvent(new w.Event("change")); await tic();
       check(`pages : « Afficher ${n} » montre ${n} fiches au plus, page 1, et le bon nombre de numéros de page`,
-        montrees().length === Math.min(n, fichesPages.length) && (fichesPages.length <= n ? nav.hidden : !!nav.querySelector('button[data-page="1"].on') && nav.querySelectorAll("button[data-page]").length >= 2));
+        montrees().length === Math.min(n, nbListe) && (nbListe <= n ? nav.hidden : !!nav.querySelector('button[data-page="1"].on') && nav.querySelectorAll("button[data-page]").length >= 2));
     }
-    if (fichesPages.length > 20) {
+    if (nbListe > 20) {
       const premiere = montrees()[0];
       nav.querySelector('button[data-page="2"]').dispatchEvent(new w.Event("click", { bubbles: true })); await tic();
-      check("liste légère : la page 2 est montrée avec ses cartes chargées à la demande, dans l'ordre de la liste", montrees().length === Math.min(20, fichesPages.length - 20) && montrees().every((c, i, a) => !i || a[i - 1].compareDocumentPosition(c) & 4));
+      check("liste légère : la page 2 est montrée avec ses cartes chargées à la demande, dans l'ordre de la liste", montrees().length === Math.min(20, nbListe - 20) && montrees().every((c, i, a) => !i || a[i - 1].compareDocumentPosition(c) & 4));
       check("pages : la page 2 montre les fiches suivantes (aucune de la page 1)", montrees().length > 0 && !montrees().includes(premiere) && !!nav.querySelector('button[data-page="2"].on'));
       d.getElementById("recherche").value = ""; d.getElementById("recherche").dispatchEvent(new w.Event("input"));
       check("pages : un filtre changé ramène à la page 1", !!nav.querySelector('button[data-page="1"].on'));
@@ -459,7 +481,7 @@ else {
       check("accueil : chaque grande carte de métier mène à la page de ce métier (qui existe)", cartesM.every(a => a.getAttribute("href") === `metier/${a.dataset.m}/` && existsSync(join(root, `metier/${a.dataset.m}/index.html`))));
       check("accueil : pas de petits boutons de métier en double (seulement les cartes avec image)", !d.querySelector(".puce"));
       cartesM[0].dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
-      check("accueil : un clic sur une carte de métier ne cache aucune fiche (c'est un lien, pas un filtre)", visibles() === fichesPages.length);
+      check("accueil : un clic sur une carte de métier ne cache aucune fiche (c'est un lien, pas un filtre)", visibles() === nbListe);
     } }
   { const sel = d.getElementById("choix-cat"), o = sel && [...sel.options].find(x => x.value);
     if (o) {
@@ -478,7 +500,7 @@ else {
         sm.value = ""; sm.dispatchEvent(new w.Event("change"));
       }
       sel.value = ""; sel.dispatchEvent(new w.Event("change"));
-      check("accueil : « Toutes les catégories » montre tout de nouveau", visibles() === fichesPages.length && [...d.querySelectorAll("a.metier[data-m]")].every(a => !a.hidden));
+      check("accueil : « Toutes les catégories » montre tout de nouveau", visibles() === nbListe && [...d.querySelectorAll("a.metier[data-m]")].every(a => !a.hidden));
       const groupes = sm ? [...sm.querySelectorAll("optgroup")] : [];
       check("filtre catégorie -> métier : sans catégorie, la liste « Métier » montre TOUS les métiers présents, groupés par catégorie", groupes.length === [...sel.options].filter(x => x.value).length
         && new Set([...sm.options].filter(x => x.value).map(x => x.value)).size === new Set([...accueilComplet(lire).matchAll(/class="fiche-carte[^"]*"[^>]*data-m="([^"]+)"/g)].map(x => x[1])).size);
@@ -527,7 +549,7 @@ else {
         C.metiers.every(m => m.id !== "medecin") || puces().some(b => b.dataset.v === "medecin.cardiologie") || /Cardiologie/.test((pan.querySelector(".cc-rien") || {}).textContent || ""));
       q.value = ""; q.dispatchEvent(new w.Event("input"));
       const ef = pan.querySelector(".cc-effacer"); if (!ef.hidden) { ef.dispatchEvent(new w.Event("click", { bubbles: true })); await tic(); }
-      check("puces : « Effacer » remet tout (toutes les fiches)", visibles() === fichesPages.length && (!sc || !sc.value) && (!sm || !sm.value) && (!ss || !ss.value));
+      check("puces : « Effacer » remet tout (toutes les fiches)", visibles() === nbListe && (!sc || !sc.value) && (!sm || !sm.value) && (!ss || !ss.value));
       pan.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       check("puces : Échap ferme le panneau", pan.hidden && bt.getAttribute("aria-expanded") === "false");
     } }
@@ -840,6 +862,7 @@ else {
     ["contacts du mois sur la fiche (AN.1)", /contacts\.json/.test(lire("tools/construire.mjs")), /Contacts du mois<\/strong>[\s\S]*mois précédent/],
     ["position sur la carte (formulaires professionnels)", /data-position/.test(ins), /Position sur la carte<\/strong>[\s\S]*facultatif/],
     ["encadré « C'est votre établissement ? » (AN.2)", /class="encadre-pro"/.test(fiches), /Encadré « C'est votre établissement/],
+    ["fiches de registre sans téléphone sans page (A.11)", (C.fiches_sans_page || []).length > 0, /Sociétés du registre sans téléphone<\/strong>[\s\S]*sa propre page/],
     ["publication automatique après confirmation de l'e-mail (§ 79)", existsSync(join(root, ".github/workflows/fiches-confirmees.yml")), /Confirmer ma fiche/]];
   const manque = FONCTIONS.filter(([, sur, re]) => sur && !re.test(ap)).map(([n]) => n);
   check(`page « Comment fonctionne le site ? » à jour : chaque fonction du site y est expliquée (${FONCTIONS.filter(f => f[1]).length} fonctions)` + (manque.length ? " — manque : " + manque.join(", ") : ""),
