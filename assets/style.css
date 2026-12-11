@@ -40,7 +40,7 @@ select{font:inherit;border:1px solid var(--ligne);border-radius:12px;padding:10p
 .compte{color:var(--doux);font-size:14px;margin:8px 2px 10px}
 @media (max-width:420px){.filtres{grid-template-columns:1fr 1fr}}
 /* nombre de résultats + « Afficher 10 / 20 / 50 », numéros de page sous la liste (08/12/2026, Ahmed) */
-.compte-ligne{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:8px 2px 16px}
+.compte-ligne{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:12px 2px}
 .compte-ligne .compte{margin:0}
 .par-page{display:inline-flex;align-items:center;gap:8px;color:var(--doux);font-size:14px;font-weight:700}
 .par-page select{padding:6px 10px;min-height:40px;box-shadow:none}
