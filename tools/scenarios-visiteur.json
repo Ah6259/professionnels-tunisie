@@ -1,26 +1,26 @@
 [
  {
   "page": "",
-  "nom": "recherche par nom (« 90 Degrés - Salon de thé ») : la fiche et son téléphone s'affichent",
+  "nom": "recherche par nom (« 2 BO EXPERT AUDIT ET CONSEIL 2 BO EXPERT AUDIT ET CONSEIL ») : la fiche et son téléphone s'affichent",
   "etapes": [
    {
     "sel": "#recherche",
-    "valeur": "90 Degrés - Salon de thé"
+    "valeur": "2 BO EXPERT AUDIT ET CONSEIL 2 BO EXPERT AUDIT ET CONSEIL"
    }
   ],
   "lire": ".fiche-carte:not([hidden]) .fc-tel"
  },
  {
   "page": "",
-  "nom": "recherche par nom + gouvernorat (Tozeur) : nombre de résultats",
+  "nom": "recherche par nom + gouvernorat (Sousse) : nombre de résultats",
   "etapes": [
    {
     "sel": "#choix-g",
-    "valeur": "tozeur"
+    "valeur": "sousse"
    },
    {
     "sel": "#recherche",
-    "valeur": "90 Degrés - Salon de thé"
+    "valeur": "2 BO EXPERT AUDIT ET CONSEIL 2 BO EXPERT AUDIT ET CONSEIL"
    }
   ],
   "lire": "#compte",
@@ -30,11 +30,11 @@
  },
  {
   "page": "",
-  "nom": "recherche par gouvernorat (Tozeur) : nombre de résultats",
+  "nom": "recherche par gouvernorat (Sousse) : nombre de résultats",
   "etapes": [
    {
     "sel": "#choix-g",
-    "valeur": "tozeur"
+    "valeur": "sousse"
    }
   ],
   "lire": "#compte",
@@ -51,16 +51,16 @@
   "croissant": true
  },
  {
-  "page": "metier/cafe/tozeur/",
-  "nom": "métier (Cafés, salons de thé et glaciers) + gouvernorat (Tozeur) : nombre de résultats",
+  "page": "metier/comptable/sousse/",
+  "nom": "métier (Comptables et experts-comptables) + gouvernorat (Sousse) : nombre de résultats",
   "lire": "#compte",
   "groupe": "metier",
   "ordre": 1,
   "croissant": true
  },
  {
-  "page": "metier/cafe/",
-  "nom": "métier (Cafés, salons de thé et glaciers) dans toute la Tunisie (page du métier) : nombre de résultats",
+  "page": "metier/comptable/",
+  "nom": "métier (Comptables et experts-comptables) dans toute la Tunisie (page du métier) : nombre de résultats",
   "lire": "#compte",
   "groupe": "metier",
   "ordre": 2,
@@ -76,15 +76,15 @@
  },
  {
   "page": "",
-  "nom": "catégorie (Restaurants, cafés et hôtels) puis métier (Cafés, salons de thé et glaciers) : nombre de résultats",
+  "nom": "catégorie (Juridique, comptable et assurance) puis métier (Comptables et experts-comptables) : nombre de résultats",
   "etapes": [
    {
     "sel": "#choix-cat",
-    "valeur": "restauration"
+    "valeur": "juridique"
    },
    {
     "sel": "#choix-m",
-    "valeur": "cafe"
+    "valeur": "comptable"
    }
   ],
   "lire": "#compte",
@@ -94,11 +94,11 @@
  },
  {
   "page": "",
-  "nom": "catégorie (Restaurants, cafés et hôtels) : nombre de résultats",
+  "nom": "catégorie (Juridique, comptable et assurance) : nombre de résultats",
   "etapes": [
    {
     "sel": "#choix-cat",
-    "valeur": "restauration"
+    "valeur": "juridique"
    }
   ],
   "lire": "#compte",
@@ -115,18 +115,18 @@
   "croissant": true
  },
  {
-  "page": "gouvernorat/tozeur/",
-  "nom": "page du gouvernorat (Tozeur) : nombre de fiches affiché",
+  "page": "gouvernorat/sousse/",
+  "nom": "page du gouvernorat (Sousse) : nombre de fiches affiché",
   "lire": ".hero .intro"
  },
  {
-  "page": "fiche/osm-n10537458221/",
-  "nom": "fiche d'un professionnel (90 Degrés - Salon de thé) : bouton « Appeler » avec le numéro",
+  "page": "fiche/co-off-oect-2538/",
+  "nom": "fiche d'un professionnel (2 BO EXPERT AUDIT ET CONSEIL 2 BO EXPERT AUDIT ET CONSEIL) : bouton « Appeler » avec le numéro",
   "lire": ".fiche a[data-clic=\"tel\"]"
  },
  {
-  "page": "metier/cafe/tozeur/",
-  "nom": "page « Cafés, salons de thé et glaciers à Tozeur » : nombre de fiches affiché",
+  "page": "metier/comptable/sousse/",
+  "nom": "page « Comptables et experts-comptables à Sousse » : nombre de fiches affiché",
   "lire": ".hero .intro"
  },
  {
