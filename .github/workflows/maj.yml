@@ -15,7 +15,7 @@ on:
     - cron: "40 2 * * *"   # chaque nuit : relevé OpenStreetMap complet (09/12/2026, ANN.CROISSANCE)
   push:                    # un métier ajouté (routine « nouveau métier », 20/10/2026) -> ses fiches relevées tout de suite
     branches: [main]
-    paths: [config.json]
+    paths: [config.json, tools/construire.mjs]   # 11/12/2026 : moteur commun envoyé par le robot des annuaires -> pages refaites et publiées ici (minutes publiques)
   workflow_dispatch:
 permissions:
   contents: write
@@ -36,6 +36,7 @@ jobs:
         run: |
           python tools/test_osm_panne.py
           if [ -f tools/test_ordres_etat.py ]; then python tools/test_ordres_etat.py; fi
+          if [ -f tools/test_manuels.py ]; then python tools/test_manuels.py; fi   # fiches en morceaux, aucun > 40 Mo (§ 84, 11/12/2026)
           if [ -f tools/test_innorpi.py ]; then python tools/test_innorpi.py; fi   # INNORPI : jamais gérant, champs limités (11/12/2026)
       - name: Relevé OpenStreetMap
         id: releve
@@ -70,7 +71,7 @@ jobs:
           if [ -f donnees/etat-osm.json ]; then git add donnees/etat-osm.json; fi   # panne passagère notée (02/11/2026)
           if [ -f donnees/importes.json ]; then git add donnees/importes.json; fi
           if [ -f donnees/annuaires-lies.json ]; then git add donnees/annuaires-lies.json; fi   # nombres des annuaires spécialisés liés (ANN.LIEN-SPECIALISES, 11/12/2026)
-          if [ -f donnees/etat-ordres.json ]; then git add donnees/manuels.json donnees/etat-ordres.json; fi   # listes officielles (règle § 82)
+          if [ -f donnees/etat-ordres.json ]; then git add donnees/etat-ordres.json; if [ -d donnees/manuels ]; then git rm -q --cached --ignore-unmatch donnees/manuels.json; git add -A -- donnees/manuels; elif [ -f donnees/manuels.json ]; then git add donnees/manuels.json; fi; fi   # fiches en morceaux (§ 84)   # listes officielles (règle § 82)
           if git diff --cached --quiet; then echo "Données inchangées : rien à enregistrer"; exit 0; fi
           git commit -q -m "Relevé OpenStreetMap enregistré ($(date -u +%d/%m/%Y))"
           echo "enregistre=oui" >> "$GITHUB_OUTPUT"

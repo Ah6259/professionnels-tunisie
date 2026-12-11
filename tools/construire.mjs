@@ -12,6 +12,7 @@ import { createHash } from "crypto";
 import { TN_CONTOUR, TN_DJERBA, TN_POS } from "./carte_tunisie.mjs";
 import { pagesVideo } from "./page_video.mjs";
 import { L2, resoudre, versions } from "./langues.mjs";
+import { lireManuels } from "./manuels.mjs";   // fiches manuelles en morceaux (§ 84, 11/12/2026)
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const lire = (f, defaut) => existsSync(join(root, f)) ? JSON.parse(readFileSync(join(root, f), "utf8")) : defaut;
@@ -45,7 +46,7 @@ const M = Object.fromEntries(C.metiers.map(m => [m.id, m]));
 
 /* ---------------- fiches ---------------- */
 const retraits = new Set(lire("donnees/retraits.json", { ids: [] }).ids || []);
-const toutes = [...(lire("donnees/osm.json", { fiches: [] }).fiches || []), ...(lire("donnees/manuels.json", { fiches: [] }).fiches || []), ...(lire("donnees/inscrits.json", { fiches: [] }).fiches || []), ...(lire("donnees/importes.json", { fiches: [] }).fiches || [])]
+const toutes = [...(lire("donnees/osm.json", { fiches: [] }).fiches || []), ...(lireManuels(root).fiches || []), ...(lire("donnees/inscrits.json", { fiches: [] }).fiches || []), ...(lire("donnees/importes.json", { fiches: [] }).fiches || [])]
   .filter(f => f && f.id && f.nom && G[f.gouvernorat] && M[f.metier] && !retraits.has(f.id));
 // doublons : même identifiant, ou même nom (sans accents ni casse) à moins de 300 m (point et bâtiment du même lieu dans OSM)
 const vus = new Set(), gardees = [];

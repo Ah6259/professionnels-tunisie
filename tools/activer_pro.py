@@ -29,6 +29,10 @@ def slug(t):
 
 
 def lire(nom, defaut):
+    if nom == "manuels.json" and (RACINE / "donnees" / "manuels" / "index.json").exists():   # fiches en morceaux (§ 84, tools/manuels.py)
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+        import manuels
+        return manuels.lire(RACINE / "donnees")
     p = RACINE / "donnees" / nom
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else defaut
 

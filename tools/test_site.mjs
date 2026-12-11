@@ -32,7 +32,14 @@ const pages = [];
 const pagesAr = pages.map(p => "ar/" + p).filter(p => existsSync(join(root, p)));
 const osm = JSON.parse(lire("donnees/osm.json")).fiches;
 const retraits = existsSync(join(root, "donnees/retraits.json")) ? JSON.parse(lire("donnees/retraits.json")).ids : [];
-const manuels = existsSync(join(root, "donnees/manuels.json")) ? JSON.parse(lire("donnees/manuels.json")).fiches : [];
+const { lireManuels, taillesManuels } = await import("./manuels.mjs");
+const manuels = lireManuels(root).fiches || [];   // en morceaux depuis le 11/12/2026 (§ 84, tools/manuels.py)
+// § 84 (11/12/2026) : aucun fichier de données au-dessus de 40 Mo ; fiches manuelles en morceaux cohérents avec leur index
+{ const gros = [];
+  (function voir(d) { for (const n of readdirSync(join(root, d))) { const p = d + "/" + n; if (statSync(join(root, p)).isDirectory()) voir(p); else if (statSync(join(root, p)).size > 40e6) gros.push(`${p} ${(statSync(join(root, p)).size / 1e6).toFixed(1)} Mo`); } })("donnees");
+  const t = taillesManuels(root), idx = existsSync(join(root, "donnees/manuels/index.json")) ? JSON.parse(lire("donnees/manuels/index.json")) : null;
+  check(`§ 84 : aucun fichier de données > 40 Mo, fiches manuelles en morceaux (${gros.join(", ")})`, !gros.length
+    && (!idx || (Object.values(t).every(x => x >= 0) && !existsSync(join(root, "donnees/manuels.json")) && idx.ordre.length === manuels.length && new Set(idx.ordre).size === idx.ordre.length))); }
 const inscrits = existsSync(join(root, "donnees/inscrits.json")) ? JSON.parse(lire("donnees/inscrits.json")).fiches : [];
 const prosIds = existsSync(join(root, "donnees/pros.json")) ? (JSON.parse(lire("donnees/pros.json")).pros || []).map(p => p.fiche) : [];
 const GV = { ariana: ["Ariana", "أريانة"], beja: ["Béja", "باجة"], "ben-arous": ["Ben Arous", "بن عروس"], bizerte: ["Bizerte", "بنزرت"], gabes: ["Gabès", "قابس"],
@@ -700,6 +707,8 @@ else {
     // 11/12/2026 (robot tests de Professionnels coupé : la simulation reconstruit le site 8 fois et, avec ~18 000 fiches, une construction
     // dépasse 8 min) : la COPIE garde les 3 fiches testées + 40 autres fiches par gouvernorat. Mêmes vérifications, données réduites.
     { const garde = new Set(attendues.filter(f => !retraits.includes(f.id)).slice(0, 3).map(f => f.id)), parG = {};
+      // fiches manuelles en morceaux : la copie réduite les réécrit en un petit fichier unique (lu de la même façon)
+      if (existsSync(join(tmp, "donnees/manuels/index.json"))) { writeFileSync(join(tmp, "donnees/manuels.json"), JSON.stringify(lireManuels(tmp))); rmSync(join(tmp, "donnees/manuels"), { recursive: true, force: true }); }
       for (const nomF of ["osm", "manuels", "inscrits", "importes"]) {
         const p = join(tmp, "donnees", nomF + ".json"); if (!existsSync(p)) continue;
         const d = JSON.parse(readFileSync(p, "utf8"));

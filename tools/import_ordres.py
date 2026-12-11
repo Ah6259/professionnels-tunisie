@@ -675,7 +675,9 @@ def principal():
         return
     etat = lire_json(ETAT, {})
     metiers = {m["id"] for m in CONF["metiers"]}
-    manuels = lire_json(MANUELS, {"fiches": []})
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import manuels as MORCEAUX   # fiches découpées en morceaux (§ 84, 11/12/2026)
+    manuels = MORCEAUX.lire(DONNEES)
     anciennes = manuels["fiches"]
     autres = [f for f in anciennes if not f["id"].startswith("off-")]
     officielles = {k: [f for f in anciennes if f["id"].startswith(p)] for k, p in PREFIXES.items() if k in sources}
@@ -732,7 +734,7 @@ def principal():
             noms.add(k)
             gardees.append(f)
     manuels["fiches"] = autres + gardees
-    MANUELS.write_text(json.dumps(manuels, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    MORCEAUX.ecrire(DONNEES, manuels)
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     vieilles = [n for n in sources if n not in attente_metier and (SEULEMENT is None or n in SEULEMENT) and en_retard(etat.get(n), AUJOURDHUI)]
     for n in sources:   # panne en cours mais pas encore un vrai retard : dit dans le journal, sans rouge
