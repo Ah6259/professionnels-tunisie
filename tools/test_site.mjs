@@ -510,6 +510,14 @@ else {
   const tmp = mkdtempSync(join(tmpdir(), "annuaire-pro-"));
   try {
     cpSync(root, tmp, { recursive: true, filter: s => !/[\\/](node_modules|\.git)([\\/]|$)/.test(s.slice(root.length)) });
+    // 11/12/2026 (robot tests de Professionnels coupé : la simulation reconstruit le site 8 fois et, avec ~18 000 fiches, une construction
+    // dépasse 8 min) : la COPIE garde les 3 fiches testées + 40 autres fiches par gouvernorat. Mêmes vérifications, données réduites.
+    { const garde = new Set(attendues.filter(f => !retraits.includes(f.id)).slice(0, 3).map(f => f.id)), parG = {};
+      for (const nomF of ["osm", "manuels", "inscrits", "importes"]) {
+        const p = join(tmp, "donnees", nomF + ".json"); if (!existsSync(p)) continue;
+        const d = JSON.parse(readFileSync(p, "utf8"));
+        d.fiches = (d.fiches || []).filter(f => garde.has(f.id) || (parG[f.gouvernorat] = (parG[f.gouvernorat] || 0) + 1) <= 40);
+        writeFileSync(p, JSON.stringify(d)); } }
     const ids = attendues.filter(f => !retraits.includes(f.id)).slice(0, 3).map(f => f.id);
     const [idEssai, idFini, idVerif] = ids;
     const essaiNom = attendues.find(f => f.id === idEssai).nom;
