@@ -1,5 +1,6 @@
 // Tests du moteur d'annuaire (obligatoires avant toute publication) :  node tools/test_site.mjs
 // Fichiers fabriqués, sécurité, liens, fiches retirées, crédit OpenStreetMap, comportement dans un faux navigateur (jsdom).
+import { adresseExacte } from "./adresse.mjs";
 import { readFileSync, existsSync, readdirSync, statSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
@@ -11,6 +12,10 @@ const lire = f => readFileSync(join(root, f), "utf8");
 let ko = 0, ok = 0;
 const check = (nom, cond) => { if (cond) { ok++; } else { ko++; console.log("ÉCHEC " + nom); } };
 const C = JSON.parse(lire("config.json"));
+// métiers tenus par un annuaire spécialisé lié (config.annuaires_lies, 11/12/2026) : retirés ici comme dans construire.mjs
+const METIERS_CONF = C.metiers, SET_LIES0 = new Set((C.annuaires_lies || []).flatMap(l => l.metiers));
+C.metiers = C.metiers.filter(m => !SET_LIES0.has(m.id));
+for (const k of C.categories || []) k.metiers = k.metiers.filter(id => !SET_LIES0.has(id));
 const BASE = new URL(C.url).pathname;
 
 // toutes les pages fabriquées
@@ -27,10 +32,22 @@ const retraits = existsSync(join(root, "donnees/retraits.json")) ? JSON.parse(li
 const manuels = existsSync(join(root, "donnees/manuels.json")) ? JSON.parse(lire("donnees/manuels.json")).fiches : [];
 const inscrits = existsSync(join(root, "donnees/inscrits.json")) ? JSON.parse(lire("donnees/inscrits.json")).fiches : [];
 const prosIds = existsSync(join(root, "donnees/pros.json")) ? (JSON.parse(lire("donnees/pros.json")).pros || []).map(p => p.fiche) : [];
-const contact = f => !!(f.tel || f.whatsapp || (f.adresse && String(f.adresse).trim().length > 5) || prosIds.includes(f.id));
+const GV = { ariana: ["Ariana", "أريانة"], beja: ["Béja", "باجة"], "ben-arous": ["Ben Arous", "بن عروس"], bizerte: ["Bizerte", "بنزرت"], gabes: ["Gabès", "قابس"],
+  gafsa: ["Gafsa", "قفصة"], jendouba: ["Jendouba", "جندوبة"], kairouan: ["Kairouan", "القيروان"], kasserine: ["Kasserine", "القصرين"], kebili: ["Kébili", "قبلي"],
+  "le-kef": ["Le Kef", "الكاف"], mahdia: ["Mahdia", "المهدية"], "la-manouba": ["La Manouba", "منوبة"], medenine: ["Médenine", "مدنين"], monastir: ["Monastir", "المنستير"],
+  nabeul: ["Nabeul", "نابل"], sfax: ["Sfax", "صفاقس"], "sidi-bouzid": ["Sidi Bouzid", "سيدي بوزيد"], siliana: ["Siliana", "سليانة"], sousse: ["Sousse", "سوسة"],
+  tataouine: ["Tataouine", "تطاوين"], tozeur: ["Tozeur", "توزر"], tunis: ["Tunis", "تونس"], zaghouan: ["Zaghouan", "زغوان"] };
+// § 82.9 (11/12/2026) : téléphone, WhatsApp OU adresse exacte ; ville seule sans téléphone = pas de fiche
+const contact = f => !!(f.tel || f.whatsapp || adresseExacte(f.adresse, [f.ville, ...(GV[f.gouvernorat] || [])]) || prosIds.includes(f.id));
+check("§ 82.9 : une adresse exacte suffit (sans téléphone), la ville / le gouvernorat / le code postal seuls ne suffisent pas",
+  adresseExacte("12 rue de Marseille", ["Tunis"]) && adresseExacte("شارع الحبيب بورقيبة عمدون", ["باجة"]) && adresseExacte("Route de Gabès km 4, Sfax", ["Sfax"]) && adresseExacte("rue 4853", ["سيدي حسين", "Tunis"])
+  && !adresseExacte("Sfax", ["Sfax", "صفاقس"]) && !adresseExacte("La Marsa, Tunis", ["La Marsa", "Tunis"]) && !adresseExacte("Sfax 3000", ["Sfax"])
+  && !adresseExacte("صفاقس", ["Sfax", "صفاقس"]) && !adresseExacte("", ["Tunis"]) && !adresseExacte("Tunisie", []));
 const sansContact = [...osm, ...manuels, ...inscrits, ...(existsSync(join(root, "donnees/importes.json")) ? JSON.parse(lire("donnees/importes.json")).fiches : [])].filter(f => !retraits.includes(f.id) && !contact(f));
 const importes = existsSync(join(root, "donnees/importes.json")) ? JSON.parse(lire("donnees/importes.json")).fiches : [];
-const attendues = [...osm, ...manuels, ...inscrits, ...importes].filter(f => !retraits.includes(f.id) && contact(f));
+// métiers du site seulement (ceux d'un annuaire spécialisé lié ne sont pas publiés ici, ANN.LIEN-SPECIALISES 11/12/2026)
+const METIERS_SITE = new Set(C.metiers.map(m => m.id));
+const attendues = [...osm, ...manuels, ...inscrits, ...importes].filter(f => !retraits.includes(f.id) && contact(f) && METIERS_SITE.has(f.metier));
 const fichesPages = pages.filter(p => p.startsWith("fiche/"));
 const catDe0 = id => ((C.categories || []).find(k => k.metiers.includes(id)) || {}).id || "";
 const parMetierPage = id => existsSync(join(root, `metier/${id}/index.html`));
@@ -304,6 +321,14 @@ check(`aucun nom de concurrent sur le site ni dans le dépôt${cites.length ? " 
   let lisibles = true;
   for (const v of Object.values(K)) for (const x of v) { try { new RegExp(x[3], "i"); } catch { lisibles = false; } if (!x[0] || !x[1] || !/[؀-ۿ]/.test(x[2] || "")) lisibles = false; }
   check("classement : chaque spécialité a un identifiant, un nom FR, un nom AR et une expression lisible", lisibles && Object.values(K).every(v => new Set(v.map(x => x[0])).size === v.length));
+  // 11/12/2026 (ANN.GROSSISTES, « grossistes oui », Ahmed) : grossistes eaux et boissons gazeuses, à côté des grossistes alimentaires
+  { const gr = K.grossiste || [], re = id => { const x = gr.find(y => y[0] === id); return x ? new RegExp(x[3], "i") : null; };
+    const eaux = re("eaux"), bo = re("boissons");
+    check("classement : grossistes eaux, boissons gazeuses et alimentaires (eau / water / مياه ; boisson / gazeuse / soda / beverage / مشروبات)",
+      !!re("alimentaire") && !!eaux && !!bo && ["Dépôt des eaux", "Eau minérale en gros", "water", "wholesale=water", "توزيع المياه"].every(t => eaux.test(t))
+      && !["Bureau", "Nouveau dépôt", "Gâteaux"].some(t => eaux.test(t)) && ["Boissons gazeuses", "soda", "wholesale=beverages", "shop=beverages", "مشروبات غازية"].every(t => bo.test(t)));
+    // Prix des Eaux ne parle jamais de ses fournisseurs (confidentialité) : aucun lien entre ce site et les annuaires
+    check("confidentialité : aucun lien vers prix-eau.clicvia.com dans l'annuaire", ![...pages.slice(0, 2000), "config.json"].some(f => /prix-eau\.clicvia\.com/.test(lire(f)))); }
   // spécialités médicales officielles (CNAM, données ouvertes, preuve annuaires/preuves/2026-12-10/) : chacune trouve sa place
   const CNAM = ["ANATOMIE PATHOLOGIQUE", "ANESTHESIE & ANESTHESIE REANIMATION", "BIOPHYSIQUE ET MEDECINE NUCLEAIRE", "CARDIOLOGIE", "CHIRURGIE CARCINOLOGIE",
     "CHIRURGIE CARDIO-VASCULAIRE & PERIPHERIQUE", "CHIRURGIE GENERALE", "CHIRURGIE ORTHOPEDIQUE", "CHIRURGIE PEDIATRIQUE", "CHIRURGIE PLASTIQUE & REPARATRICE",
@@ -448,6 +473,38 @@ else {
       check("puces : « Effacer » remet tout (toutes les fiches)", visibles() === fichesPages.length && (!sc || !sc.value) && (!sm || !sm.value) && (!ss || !ss.value));
       pan.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       check("puces : Échap ferme le panneau", pan.hidden && bt.getAttribute("aria-expanded") === "false");
+    } }
+  // 11/12/2026 (ANN.LIEN-SPECIALISES, décision d'Ahmed) : métiers tenus par un annuaire spécialisé = lien bien visible, jamais copiés ici
+  { const LIES = C.annuaires_lies || [];
+    if (LIES.length) {
+      const setL = new Set(LIES.flatMap(l => l.metiers)), nbL = existsSync(join(root, "donnees/annuaires-lies.json")) ? JSON.parse(lire("donnees/annuaires-lies.json")) : {};
+      const ix = existsSync(join(root, "assets/liste/index.json")) ? JSON.parse(lire("assets/liste/index.json")) : { f: [] };
+      const imp = existsSync(join(root, "donnees/importes.json")) ? JSON.parse(lire("donnees/importes.json")).fiches : [];
+      check("annuaires liés : aucune fiche, page ou puce de leurs métiers ici (ni copie dans importes.json)",
+        !pages.some(p => [...setL].some(m => p.startsWith(`metier/${m}/`))) && !ix.f.some(x => setL.has(x[1])) && !imp.some(f => setL.has(f.metier))
+        && ![...d.querySelectorAll(".fiche-carte")].some(c => setL.has(c.dataset.m)) && ![...d.querySelectorAll("#choix-m option")].some(o => setL.has(o.value)));
+      const boite = d.getElementById("lies");
+      check("annuaires liés : encadré visible sous les filtres, un lien par annuaire avec son nombre de fiches",
+        !!boite && !boite.hidden && LIES.every(l => { const a = boite.querySelector(`a.lie[href="${l.url}"]`); const n = (nbL[l.url] || {}).total;
+          return a && !a.hidden && (!n || a.textContent.replace(/\s/g, "").includes(String(n))); }) && Object.keys(nbL).length === LIES.length);
+      const ch = d.getElementById("recherche");
+      for (const l of LIES) {
+        const mot = (METIERS_CONF.find(m => m.id === l.metiers[0]) || {}).fr || l.fr.split(/[ ,]/)[0];
+        ch.value = mot.toLowerCase(); ch.dispatchEvent(new w.Event("input")); await tic();
+        const a = boite.querySelector(`a.lie[href="${l.url}"]`);
+        check(`annuaires liés : la recherche « ${ch.value} » met en avant le lien vers ${l.url}`, !boite.hidden && !a.hidden && a.classList.contains("lie-trouve"));
+        const bt = d.getElementById("cc-bouton"), pan = d.getElementById("cc-panneau");
+        if (bt) { if (pan.hidden) { bt.dispatchEvent(new w.Event("click", { bubbles: true })); await tic(); }
+          const q = pan.querySelector(".cc-q"); q.value = ch.value; q.dispatchEvent(new w.Event("input")); await tic(); await tic();
+          check(`annuaires liés : la recherche du panneau « ${q.value} » propose le lien vers ${l.url}`, !!pan.querySelector(`a.cc-lie[href="${l.url}"]`) && !pan.querySelector(".cc-rien"));
+          q.value = ""; q.dispatchEvent(new w.Event("input")); pan.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); }
+      }
+      ch.value = ""; ch.dispatchEvent(new w.Event("input")); await tic();
+      const cl = LIES.find(l => l.cat), sc = d.getElementById("choix-cat");
+      if (cl && sc) { sc.value = cl.cat; sc.dispatchEvent(new w.Event("change")); await tic();
+        const bt = d.getElementById("cc-bouton"), pan = d.getElementById("cc-panneau"); bt.dispatchEvent(new w.Event("click", { bubbles: true })); await tic();
+        check("annuaires liés : leur catégorie choisie montre aussi leurs liens en puces", !!pan.querySelector(`a.cc-lie[href="${cl.url}"]`));
+        pan.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); sc.value = ""; sc.dispatchEvent(new w.Event("change")); await tic(); }
     } }
   { const sg = d.getElementById("choix-g"), j = sg && sg.parentNode.querySelector(".sj-bouton");
     check("liste « Gouvernorat » : notre liste (reprise de l'Immobilier) à la place de la liste grise du téléphone", !!j && sg.classList.contains("sj-cache") && j.getAttribute("aria-haspopup") === "listbox");
@@ -697,6 +754,7 @@ else {
     ["filtre par gouvernorat", /id="choix-g"/.test(acc), /Filtre par gouvernorat/],
     ["carte de la Tunisie", /class="carte-tn"/.test(acc), /Carte de la Tunisie/],
     ["catégories de métiers -> métiers (10/12/2026)", /id="choix-cat"/.test(acc), /Catégories et métiers<\/strong>[\s\S]*Métier ou commerce/],
+    ["annuaires spécialisés liés (11/12/2026)", /class="lies"/.test(acc), /Annuaires spécialisés<\/strong>[\s\S]*jamais deux nombres/],
     ["choix en puces et spécialités (10/12/2026)", /id="cc-bouton"/.test(acc), /Choix en puces et spécialités<\/strong>[\s\S]*CNAM/],
     ["pages par métier", existsSync(join(root, "metier")), /Page de chaque métier/],
     ["bouton Appeler", /data-clic="tel"/.test(fiches), /Appeler/],

@@ -4,6 +4,7 @@
 //          + importes.json (fiches reprises de nos autres annuaires, pour l'annuaire qui les regroupe)
 //          moins donnees/retraits.json (fiches retirées à la demande : jamais republiées).
 // Ne pas modifier les pages à la main : modifier ce fichier (dans annuaires/moteur/) puis `python synchroniser.py`.
+import { adresseExacte } from "./adresse.mjs";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
@@ -14,6 +15,19 @@ import { pagesVideo } from "./page_video.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const lire = (f, defaut) => existsSync(join(root, f)) ? JSON.parse(readFileSync(join(root, f), "utf8")) : defaut;
 const C = lire("config.json");
+/* annuaires spécialisés LIÉS (ANN.LIEN-SPECIALISES, décision d'Ahmed du 11/12/2026) : config.annuaires_lies =
+   [{url, depot, metiers: [ids], fr, ar, cat?}]. Ces métiers ne sont plus copiés ici (ni pages, ni fiches, ni puces) : un encadré bien
+   visible mène à l'annuaire spécialisé avec son nombre de fiches (donnees/annuaires-lies.json, écrit par tools/importer_annuaires.py),
+   et la recherche (« avocat », « comptable ») propose ce lien. Avant : « Avocats (29) » ici contre ~11 800 sur avocats.clicvia.com. */
+const NB_LIES = lire("donnees/annuaires-lies.json", {});
+export const LIES = (C.annuaires_lies || []).map(l => {
+  const ms = C.metiers.filter(m => l.metiers.includes(m.id));
+  return { ...l, hote: new URL(l.url).hostname, n: (NB_LIES[l.url] || {}).total || 0,
+    mots: [l.fr, l.ar, ...ms.flatMap(m => [m.fr, m.fr_pl, m.ar, m.ar_pl, m.mots || ""])].join(" ") };
+});
+const SET_LIES = new Set(LIES.flatMap(l => l.metiers));
+C.metiers = C.metiers.filter(m => !SET_LIES.has(m.id));
+for (const k of C.categories || []) k.metiers = k.metiers.filter(id => !SET_LIES.has(id));
 const URL_SITE = C.url;
 const BASE = new URL(URL_SITE).pathname;                     // ex. /auto-ecoles-tunisie/
 
@@ -39,7 +53,11 @@ const distM = (a, b) => Math.hypot((a.lat - b.lat) * 111000, (a.lon - b.lon) * 1
 for (const f of toutes) {
   if (vus.has(f.id)) continue;
   const double = gardees.find(g => nomN(g.nom) === nomN(f.nom) && g.lat && f.lat && distM(g, f) < 300);
-  if (double) { for (const k of ["tel", "site", "horaires", "adresse", "ville", "nom_ar"]) if (!double[k] && f[k]) double[k] = f[k]; continue; }
+  if (double) { for (const k of ["tel", "site", "horaires", "adresse", "ville", "nom_ar"]) if (!double[k] && f[k]) double[k] = f[k];
+    // § 82.9 : le jumeau garde l'adresse EXACTE si la sienne n'est qu'une ville (sinon aucun des deux n'aurait de page)
+    const lieux = x => [x.ville, ...(G[x.gouvernorat] || []).slice(1)];
+    if (f.adresse && !adresseExacte(double.adresse, lieux(double)) && adresseExacte(f.adresse, lieux(f))) double.adresse = f.adresse;
+    continue; }
   vus.add(f.id); gardees.push(f);
 }
 /* ---------------- formule Pro (règles d'Ahmed du 06/10/2026) ----------------
@@ -86,9 +104,10 @@ for (const f of gardees) if (f.site) {
 // règle d'Ahmed (06/10/2026) : aucune fiche vide. Une fiche sans téléphone, sans WhatsApp et sans adresse
 // de l'établissement n'est pas publiée (elle reste dans les données et revient toute seule dès qu'un contact est connu).
 // règle renforcée (06/10/2026) : une fiche publiée a un TÉLÉPHONE, un WhatsApp ou une ADRESSE ; nom + lien seuls = fiche vide
-export const aUnContact = f => !!(f.tel || f.whatsapp || (f.adresse && String(f.adresse).trim().length > 5) || ETAT_PROS[f.id]);
+// § 82.9 (11/12/2026) : téléphone, WhatsApp OU adresse exacte (tools/adresse.mjs) ; la ville seule ne suffit pas
+export const aUnContact = f => !!(f.tel || f.whatsapp || adresseExacte(f.adresse, [f.ville, ...(G[f.gouvernorat] || []).slice(1)]) || ETAT_PROS[f.id]);
 const vides = gardees.filter(f => !aUnContact(f)).length;
-if (vides) console.log(`(${vides} fiche(s) sans aucun contact non publiées)`);
+if (vides) console.log(`(${vides} fiche(s) sans téléphone ni adresse exacte non publiées, § 82.9)`);
 export const FICHES = gardees.filter(aUnContact)
   .sort((a, b) => (b.pro ? 1 : 0) - (a.pro ? 1 : 0) || a.nom.localeCompare(b.nom, "fr"));
 /* ---------------- 3e niveau : SPÉCIALITÉS (10/12/2026, Ahmed : « des sous-sous-catégories comme pour les médecins », « pour tous les
@@ -266,13 +285,20 @@ function filtres(racine, gouvernoratFixe, liste = FICHES) {
     <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte">${bi(selCat || selS && !selM ? "Toutes" : "Tous", "الكل")}</span></button></div>
   <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
   <div class="cc-natifs" hidden>${selCat}${selM}${selS}</div>` : "";
-  return `<div class="filtres" id="filtres"${C.metiers.length > 1 || specs.length ? ` data-classement="${racine}assets/classement.json?v=${V}"` : ""}>
+  return `<div class="filtres" id="filtres"${C.metiers.length > 1 || specs.length ? ` data-classement="${racine}assets/classement.json?v=${V}"` : ""}${donneesLies()}>
   ${champ("Rechercher", "ابحث", `<span class="recherche">${svg("loupe")}<input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span>`, " champ-recherche")}
   ${gouvernoratFixe ? "" : champ("Gouvernorat", "الولاية", `<select id="choix-g">${opt("", "Tous", "الكل")}${GOUVERNORATS.map(g => opt(g[0], g[1], g[2])).join("")}</select>`)}
   ${choix}
 </div>
 <div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page">${bi("Afficher", "عرض")} <select id="par-page">${[10, 20, 50].map(n => `<option value="${n}"${n === 20 ? " selected" : ""}>${n}</option>`).join("")}</select></label></div>`;
 }
+// encadré des annuaires spécialisés liés (ANN.LIEN-SPECIALISES, 11/12/2026) : bien visible sous les filtres de l'accueil, avec le nombre
+// de fiches de l'annuaire spécialisé ; caché par annuaire.js quand le visiteur filtre une autre catégorie
+const milliers = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NB);
+const encadreLies = () => LIES.length ? `<section class="lies" id="lies" aria-labelledby="lies-titre"><h2 id="lies-titre">${bi("Sur nos annuaires spécialisés", "في أدلّتنا المختصة")}</h2>${LIES.map(l =>
+  `<a class="lie" href="${esc(l.url)}" data-lie="${esc(l.hote)}"${l.cat ? ` data-cat="${esc(l.cat)}"` : ""}><svg class="lie-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/></svg><span><strong>${biO(l)}</strong><small>${l.n
+    ? bi(`${milliers(l.n)} fiches sur ${esc(l.hote)}`, `${ISO(milliers(l.n))} بطاقة على ${esc(l.hote)}`) : bi(`Sur ${esc(l.hote)}`, `على ${esc(l.hote)}`)}</small></span><span class="lv-fleche" aria-hidden="true">→</span></a>`).join("")}</section>` : "";
+const donneesLies = () => LIES.length ? ` data-lies="${esc(JSON.stringify(LIES.map(l => ({ u: l.url, h: l.hote, fr: l.fr, ar: l.ar, n: l.n, cat: l.cat || "", mots: l.mots }))))}"` : "";
 // numéros de page sous la liste (remplis par annuaire.js)
 const navPages = `<nav class="pages" id="pages" aria-label="Pages" hidden></nav>`;
 
@@ -373,6 +399,7 @@ function listeHtml(liste, racine, dossier) {
 </div>${P ? `<div class="wrap">${creditPhoto()}</div>` : ""}</section>
 <main class="wrap">
   ${filtres("", false, FICHES)}
+  ${encadreLies()}
   ${notePro(FICHES)}
   ${listeHtml(FICHES, "", "")}
   ${navPages}
@@ -726,6 +753,7 @@ const CFS = { fr: `Comment fonctionne le site${NB}?`, ar: "كيف يعمل ال�
     [true, "<strong>Filtre par gouvernorat</strong> : la liste « Gouvernorat » de la barre de recherche ne garde que les fiches du gouvernorat choisi.", "<strong>التصفية حسب الولاية</strong>: قائمة « الولاية » في شريط البحث تُبقي بطاقات الولاية المختارة فقط."],
     [true, "<strong>Carte de la Tunisie</strong> : touchez un gouvernorat sur la carte pour ouvrir sa page ; le nombre de fiches est écrit dans chaque bulle.", "<strong>خريطة تونس</strong>: اضغط على ولاية في الخريطة لفتح صفحتها؛ عدد البطاقات مكتوب في كل دائرة."],
     [CATS.length > 1, "<strong>Catégories et métiers</strong> : comme dans les grands annuaires, on choisit d'abord une catégorie (Alimentation, Maison et travaux, Voiture…), puis la liste « Métier ou commerce » ne propose plus que les métiers de cette catégorie (ex. Alimentation : épicerie, boulangerie, boucherie, fruits secs…). On peut aussi choisir directement un métier : sa catégorie se choisit seule. En bas de l'accueil, « Tous les métiers » range chaque métier dans sa catégorie (parties repliées : touchez une catégorie pour l'ouvrir).", "<strong>الأصناف والمهن</strong>: كما في الأدلة الكبرى، تختار أولًا صنفًا (التغذية، المنزل والأشغال، السيارة…)، ثم لا تعرض قائمة « المهنة أو المحل » إلا مهن هذا الصنف (مثلًا التغذية: العطّارة، المخابز، الجزّارون، الحمّاصة…). يمكنك أيضًا اختيار مهنة مباشرة فيُختار صنفها وحده. وفي أسفل الصفحة الرئيسية، « كل المهن » ترتّب كل مهنة في صنفها (أجزاء مطويّة: اضغط على صنف لفتحه)."],
+    [LIES.length > 0, `<strong>Annuaires spécialisés</strong> : ${LIES.map(l => esc(l.fr.toLowerCase())).join(" ; ")} ont leur propre annuaire, plus complet (listes officielles des Ordres) : un encadré sous les filtres y mène avec leur nombre de fiches, et la recherche (« avocat », « comptable ») propose ce lien. Leurs fiches ne sont pas copiées ici, pour qu'il n'y ait jamais deux nombres différents.`, `<strong>الأدلة المختصة</strong>: ${LIES.map(l => esc(l.ar)).join("؛ ")} لها دليلها الخاص الأكثر اكتمالًا (القوائم الرسمية للهيئات): يقود إليه إطار تحت المرشحات مع عدد بطاقاته، ويقترح البحث (« محامي »، « محاسب ») هذا الرابط. لا تُنسخ بطاقاتها هنا حتى لا يظهر عددان مختلفان أبدًا.`],
     [CATS.length > 1 || C.metiers.length > 1 || Object.values(SPECS).some(x => x.length), "<strong>Choix en puces et spécialités</strong> : touchez le champ sous « Gouvernorat » : les catégories (avec leur icône), puis les métiers, puis les spécialités (ex. Santé > Laboratoires > Biochimie ; Banques > BIAT) s'affichent en boutons, chacun avec son nombre de fiches entre parenthèses. Une spécialité n'apparaît que si elle a au moins une fiche ; la petite recherche du panneau reconnaît aussi un mot (« cardiologue ») et dit quand il n'y a pas encore de fiche. Le classement suit les listes officielles (spécialités médicales de la CNAM) et OpenStreetMap ; chaque fiche est rangée seule d'après sa source officielle, ses étiquettes OpenStreetMap et son nom.", "<strong>الاختيار بالأزرار والاختصاصات</strong>: اضغط على الخانة تحت « الولاية »: تظهر الأصناف (مع رمزها)، ثم المهن، ثم الاختصاصات (مثلًا الصحة > المخابر > الكيمياء الحيوية؛ البنوك > البيات) في شكل أزرار، مع عدد البطاقات بين قوسين. لا يظهر اختصاص إلا إذا كانت له بطاقة واحدة على الأقل؛ ويتعرّف البحث الصغير في اللوحة على الكلمة (« طبيب قلب ») ويقول إن لم توجد بطاقة بعد. يتبع الترتيب القوائم الرسمية (اختصاصات الكنام الطبية) وOpenStreetMap؛ وتُرتَّب كل بطاقة وحدها حسب مصدرها الرسمي وعلاماتها في OpenStreetMap واسمها."],
     [true, "<strong>Afficher 10, 20 ou 50</strong> : choisissez combien de fiches voir à la fois, puis passez d'une page à l'autre avec les numéros sous la liste.", "<strong>عرض 10 أو 20 أو 50</strong>: اختر عدد البطاقات المعروضة في كل مرة، ثم انتقل بين الصفحات بالأرقام تحت القائمة."],
     [AVEC_PAGES_METIER, "<strong>Page de chaque métier</strong> : touchez une carte de métier pour voir ce métier dans toute la Tunisie, puis dans chaque gouvernorat.", "<strong>صفحة كل مهنة</strong>: اضغط على بطاقة مهنة لترى هذه المهنة في كامل تونس ثم في كل ولاية."],

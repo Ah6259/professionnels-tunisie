@@ -20,6 +20,38 @@ CONF = json.loads((RACINE / "config.json").read_text(encoding="utf-8"))
 SORTIE = RACINE / "donnees" / "importes.json"
 ANNUAIRES = {"auto-ecoles-tunisie": "ae", "avocats-notaires-tunisie": "an", "comptables-tunisie": "co", "mariage-tunisie": "ma"}
 BRUT = "https://raw.githubusercontent.com/Ah6259/{depot}/main/donnees/{fichier}"
+# 11/12/2026 (ANN.LIEN-SPECIALISES, « lien oui », Ahmed) : les métiers de config.annuaires_lies (avocats, notaires, huissiers, traducteurs ;
+# comptables, conseillers fiscaux) ne sont PLUS copiés ici : l'accueil montre un lien vers l'annuaire spécialisé avec SON nombre de fiches,
+# lu dans sa liste publiée (assets/liste/index.json : « total ») et écrit dans donnees/annuaires-lies.json (lu par construire.mjs).
+INDEX_PUBLIE = "https://raw.githubusercontent.com/Ah6259/{depot}/main/assets/liste/index.json"
+LIES = CONF.get("annuaires_lies") or []
+METIERS_LIES = {m for l in LIES for m in l["metiers"]}
+SORTIE_LIES = RACINE / "donnees" / "annuaires-lies.json"
+
+
+def nombres_lies(lire=None):
+    """{url: {total, metiers: {id: n}, maj}} de chaque annuaire lié ; panne = ancien nombre gardé (jamais un encadré à 0)."""
+    ancien = json.loads(SORTIE_LIES.read_text(encoding="utf-8")) if SORTIE_LIES.exists() else {}
+    out = {}
+    for l in LIES:
+        try:
+            if lire:
+                d = lire(l["depot"])
+            else:
+                with urllib.request.urlopen(urllib.request.Request(INDEX_PUBLIE.format(depot=l["depot"]), headers=AGENT), timeout=60) as r:
+                    d = json.loads(r.read().decode("utf-8"))
+            ms = {}
+            for x in d.get("f", []):
+                ms[x[1]] = ms.get(x[1], 0) + 1
+            total = int(d["total"])
+            if total <= 0:
+                raise ValueError("total vide")
+            out[l["url"]] = {"total": total, "metiers": ms, "maj": time.strftime("%Y-%m-%d")}
+        except Exception as e:
+            if l["url"] in ancien:
+                out[l["url"]] = ancien[l["url"]]
+            print(f"ATTENTION : nombre de fiches de {l['depot']} illisible ({e}) : ancien nombre gardé")
+    return out
 AGENT = {"User-Agent": "annuaires-tunisie/1.0 (reprise de nos propres annuaires)"}
 
 
@@ -143,13 +175,13 @@ def main():
                 raise RuntimeError("aucune fiche (réponse vide)")
         except Exception as e:
             panne = True
-            gardees = [f for f in ancien.get("fiches", []) if f["id"].startswith(prefixe + "-")]
+            gardees = [f for f in ancien.get("fiches", []) if f["id"].startswith(prefixe + "-") and f.get("metier") not in METIERS_LIES]
             print(f"ATTENTION : {depot} indisponible ({e}) : {len(gardees)} anciennes fiches gardées")
             fiches += gardees
             continue
         n = 0
         for f in source:
-            if not f or not f.get("id") or f.get("metier") not in metiers or f["id"] in retraits:
+            if not f or not f.get("id") or f.get("metier") not in metiers or f.get("metier") in METIERS_LIES or f["id"] in retraits:
                 continue
             # listes officielles des Ordres (§ 82) : reprises ici aussi depuis le 10/12/2026 (liste légère du moteur, ANN.LISTE-LEGERE)
             if f.get("source") == "osm" and f["id"] in locaux:   # même objet OpenStreetMap déjà relevé ici
@@ -170,6 +202,10 @@ def main():
         print("ÉCHEC : aucune fiche reprise, ancien fichier gardé.")
         return 1
     SORTIE.parent.mkdir(exist_ok=True)
+    if LIES:
+        nl = nombres_lies()
+        SORTIE_LIES.write_text(json.dumps(nl, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+        print("Annuaires liés :", ", ".join(f"{u} {v['total']}" for u, v in nl.items()))
     SORTIE.write_text(json.dumps({"source": "annuaires spécialisés du même éditeur (dépôts publics Ah6259)", "fiches": fiches},
                                  ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(fiches)} fiches reprises :", ", ".join(bilan))

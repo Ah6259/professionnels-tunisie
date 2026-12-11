@@ -112,6 +112,10 @@ document.addEventListener("DOMContentLoaded", () => {
     nav.innerHTML = h;
     nav.setAttribute("aria-label", T("Pages", "الصفحات"));
   }
+  // annuaires spécialisés liés (ANN.LIEN-SPECIALISES, 11/12/2026) : métiers qui ne sont pas copiés ici, mais proposés en lien
+  const blocFiltres = document.getElementById("filtres");
+  let liesD = []; try { liesD = blocFiltres && blocFiltres.dataset.lies ? JSON.parse(blocFiltres.dataset.lies) : []; } catch (e) { liesD = []; }
+  const lieCorrespond = (l, q) => { const ws = son(q).trim().split(" ").filter(w => w.length >= 3); const t = son(l.fr + " " + l.ar + " " + l.mots); return ws.length > 0 && ws.some(w => t.includes(w)); };
   function filtrer() {
     const mots = son(champ ? champ.value : "").trim().split(" ").filter(Boolean);
     if (mots.length && mots[mots.length - 1].length > 1) mots[mots.length - 1] = mots[mots.length - 1].replace(/[ea]+$/, "");   // mot en cours de frappe
@@ -146,6 +150,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (choixG) document.querySelectorAll(".carte-tn .tn-b[data-gouv]").forEach(b => b.classList.toggle("actif", b.dataset.gouv === g));
     // grandes cartes de métier (accueil) : seulement celles de la catégorie choisie
     document.querySelectorAll("a.metier[data-m]").forEach(x => { x.hidden = !!cat && catDe[x.dataset.m] !== cat; });
+    // encadré « Sur nos annuaires spécialisés » : un mot cherché (« avocat », « comptable ») le montre, mis en avant ; une autre catégorie le cache
+    const boiteLies = document.getElementById("lies");
+    if (boiteLies) {
+      const qL = champ ? champ.value.trim() : ""; let nL = 0;
+      boiteLies.querySelectorAll("a.lie").forEach(a => { const l = liesD.find(x => x.u === a.getAttribute("href")), parMot = !!qL && !!l && lieCorrespond(l, qL);
+        const ok = qL ? parMot : (!cat || !a.dataset.cat || a.dataset.cat === cat); a.hidden = !ok; a.classList.toggle("lie-trouve", parMot); if (ok) nL++; });
+      boiteLies.hidden = !nL;
+    }
     // arbre « Tous les métiers » (10/12/2026) : seulement la catégorie choisie, ouverte
     document.querySelectorAll("details.groupe-cat[data-cat]").forEach(x => { x.hidden = !!cat && x.dataset.cat !== cat; if (cat && x.dataset.cat === cat) x.open = true; });
     // recherche sans résultat : comptée UNE fois par mot, 1,5 s après la dernière frappe (13/10/2026). Le robot privé de relevé
@@ -211,6 +223,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   const puce = (niv, v, texte, n, choisie, icone = "") => `<button type="button" class="cc-puce${choisie ? " on" : ""}" data-niv="${niv}" data-v="${ech(v)}" aria-pressed="${choisie}">`
     + `${choisie ? '<svg class="cc-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>' : icone}<span>${ech(texte)}</span> <span class="cc-n">(<bdi>${nbLisible(n)}</bdi>)</span></button>`;
+  const puceLie = l => `<a class="cc-puce cc-lie" href="${ech(l.u)}" data-lie="${ech(l.h)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/></svg>`
+    + `<span>${ech(T(l.fr, l.ar))}</span>${l.n ? ` <span class="cc-n">(<bdi>${nbLisible(l.n)}</bdi>)</span>` : ""} <small class="cc-hote">${ech(l.h)}</small></a>`;
   const niveau = (id, titre, contenu) => `<div class="cc-niveau" role="group" aria-labelledby="${id}"><p class="cc-t" id="${id}">${titre}</p><div class="cc-puces">${contenu}</div></div>`;
   let classement = null, classementEnCours = null;
   const filtresBloc = document.getElementById("filtres");
@@ -239,9 +253,11 @@ document.addEventListener("DOMContentLoaded", () => {
           if (!deja.has(cle) && x && nS(x) > 0 && re && reconnu(re)) { rs.push(x); deja.add(cle); } });
       } else chargerClassement();
       const nomM = id => { const x = mets.find(y => y.v === id) || (classement && classement.m.find(y => y[0] === id) && { fr: classement.m.find(y => y[0] === id)[1], ar: classement.m.find(y => y[0] === id)[2] }); return x ? T(x.fr, x.ar) : ""; };
+      const ls = liesD.filter(l => lieCorrespond(l, panneau.querySelector(".cc-q").value));
+      h += ls.length ? niveau("cc-tr0", T("Sur nos annuaires spécialisés", "في أدلّتنا المختصة"), ls.map(puceLie).join("")) : "";
       h += rm.length ? niveau("cc-tr1", T("Métiers trouvés", "المهن الموجودة"), rm.map(x => puce("m", x.v, T(x.fr, x.ar), nM(x), x.v === metier)).join("")) : "";
       h += rs.length ? niveau("cc-tr2", T("Spécialités trouvées", "الاختصاصات الموجودة"), rs.map(x => puce("s", x.v, T(x.fr, x.ar) + (mets.length ? " · " + nomM(x.m) : ""), nS(x), x.v === spec)).join("")) : "";
-      if (!rm.length && !rs.length) {
+      if (!rm.length && !rs.length && !ls.length) {
         // un mot connu du classement mais sans fiche ici : on le dit, sans ouvrir une liste vide
         const connus = classement ? [...classement.m.filter(([id, fr, ar, mo]) => son(fr + " " + ar + " " + mo).includes(q)).map(([id, fr, ar]) => T(fr, ar)),
           ...classement.s.filter(([cle, fr, ar, mo]) => { try { return son(fr + " " + ar).includes(q) || reconnu(new RegExp(mo, "i")); } catch (e) { return false; } })
@@ -262,6 +278,9 @@ document.addEventListener("DOMContentLoaded", () => {
         h += niveau("cc-t2", (cats.length ? T("Métier ou commerce", "المهنة أو المحل") : T("Métier", "المهنة")) + (c ? " — " + ech(T(c.fr, c.ar)) : ""), puce("m", "", T("Tous", "الكل"), c ? nC(c) : (k ? k.tout : mets.reduce((a, x) => a + x.n, 0)), !metier)
           + ms.map(x => puce("m", x.v, T(x.fr, x.ar), nM(x), x.v === metier)).join(""));
       }
+      // métiers de la catégorie tenus par un annuaire spécialisé : leurs liens, juste sous les métiers (ANN.LIEN-SPECIALISES)
+      const lc = liesD.filter(l => cat ? l.cat === cat : !cats.length);
+      if (lc.length && !metier) h += niveau("cc-t2l", T("Sur nos annuaires spécialisés", "في أدلّتنا المختصة"), lc.map(puceLie).join(""));
       // spécialités : celles du métier choisi (ou du seul métier de la page), rangées par groupe s'il y en a (ex. Médecine, Chirurgie)
       const mS = metier || (!choixM && tousS.length ? tousS[0].m : "");
       const ss = tousS.filter(x => x.m === mS && (nS(x) > 0 || x.v === spec));
@@ -292,7 +311,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const q = panneau.querySelector(".cc-q");
       q.addEventListener("input", () => { if (q.value.trim()) chargerClassement(); dessinerPuces(); });
       panneau.addEventListener("click", e => {
-        const b = e.target.closest && e.target.closest(".cc-puce");
+        const b = e.target.closest && e.target.closest(".cc-puce:not(.cc-lie)");
         if (b) { const fin = b.dataset.niv === "s" ? !!b.dataset.v : false; choisir(b.dataset.niv, b.dataset.v); if (!panneau.hidden && !fin) { q.value = ""; dessinerPuces(); const x = panneau.querySelector(`.cc-puce[data-niv="${b.dataset.niv}"][data-v="${b.dataset.v}"]`); if (x) x.focus(); } return; }
         if (e.target.closest(".cc-voir")) fermerChoix(true);
         if (e.target.closest(".cc-effacer")) { choisir("cat", ""); choisir("m", ""); if (choixS) { choixS.value = ""; nouveau(); } q.value = ""; dessinerPuces(); }

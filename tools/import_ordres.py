@@ -15,7 +15,7 @@ Sources (choisies par config.json -> id de l'annuaire) :
   professionnels-tunisie   : Ordre des Architectes (oat.tn, « Tableau de l'Ordre », PDF publié chaque année, architectes libéraux)
                              + Office National de l'Artisanat (artisanat.nat.tn, liste des entreprises artisanales, ~520) -> cadeaux-artisanat
                              + CNAM, prestataires conventionnés (catalog.data.gov.tn, licence ouverte, août 2023, sans téléphone) :
-                               laboratoires d'analyses (cnam-labos) ; médecins, dentistes, kinés, pharmacies (cnam, ~19 000) EN ATTENTE
+                               laboratoires d'analyses (cnam-labos) ; médecins, dentistes, kinés, pharmacies (cnam, ~19 000, actif depuis le 11/12/2026)
   (Professionnels reçoit aussi les fiches officielles des 4 autres annuaires par tools/importer_annuaires.py.)
 Refusées ou impossibles (10/12/2026) : Ordre des Comptables CCT (cct.tn répond 406 aux robots : on ne force pas),
   Ordre des médecins (site en panne, 503), pharmaciens CNOPT (aucune liste publique), médecins dentistes (annuaire en JavaScript
@@ -545,6 +545,55 @@ def source_ona():
     return fiches
 
 
+# ---------- INNORPI / RNE : registre du commerce, personnes morales (données ouvertes, 2016) ----------
+# 11/12/2026 (Ahmed : « publier les sociétés de l'INNORPI maintenant », accord INNORPI + RNE) : SOCIÉTÉS seulement (le fichier ne contient
+# que des personnes morales) ; champs publiés = dénomination FR / AR, activité, adresse du siège, gouvernorat. JAMAIS gérant ni bénéficiaires
+# (colonnes absentes du fichier, et toute colonne inconnue est ignorée). Pas de téléphone : publiée seulement avec une adresse exacte (§ 82.9).
+# D'abord les GROSSISTES (activité « بالجملة » : eaux, boissons, alimentaire) ; INNORPI_ACTIVITES s'élargira sur décision d'Ahmed.
+INNORPI_URL = "https://catalog.data.gov.tn/dataset/tn-persones-morales"
+INNORPI_CSV = ("https://catalog.data.gov.tn/dataset/30dd0ce6-1ec6-499e-b705-41b77a9b9578/resource/"
+               "5354cc7d-e555-455d-9259-f002c18d2a9b/download/pmrcc.csv")
+INNORPI_ACTIVITES = {"grossiste": r"بالجملة.*(مياه|ماء|مشروب|غازي|غذائي)|(مياه|ماء|مشروب|غازي|غذائي).*بالجملة"}
+INNORPI_CHAMPS = ("N_REGISTRE", "NOM_SOCIETE_FR", "NOM_SOCIETE_AR", "NOM_COMMERCIAL_FR", "NOM_COMMERCIAL_AR", "ADRESSE",
+                  "DETAIL_ACTIVITE_AR", "GOUVERNORAT_AR")   # seules colonnes lues
+
+
+def gouv_innorpi(g, adresse):
+    """« تونس 1 », « سوسة 2 », « إريانة », « بنعروس », « سيدي بو زيد » -> identifiant ; vide : gouvernorat cité dans l'adresse."""
+    n = re.sub(r"[0-9]", " ", g or "").replace("إ", "ا").replace("أ", "ا")
+    n = re.sub(r"\s+", " ", n).strip()
+    n = {"بنعروس": "بن عروس", "سيدي بو زيد": "سيدي بوزيد"}.get(n, n)
+    return gouvernorat(n) or gouvernorat(n.replace("ا", "أ", 1)) or gouv_texte(adresse or "")
+
+
+def source_innorpi(lire=None):
+    import csv
+    import io
+    texte = lire() if lire else lire_url(INNORPI_CSV)
+    fiches, vus = [], set()
+    for x in csv.DictReader(io.StringIO(texte.lstrip("\ufeff"))):
+        x = {k: (x.get(k) or "") for k in INNORPI_CHAMPS}
+        act = propre(x["DETAIL_ACTIVITE_AR"]) or ""
+        metier = next((m for m, r in INNORPI_ACTIVITES.items() if re.search(r, act)), None)
+        if not metier:
+            continue
+        reg = re.sub(r"\D", "", x["N_REGISTRE"])
+        nom_fr = propre(x["NOM_COMMERCIAL_FR"]) or propre(x["NOM_SOCIETE_FR"])
+        nom_ar = propre(x["NOM_COMMERCIAL_AR"]) or propre(x["NOM_SOCIETE_AR"])
+        adresse = propre(x["ADRESSE"])
+        g = gouv_innorpi(x["GOUVERNORAT_AR"], adresse)
+        if not reg or reg in vus or not g or not (nom_fr or nom_ar) or not adresse:
+            continue
+        vus.add(reg)
+        fiches.append({"id": f"off-innorpi-{court_hash(reg)}", "source": "officiel", "metier": metier,
+                       "nom": nom_fr or nom_ar, "nom_ar": nom_ar if nom_fr else None, "gouvernorat": g, "ville": GOUV_FR[g],
+                       "adresse": adresse, "tel": None, "site": None, "horaires": None, "lat": None, "lon": None,
+                       "specialites": [act], "source_url": INNORPI_URL, "releve": RELEVE,
+                       "source_nom": {"fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
+                                      "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"}})
+    return fiches
+
+
 SOURCES = {
     "avocats-notaires-tunisie": {"onat": source_onat, "mj-notaire": lambda: source_justice("notaire"),
                                  "mj-huissier": lambda: source_justice("huissier"), "mj-traducteur": lambda: source_justice("traducteur"),
@@ -554,7 +603,8 @@ SOURCES = {
     "comptables-tunisie": {"oect": source_oect},
     "professionnels-tunisie": {"oat": source_oat, "ona": source_ona,
                                "cnam-labos": lambda: source_cnam({"laboratoire"}),
-                               "cnam": lambda: source_cnam({"medecin", "dentiste", "kinesitherapeute", "pharmacie"})},
+                               "cnam": lambda: source_cnam({"medecin", "dentiste", "kinesitherapeute", "pharmacie"}),
+                               "innorpi": source_innorpi},
 }
 # Métiers de chaque source : une source dont AUCUN métier n'est encore dans config.json attend (pas relevée, pas rouge).
 METIERS_SOURCE = {"mj-expert": {"expert-judiciaire"}, "mj-liquidateur": {"liquidateur"}, "mj-legiste": {"medecin-legiste"}}
@@ -562,12 +612,13 @@ METIERS_SOURCE = {"mj-expert": {"expert-judiciaire"}, "mj-liquidateur": {"liquid
 # 9 290 avocats = ~12 Mo et ~150 000 éléments sur un téléphone, contre la règle § 60). À activer (retirer d'ici) quand le moteur n'affichera
 # que la page visible (ANN.LISTE-LEGERE de la liste de travail). Le relevé a été essayé : 9 290 avocats lus, 5 935 nouveaux après doublons.
 # 10/12/2026 : ONAT ACTIVÉ (liste légère du moteur en place : petit index + paquets de 50 cartes pour la page affichée).
-EN_ATTENTE = {"cnam": "ANN.LISTE-LEGERE : 19 000 médecins, dentistes, kinés et pharmacies (CNAM) à afficher page par page d'abord"}
+# 11/12/2026 : CNAM ACTIVÉE dans Professionnels (« CNAM oui dans Pros », Ahmed ; ANN.CNAM) : spécialité officielle gardée -> 3e niveau.
+EN_ATTENTE = {}
 PREFIXES = {"onat": "off-onat-", "mj-notaire": "off-mj-notaire-", "mj-huissier": "off-mj-huissier-", "mj-traducteur": "off-mj-traducteur-",
             "oect": "off-oect-", "oat": "off-oat-", "mj-expert": "off-mj-expert-", "mj-liquidateur": "off-mj-liquidateur-",
             "mj-legiste": "off-mj-legiste-", "ona": "off-ona-",
             "cnam-labos": ("off-cnam-laboratoire-",),
-            "cnam": ("off-cnam-medecin-", "off-cnam-dentiste-", "off-cnam-kinesitherapeute-", "off-cnam-pharmacie-")}
+            "cnam": ("off-cnam-medecin-", "off-cnam-dentiste-", "off-cnam-kinesitherapeute-", "off-cnam-pharmacie-"), "innorpi": "off-innorpi-"}
 SEULEMENT = set(sys.argv[sys.argv.index("--seulement") + 1].split(",")) if "--seulement" in sys.argv else None
 
 

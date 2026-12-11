@@ -3554,13 +3554,18 @@
     {
       "id": "grossiste",
       "osm": [
-        "shop=wholesale"
+        "shop=wholesale",
+        "shop=beverages",
+        "wholesale=water",
+        "wholesale=beverages",
+        "wholesale=drinks"
       ],
+      "noms": "grossiste|vente en gros|d[ée]p[ôo]t (de )?boissons|تاجر جملة|بالجملة|مستودع مشروبات",
       "fr": "Grossiste",
       "fr_pl": "Grossistes",
       "ar": "تاجر جملة",
       "ar_pl": "تجار الجملة",
-      "mots": "grossiste gros vente en gros dépôt تاجر جملة بالجملة",
+      "mots": "grossiste gros vente en gros dépôt dépôt de boissons eaux eau minérale boissons gazeuses soda تاجر جملة بالجملة مياه مشروبات غازية",
       "organisme_aucun": "10/12/2026 : pas d'Ordre ni d'organisme avec un site propre vérifiable (à rechercher plus tard)",
       "photo": {
         "fichier": "assets/metiers-photos/grossiste.webp",
@@ -4198,5 +4203,31 @@
       }
     ]
   },
-  "og_image": "og-image-v1.jpg"
+  "og_image": "og-image-v1.jpg",
+  "annuaires_lies": [
+    {
+      "url": "https://avocats.clicvia.com/",
+      "depot": "avocats-notaires-tunisie",
+      "metiers": [
+        "avocat",
+        "notaire",
+        "huissier",
+        "traducteur"
+      ],
+      "fr": "Avocats, notaires, huissiers et traducteurs",
+      "ar": "المحامون وعدول الإشهاد وعدول التنفيذ والمترجمون",
+      "cat": "juridique"
+    },
+    {
+      "url": "https://comptables.clicvia.com/",
+      "depot": "comptables-tunisie",
+      "metiers": [
+        "comptable",
+        "conseiller-fiscal"
+      ],
+      "fr": "Comptables, experts-comptables et conseillers fiscaux",
+      "ar": "المحاسبون والخبراء المحاسبون والمستشارون الجبائيون",
+      "cat": "juridique"
+    }
+  ]
 }

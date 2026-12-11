@@ -357,3 +357,15 @@ html[dir="rtl"] .cc-bouton,html[dir="rtl"] .sj-bouton{padding:10px 12px 10px 36p
 .sj-choix.sj-tous{font-weight:700;color:var(--p)}
 .sj-choix.actif{background:var(--p-clair);font-weight:700}
 .sj-choix:hover{background:var(--fond)}
+/* annuaires spécialisés liés (ANN.LIEN-SPECIALISES, 11/12/2026) : encadré bien visible sous les filtres + puces-liens du panneau */
+.lies{margin:14px 0;padding:12px 14px;border:2px solid #F2B33D;border-radius:14px;background:#FFF8E8}
+.lies h2{margin:0 0 8px;font-size:15px;color:var(--texte)}
+.lie{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;margin-top:8px;border-radius:12px;background:#fff;color:var(--texte);text-decoration:none;border:1px solid var(--ligne)}
+.lie:hover,.lie.lie-trouve{border-color:var(--p);box-shadow:0 0 0 2px var(--p)}
+.lie:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.lie strong{display:block;font-size:15px;line-height:1.3}.lie small{display:block;color:var(--doux);font-size:13px}
+.lie .lie-ico{width:24px;height:24px;flex:none;fill:none;stroke:var(--p);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lie .lv-fleche{margin-inline-start:auto;font-weight:800;color:var(--p);font-size:20px}
+.cc-lie{text-decoration:none;border-color:#F2B33D;background:#FFF8E8}
+.cc-lie svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--p);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cc-lie .cc-hote{color:var(--doux);font-weight:400;font-size:12.5px}

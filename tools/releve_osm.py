@@ -31,7 +31,7 @@ GOUVERNORATS = [
     ("TN-72", "tozeur", "Tozeur", "توزر"), ("TN-11", "tunis", "Tunis", "تونس"), ("TN-22", "zaghouan", "Zaghouan", "زغوان"),
 ]
 PAR_ISO = {g[0]: g for g in GOUVERNORATS}
-ETIQ_SPEC = ("healthcare:speciality", "cuisine", "brand", "operator", "shop", "craft", "sport")
+ETIQ_SPEC = ("healthcare:speciality", "cuisine", "brand", "operator", "shop", "craft", "sport", "wholesale")   # wholesale : grossistes eaux / boissons (ANN.GROSSISTES, 11/12/2026)
 
 
 def filtres():

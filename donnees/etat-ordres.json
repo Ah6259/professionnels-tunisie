@@ -1,7 +1,15 @@
 {
+ "cnam": {
+  "nombre": 17706,
+  "reussi": "2026-12-11"
+ },
  "cnam-labos": {
   "nombre": 626,
   "reussi": "2026-12-10"
+ },
+ "innorpi": {
+  "nombre": 2135,
+  "reussi": "2026-12-11"
  },
  "oat": {
   "nombre": 2118,

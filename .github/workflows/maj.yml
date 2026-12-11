@@ -36,6 +36,7 @@ jobs:
         run: |
           python tools/test_osm_panne.py
           if [ -f tools/test_ordres_etat.py ]; then python tools/test_ordres_etat.py; fi
+          if [ -f tools/test_innorpi.py ]; then python tools/test_innorpi.py; fi   # INNORPI : jamais gérant, champs limités (11/12/2026)
       - name: Relevé OpenStreetMap
         id: releve
         run: python tools/releve_osm.py || echo "OSM_ROUGE=1" >> "$GITHUB_ENV"   # rouge à la fin : la panne OSM n'arrête plus le reste (10/12/2026)
@@ -68,6 +69,7 @@ jobs:
           git add donnees/osm.json
           if [ -f donnees/etat-osm.json ]; then git add donnees/etat-osm.json; fi   # panne passagère notée (02/11/2026)
           if [ -f donnees/importes.json ]; then git add donnees/importes.json; fi
+          if [ -f donnees/annuaires-lies.json ]; then git add donnees/annuaires-lies.json; fi   # nombres des annuaires spécialisés liés (ANN.LIEN-SPECIALISES, 11/12/2026)
           if [ -f donnees/etat-ordres.json ]; then git add donnees/manuels.json donnees/etat-ordres.json; fi   # listes officielles (règle § 82)
           if git diff --cached --quiet; then echo "Données inchangées : rien à enregistrer"; exit 0; fi
           git commit -q -m "Relevé OpenStreetMap enregistré ($(date -u +%d/%m/%Y))"

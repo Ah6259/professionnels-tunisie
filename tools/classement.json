@@ -363,6 +363,8 @@
 ],
 "grossiste": [
  ["alimentaire", "Grossistes alimentaires", "تجارة الجملة الغذائية", "aliment|food|غذائية"],
+ ["eaux", "Grossistes eaux", "تجارة الجملة للمياه", "\\beaux?\\b|eau min[ée]rale|water|مياه|\\bماء\\b"],
+ ["boissons", "Grossistes boissons gazeuses", "تجارة الجملة للمشروبات الغازية", "boisson|gazeuse|\\bsoda|beverage|\\bdrinks?\\b|مشروبات|مشروب|غازية"],
  ["textile", "Grossistes textile", "تجارة الجملة للملابس", "textile|tissu|v[êe]tement|ملابس|نسيج"],
  ["materiaux", "Grossistes matériaux et quincaillerie", "تجارة الجملة لمواد البناء", "mat[ée]riau|quincaill|بناء"]
 ],
