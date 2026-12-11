@@ -32,6 +32,7 @@ const sansContact = [...osm, ...manuels, ...inscrits, ...(existsSync(join(root, 
 const importes = existsSync(join(root, "donnees/importes.json")) ? JSON.parse(lire("donnees/importes.json")).fiches : [];
 const attendues = [...osm, ...manuels, ...inscrits, ...importes].filter(f => !retraits.includes(f.id) && contact(f));
 const fichesPages = pages.filter(p => p.startsWith("fiche/"));
+const catDe0 = id => ((C.categories || []).find(k => k.metiers.includes(id)) || {}).id || "";
 const parMetierPage = id => existsSync(join(root, `metier/${id}/index.html`));
 
 // -- structure
@@ -194,7 +195,7 @@ if (C.categories) {
   check(`catégories de métiers : chaque métier dans UNE seule catégorie (${C.categories.length} catégories, ${C.metiers.length} métiers), noms FR + AR`,
     C.metiers.every(m => ids.filter(i => i === m.id).length === 1) && ids.every(i => C.metiers.some(m => m.id === i)) &&
     C.categories.every(k => k.id && k.fr && /[؀-ۿ]/.test(k.ar || "") && k.metiers.length));
-  check("catégories de métiers : liste « Catégorie » dans la barre de filtres de l'accueil (08/12/2026)", ((lire("index.html").match(/<select id="choix-cat">[\s\S]*?<\/select>/) || [""])[0].match(/<option value="[^"]+" data-ar=/g) || []).length >= 2);
+  check("catégories de métiers : liste « Catégorie » dans la barre de filtres de l'accueil (08/12/2026)", ((lire("index.html").match(/<select id="choix-cat"[^>]*>[\s\S]*?<\/select>/) || [""])[0].match(/<option value="[^"]+" data-ar=/g) || []).length >= 2);
 }
 const photosM = C.metiers.filter(m => m.photo);
 // règle d'Ahmed : une vraie photo par métier (oubli relevé le 09/10/2026 : architecte, déménagement, aluminium sans photo)
@@ -233,7 +234,7 @@ check("filtres : barre unique en haut (Rechercher + Gouvernorat sur l'accueil), 
     return !/class="(puce|cat|cats)"/.test(h) && (!h.includes('id="liste"') || (h.indexOf('id="filtres"') > 0 && h.indexOf('id="filtres"') < h.indexOf('id="liste"') && /class="champ-titre"/.test(h) && h.includes('id="pages"'))); })
   && lire("index.html").includes('id="choix-g"'));
 check("filtres : chaque choix « Métier » d'une page de gouvernorat a au moins une fiche (jamais un choix à 0 résultat)",
-  pages.filter(p => p.startsWith("gouvernorat/")).every(p => { const h = listeComplete(lire, p), sel = (h.match(/<select id="choix-m">[\s\S]*?<\/select>/) || [""])[0];
+  pages.filter(p => p.startsWith("gouvernorat/")).every(p => { const h = listeComplete(lire, p), sel = (h.match(/<select id="choix-m"[^>]*>[\s\S]*?<\/select>/) || [""])[0];
     return [...sel.matchAll(/<option value="([^"]+)"/g)].every(m => new RegExp(`class="fiche-carte[^"]*"[^>]*data-m="${m[1]}"`).test(h)); }));
 if (C.metiers.length > 1 && !(C.categories || []).length) check("filtres : page de gouvernorat avec plusieurs métiers -> liste « Métier » ; aucune liste « Par métier » en double",
   pages.filter(p => /^gouvernorat\/[^/]+\/index\.html$/.test(p)).every(p => { const h = listeComplete(lire, p), ms = new Set([...h.matchAll(/class="fiche-carte[^"]*"[^>]*data-m="([^"]+)"/g)].map(m => m[1]));
@@ -293,6 +294,34 @@ const publics = [...pages, "config.json", "README.md", "CLAUDE.md", "assets/page
 const cites = publics.filter(f => { const s = lire(f).toLowerCase(); return (s.match(/[a-z0-9-]+/g) || []).some(m => INTERDITS.has(emp(m))) || (s.match(/[a-z0-9-]+\.[a-z]{2,4}/g) || []).some(m => INTERDITS_DOM.has(emp(m))); });
 check(`aucun nom de concurrent sur le site ni dans le dépôt${cites.length ? " — " + cites.join(", ") : ""}`, !cites.length);
 
+
+// -- 10/12/2026 (Ahmed) : 3e niveau (spécialités) pour TOUS les métiers, toutes les spécialités médicales ; filtres en PUCES
+{ const K = JSON.parse(lire("tools/classement.json")).metiers;
+  // métiers sans 3e niveau utile (une seule sorte) : liste fermée, tout autre métier DOIT avoir ses spécialités
+  const SANS_3E = ["medecin-legiste", "liquidateur", "visite-technique", "pompes-funebres"];
+  check(`classement : chaque métier a son 3e niveau (spécialités) dans tools/classement.json — sans : ${C.metiers.filter(m => !K[m.id] && !SANS_3E.includes(m.id)).map(m => m.id).join(" ")}`,
+    C.metiers.every(m => K[m.id] || SANS_3E.includes(m.id)));
+  let lisibles = true;
+  for (const v of Object.values(K)) for (const x of v) { try { new RegExp(x[3], "i"); } catch { lisibles = false; } if (!x[0] || !x[1] || !/[؀-ۿ]/.test(x[2] || "")) lisibles = false; }
+  check("classement : chaque spécialité a un identifiant, un nom FR, un nom AR et une expression lisible", lisibles && Object.values(K).every(v => new Set(v.map(x => x[0])).size === v.length));
+  // spécialités médicales officielles (CNAM, données ouvertes, preuve annuaires/preuves/2026-12-10/) : chacune trouve sa place
+  const CNAM = ["ANATOMIE PATHOLOGIQUE", "ANESTHESIE & ANESTHESIE REANIMATION", "BIOPHYSIQUE ET MEDECINE NUCLEAIRE", "CARDIOLOGIE", "CHIRURGIE CARCINOLOGIE",
+    "CHIRURGIE CARDIO-VASCULAIRE & PERIPHERIQUE", "CHIRURGIE GENERALE", "CHIRURGIE ORTHOPEDIQUE", "CHIRURGIE PEDIATRIQUE", "CHIRURGIE PLASTIQUE & REPARATRICE",
+    "DERMATOLOGIE", "ENDOCRINOLOGIE", "GASTRO-ENTEROLOGIE", "GYNECOLOGIE-OBSTETRIQUE", "HEMATOLOGIE CLINIQUE", "HISTO-EMBRYOLOGIE", "MALADIES INFECTIEUSES",
+    "MEDECINE CARCINOLOGIQUE", "MEDECINE INTERNE", "MEDECINE PHYSIQUE", "NEPHROLOGIE", "NEURO-CHIRURGIE", "NEUROLOGIE", "NUTRITION", "O.R.L.", "OPHTALMOLOGIE",
+    "PEDIATRIE", "PNEUMO-PHTISIOLOGIE", "PSYCHIATRIE", "PSYCHIATRIE INFANTILE", "RADIOLOGIE (DIAGNOSTIC)", "RADIOTHERAPIE", "REANIMATION MEDICALE", "RHUMATOLOGIE",
+    "STOMATOLOGIE ET CHIRURGIE MAXILLO-FACIALE", "UROLOGIE", "MEDECINE GENERALE", "MEDECINE DE FAMILLE", "MEDECINE DU TRAVAIL", "MEDECINE D'URGENCE",
+    "PHYSIOLOGIE & EXPLORATION FONCTIONNELLE", "BIOLOGIE CLINIQUE", "BIOCHIMIE", "BACTERIOLOGIE & MICROBIOLOGIE", "HEMATOLOGIE BIOLOGIQUE"];
+  const med = (K.medecin || []).map(x => new RegExp(x[3], "i"));
+  const perdues = CNAM.filter(l => l !== "HISTO-EMBRYOLOGIE" && !med.some(r => r.test(l)));
+  check(`classement : toutes les spécialités médicales officielles (CNAM) ont leur place chez les médecins (${(K.medecin || []).length}) — perdues : ${perdues.join(", ")}`, !perdues.length && (K.medecin || []).length >= 40);
+  check("classement : la cardiologie est reconnue (« Cardiologie » officielle, « cardiologue » du nom, healthcare:speciality=cardiology d'OpenStreetMap)",
+    ["Cardiologie", "Dr X cardiologue", "healthcare:speciality=cardiology"].every(t => (K.medecin || []).find(x => x[0] === "cardiologie") && new RegExp(K.medecin.find(x => x[0] === "cardiologie")[3], "i").test(t)));
+}
+check("filtres en puces : jamais de liste native MONTRÉE pour catégorie / métier / spécialité (cachées dans .cc-natifs, un bouton à la place)",
+  pages.filter(p => /^(index\.html|gouvernorat\/[^/]+\/index\.html|metier\/[^/]+\/index\.html)$/.test(p)).every(p => { const h = lire(p);
+    const sels = [...h.matchAll(/<select id="choix-(cat|m|s)"/g)];
+    return !sels.length || (/<div class="cc-natifs" hidden>(<select id="choix-(cat|m|s)"[\s\S]*?<\/select>)+<\/div>/.test(h) && h.includes('id="cc-bouton"') && h.includes('aria-controls="cc-panneau"')); }));
 // -- dans un faux navigateur
 let JSDOM;
 try { ({ JSDOM } = createRequire(import.meta.url)("jsdom")); } catch { try { ({ JSDOM } = await import("jsdom")); } catch { JSDOM = null; } }
@@ -378,6 +407,53 @@ else {
       check("arbre « Tous les métiers » : une partie repliée par catégorie (titre + nombres, § 66), chaque métier présent dedans",
         d.querySelectorAll("details.groupe-cat").length === groupes.length && !/<details class="groupe-cat"[^>]* open/.test(lire("index.html")) && [...d.querySelectorAll("details.groupe-cat")].every(x => x.querySelector("summary .gc-n") && x.querySelector("a.metier")));
     } }
+  // 10/12/2026 (Ahmed) : choix en PUCES : catégorie (icône) -> métier -> spécialité, nombres entre parenthèses, aucune puce à (0)
+  { const bt = d.getElementById("cc-bouton"), pan = d.getElementById("cc-panneau");
+    if (bt) {
+      bt.dispatchEvent(new w.Event("click", { bubbles: true })); await tic();
+      const puces = () => [...pan.querySelectorAll(".cc-puce")];
+      check("puces : le bouton ouvre le panneau (aria-expanded), avec une recherche et des puces à nombre entre parenthèses, jamais (0)",
+        !pan.hidden && bt.getAttribute("aria-expanded") === "true" && !!pan.querySelector("input.cc-q[aria-label]") && puces().length >= 2
+        && puces().every(b => /\([\d\u00a0]+\)$/.test(b.textContent.trim()) && !/\(0\)$/.test(b.textContent.trim()) && b.hasAttribute("aria-pressed")));
+      const sc = d.getElementById("choix-cat"), sm = d.getElementById("choix-m"), ss = d.getElementById("choix-s");
+      if (sc) {
+        const pc = puces().filter(b => b.dataset.niv === "cat" && b.dataset.v);
+        check("puces : une puce par catégorie présente, chacune avec son icône", pc.length === [...sc.options].filter(o => o.value).length && pc.every(b => b.querySelector("svg.cc-ico path")));
+        pc[0].dispatchEvent(new w.Event("click", { bubbles: true })); await tic();
+        const dans = new Set(C.categories.find(x => x.id === pc[0].dataset.v).metiers);
+        check("puces : toucher une catégorie la choisit (liste cachée + fiches) et montre SES métiers en puces", sc.value === pc[0].dataset.v
+          && puces().filter(b => b.dataset.niv === "m" && b.dataset.v).every(b => dans.has(b.dataset.v)) && [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden).every(c => dans.has(c.dataset.m)));
+      }
+      // spécialité : un métier qui en a -> ses spécialités en puces -> le filtre ne garde que ses fiches
+      if (ss && [...ss.options].some(o => o.value)) {
+        const o = [...ss.options].find(x => x.value), m = o.dataset.m;
+        if (sm) { const bm = () => puces().find(b => b.dataset.niv === "m" && b.dataset.v === m);
+          if (!bm() && sc) { sc.value = catDe0(m); sc.dispatchEvent(new w.Event("change")); await tic(); }
+          if (bm()) { bm().dispatchEvent(new w.Event("click", { bubbles: true })); await tic(); } }
+        const bs = puces().find(b => b.dataset.niv === "s" && b.dataset.v === o.value);
+        check("puces : le métier choisi montre ses spécialités (3e niveau)", !!bs);
+        if (bs) { bs.dispatchEvent(new w.Event("click", { bubbles: true })); await tic(); await tic();
+          const vis = [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden && !c.classList.contains("hors-page"));
+          check("puces : la spécialité choisie ne garde que ses fiches, ferme le panneau et s'écrit sur le bouton", ss.value === o.value && visibles() === +o.dataset.n
+            && vis.length > 0 && vis.every(c => (c.dataset.s || "").split(" ").includes(o.value)) && pan.hidden && bt.textContent.includes(o.dataset.nfr)); }
+      }
+      if (pan.hidden) { bt.dispatchEvent(new w.Event("click", { bubbles: true })); await tic(); }
+      const q = pan.querySelector(".cc-q"); q.value = "xqzxqzxqz"; q.dispatchEvent(new w.Event("input")); await tic(); await tic();
+      check("puces : un mot inconnu dans la recherche du panneau = message, jamais une liste vide", !!pan.querySelector(".cc-rien") && !puces().length);
+      q.value = "cardiologue"; q.dispatchEvent(new w.Event("input")); await tic(); await tic();
+      check("puces : « cardiologue » est reconnu (puce Cardiologie, ou « pas encore de fiche » qui nomme la Cardiologie)",
+        C.metiers.every(m => m.id !== "medecin") || puces().some(b => b.dataset.v === "medecin.cardiologie") || /Cardiologie/.test((pan.querySelector(".cc-rien") || {}).textContent || ""));
+      q.value = ""; q.dispatchEvent(new w.Event("input"));
+      const ef = pan.querySelector(".cc-effacer"); if (!ef.hidden) { ef.dispatchEvent(new w.Event("click", { bubbles: true })); await tic(); }
+      check("puces : « Effacer » remet tout (toutes les fiches)", visibles() === fichesPages.length && (!sc || !sc.value) && (!sm || !sm.value) && (!ss || !ss.value));
+      pan.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      check("puces : Échap ferme le panneau", pan.hidden && bt.getAttribute("aria-expanded") === "false");
+    } }
+  { const sg = d.getElementById("choix-g"), j = sg && sg.parentNode.querySelector(".sj-bouton");
+    check("liste « Gouvernorat » : notre liste (reprise de l'Immobilier) à la place de la liste grise du téléphone", !!j && sg.classList.contains("sj-cache") && j.getAttribute("aria-haspopup") === "listbox");
+    if (j) { j.dispatchEvent(new w.Event("click", { bubbles: true })); const ch = [...sg.parentNode.querySelectorAll(".sj-choix")];
+      check("liste « Gouvernorat » : 25 choix (Tous + 24), un choix change le filtre", ch.length === 25 && (ch[1].dispatchEvent(new w.Event("click", { bubbles: true })), sg.value === sg.options[1].value));
+      sg.value = ""; sg.dispatchEvent(new w.Event("change")); await tic(); } }
   const g = attendues[0].gouvernorat;
   d.getElementById("choix-g").value = g; d.getElementById("choix-g").dispatchEvent(new w.Event("change")); await tic();
   check("accueil : le filtre par gouvernorat ne garde que ce gouvernorat", visibles() > 0 && [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden).every(c => c.dataset.g === g));
@@ -621,6 +697,7 @@ else {
     ["filtre par gouvernorat", /id="choix-g"/.test(acc), /Filtre par gouvernorat/],
     ["carte de la Tunisie", /class="carte-tn"/.test(acc), /Carte de la Tunisie/],
     ["catégories de métiers -> métiers (10/12/2026)", /id="choix-cat"/.test(acc), /Catégories et métiers<\/strong>[\s\S]*Métier ou commerce/],
+    ["choix en puces et spécialités (10/12/2026)", /id="cc-bouton"/.test(acc), /Choix en puces et spécialités<\/strong>[\s\S]*CNAM/],
     ["pages par métier", existsSync(join(root, "metier")), /Page de chaque métier/],
     ["bouton Appeler", /data-clic="tel"/.test(fiches), /Appeler/],
     ["bouton WhatsApp", /data-clic="whatsapp"/.test(fiches), /WhatsApp<\/strong>/],

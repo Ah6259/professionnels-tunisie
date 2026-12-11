@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const liste = document.getElementById("liste");
   if (!liste) return;
   // chaque fiche de la liste = { g, m, cherche, el } ; el = la carte dans la page (null tant que son paquet n'est pas chargé)
-  const entree = c => ({ g: c.dataset.g, m: c.dataset.m, cherche: c.dataset.cherche, el: c });
+  const entree = c => ({ g: c.dataset.g, m: c.dataset.m, sp: c.dataset.s || "", cherche: c.dataset.cherche, el: c });
   let cartes = [...liste.querySelectorAll(".fiche-carte")].map(entree), autres = [], paquet = 50;
   // 19/11/2026 (accueil léger, CV.3) : la page ne contient que les premières fiches ; le reste est chargé au 1er geste (recherche,
   // gouvernorat, catégorie, page suivante, « Afficher 50 ») puis le filtre est rejoué. Sans réseau : les fiches affichées restent.
@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (charge) return Promise.resolve();
     if (!enCours) enCours = fetch(reste).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
       paquet = d.paquet || 50;
-      autres = d.f.map((x, k) => ({ g: x[0], m: x[1], cherche: x[2] + " " + (d.g[x[0]] || "") + " " + (d.m[x[1]] || ""), el: null, k }));
+      autres = d.f.map((x, k) => ({ g: x[0], m: x[1], sp: x[3] || "", cherche: x[2] + " " + (d.g[x[0]] || "") + " " + (d.m[x[1]] || ""), el: null, k }));
       cartes = cartes.concat(autres); charge = true;
       filtrer();
     }).catch(() => { enCours = null; });
@@ -72,10 +72,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // 10/12/2026 (ANN.FILTRE, Ahmed) : CATÉGORIE -> MÉTIER (sous-catégorie), comme les annuaires de référence. La liste « Métier » est
   // reconstruite (les options cachées ne marchent pas sur iPhone) : catégorie choisie = seulement ses métiers ; sans catégorie = tous les
   // métiers groupés par catégorie. Un métier choisi seul choisit aussi sa catégorie. Lien ?cat=<catégorie> accepté.
-  const tousM = choixM ? [...choixM.querySelectorAll("option")].filter(o => o.value).map(o => ({ v: o.value, fr: o.dataset.fr || o.textContent, ar: o.dataset.ar || "", cat: o.dataset.cat || "" })) : [];
+  const tousM = choixM ? [...choixM.querySelectorAll("option")].filter(o => o.value).map(o => ({ v: o.value, fr: o.dataset.fr || o.textContent, ar: o.dataset.ar || "", cat: o.dataset.cat || "", n: +o.dataset.n || 0, nfr: o.dataset.nfr || "", nar: o.dataset.nar || "" })) : [];
   const groupesM = choixM ? [...choixM.querySelectorAll("optgroup")].map(g => ({ cat: g.dataset.cat || "", fr: g.dataset.fr || g.label, ar: g.dataset.ar || "" })) : [];
   tousM.forEach(x => { if (x.cat) catDe[x.v] = x.cat; });
-  const nouvelleOption = x => { const o = document.createElement("option"); o.value = x.v; o.dataset.fr = x.fr; o.dataset.ar = x.ar; o.textContent = T(x.fr, x.ar); return o; };
+  const nouvelleOption = x => { const o = document.createElement("option"); o.value = x.v; o.dataset.fr = x.fr; o.dataset.ar = x.ar; o.dataset.cat = x.cat; o.dataset.n = x.n; o.dataset.nfr = x.nfr; o.dataset.nar = x.nar; o.textContent = T(x.fr, x.ar); return o; };
   function remplirMetiers() {
     if (!choixM || !choixCat || !groupesM.length) return;
     const cat = choixCat.value, garde = choixM.value, premiere = choixM.options[0];
@@ -87,6 +87,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     choixM.value = tousM.some(x => x.v === garde && (!cat || x.cat === cat)) ? garde : "";
   }
+  // 3e niveau (10/12/2026) : spécialité (liste cachée #choix-s, data-m = son métier) ; lien ?s=<métier.spécialité> accepté
+  const choixS = document.getElementById("choix-s");
+  const tousS = choixS ? [...choixS.options].filter(o => o.value).map(o => ({ v: o.value, m: o.dataset.m, n: +o.dataset.n || 0, fr: o.dataset.nfr, ar: o.dataset.nar, gfr: o.dataset.gfr || "", gar: o.dataset.gar || "" })) : [];
+  const metierDeS = Object.fromEntries(tousS.map(x => [x.v, x.m]));
+  if (choixS && metierDeS[depart.get("s")]) { choixS.value = depart.get("s"); if (choixM) choixM.value = metierDeS[choixS.value]; }
   if (choixCat && depart.get("cat") && [...choixCat.options].some(o => o.value === depart.get("cat"))) choixCat.value = depart.get("cat");
   if (choixCat && choixM && choixM.value && catDe[choixM.value]) choixCat.value = catDe[choixM.value];
   remplirMetiers();
@@ -110,15 +115,16 @@ document.addEventListener("DOMContentLoaded", () => {
   function filtrer() {
     const mots = son(champ ? champ.value : "").trim().split(" ").filter(Boolean);
     if (mots.length && mots[mots.length - 1].length > 1) mots[mots.length - 1] = mots[mots.length - 1].replace(/[ea]+$/, "");   // mot en cours de frappe
-    const g = choixG ? choixG.value : gLien, cat = choixCat ? choixCat.value : "", metier = choixM ? choixM.value : "";
+    const g = choixG ? choixG.value : gLien, cat = choixCat ? choixCat.value : "", metier = choixM ? choixM.value : "", spec = choixS ? choixS.value : "";
     const trouves = [];
     for (const c of cartes) {
-      const ok = (!g || c.g === g) && (!metier || c.m === metier) && (!cat || catDe[c.m] === cat) && (!mots.length || mots.every(m => (c.s || (c.s = son(c.cherche))).includes(m)));
+      const ok = (!g || c.g === g) && (!metier || c.m === metier) && (!cat || catDe[c.m] === cat) && (!spec || (" " + c.sp + " ").includes(" " + spec + " "))
+        && (!mots.length || mots.every(m => (c.s || (c.s = son(c.cherche))).includes(m)));
       if (c.el) c.el.hidden = !ok;
       if (ok) trouves.push(c);
     }
     let n = trouves.length;
-    const filtre = !!(g || metier || cat || mots.length);
+    const filtre = !!(g || metier || cat || spec || mots.length);
     if (!charge && filtre) charger();                            // le résultat complet arrive dès que la liste est là
     if (!charge && !filtre) n = total;                           // accueil sans filtre : le vrai nombre de fiches
     // pages : seulement les fiches de la page choisie ; page au-delà de ce qui est chargé = chargement du reste
@@ -150,14 +156,171 @@ document.addEventListener("DOMContentLoaded", () => {
       if (mot.length >= 3 && !cherches.has(mot)) { cherches.add(mot); compter(`recherche-vide@${(window.CONF || {}).id || "annuaire"}/${mot}`, "Recherche sans résultat : " + mot); }
     }, 1500);
     if (compte) compte.textContent = T(`${n} résultat${n > 1 ? "s" : ""}`, `${n} نتيجة`);
+    dernierN = n; majChoix();
   }
-  const nouveau = () => { page = 1; filtrer(); };                // un filtre changé : retour à la page 1
+  const nouveau = () => { page = 1; filtrer(); };
+  /* --- CHOIX EN PUCES (10/12/2026, Ahmed : « les filtres doivent être bien présentés » ; capture : la grande liste grise du
+     téléphone) : catégorie (icône Tabler) -> métier -> spécialité, chaque niveau en puces avec son nombre entre parenthèses ;
+     recherche dans le classement (un mot connu sans fiche = « pas encore de fiche », jamais une liste vide). Les listes natives
+     restent cachées dans la page et gardent la valeur (filtre, liens ?cat= ?m= ?s=, visiteur simulé). Clavier : Tab, Entrée, Échap. */
+  let dernierN = 0;
+  function choisir(niv, v, sansFermer) {
+    if (niv === "cat" && choixCat) { choixCat.value = v; remplirMetiers(); if (!v && choixM) choixM.value = ""; }
+    if (niv === "m" && choixM) { if (choixCat && v && catDe[v]) choixCat.value = catDe[v]; remplirMetiers(); choixM.value = v; }
+    if (niv === "s" && choixS) { const m = metierDeS[v]; if (choixM && m) { if (choixCat && catDe[m]) choixCat.value = catDe[m]; remplirMetiers(); choixM.value = m; } choixS.value = v; }
+    if (choixS && choixS.value && choixM && choixM.value !== metierDeS[choixS.value]) choixS.value = "";
+    nouveau();
+    // feuille de l'arbre choisie (spécialité, ou métier sans spécialité) : le panneau se ferme, les fiches sont dessous
+    const feuille = niv === "s" ? !!v : niv === "m" && !!v && !tousS.some(x => x.m === v);
+    if (feuille && !sansFermer) fermerChoix(true);
+  }
+  const bouton = document.getElementById("cc-bouton"), panneau = document.getElementById("cc-panneau"), texteBouton = document.getElementById("cc-texte");
+  const ICONES = {
+    scale: '<path d="M7 20l10 0"/><path d="M6 6l6 -1l6 1"/><path d="M12 3l0 17"/><path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0"/><path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0"/>',
+    basket: '<path d="M10 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M5.001 8h13.999a2 2 0 0 1 1.977 2.304l-1.255 7.152a3 3 0 0 1 -2.966 2.544h-9.512a3 3 0 0 1 -2.965 -2.544l-1.255 -7.152a2 2 0 0 1 1.977 -2.304z"/><path d="M17 10l-2 -6"/><path d="M7 10l2 -6"/>',
+    "tools-kitchen-2": '<path d="M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12zm0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3"/>',
+    "shopping-bag": '<path d="M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304z"/><path d="M9 11v-5a3 3 0 0 1 6 0v5"/>',
+    hammer: '<path d="M11.414 10l-7.383 7.418a2.091 2.091 0 0 0 0 2.967a2.11 2.11 0 0 0 2.976 0l7.407 -7.385"/><path d="M18.121 15.293l2.586 -2.586a1 1 0 0 0 0 -1.414l-7.586 -7.586a1 1 0 0 0 -1.414 0l-2.586 2.586a1 1 0 0 0 0 1.414l7.586 7.586a1 1 0 0 0 1.414 0z"/>',
+    car: '<path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/>',
+    "device-mobile": '<path d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14z"/><path d="M11 4h2"/><path d="M12 17v.01"/>',
+    stethoscope: '<path d="M6 4h-1a2 2 0 0 0 -2 2v3.5h0a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1"/><path d="M8 15a6 6 0 1 0 12 0v-3"/><path d="M11 3v2"/><path d="M6 3v2"/><path d="M20 10m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/>',
+    scissors: '<path d="M6 7m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M6 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M8.6 8.6l10.4 10.4"/><path d="M8.6 15.4l10.4 -10.4"/>',
+    confetti: '<path d="M4 5h2"/><path d="M5 4v2"/><path d="M11.5 4l-.5 2"/><path d="M18 5h2"/><path d="M19 4v2"/><path d="M15 9l-1 1"/><path d="M18 13l2 -.5"/><path d="M18 19h2"/><path d="M19 18v2"/><path d="M14 16.518l-6.518 -6.518l-4.39 9.58a1 1 0 0 0 1.329 1.329l9.579 -4.39z"/>',
+    school: '<path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/>',
+    briefcase: '<path d="M3 7m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2"/><path d="M12 12l0 .01"/><path d="M3 13a20 20 0 0 0 18 0"/>',
+    category: '<path d="M4 4h6v6h-6z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6h-6z"/><path d="M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/>',
+  };
+  const ico = n => `<svg class="cc-ico" viewBox="0 0 24 24" aria-hidden="true">${ICONES[n] || ICONES.category}</svg>`;
+  const ech = t => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const nbLisible = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+  const cats = choixCat ? [...choixCat.options].filter(o => o.value).map(o => ({ v: o.value, fr: o.dataset.nfr, ar: o.dataset.nar, n: +o.dataset.n || 0, ico: o.dataset.ico })) : [];
+  // tous les métiers (lus AVANT que remplirMetiers ne refasse la liste cachée)
+  const mets = tousM.map(x => ({ v: x.v, fr: x.nfr || x.fr, ar: x.nar || x.ar, n: x.n, cat: x.cat }));
+  // nombres : ceux de la page (fabriqués) ; quand toute la liste est là, recomptés avec le gouvernorat et la recherche choisis
+  function comptes() {
+    if (!charge) return null;
+    const g = choixG ? choixG.value : gLien;
+    const mots = son(champ ? champ.value : "").trim().split(" ").filter(Boolean);
+    const r = { cat: {}, m: {}, s: {}, tout: 0 };
+    for (const c of cartes) {
+      if ((g && c.g !== g) || (mots.length && !mots.every(m => (c.s || (c.s = son(c.cherche))).includes(m)))) continue;
+      r.tout++; r.m[c.m] = (r.m[c.m] || 0) + 1; if (catDe[c.m]) r.cat[catDe[c.m]] = (r.cat[catDe[c.m]] || 0) + 1;
+      if (c.sp) c.sp.split(" ").forEach(k => { r.s[k] = (r.s[k] || 0) + 1; });
+    }
+    return r;
+  }
+  const puce = (niv, v, texte, n, choisie, icone = "") => `<button type="button" class="cc-puce${choisie ? " on" : ""}" data-niv="${niv}" data-v="${ech(v)}" aria-pressed="${choisie}">`
+    + `${choisie ? '<svg class="cc-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>' : icone}<span>${ech(texte)}</span> <span class="cc-n">(<bdi>${nbLisible(n)}</bdi>)</span></button>`;
+  const niveau = (id, titre, contenu) => `<div class="cc-niveau" role="group" aria-labelledby="${id}"><p class="cc-t" id="${id}">${titre}</p><div class="cc-puces">${contenu}</div></div>`;
+  let classement = null, classementEnCours = null;
+  const filtresBloc = document.getElementById("filtres");
+  function chargerClassement() {
+    if (classement || classementEnCours || !filtresBloc || !filtresBloc.dataset.classement) return;
+    classementEnCours = fetch(filtresBloc.dataset.classement).then(r => r.ok ? r.json() : null).then(d => { classement = d; dessinerPuces(); }).catch(() => { classementEnCours = null; });
+  }
+  function dessinerPuces() {
+    if (!panneau || panneau.hidden) return;
+    const corps = panneau.querySelector(".cc-corps"); if (!corps) return;
+    const k = comptes(), nC = x => k ? (k.cat[x.v] || 0) : x.n, nM = x => k ? (k.m[x.v] || 0) : x.n, nS = x => k ? (k.s[x.v] || 0) : x.n;
+    const cat = choixCat ? choixCat.value : "", metier = choixM ? choixM.value : "", spec = choixS ? choixS.value : "";
+    const q = son(panneau.querySelector(".cc-q").value).trim();
+    let h = "";
+    if (q) {
+      // recherche dans le classement : métiers et spécialités dont le nom (ou un mot connu) correspond
+      const vu = x => son(T(x.fr, x.ar) + " " + x.fr + " " + x.ar).includes(q);
+      const rm = mets.filter(x => vu(x) && nM(x) > 0), rs = tousS.filter(x => vu(x) && nS(x) > 0);
+      const motCherche = panneau.querySelector(".cc-q").value.trim();
+      // un mot tapé est reconnu par l'expression d'une spécialité seulement sur 4 lettres au moins (« car » de « cardiologue » ≠ assurance auto)
+      const reconnu = re => { const m = motCherche.match(re); return !!m && m[0].length >= 4; };
+      if (classement) {
+        const deja = new Set([...rm.map(x => x.v), ...rs.map(x => x.v)]);
+        classement.m.forEach(([id, fr, ar, mo]) => { const x = mets.find(y => y.v === id); if (!deja.has(id) && x && nM(x) > 0 && son(mo).includes(q)) { rm.push(x); deja.add(id); } });
+        classement.s.forEach(([cle, fr, ar, mo]) => { const x = tousS.find(y => y.v === cle); let re = null; try { re = new RegExp(mo, "i"); } catch (e) { /* expression illisible */ }
+          if (!deja.has(cle) && x && nS(x) > 0 && re && reconnu(re)) { rs.push(x); deja.add(cle); } });
+      } else chargerClassement();
+      const nomM = id => { const x = mets.find(y => y.v === id) || (classement && classement.m.find(y => y[0] === id) && { fr: classement.m.find(y => y[0] === id)[1], ar: classement.m.find(y => y[0] === id)[2] }); return x ? T(x.fr, x.ar) : ""; };
+      h += rm.length ? niveau("cc-tr1", T("Métiers trouvés", "المهن الموجودة"), rm.map(x => puce("m", x.v, T(x.fr, x.ar), nM(x), x.v === metier)).join("")) : "";
+      h += rs.length ? niveau("cc-tr2", T("Spécialités trouvées", "الاختصاصات الموجودة"), rs.map(x => puce("s", x.v, T(x.fr, x.ar) + (mets.length ? " · " + nomM(x.m) : ""), nS(x), x.v === spec)).join("")) : "";
+      if (!rm.length && !rs.length) {
+        // un mot connu du classement mais sans fiche ici : on le dit, sans ouvrir une liste vide
+        const connus = classement ? [...classement.m.filter(([id, fr, ar, mo]) => son(fr + " " + ar + " " + mo).includes(q)).map(([id, fr, ar]) => T(fr, ar)),
+          ...classement.s.filter(([cle, fr, ar, mo]) => { try { return son(fr + " " + ar).includes(q) || reconnu(new RegExp(mo, "i")); } catch (e) { return false; } })
+            .map(([cle, fr, ar]) => T(fr, ar) + " · " + nomM(cle.split(".")[0]))].slice(0, 6) : [];
+        h += `<p class="cc-rien">${connus.length ? ech(T("Pas encore de fiche ici pour : ", "لا توجد بطاقة هنا بعد لـ: ") + connus.join(" ; ")) + ". " + ech(T("Elles apparaîtront dès qu'un professionnel sera ajouté.", "ستظهر بمجرد إضافة مهني."))
+          : ech(classement || !filtresBloc || !filtresBloc.dataset.classement ? T("Aucun métier ne correspond.", "لا توجد مهنة مطابقة.") : T("Recherche…", "جارٍ البحث…"))}</p>`;
+      }
+    } else {
+      if (cats.length) h += niveau("cc-t1", T("Catégorie", "الصنف"), puce("cat", "", T("Toutes", "الكل"), k ? k.tout : cats.reduce((a, x) => a + x.n, 0), !cat)
+        // catégorie choisie : seulement elle (+ « Toutes » pour revenir) -> ses métiers et spécialités restent en haut de l'écran
+        + cats.filter(x => cat ? x.v === cat : nC(x) > 0).map(x => puce("cat", x.v, T(x.fr, x.ar), nC(x), x.v === cat, ico(x.ico))).join(""));
+      // métiers : ceux de la catégorie choisie (annuaire à catégories), sinon tous
+      if (mets.length && (!cats.length || cat)) {
+        // métier choisi qui a des spécialités : seulement lui (+ « Tous ») -> ses spécialités juste dessous
+        const avecS = metier && tousS.some(x => x.m === metier);
+        const ms = mets.filter(x => avecS ? x.v === metier : (!cat || x.cat === cat) && (nM(x) > 0 || x.v === metier));
+        const c = cats.find(x => x.v === cat);
+        h += niveau("cc-t2", (cats.length ? T("Métier ou commerce", "المهنة أو المحل") : T("Métier", "المهنة")) + (c ? " — " + ech(T(c.fr, c.ar)) : ""), puce("m", "", T("Tous", "الكل"), c ? nC(c) : (k ? k.tout : mets.reduce((a, x) => a + x.n, 0)), !metier)
+          + ms.map(x => puce("m", x.v, T(x.fr, x.ar), nM(x), x.v === metier)).join(""));
+      }
+      // spécialités : celles du métier choisi (ou du seul métier de la page), rangées par groupe s'il y en a (ex. Médecine, Chirurgie)
+      const mS = metier || (!choixM && tousS.length ? tousS[0].m : "");
+      const ss = tousS.filter(x => x.m === mS && (nS(x) > 0 || x.v === spec));
+      if (ss.length) {
+        const mx = mets.find(x => x.v === mS), groupes = [...new Set(ss.map(x => x.gfr))];
+        const tot = mx ? nM(mx) : (k ? k.tout : dernierN);
+        h += niveau("cc-t3", T("Spécialité", "الاختصاص") + (mx ? " — " + ech(T(mx.fr, mx.ar)) : ""), puce("s", "", T("Toutes", "الكل"), tot, !spec)
+          + groupes.map(gr => { const xs = ss.filter(x => x.gfr === gr); return (gr ? `<span class="cc-groupe">${ech(T(xs[0].gfr, xs[0].gar))}</span>` : "") + xs.map(x => puce("s", x.v, T(x.fr, x.ar), nS(x), x.v === spec)).join(""); }).join(""));
+      }
+    }
+    corps.innerHTML = h;
+    const voir = panneau.querySelector(".cc-voir");
+    voir.textContent = T(`Voir les ${nbLisible(dernierN)} résultat${dernierN > 1 ? "s" : ""}`, `عرض ${nbLisible(dernierN)} نتيجة`);
+    panneau.querySelector(".cc-effacer").hidden = !(cat || metier || spec);
+  }
+  function majChoix() {
+    if (!texteBouton) return;
+    const c = cats.find(x => choixCat && x.v === choixCat.value), m = mets.find(x => choixM && x.v === choixM.value), s = tousS.find(x => choixS && x.v === choixS.value);
+    const chemin = [c, m, s].filter(Boolean).map(x => T(x.fr, x.ar));
+    texteBouton.textContent = chemin.length ? chemin.slice(-2).join(" › ") : (cats.length || !mets.length ? T("Toutes", "الكل") : T("Tous", "الكل"));
+    bouton.classList.toggle("cc-actif", !!chemin.length);
+    dessinerPuces();
+  }
+  function ouvrirChoix() {
+    if (!panneau.firstChild) {
+      panneau.innerHTML = `<div class="cc-cherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" class="cc-q" autocomplete="off" enterkeyhint="search"></div>`
+        + `<div class="cc-corps"></div><div class="cc-pied"><button type="button" class="cc-voir"></button><button type="button" class="cc-effacer" hidden></button></div>`;
+      const q = panneau.querySelector(".cc-q");
+      q.addEventListener("input", () => { if (q.value.trim()) chargerClassement(); dessinerPuces(); });
+      panneau.addEventListener("click", e => {
+        const b = e.target.closest && e.target.closest(".cc-puce");
+        if (b) { const fin = b.dataset.niv === "s" ? !!b.dataset.v : false; choisir(b.dataset.niv, b.dataset.v); if (!panneau.hidden && !fin) { q.value = ""; dessinerPuces(); const x = panneau.querySelector(`.cc-puce[data-niv="${b.dataset.niv}"][data-v="${b.dataset.v}"]`); if (x) x.focus(); } return; }
+        if (e.target.closest(".cc-voir")) fermerChoix(true);
+        if (e.target.closest(".cc-effacer")) { choisir("cat", ""); choisir("m", ""); if (choixS) { choixS.value = ""; nouveau(); } q.value = ""; dessinerPuces(); }
+      });
+      panneau.addEventListener("keydown", e => { if (e.key === "Escape") fermerChoix(true); });
+    }
+    const q = panneau.querySelector(".cc-q");
+    q.placeholder = T("Chercher un métier, une spécialité…", "ابحث عن مهنة أو اختصاص…"); q.setAttribute("aria-label", T("Chercher un métier ou une spécialité", "ابحث عن مهنة أو اختصاص"));
+    panneau.querySelector(".cc-effacer").textContent = T("Effacer", "مسح");
+    panneau.hidden = false; bouton.setAttribute("aria-expanded", "true");
+    charger(); dessinerPuces();
+  }
+  function fermerChoix(focus) {
+    if (!panneau || panneau.hidden) return;
+    panneau.hidden = true; bouton.setAttribute("aria-expanded", "false");
+    if (focus) bouton.focus();
+  }
+  if (bouton && panneau) {
+    bouton.addEventListener("click", () => { if (panneau.hidden) ouvrirChoix(); else fermerChoix(false); });
+    document.addEventListener("langue", () => { if (!panneau.hidden) ouvrirChoix(); majChoix(); });
+  }                // un filtre changé : retour à la page 1
   if (champ) { champ.addEventListener("input", nouveau); champ.addEventListener("focus", charger, { once: true }); }
   if (choixCat) choixCat.addEventListener("change", () => { remplirMetiers(); nouveau(); });
   if (choixM) choixM.addEventListener("change", () => {
     if (choixCat && choixM.value && catDe[choixM.value] && choixCat.value !== catDe[choixM.value]) { choixCat.value = catDe[choixM.value]; remplirMetiers(); }
     nouveau();
   });
+  if (choixS) choixS.addEventListener("change", () => { if (choixS.value) choisir("s", choixS.value, true); else nouveau(); });
   if (choixG) choixG.addEventListener("change", nouveau);
   if (choixPar) choixPar.addEventListener("change", () => {
     parPage = [10, 20, 50].includes(+choixPar.value) ? +choixPar.value : 20;
@@ -431,3 +594,47 @@ document.addEventListener("submit", async e => {
   }
   document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("[data-position]").forEach(preparer));
 })();
+
+/* --- listes « Gouvernorat » et « Afficher » de la barre de filtres (10/12/2026, Ahmed : « les filtres doivent être bien présentés ») :
+   la liste grise du téléphone est remplacée par notre propre liste, REPRISE de l'Immobilier (assets/page.js « listes en couleurs »,
+   19/10/2026). La liste native reste dans la page (cachée) : sa valeur est toujours lue ; un choix ici change sa valeur et
+   déclenche « change ». Clavier : Entrée / Espace ouvre, flèches, Échap ferme. */
+document.addEventListener("DOMContentLoaded", () => {
+  function joli(sel) {
+    if (!sel || sel.dataset.joliFait) return;
+    sel.dataset.joliFait = "1"; sel.classList.add("sj-cache"); sel.tabIndex = -1; sel.setAttribute("aria-hidden", "true");
+    const bloc = document.createElement("div"); bloc.className = "sj";
+    const bouton = document.createElement("button"); bouton.type = "button"; bouton.className = "sj-bouton"; bouton.setAttribute("aria-haspopup", "listbox"); bouton.setAttribute("aria-expanded", "false");
+    const titre = sel.closest("label") && sel.closest("label").querySelector(".champ-titre");
+    const panneau = document.createElement("div"); panneau.className = "sj-panneau"; panneau.setAttribute("role", "listbox"); panneau.hidden = true;
+    bloc.appendChild(bouton); bloc.appendChild(panneau); sel.parentNode.insertBefore(bloc, sel.nextSibling);
+    const texte = () => { const o = sel.options[sel.selectedIndex]; bouton.textContent = o ? o.textContent : "";
+      const nom = titre ? titre.textContent.trim() : (sel.closest("label") ? sel.closest("label").textContent.replace(bouton.textContent, "").trim().split("\n")[0] : "");
+      bouton.setAttribute("aria-label", (nom ? nom + " : " : "") + bouton.textContent); };
+    const fermer = () => { panneau.hidden = true; bouton.setAttribute("aria-expanded", "false"); };
+    const choisir = v => { if (sel.value !== v) { sel.value = v; sel.dispatchEvent(new Event("change", { bubbles: true })); } texte(); fermer(); bouton.focus(); };
+    bouton.addEventListener("click", () => {
+      if (!panneau.hidden) { fermer(); return; }
+      panneau.innerHTML = "";
+      [...sel.options].forEach(o => {
+        const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "option");
+        b.className = "sj-choix" + (o.value === "" ? " sj-tous" : "") + (o.value === sel.value ? " actif" : "");
+        b.setAttribute("aria-selected", o.value === sel.value ? "true" : "false"); b.textContent = o.textContent;
+        b.addEventListener("click", () => choisir(o.value)); panneau.appendChild(b);
+      });
+      bloc.classList.toggle("sj-droite", bloc.getBoundingClientRect().left > (window.innerWidth || 400) / 2);
+      panneau.hidden = false; bouton.setAttribute("aria-expanded", "true");
+      const a = panneau.querySelector(".actif") || panneau.firstChild; if (a) { if (a.scrollIntoView) a.scrollIntoView({ block: "nearest" }); a.focus(); }
+    });
+    panneau.addEventListener("keydown", e => {
+      const l = [...panneau.children], i = l.indexOf(document.activeElement);
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); const x = l[Math.max(0, Math.min(l.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))]; if (x) x.focus(); }
+      if (e.key === "Escape") { fermer(); bouton.focus(); }
+    });
+    document.addEventListener("click", e => { if (!bloc.contains(e.target)) fermer(); });
+    sel.addEventListener("change", texte);
+    document.addEventListener("langue", texte);
+    texte();
+  }
+  joli(document.getElementById("choix-g")); joli(document.getElementById("par-page"));
+});

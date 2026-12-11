@@ -31,6 +31,7 @@ GOUVERNORATS = [
     ("TN-72", "tozeur", "Tozeur", "توزر"), ("TN-11", "tunis", "Tunis", "تونس"), ("TN-22", "zaghouan", "Zaghouan", "زغوان"),
 ]
 PAR_ISO = {g[0]: g for g in GOUVERNORATS}
+ETIQ_SPEC = ("healthcare:speciality", "cuisine", "brand", "operator", "shop", "craft", "sport")
 
 
 def filtres():
@@ -110,6 +111,11 @@ def releve():
             "lat": round(lat, 6) if lat else None, "lon": round(lon, 6) if lon else None,
             "osm": f"https://www.openstreetmap.org/{e['type']}/{e['id']}",
         }
+        # 10/12/2026 (3e niveau, spécialités) : étiquettes qui rangent la fiche dans tools/classement.json (spécialité médicale,
+        # cuisine, marque) ; gardées seulement si présentes
+        etiq = " ".join(f"{k}={t[k]}" for k in ETIQ_SPEC if t.get(k))
+        if etiq:
+            fiches[ident]["etiq"] = etiq
     return sorted(fiches.values(), key=lambda f: (f["gouvernorat"], f["nom"].lower()))
 
 

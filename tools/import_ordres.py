@@ -506,7 +506,7 @@ def source_cnam(metiers_voulus):
                                "source_url": CNAM_URL, "releve": RELEVE,
                                "source_nom": {"fr": "la CNAM (prestataires conventionnés, données ouvertes publiées en 2023)",
                                               "ar": "الصندوق الوطني للتأمين على المرض (مقدمو الخدمات الصحية المتعاقدون، بيانات مفتوحة 2023)"},
-                               **({"specialites": [spec]} if spec and metier in ("medecin", "laboratoire") else {})})
+                               **({"specialites": [spec]} if spec and metier in ("medecin", "laboratoire", "dentiste", "pharmacie", "kinesitherapeute") else {})})
             offset += 1000
             if offset >= d.get("total", 0) or not d["records"]:
                 break

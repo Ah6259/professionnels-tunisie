@@ -317,3 +317,43 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
 .groupe-cat .gc-n{font-size:13px;font-weight:700;color:var(--doux)}
 .groupe-cat[open]>summary{border-bottom:1px solid var(--ligne)}
 .groupe-cat>.metiers{padding:10px;margin:0}
+/* 10/12/2026 (Ahmed : « les filtres doivent être bien présentés ») : catégorie -> métier -> spécialité en PUCES (icônes Tabler, nombre
+   entre parenthèses, recherche), panneau sous la barre ; listes Gouvernorat / Afficher reprises de l'Immobilier (.sj-*). 44 px à toucher. */
+.cc-natifs[hidden],.cc-panneau[hidden]{display:none}
+.cc-bouton,.sj-bouton{display:block;width:100%;min-height:46px;text-align:start;padding:10px 36px 10px 12px;border:1px solid var(--ligne);border-radius:12px;background:#fff;color:var(--texte);font:inherit;font-weight:600;box-shadow:var(--ombre);cursor:pointer;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[dir="rtl"] .cc-bouton,html[dir="rtl"] .sj-bouton{padding:10px 12px 10px 36px}
+.cc-bouton::after,.sj-bouton::after{content:"";position:absolute;inset-inline-end:15px;top:50%;width:8px;height:8px;border-right:2px solid var(--doux);border-bottom:2px solid var(--doux);transform:translateY(-70%) rotate(45deg)}
+.cc-bouton[aria-expanded="true"]::after{transform:translateY(-25%) rotate(-135deg)}
+.cc-bouton.cc-actif{border-color:var(--p);color:var(--p);background:var(--p-clair)}
+.cc-bouton:focus-visible,.sj-bouton:focus-visible,.cc-puce:focus-visible,.sj-choix:focus-visible,.cc-voir:focus-visible,.cc-effacer:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.cc-panneau{grid-column:1/-1;background:#fff;border:1px solid var(--ligne);border-radius:14px;box-shadow:var(--ombre);padding:12px;display:grid;gap:12px}
+.cc-cherche{display:flex;align-items:center;gap:8px;border:1px solid var(--ligne);border-radius:12px;padding:0 12px;min-height:46px;background:var(--fond)}
+.cc-cherche svg{width:18px;height:18px;stroke:var(--doux);fill:none;stroke-width:2;flex:none}
+.cc-cherche input{border:0;outline:0;background:transparent;font:inherit;width:100%;padding:10px 0;color:var(--texte)}
+.cc-corps{display:grid;gap:12px}
+.cc-t{margin:0 0 6px;font-size:13px;font-weight:800;color:var(--doux)}
+.cc-puces{display:flex;flex-wrap:wrap;gap:8px}
+.cc-puce{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border:1px solid var(--ligne);border-radius:999px;background:#fff;color:var(--texte);font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-align:start;max-width:100%}
+.cc-puce:hover{border-color:var(--p)}
+.cc-puce .cc-n{color:var(--doux);font-weight:500;font-size:13px}
+.cc-puce.on{background:var(--p);border-color:var(--p);color:#fff}
+.cc-puce.on .cc-n{color:#fff}
+.cc-ico,.cc-ok{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cc-puce:not(.on) .cc-ico{stroke:var(--p)}
+.cc-groupe{flex-basis:100%;font-size:12.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--p);margin-top:4px}
+.cc-rien{margin:0;color:var(--doux);font-size:14px;line-height:1.45}
+.cc-pied{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cc-voir{min-height:46px;padding:10px 18px;border:0;border-radius:12px;background:var(--p);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.cc-effacer{min-height:44px;padding:8px 14px;border:1px solid var(--ligne);border-radius:12px;background:#fff;color:var(--doux);font:inherit;font-weight:700;cursor:pointer}
+.cc-effacer[hidden]{display:none}
+.sj-cache{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden}
+.sj{position:relative;width:100%;min-width:0}
+.par-page .sj{width:auto;min-width:76px}
+.sj-panneau{position:absolute;z-index:20;top:calc(100% + 4px);left:0;width:max(100%,min(300px,calc(100vw - 32px)));max-height:min(60vh,420px);overflow:auto;background:#fff;border:1px solid var(--ligne);border-radius:12px;box-shadow:0 10px 30px rgba(14,34,56,.18)}
+.sj-panneau[hidden]{display:none}
+.sj.sj-droite .sj-panneau{left:auto;right:0}
+.par-page .sj-panneau{width:120px}
+.sj-choix{display:block;width:100%;min-height:44px;text-align:start;background:#fff;color:var(--texte);border:0;border-bottom:1px solid var(--ligne);padding:10px 14px;font:inherit;font-size:15px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sj-choix.sj-tous{font-weight:700;color:var(--p)}
+.sj-choix.actif{background:var(--p-clair);font-weight:700}
+.sj-choix:hover{background:var(--fond)}

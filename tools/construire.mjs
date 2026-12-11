@@ -91,6 +91,19 @@ const vides = gardees.filter(f => !aUnContact(f)).length;
 if (vides) console.log(`(${vides} fiche(s) sans aucun contact non publiées)`);
 export const FICHES = gardees.filter(aUnContact)
   .sort((a, b) => (b.pro ? 1 : 0) - (a.pro ? 1 : 0) || a.nom.localeCompare(b.nom, "fr"));
+/* ---------------- 3e niveau : SPÉCIALITÉS (10/12/2026, Ahmed : « des sous-sous-catégories comme pour les médecins », « pour tous les
+   métiers tous les niveaux, surtout la médecine ») : catégorie -> métier -> spécialité. Classement COMMUN aux 5 annuaires :
+   tools/classement.json (médecins = liste officielle des spécialités de la CNAM, données ouvertes ; le reste : étiquettes
+   OpenStreetMap + mots du nom). Une fiche est rangée seule : spécialité de la source officielle (f.specialites), nom de la source,
+   étiquettes OSM gardées par le relevé (f.etiq : healthcare:speciality, cuisine, brand), mots du nom. Une fiche peut avoir
+   plusieurs spécialités (traducteur anglais + italien). Une spécialité sans fiche n'est JAMAIS affichée (aucun niveau vide) ;
+   elle apparaît seule dès sa 1re fiche, et la recherche du filtre la reconnaît quand même (assets/classement.json). */
+const CLASSEMENT = lire("tools/classement.json", { metiers: {} }).metiers || {};
+export const SPECS = Object.fromEntries(C.metiers.map(m => [m.id, (CLASSEMENT[m.id] || []).map(([id, fr, ar, mots, g]) =>
+  ({ id, cle: `${m.id}.${id}`, fr, ar, mots, re: new RegExp(mots, "i"), g: g ? { fr: g[0], ar: g[1] } : null }))]));
+const SPEC = Object.fromEntries(Object.values(SPECS).flat().map(s => [s.cle, s]));
+const texteSpec = f => [f.nom, f.nom_ar, ...(Array.isArray(f.specialites) ? f.specialites : []), (f.source_nom || {}).fr, f.etiq].filter(Boolean).join(" ");
+for (const f of FICHES) { const t = texteSpec(f); f.spec = (SPECS[f.metier] || []).filter(s => s.re.test(t)).map(s => s.cle); }
 
 /* ---------------- outils ---------------- */
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -100,12 +113,16 @@ const biO = o => bi(esc(o.fr), esc(o.ar));
 // comme les catégories de Documents (demande d'Ahmed, 08/10/2026). Chaque métier appartient à une seule catégorie (testé).
 const CATS = C.categories || [];
 const catDe = id => (CATS.find(k => k.metiers.includes(id)) || {}).id || "";
+// icône de chaque catégorie (jeu libre Tabler Icons, MIT ; dessins dans annuaire.js) : config.categories[].icone, sinon selon l'identifiant
+const ICONE_CAT = { juridique: "scale", alimentation: "basket", restauration: "tools-kitchen-2", boutiques: "shopping-bag", maison: "hammer", auto: "car",
+  tech: "device-mobile", sante: "stethoscope", beaute: "scissors", fetes: "confetti", education: "school", services: "briefcase" };
+const icoCat = k => k.icone || ICONE_CAT[k.id] || "category";
 const dCat = id => CATS.length ? ` data-cat="${catDe(id)}"` : "";
 const ISO = t => "⁦" + t + "⁩";
 const NB = "\u00a0";                                          // espace insécable (nombre + unité, « ? »)
 const telLisible = t => t ? t.replace(/(\d{2})(\d{3})(\d{3})/, "$1 $2 $3") : "";
 const mobile = t => !!t && /^[2459]/.test(t);                   // portables tunisiens : 2x, 4x, 5x, 9x
-const V = createHash("sha256").update(["assets/style.css", "assets/page.js", "assets/annuaire.js", "assets/avis.js"]
+const V = createHash("sha256").update(["assets/style.css", "assets/page.js", "assets/annuaire.js", "assets/avis.js", "tools/classement.json"]
   .map(f => existsSync(join(root, f)) ? readFileSync(join(root, f), "utf8") : "").join("") + JSON.stringify(C)).digest("hex").slice(0, 10);
 const CSP = `default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: ${C.goatcounter} https://tile.openstreetmap.org; connect-src 'self' ${C.goatcounter} https://formspree.io https://api-email.clicvia.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; upgrade-insecure-requests`;
 const ICO = {
@@ -202,13 +219,14 @@ const prixTexte = () => PRO.prix_premiere_annee && PRO.prix_premiere_annee !== P
 
 function carte(f, racine) {
   const g = G[f.gouvernorat], m = M[f.metier];
-  const cherche = [f.nom, f.nom_ar, f.ville, f.adresse, g[1], g[2], m.fr, m.ar, m.mots].filter(Boolean).join(" ");
-  return `<a class="fiche-carte${f.pro ? " pro" : ""}" href="${racine}fiche/${f.id}/" data-cherche="${esc(cherche)}" data-g="${f.gouvernorat}" data-m="${f.metier}">
+  const sp = (f.spec || []).map(k => SPEC[k]);
+  const cherche = [f.nom, f.nom_ar, f.ville, f.adresse, g[1], g[2], m.fr, m.ar, m.mots, ...sp.flatMap(s => [s.fr, s.ar])].filter(Boolean).join(" ");
+  return `<a class="fiche-carte${f.pro ? " pro" : ""}" href="${racine}fiche/${f.id}/" data-cherche="${esc(cherche)}" data-g="${f.gouvernorat}" data-m="${f.metier}"${sp.length ? ` data-s="${esc(f.spec.join(" "))}"` : ""}>
   ${imgMetier(m, racine, 34, true)}
   <span class="fc-nom">${esc(f.nom)}${f.nom_ar ? ` <span class="fc-ar" lang="ar">${esc(f.nom_ar)}</span>` : ""}</span>
   ${badges(f)}
   <span class="fc-lieu">${svg("carte")}${[f.ville, null].filter(Boolean).map(esc).join("")}${f.ville ? " · " : ""}${bi(esc(g[1]), esc(g[2]))}</span>
-  ${C.metiers.length > 1 ? `<span class="fc-metier">${biO({ fr: m.fr, ar: m.ar })}</span>` : ""}
+  ${C.metiers.length > 1 || sp.length ? `<span class="fc-metier">${sp.length ? bi(`${esc(m.fr)} · ${esc(sp[0].fr)}`, `${esc(m.ar)} · ${esc(sp[0].ar)}`) : biO({ fr: m.fr, ar: m.ar })}</span>` : ""}
   ${f.tel ? `<span class="fc-tel">${svg("tel")}<bdi dir="ltr">${telLisible(f.tel)}</bdi></span>` : ""}
   ${f.adresse ? `<span class="fc-adresse">${esc(f.adresse)}</span>` : ""}
   ${f.site || f.facebook ? `<span class="fc-web">${[f.site ? esc(f.site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "")) : "", f.facebook ? "Facebook" : ""].filter(Boolean).join(" · ")}</span>` : ""}
@@ -229,15 +247,29 @@ function filtres(racine, gouvernoratFixe, liste = FICHES) {
   // 10/12/2026 (ANN.FILTRE, Ahmed) : CATÉGORIE -> MÉTIER (sous-catégorie), comme les annuaires de référence (Pages Jaunes : secteur ->
   // rubrique ; Yelp / Google Maps : catégorie -> sous-catégorie). La liste « Métier » est groupée par catégorie (optgroup) ; une catégorie
   // choisie ne garde que SES métiers (annuaire.js reconstruit la liste) ; un métier choisi seul choisit aussi sa catégorie.
-  const optM = m => opt(m.id, `${m.fr_pl} (${nb[m.id]})`, `${m.ar_pl} (${nb[m.id]})`, CATS.length ? ` data-cat="${esc(catDe(m.id))}"` : "");
-  const choixCat = cats.length > 1 ? champ("Catégorie", "الصنف", `<select id="choix-cat">${opt("", "Toutes", "الكل")}${cats.map(k => opt(k.id, `${k.fr} (${k.n})`, `${k.ar} (${k.n})`, ` data-metiers="${esc(k.metiers.join(" "))}"`)).join("")}</select>`) : "";
-  const choixM = presents.length > 1 ? champ(cats.length > 1 ? "Métier ou commerce" : "Métier", cats.length > 1 ? "المهنة أو المحل" : "المهنة", `<select id="choix-m">${opt("", "Tous", "الكل")}${cats.length > 1
+  // noms sans nombre (data-nfr / data-nar) et nombre (data-n) : lus par le choix en puces d'annuaire.js
+  const noms = (fr, ar, n) => ` data-nfr="${esc(fr)}" data-nar="${esc(ar)}" data-n="${n}"`;
+  const optM = m => opt(m.id, `${m.fr_pl} (${nb[m.id]})`, `${m.ar_pl} (${nb[m.id]})`, (CATS.length ? ` data-cat="${esc(catDe(m.id))}"` : "") + noms(m.fr_pl, m.ar_pl, nb[m.id]));
+  const selCat = cats.length > 1 ? `<select id="choix-cat" aria-label="Catégorie">${opt("", "Toutes", "الكل")}${cats.map(k => opt(k.id, `${k.fr} (${k.n})`, `${k.ar} (${k.n})`, ` data-metiers="${esc(k.metiers.join(" "))}" data-ico="${esc(icoCat(k))}"` + noms(k.fr, k.ar, k.n))).join("")}</select>` : "";
+  const selM = presents.length > 1 ? `<select id="choix-m" aria-label="Métier">${opt("", "Tous", "الكل")}${cats.length > 1
     ? cats.map(k => { const ms = presents.filter(m => k.metiers.includes(m.id)); return ms.length ? `<optgroup label="${esc(k.fr)}" data-ar="${esc(k.ar)}" data-cat="${esc(k.id)}">${ms.map(optM).join("")}</optgroup>` : ""; }).join("")
-    : presents.map(optM).join("")}</select>`, cats.length > 1 ? " champ-metier" : "") : "";
-  return `<div class="filtres${cats.length > 1 ? " filtres-4" : ""}" id="filtres">
+    : presents.map(optM).join("")}</select>` : "";
+  // 3e niveau (10/12/2026) : spécialités présentes dans CETTE liste (jamais une spécialité à 0 fiche)
+  const specs = presents.flatMap(m => (SPECS[m.id] || []).map(s => ({ s, m, n: liste.filter(f => f.metier === m.id && f.spec.includes(s.cle)).length })).filter(x => x.n > 0));
+  const selS = specs.length ? `<select id="choix-s" aria-label="Spécialité">${opt("", "Toutes", "الكل")}${specs.map(({ s, m, n }) => opt(s.cle, `${s.fr} (${n})`, `${s.ar} (${n})`,
+    ` data-m="${m.id}"` + noms(s.fr, s.ar, n) + (s.g ? ` data-gfr="${esc(s.g.fr)}" data-gar="${esc(s.g.ar)}"` : ""))).join("")}</select>` : "";
+  // 10/12/2026 (Ahmed : « les filtres doivent être bien présentés », capture de la liste grise du téléphone) : catégorie -> métier ->
+  // spécialité en PUCES (icônes Tabler) dans un panneau qui s'ouvre sous la barre, avec recherche et nombres ; les listes natives restent
+  // dans la page, cachées (valeur lue par le filtre, les liens ?cat= ?m= ?s= et le visiteur simulé), jamais montrées.
+  const titreChoix = cats.length > 1 ? ["Catégorie et métier", "الصنف والمهنة"] : presents.length > 1 ? ["Métier", "المهنة"] : ["Spécialité", "الاختصاص"];
+  const choix = selCat || selM || selS ? `<div class="champ champ-metier"><span class="champ-titre" id="cc-titre">${bi(...titreChoix)}</span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte">${bi(selCat || selS && !selM ? "Toutes" : "Tous", "الكل")}</span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden>${selCat}${selM}${selS}</div>` : "";
+  return `<div class="filtres" id="filtres"${C.metiers.length > 1 || specs.length ? ` data-classement="${racine}assets/classement.json?v=${V}"` : ""}>
   ${champ("Rechercher", "ابحث", `<span class="recherche">${svg("loupe")}<input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span>`, " champ-recherche")}
   ${gouvernoratFixe ? "" : champ("Gouvernorat", "الولاية", `<select id="choix-g">${opt("", "Tous", "الكل")}${GOUVERNORATS.map(g => opt(g[0], g[1], g[2])).join("")}</select>`)}
-  ${choixCat}${choixM}
+  ${choix}
 </div>
 <div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page">${bi("Afficher", "عرض")} <select id="par-page">${[10, 20, 50].map(n => `<option value="${n}"${n === 20 ? " selected" : ""}>${n}</option>`).join("")}</select></label></div>`;
 }
@@ -316,7 +348,10 @@ function listeHtml(liste, racine, dossier) {
   const index = JSON.stringify({ total: liste.length, paquet: PAQUET,
     g: Object.fromEntries([...new Set(reste.map(f => f.gouvernorat))].map(x => [x, [G[x][1], G[x][2]].join(" ")])),
     m: Object.fromEntries([...new Set(reste.map(f => f.metier))].map(x => [x, [M[x].fr, M[x].ar, M[x].mots].filter(Boolean).join(" ")])),
-    f: reste.map(f => [f.gouvernorat, f.metier, [f.nom, f.nom_ar, f.ville, f.adresse].filter(Boolean).join(" ")]) });
+    // 4e case (10/12/2026) : spécialités de la fiche (« medecin.cardiologie … »), seulement si elle en a ; leurs noms dans le texte cherché
+    f: reste.map(f => { const sp = f.spec || [];
+      const x = [f.gouvernorat, f.metier, [f.nom, f.nom_ar, f.ville, f.adresse, ...sp.flatMap(k => [SPEC[k].fr, SPEC[k].ar])].filter(Boolean).join(" ")];
+      return sp.length ? x.concat(sp.join(" ")) : x; }) });
   fichiersListes[base + "index.json"] = index;
   for (let k = 0; k * PAQUET < reste.length; k++) fichiersListes[base + `c${k}.json`] = JSON.stringify(reste.slice(k * PAQUET, (k + 1) * PAQUET).map(f => carte(f, racine)));
   const h = createHash("sha256").update(index).digest("hex").slice(0, 10);
@@ -691,6 +726,7 @@ const CFS = { fr: `Comment fonctionne le site${NB}?`, ar: "كيف يعمل ال�
     [true, "<strong>Filtre par gouvernorat</strong> : la liste « Gouvernorat » de la barre de recherche ne garde que les fiches du gouvernorat choisi.", "<strong>التصفية حسب الولاية</strong>: قائمة « الولاية » في شريط البحث تُبقي بطاقات الولاية المختارة فقط."],
     [true, "<strong>Carte de la Tunisie</strong> : touchez un gouvernorat sur la carte pour ouvrir sa page ; le nombre de fiches est écrit dans chaque bulle.", "<strong>خريطة تونس</strong>: اضغط على ولاية في الخريطة لفتح صفحتها؛ عدد البطاقات مكتوب في كل دائرة."],
     [CATS.length > 1, "<strong>Catégories et métiers</strong> : comme dans les grands annuaires, on choisit d'abord une catégorie (Alimentation, Maison et travaux, Voiture…), puis la liste « Métier ou commerce » ne propose plus que les métiers de cette catégorie (ex. Alimentation : épicerie, boulangerie, boucherie, fruits secs…). On peut aussi choisir directement un métier : sa catégorie se choisit seule. En bas de l'accueil, « Tous les métiers » range chaque métier dans sa catégorie (parties repliées : touchez une catégorie pour l'ouvrir).", "<strong>الأصناف والمهن</strong>: كما في الأدلة الكبرى، تختار أولًا صنفًا (التغذية، المنزل والأشغال، السيارة…)، ثم لا تعرض قائمة « المهنة أو المحل » إلا مهن هذا الصنف (مثلًا التغذية: العطّارة، المخابز، الجزّارون، الحمّاصة…). يمكنك أيضًا اختيار مهنة مباشرة فيُختار صنفها وحده. وفي أسفل الصفحة الرئيسية، « كل المهن » ترتّب كل مهنة في صنفها (أجزاء مطويّة: اضغط على صنف لفتحه)."],
+    [CATS.length > 1 || C.metiers.length > 1 || Object.values(SPECS).some(x => x.length), "<strong>Choix en puces et spécialités</strong> : touchez le champ sous « Gouvernorat » : les catégories (avec leur icône), puis les métiers, puis les spécialités (ex. Santé > Laboratoires > Biochimie ; Banques > BIAT) s'affichent en boutons, chacun avec son nombre de fiches entre parenthèses. Une spécialité n'apparaît que si elle a au moins une fiche ; la petite recherche du panneau reconnaît aussi un mot (« cardiologue ») et dit quand il n'y a pas encore de fiche. Le classement suit les listes officielles (spécialités médicales de la CNAM) et OpenStreetMap ; chaque fiche est rangée seule d'après sa source officielle, ses étiquettes OpenStreetMap et son nom.", "<strong>الاختيار بالأزرار والاختصاصات</strong>: اضغط على الخانة تحت « الولاية »: تظهر الأصناف (مع رمزها)، ثم المهن، ثم الاختصاصات (مثلًا الصحة > المخابر > الكيمياء الحيوية؛ البنوك > البيات) في شكل أزرار، مع عدد البطاقات بين قوسين. لا يظهر اختصاص إلا إذا كانت له بطاقة واحدة على الأقل؛ ويتعرّف البحث الصغير في اللوحة على الكلمة (« طبيب قلب ») ويقول إن لم توجد بطاقة بعد. يتبع الترتيب القوائم الرسمية (اختصاصات الكنام الطبية) وOpenStreetMap؛ وتُرتَّب كل بطاقة وحدها حسب مصدرها الرسمي وعلاماتها في OpenStreetMap واسمها."],
     [true, "<strong>Afficher 10, 20 ou 50</strong> : choisissez combien de fiches voir à la fois, puis passez d'une page à l'autre avec les numéros sous la liste.", "<strong>عرض 10 أو 20 أو 50</strong>: اختر عدد البطاقات المعروضة في كل مرة، ثم انتقل بين الصفحات بالأرقام تحت القائمة."],
     [AVEC_PAGES_METIER, "<strong>Page de chaque métier</strong> : touchez une carte de métier pour voir ce métier dans toute la Tunisie, puis dans chaque gouvernorat.", "<strong>صفحة كل مهنة</strong>: اضغط على بطاقة مهنة لترى هذه المهنة في كامل تونس ثم في كل ولاية."],
     [true, "<strong>Fiche d'un professionnel</strong> : adresse, horaires et site quand ils sont connus, avec les boutons <strong>Appeler</strong>, <strong>WhatsApp</strong> (numéros de portable) et <strong>Itinéraire</strong> (carte OpenStreetMap).", "<strong>بطاقة المهني</strong>: العنوان والتوقيت والموقع عند توفرها، مع أزرار <strong>اتصال</strong> و<strong>واتساب</strong> (أرقام الجوال) و<strong>الطريق</strong> (خريطة OpenStreetMap)."],
@@ -766,6 +802,11 @@ for (const [chemin, html] of Object.entries(pages)) {
 }
 // listes légères (ANN.LISTE-LEGERE, 10/12/2026) : l'ancien gros fichier et l'ancien dossier de l'accueil sont effacés, puis réécrits
 for (const vieux of ["assets/liste-accueil.json", "assets/liste"]) if (existsSync(join(root, vieux))) rmSync(join(root, vieux), { recursive: true, force: true });
+// classement complet du site (métiers + spécialités, même sans fiche) : lu seulement quand le visiteur cherche dans le choix en puces,
+// pour reconnaître un mot (« cardiologue ») et dire « pas encore de fiche » au lieu d'une liste vide (10/12/2026)
+if (C.metiers.length > 1 || Object.values(SPECS).some(x => x.length)) fichiersListes["assets/classement.json"] = JSON.stringify({
+  m: C.metiers.map(m => [m.id, m.fr_pl, m.ar_pl, m.mots || ""]),
+  s: C.metiers.flatMap(m => SPECS[m.id].map(x => [x.cle, x.fr, x.ar, x.mots])) });
 for (const [chemin, contenu] of Object.entries(fichiersListes)) { mkdirSync(dirname(join(root, chemin)), { recursive: true }); writeFileSync(join(root, chemin), contenu, "utf8"); }
 // page 404 COMMUNE (17/11/2026, outils communs/page-404 du dépôt projets-ahmed, copiée dans tools/404-modele.html et 404.js du moteur) :
 // avant, GitHub montrait sa page anglaise ; celle-ci cherche d'abord l'adresse sur nos sites (« Recherche de la page… »).
