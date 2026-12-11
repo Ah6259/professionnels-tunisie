@@ -9,6 +9,7 @@ import { createRequire } from "module";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const lire = f => readFileSync(join(root, f), "utf8");
+const { versions: versionsTest } = await import("./langues.mjs");
 let ko = 0, ok = 0;
 const check = (nom, cond) => { if (cond) { ok++; } else { ko++; console.log("ÉCHEC " + nom); } };
 const C = JSON.parse(lire("config.json"));
@@ -22,11 +23,13 @@ const BASE = new URL(C.url).pathname;
 const pages = [];
 (function parcourir(d) {
   for (const n of readdirSync(join(root, d))) {
-    if (["node_modules", ".git", "tools", "donnees", "assets"].includes(n)) continue;
+    if (["node_modules", ".git", "tools", "donnees", "assets"].includes(n) || (!d && n === "ar")) continue;
     const p = d ? d + "/" + n : n;
     if (statSync(join(root, p)).isDirectory()) parcourir(p); else if (n === "index.html") pages.push(p);
   }
 })("");
+// pages ARABES (une adresse par langue, A.9 du 11/12/2026) : ar/<chemin de la page française>
+const pagesAr = pages.map(p => "ar/" + p).filter(p => existsSync(join(root, p)));
 const osm = JSON.parse(lire("donnees/osm.json")).fiches;
 const retraits = existsSync(join(root, "donnees/retraits.json")) ? JSON.parse(lire("donnees/retraits.json")).ids : [];
 const manuels = existsSync(join(root, "donnees/manuels.json")) ? JSON.parse(lire("donnees/manuels.json")).fiches : [];
@@ -81,7 +84,7 @@ check("fiches « web » (page publique de l'établissement) et « officiel » (l
 // -- chaque page
 const ldOk = s => [...s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].every(m => { try { JSON.parse(m[1]); return true; } catch { return false; } });
 let pbSecu = [], pbSeo = [], pbLiens = [];
-for (const p of pages) {
+for (const p of [...pages, ...pagesAr]) {
   const s = lire(p);
   const scripts = [...s.matchAll(/<script(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)];
   if (!s.includes('http-equiv="Content-Security-Policy"') || scripts.some(m => m[1].trim()) || /\son[a-z]+=/i.test(s.replace(/<script[\s\S]*?<\/script>/g, "")) || /style="/.test(s)) pbSecu.push(p);
@@ -89,7 +92,7 @@ for (const p of pages) {
   const dossier = p.replace(/index\.html$/, "");
   for (const m of s.matchAll(/href="([^"#?:]+)(?:[?#][^"]*)?"/g)) {
     const h = m[1]; if (h.startsWith("//")) continue;
-    const cible = join(root, dossier, h.split("&amp;")[0]);
+    const cible = h.startsWith("/") ? join(root, h.slice(BASE.length).split("&amp;")[0]) : join(root, dossier, h.split("&amp;")[0]);
     if (!existsSync(cible) && !existsSync(join(cible, "index.html"))) pbLiens.push(`${p} → ${h}`);
   }
 }
@@ -274,6 +277,53 @@ const man = JSON.parse(lire("manifest.webmanifest"));
 check("manifeste : id unique du site, icônes présentes", man.id === BASE && man.icons.every(i => existsSync(join(root, i.src))) && existsSync(join(root, "assets/icons/apple-touch-icon.png")) && existsSync(join(root, "assets/logo.svg")));
 const sm = lire("sitemap.xml");
 check("plan du site : toutes les pages", pages.every(p => sm.includes(C.url + p.replace(/index\.html$/, ""))));
+/* UNE ADRESSE PAR LANGUE (A.9 d'Ahmed, 11/12/2026 ; règles communes § 73 et § 73.6 ; contrôle complet points 11 et 16) :
+   accueil, gouvernorats, métiers, métiers × gouvernorat = page française + page arabe ar/ ; chaque page une seule langue, textes cachés
+   compris ; vrai <a hreflang> sans script ; content-language ; titres <= 60 (70 en arabe) sans « … », descriptions <= 155 ; plan xhtml:link ;
+   la page arabe réutilise les index et paquets de cartes de la page française (aucune copie). */
+{
+  const DBL = pages.filter(p => p === "index.html" || /^(gouvernorat|metier)\//.test(p));
+  const AR = /[\u0600-\u06ff]/, LAT = /[A-Za-zÀ-ÿ]{3,}/g, MARQUES = /^(Pro|WhatsApp|Clicvia|OpenStreetMap|Facebook|Google|[A-Z]{2,6})$/;   // sigles (OBD, CNAM, BIAT) admis
+  const caches = h => [...h.matchAll(/<title>([^<]*)<\/title>|<meta (?:name|property)="(?:description|og:title|og:description|og:site_name|apple-mobile-web-app-title)" content="([^"]*)"|\s(?:aria-label|alt|title|placeholder)="([^"]*)"|<optgroup label="([^"]*)"/g)].map(m => m[1] || m[2] || m[3] || m[4] || "");
+  const titreDe = h => ((h.match(/<title>([^<]*)<\/title>/) || [])[1] || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+  const descDe = h => ((h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+  const pb = [];
+  for (const p of DBL) {
+    const ch = p.replace(/index\.html$/, ""), fr = lire(p), ap = "ar/" + p;
+    if (!existsSync(join(root, ap))) { pb.push(`${ap} absente`); continue; }
+    const ar = lire(ap), ufr = C.url + ch, uar = C.url + "ar/" + ch;
+    const alt = h => h.includes(`<link rel="alternate" hreflang="fr" href="${ufr}">`) && h.includes(`<link rel="alternate" hreflang="ar" href="${uar}">`) && h.includes(`<link rel="alternate" hreflang="x-default" href="${ufr}">`);
+    if (!/<html [^>]*lang="fr" dir="ltr"/.test(fr) || !fr.includes('<meta http-equiv="content-language" content="fr">') || !alt(fr)) pb.push(`${p} : lang / content-language / alternate`);
+    if (!/<html [^>]*lang="ar" dir="rtl"/.test(ar) || !ar.includes('<meta http-equiv="content-language" content="ar">') || !alt(ar) || !ar.includes(`<link rel="canonical" href="${uar}">`)) pb.push(`${ap} : lang / content-language / alternate / canonique`);
+    if (!fr.includes(`<a href="${BASE}ar/${ch}" hreflang="ar"`) || !ar.includes(`<a href="${BASE}${ch}" hreflang="fr"`)) pb.push(`${p} : lien <a hreflang> sans script vers l'autre langue`);
+    if (/data-l="ar"/.test(fr) || caches(fr).some(t => AR.test(t))) pb.push(`${p} : arabe dans la page française (${caches(fr).find(t => AR.test(t)) || "data-l"})`);
+    const latin = t => (t.match(LAT) || []).filter(x => !MARQUES.test(x));
+    if (/data-l="fr"/.test(ar) || caches(ar).some(t => latin(t).length)) pb.push(`${ap} : français dans la page arabe (${caches(ar).find(t => latin(t).length) || "data-l"})`);
+    const [tf, ta] = [titreDe(fr), titreDe(ar)];
+    if (tf.length > 60 || ta.length > 70 || /…|\.\.\./.test(tf + ta) || descDe(fr).length > 155 || descDe(ar).length > 155 || descDe(fr).length < 40 || descDe(ar).length < 40) pb.push(`${p} : titre ${tf.length} / ${ta.length}, description ${descDe(fr).length} / ${descDe(ar).length}`);
+    // aucune copie : la page arabe lit les index et paquets de la page française (adresse absolue)
+    const rf = (fr.match(/data-reste="([^"?]+)/) || [])[1], ra = (ar.match(/data-reste="([^"?]+)/) || [])[1];
+    if (rf && ra !== new URL(rf, ufr).pathname) pb.push(`${ap} : index de liste ${ra} ≠ celui de la page française`);
+    const blocs = [ufr, uar].map(u => (sm.match(new RegExp(`<url><loc>${u.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</loc>[^\n]*`)) || [""])[0]);
+    if (!sm.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"') || !blocs.every(b => b.includes(`hreflang="fr" href="${ufr}"`) && b.includes(`hreflang="ar" href="${uar}"`) && b.includes('hreflang="x-default"'))) pb.push(`${p} : plan du site sans xhtml:link fr / ar / x-default`);
+    if (pb.length > 8) break;
+  }
+  check(`une adresse par langue : ${DBL.length} pages françaises + ${pagesAr.length} pages arabes ar/, une seule langue chacune (textes cachés compris), <a hreflang> sans script, content-language, titres et descriptions courts, plan xhtml:link (${pb.slice(0, 4).join(" ; ")})`,
+    DBL.length > 0 && pagesAr.length === DBL.length && !pb.length);
+  // pages restées bilingues (fiches, inscription…) : content-language, titre <= 60 sans « … », description <= 155, aucune marque de langue oubliée
+  const reste = pages.filter(p => !DBL.includes(p)).filter(p => { const h = lire(p), t = titreDe(h);
+    return !h.includes('<meta http-equiv="content-language" content="fr">') || t.length > 60 || /…/.test(t) || descDe(h).length > 155; });
+  check(`autres pages : content-language, titre <= 60 sans « … », description <= 155 (${reste.slice(0, 3).join(", ")})`, !reste.length);
+  check("aucune marque de langue oubliée (\\u2063, <!--LANGUES-…-->) dans les pages", ![...pages, ...pagesAr].some(p => /\u2063|\u2064|<!--LANGUES-/.test(lire(p))));
+  // sabotage : l'outil de découpe ne laisse jamais l'autre langue
+  check("outil de découpe (tools/langues.mjs) : spans imbriqués, marques et réécriture des liens", (() => {
+    const h = '<html translate="no" lang="fr" dir="ltr" data-racine="../../"><head><meta charset="utf-8"><title>\u2063Bonjour\u2064مرحبا\u2063</title><link rel="canonical" href="https://x.clicvia.com/gouvernorat/tunis/">\n<!--LANGUES-HEAD--></head><body><header id="entete"></header>\n<!--LANGUES-LIEN--><p><span data-l="fr">A <span class="n">1</span></span><span data-l="ar">ب <span class="n">1</span></span></p><a href="../../metier/x/">m</a><a href="../../fiche/y/">f</a><a href="#z">z</a></body></html>';
+    const v = versionsTest(h, "gouvernorat/tunis/", { urlSite: "https://x.clicvia.com/", base: "/", doubles: new Set(["gouvernorat/tunis/", "metier/x/"]) });
+    return v.fr.includes("<title>Bonjour</title>") && !AR.test(v.fr.replace(/<a href="\/ar\/gouvernorat\/tunis\/"[^<]*<\/a>/, "").replace(/<link[^>]*>/g, ""))
+      && v.ar.includes("<title>مرحبا</title>") && !/>A </.test(v.ar) && v.ar.includes('href="/ar/metier/x/"') && v.ar.includes('href="/fiche/y/"') && v.ar.includes('href="/ar/gouvernorat/tunis/#z"')
+      && v.ar.includes('<base href="/gouvernorat/tunis/">') && v.ar.includes('<a href="/gouvernorat/tunis/" hreflang="fr"');
+  })());
+}
 // liste complète d'une page = la page + toutes les cartes des paquets chargés à la demande (liste légère, ANN.LISTE-LEGERE du 10/12/2026 :
 // <page>/liste/index.json + c<k>.json ; accueil : assets/liste/)
 function listeComplete(L, p) {
@@ -294,7 +344,7 @@ if (C.metiers.length > 1) {
     Object.entries(paires).every(([k, n]) => pages.includes(`metier/${k}/index.html`) && (listeComplete(lire, `metier/${k}/index.html`).match(/class="fiche-carte/g) || []).length === n && sm.includes(`${C.url}metier/${k}/`)));
   const [k0] = Object.keys(paires), m0 = C.metiers.find(m => m.id === k0.split("/")[0]), p0 = lire(`metier/${k0}/index.html`);
   check("page « métier dans un gouvernorat » : titre « <métier> à <gouvernorat> », FR + AR, liens vers les autres gouvernorats de ce métier",
-    p0.includes(`<title>${m0.fr_pl} à `) && p0.includes('data-l="ar"') && p0.includes(`href="../../../metier/${m0.id}/"`));
+    p0.includes(`<title>${m0.fr_pl} à `) && /<title>[^<]*[\u0600-\u06ff]/.test(lire(`ar/metier/${k0}/index.html`)) && p0.includes(`href="../../../metier/${m0.id}/"`));
   check("liens internes : l'accueil mène aux pages métier, chaque gouvernorat à ses pages « métier dans ce gouvernorat »",
     metiersAvec.every(m => lire("index.html").includes(`href="metier/${m}/"`)) && lire(`gouvernorat/${k0.split("/")[1]}/index.html`).includes(`href="../../metier/${k0}/"`));
 }
@@ -544,6 +594,7 @@ else {
       o.w.open = u => { j.ouvert = u; };
       o.d.querySelector("#entete .partager").dispatchEvent(new o.w.Event("click"));
       await new Promise(r => setTimeout(r, 60));
+      const mc = o.d.getElementById("lien-copie"); j.copie = mc && !mc.hidden ? mc.textContent : "";
       return j;
     };
     let j = await essai("index.html"); const p0 = j.partages[0] || {};
@@ -554,6 +605,7 @@ else {
     j = await essai("index.html", { share: false });
     check("Partager sans menu de partage : WhatsApp avec la page vidéo et l'adresse du site",
       j.ouvert.startsWith("https://wa.me/?text=") && decodeURIComponent(j.ouvert).includes(C.url + "video/") && !j.telecharges.length);
+    check("Partager sur ordinateur (sans menu de partage) : le lien est aussi copié et un message « Lien copié » le dit (point 17, 11/12/2026)", /Lien copié|تم نسخ الرابط/.test(j.copie));
     const v = await ouvrir("video/index.html");
     for (let k = 0; k < 40 && !v.d.querySelector(".video-lecteur"); k++) await new Promise(r => setTimeout(r, 25));
     check("page vidéo : le lien « Vidéo de présentation » de l'accueil mène à la page vidéo", (await (async () => { const a = await ouvrir("index.html"); await new Promise(r => setTimeout(r, 60)); const l = a.d.querySelector("#lien-video a"); return l && l.getAttribute("href") === BASE + "video/"; })()));
@@ -564,7 +616,9 @@ else {
     for (const js of ["assets/conf.js", "assets/page.js", "assets/annuaire.js"]) dom.window.eval(lire(js));
     await new Promise(r => setTimeout(r, 50));
     check("mémoire du navigateur partagée avec un autre site (langue « en ») : la page reste en fr ou ar, jamais vide", ["fr", "ar"].includes(dom.window.document.documentElement.lang)); }
-  check("accueil : bouton de langue → arabe, de droite à gauche", d.documentElement.lang === "ar" && d.documentElement.dir === "rtl");
+  { const enMemoire = (() => { try { return w.localStorage.getItem("langue"); } catch (e) { return ""; } })(), a = await ouvrir("ar/index.html");
+    check("accueil : bouton de langue → page arabe ar/ (choix gardé), de droite à gauche, en arabe",
+      enMemoire === "ar" && a.d.documentElement.lang === "ar" && a.d.documentElement.dir === "rtl" && /[\u0600-\u06ff]/.test(a.d.getElementById("entete").textContent)); }
   const fTel = attendues.find(f => f.tel) || attendues[0];
   ({ w, d } = await ouvrir(`fiche/${fTel.id}/index.html`));
   const r = await ouvrir(`fiche/${fTel.id}/index.html`);
@@ -757,6 +811,7 @@ else {
     ["annuaires spécialisés liés (11/12/2026)", /class="lies"/.test(acc), /Annuaires spécialisés<\/strong>[\s\S]*jamais deux nombres/],
     ["choix en puces et spécialités (10/12/2026)", /id="cc-bouton"/.test(acc), /Choix en puces et spécialités<\/strong>[\s\S]*CNAM/],
     ["pages par métier", existsSync(join(root, "metier")), /Page de chaque métier/],
+    ["une adresse par langue, pages ar/ (11/12/2026)", existsSync(join(root, "ar/index.html")), /Français ou arabe<\/strong>[\s\S]*\/ar\//],
     ["bouton Appeler", /data-clic="tel"/.test(fiches), /Appeler/],
     ["bouton WhatsApp", /data-clic="whatsapp"/.test(fiches), /WhatsApp<\/strong>/],
     ["bouton Itinéraire", /data-clic="itineraire"/.test(fiches), /Itinéraire<\/strong>/],

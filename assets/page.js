@@ -15,27 +15,33 @@
   try { langue = (/^(fr|ar)$/.test(localStorage.getItem("langue") || "") ? localStorage.getItem("langue") : "") || ((navigator.language || "").startsWith("ar") ? "ar" : "fr"); } catch (e) {}
   const demande = new URLSearchParams(location.search).get("lang");
   if (demande === "ar" || demande === "fr") langue = demande;
+  // UNE ADRESSE PAR LANGUE (A.9, 11/12/2026) : accueil, gouvernorats et métiers existent en page française et en page arabe (ar/) :
+  // la langue de ces pages est FIXE ; le bouton ع / Fr mène à l'autre page (même filtre) ; jamais de renvoi automatique (Google voit chaque page telle quelle).
+  const fixe = html.dataset.fixe, autre = l => document.querySelector(`link[rel="alternate"][hreflang="${l}"]`);
+  const versLangue = l => { const a = autre(l); if (!a) return false; try { localStorage.setItem("langue", l); } catch (e) {} location.href = a.href + location.search + location.hash; return true; };
+  if (fixe) langue = fixe;
+  const accueil = html.dataset.accueil || racine || "./";
   window.T = (fr, ar) => html.lang === "ar" ? ar : fr;
   const t = o => T(o.fr, o.ar);
 
   function cadre() {
     const e = document.getElementById("entete");
     if (e) e.innerHTML = `<div class="wrap">
-      <a class="logo" href="${racine || "./"}"><img src="${racine}assets/logo.svg" alt="" width="34" height="34">
+      <a class="logo" href="${accueil}"><img src="${racine}assets/logo.svg" alt="" width="34" height="34">
         <span>${t(C.nom)}<small>${t(C.sous_titre)}</small></span></a>
       <div class="entete-boutons"><button class="partager" type="button" aria-label="${T("Partager cette page", "شارك هذه الصفحة")}" title="${T("Partager", "شارك")}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><a class="entete-pro" href="${racine}inscription/#offres" data-inscription="entete">${T("Inscription Pro", "تسجيل Pro")}</a>
       <button class="langue" type="button" aria-label="${T("Lire en arabe", "Lire en français")}" title="${T("العربية", "Français")}">${T("ع", "Fr")}</button></div></div>`;
     const p = document.getElementById("pied");
     if (p) p.innerHTML = `<div class="wrap">
-      <nav><a href="${racine || "./"}">${T("Accueil", "الرئيسية")}</a><a href="${racine}inscription/" data-inscription="pied">${T("Professionnels", "المهنيون")}</a>
-        <a href="${racine}a-propos/">${T("Comment fonctionne le site\u00a0?", "كيف يعمل الموقع؟")}</a><a href="${racine || "./"}#avis">${T("Votre avis", "رأيك")}</a>
+      <nav><a href="${accueil}">${T("Accueil", "الرئيسية")}</a><a href="${racine}inscription/" data-inscription="pied">${T("Professionnels", "المهنيون")}</a>
+        <a href="${racine}a-propos/">${T("Comment fonctionne le site\u00a0?", "كيف يعمل الموقع؟")}</a><a href="${accueil}#avis">${T("Votre avis", "رأيك")}</a>
         ${C.liens.slice(0, 1).map(l => `<a href="${l.url}">${t(l)}</a>`).join("")}<a href="https://clicvia.com/" rel="noopener" target="_blank">${T("Tous nos services", "كل خدماتنا")}</a>
         <a href="${T("https://clicvia.com/confidentialite/", "https://clicvia.com/ar/confidentialite/")}">${T("Confidentialité", "الخصوصية")}</a><a href="${T("https://clicvia.com/conditions/", "https://clicvia.com/ar/conditions/")}">${T("Conditions d'utilisation", "شروط الاستعمال")}</a>
         </nav>
       <p>${T("Fiches : © les contributeurs d'OpenStreetMap (licence ODbL) et demandes des professionnels. Site gratuit et non officiel : appelez avant de vous déplacer.",
              "البطاقات: © المساهمون في OpenStreetMap (رخصة ODbL) وطلبات المهنيين. موقع مجاني وغير رسمي: اتصل قبل التنقل.")}</p>
       <p>© 2026 ${t(C.nom)} — ${T("tous droits réservés.", "جميع الحقوق محفوظة.")}</p></div>`;
-    document.querySelectorAll(".langue").forEach(b => b.addEventListener("click", () => appliquer(html.lang === "ar" ? "fr" : "ar")));
+    document.querySelectorAll(".langue").forEach(b => b.addEventListener("click", () => { const l = html.lang === "ar" ? "fr" : "ar"; if (!(fixe && versLangue(l))) appliquer(l); }));
     // bouton Partager (demande d'Ahmed) : un LIEN vers la page vidéo du site (+ l'adresse du site dans le texte) ;
     // sur l'espace professionnels : la page « video-pro/ » (voir window.partagerLien plus bas)
     document.querySelectorAll(".partager").forEach(b => b.addEventListener("click", () => {
@@ -97,6 +103,13 @@ window.VIDEO_SITE = { base: (window.CONF || {}).base || "/", defaut: "fr", pro: 
         return e && e.name === "AbortError" ? "annule" : whatsapp();
       });
     }
+    // 11/12/2026 (contrôle « tout ce qui se clique », point 17) : sur ordinateur (pas de partage du navigateur), le lien est aussi COPIÉ
+    // et un message le dit (avant : seulement WhatsApp Web, parfois bloqué -> clic « sans effet »)
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texte + " " + v.page).catch(function () {}); } catch (e) { /* pas de presse-papiers */ }
+    var msg = document.getElementById("lien-copie");
+    if (!msg) { msg = document.createElement("p"); msg.id = "lien-copie"; msg.className = "lien-copie"; msg.setAttribute("role", "status"); document.body.appendChild(msg); }
+    msg.textContent = M({ fr: "Lien copié : collez-le où vous voulez.", ar: "تم نسخ الرابط: الصقه حيث تشاء.", en: "Link copied." });
+    msg.hidden = false; clearTimeout(window.__lienCopie); window.__lienCopie = setTimeout(function () { msg.hidden = true; }, 4000);
     return Promise.resolve(whatsapp());
   };
   // page vidéo : textes dans la langue de la page (data-vfr / data-var / data-ven), vidéo de la langue (data-src-fr…)

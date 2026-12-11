@@ -11,6 +11,7 @@ import { dirname, join } from "path";
 import { createHash } from "crypto";
 import { TN_CONTOUR, TN_DJERBA, TN_POS } from "./carte_tunisie.mjs";
 import { pagesVideo } from "./page_video.mjs";
+import { L2, resoudre, versions } from "./langues.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const lire = (f, defaut) => existsSync(join(root, f)) ? JSON.parse(readFileSync(join(root, f), "utf8")) : defaut;
@@ -166,22 +167,25 @@ const creditPhoto = () => P && P.mosaique ? `<p class="credit">${bi("Mosaïque d
 
 // SEO (08/11/2026, plan d'Ahmed pour tous les sites) : Google coupe les titres vers 60-70 caractères et les descriptions vers 160 :
 // le suffixe « | nom du site » saute si le titre dépasse, puis coupe à un séparateur ; description coupée en fin de phrase
-function titreSeo(t, maxi = 70) {
+// 11/12/2026 (§ 73.6, LANGUES.LIENS) : titre <= 60 caractères (70 en arabe) SANS « … », description <= 155
+function titreSeo(t, maxi = 60) {
   if (t.length <= maxi) return t;
   const i = t.lastIndexOf(" | ");
   if (i > 0 && t.length - i <= 45 && t.slice(0, i).trim().length <= maxi) return t.slice(0, i).trim();
   let base = i > 0 && t.length - i <= 45 ? t.slice(0, i).trim() : t;
   if (base.length <= maxi) return base;
   for (const sep of [" : ", " — ", " (", " – ", ", "]) { const j = base.lastIndexOf(sep, maxi); if (j >= 25) return base.slice(0, j).replace(/[\s,;:—-]+$/, ""); }
-  return base.slice(0, maxi - 1).replace(/\s+\S*$/, "").replace(/[\s,;:—(-]+$/, "") + "…";
+  return base.slice(0, maxi + 1).replace(/\s+\S*$/, "").replace(/[\s,;:—(-]+$/, "");
 }
-function descSeo(d, maxi = 165) {
+function descSeo(d, maxi = 155) {
   if (d.length <= maxi) return d;
   const c = d.slice(0, maxi), i = Math.max(c.lastIndexOf(". "), c.lastIndexOf("۔ "));
   return i >= 60 ? c.slice(0, i + 1) : c.slice(0, maxi - 1).replace(/\s+\S*$/, "").replace(/[\s,;:—(،-]+$/, "") + "…";
 }
-function tete({ titre, desc, chemin, racine, jsonld = [] }) {
-  titre = titreSeo(titre); desc = descSeo(desc);
+// ar = { titre, desc } : page DOUBLE (une adresse par langue, tools/langues.mjs) ; textes cachés écrits avec L2(fr, ar)
+function tete({ titre, desc, chemin, racine, jsonld = [], ar = null }) {
+  titre = ar ? L2(titreSeo(titre), titreSeo(ar.titre, 70)) : titreSeo(titre);
+  desc = ar ? L2(descSeo(desc), descSeo(ar.desc)) : descSeo(desc);
   return `<!doctype html>
 <html translate="no" lang="fr" dir="ltr" data-racine="${racine}" data-base="${BASE}">
 <head>
@@ -194,8 +198,9 @@ function tete({ titre, desc, chemin, racine, jsonld = [] }) {
 <title>${esc(titre)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${URL_SITE}${chemin}">
+<!--LANGUES-HEAD-->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="${esc(C.nom.fr)}">
+<meta property="og:site_name" content="${ar ? L2(esc(C.nom.fr), esc(C.nom.ar)) : esc(C.nom.fr)}">
 <meta property="og:title" content="${esc(titre)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${URL_SITE}${chemin}">
@@ -206,7 +211,7 @@ ${C.og_image ? `<meta property="og:image" content="${URL_SITE}assets/${C.og_imag
 <link rel="apple-touch-icon" href="${racine}assets/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="${esc(C.court.fr)}">
+<meta name="apple-mobile-web-app-title" content="${ar ? L2(esc(C.court.fr), esc(C.court.ar || C.court.fr)) : esc(C.court.fr)}">
 <meta name="theme-color" content="${C.couleur}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
@@ -219,11 +224,12 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <script data-goatcounter="${C.goatcounter}/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
-<header class="entete" id="entete"></header>`;
+<header class="entete" id="entete"></header>
+<!--LANGUES-LIEN-->`;
 }
 // 17/11/2026 (20 points d'Ahmed, règle commune § 58) : liens Confidentialité / Conditions d'utilisation (pages communes de clicvia.com) déjà
 // dans le HTML (lus par Google et par le contrôle en ligne sans JavaScript) ; page.js remplace ensuite ce pied par le pied complet.
-const pied = `<footer id="pied"><div class="wrap"><nav><a href="https://clicvia.com/confidentialite/">Confidentialité · الخصوصية</a> <a href="https://clicvia.com/conditions/">Conditions d'utilisation · شروط الاستعمال</a></nav></div></footer>\n</body>\n</html>\n`;
+const pied = `<footer id="pied"><div class="wrap"><nav><a href="https://clicvia.com/confidentialite/">${bi("Confidentialité", "الخصوصية")}</a> <a href="https://clicvia.com/conditions/">${bi("Conditions d'utilisation", "شروط الاستعمال")}</a></nav></div></footer>\n</body>\n</html>\n`;
 const parMetier = id => FICHES.filter(f => f.metier === id);
 const AVEC_PAGES_METIER = C.metiers.length > 1;
 const sameAs = f => [...new Set([f.site, f.source === "web" ? f.source_url : null].filter(u => u && /^https:\/\//.test(u)))];
@@ -269,13 +275,13 @@ function filtres(racine, gouvernoratFixe, liste = FICHES) {
   // noms sans nombre (data-nfr / data-nar) et nombre (data-n) : lus par le choix en puces d'annuaire.js
   const noms = (fr, ar, n) => ` data-nfr="${esc(fr)}" data-nar="${esc(ar)}" data-n="${n}"`;
   const optM = m => opt(m.id, `${m.fr_pl} (${nb[m.id]})`, `${m.ar_pl} (${nb[m.id]})`, (CATS.length ? ` data-cat="${esc(catDe(m.id))}"` : "") + noms(m.fr_pl, m.ar_pl, nb[m.id]));
-  const selCat = cats.length > 1 ? `<select id="choix-cat" aria-label="Catégorie">${opt("", "Toutes", "الكل")}${cats.map(k => opt(k.id, `${k.fr} (${k.n})`, `${k.ar} (${k.n})`, ` data-metiers="${esc(k.metiers.join(" "))}" data-ico="${esc(icoCat(k))}"` + noms(k.fr, k.ar, k.n))).join("")}</select>` : "";
-  const selM = presents.length > 1 ? `<select id="choix-m" aria-label="Métier">${opt("", "Tous", "الكل")}${cats.length > 1
+  const selCat = cats.length > 1 ? `<select id="choix-cat" aria-label="${L2("Catégorie", "الصنف")}">${opt("", "Toutes", "الكل")}${cats.map(k => opt(k.id, `${k.fr} (${k.n})`, `${k.ar} (${k.n})`, ` data-metiers="${esc(k.metiers.join(" "))}" data-ico="${esc(icoCat(k))}"` + noms(k.fr, k.ar, k.n))).join("")}</select>` : "";
+  const selM = presents.length > 1 ? `<select id="choix-m" aria-label="${L2("Métier", "المهنة")}">${opt("", "Tous", "الكل")}${cats.length > 1
     ? cats.map(k => { const ms = presents.filter(m => k.metiers.includes(m.id)); return ms.length ? `<optgroup label="${esc(k.fr)}" data-ar="${esc(k.ar)}" data-cat="${esc(k.id)}">${ms.map(optM).join("")}</optgroup>` : ""; }).join("")
     : presents.map(optM).join("")}</select>` : "";
   // 3e niveau (10/12/2026) : spécialités présentes dans CETTE liste (jamais une spécialité à 0 fiche)
   const specs = presents.flatMap(m => (SPECS[m.id] || []).map(s => ({ s, m, n: liste.filter(f => f.metier === m.id && f.spec.includes(s.cle)).length })).filter(x => x.n > 0));
-  const selS = specs.length ? `<select id="choix-s" aria-label="Spécialité">${opt("", "Toutes", "الكل")}${specs.map(({ s, m, n }) => opt(s.cle, `${s.fr} (${n})`, `${s.ar} (${n})`,
+  const selS = specs.length ? `<select id="choix-s" aria-label="${L2("Spécialité", "الاختصاص")}">${opt("", "Toutes", "الكل")}${specs.map(({ s, m, n }) => opt(s.cle, `${s.fr} (${n})`, `${s.ar} (${n})`,
     ` data-m="${m.id}"` + noms(s.fr, s.ar, n) + (s.g ? ` data-gfr="${esc(s.g.fr)}" data-gar="${esc(s.g.ar)}"` : ""))).join("")}</select>` : "";
   // 10/12/2026 (Ahmed : « les filtres doivent être bien présentés », capture de la liste grise du téléphone) : catégorie -> métier ->
   // spécialité en PUCES (icônes Tabler) dans un panneau qui s'ouvre sous la barre, avec recherche et nombres ; les listes natives restent
@@ -286,7 +292,7 @@ function filtres(racine, gouvernoratFixe, liste = FICHES) {
   <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
   <div class="cc-natifs" hidden>${selCat}${selM}${selS}</div>` : "";
   return `<div class="filtres" id="filtres"${C.metiers.length > 1 || specs.length ? ` data-classement="${racine}assets/classement.json?v=${V}"` : ""}${donneesLies()}>
-  ${champ("Rechercher", "ابحث", `<span class="recherche">${svg("loupe")}<input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span>`, " champ-recherche")}
+  ${champ("Rechercher", "ابحث", `<span class="recherche">${svg("loupe")}<input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="${L2("Rechercher", "ابحث")}"></span>`, " champ-recherche")}
   ${gouvernoratFixe ? "" : champ("Gouvernorat", "الولاية", `<select id="choix-g">${opt("", "Tous", "الكل")}${GOUVERNORATS.map(g => opt(g[0], g[1], g[2])).join("")}</select>`)}
   ${choix}
 </div>
@@ -300,7 +306,7 @@ const encadreLies = () => LIES.length ? `<section class="lies" id="lies" aria-la
     ? bi(`${milliers(l.n)} fiches sur ${esc(l.hote)}`, `${ISO(milliers(l.n))} بطاقة على ${esc(l.hote)}`) : bi(`Sur ${esc(l.hote)}`, `على ${esc(l.hote)}`)}</small></span><span class="lv-fleche" aria-hidden="true">→</span></a>`).join("")}</section>` : "";
 const donneesLies = () => LIES.length ? ` data-lies="${esc(JSON.stringify(LIES.map(l => ({ u: l.url, h: l.hote, fr: l.fr, ar: l.ar, n: l.n, cat: l.cat || "", mots: l.mots }))))}"` : "";
 // numéros de page sous la liste (remplis par annuaire.js)
-const navPages = `<nav class="pages" id="pages" aria-label="Pages" hidden></nav>`;
+const navPages = `<nav class="pages" id="pages" aria-label="${L2("Pages", "الصفحات")}" hidden></nav>`;
 
 // AN.4 (25/11/2026, Ahmed) : chaque lien vers l'inscription porte data-inscription="<endroit>" : annuaire.js compte le clic
 // « clic/inscription-<endroit>@<annuaire> » dans GoatCounter (séparé des contacts clic-tel / whatsapp / itinéraire)
@@ -339,14 +345,14 @@ function carteTunisie(racine, comptes, actif = "") {
   const bulles = GOUVERNORATS.map(([slug, fr, ar]) => {
     const [x, y] = TN_POS[slug], n = comptes[slug] || 0;
     const r = n ? Math.round(Math.min(18, 7.5 + 2.2 * Math.sqrt(n)) * 10) / 10 : 5;
-    return `<a href="${racine}gouvernorat/${slug}/" class="tn-b${n ? "" : " vide"}${slug === actif ? " actif" : ""}" data-gouv="${slug}"><title>${esc(fr)} · ${esc(ar)} : ${n}</title><circle cx="${x}" cy="${y}" r="${slug === actif ? Math.max(r, 11) : r}"/>${n ? `<text x="${x}" y="${y}">${n}</text>` : ""}</a>`;
+    return `<a href="${racine}gouvernorat/${slug}/" class="tn-b${n ? "" : " vide"}${slug === actif ? " actif" : ""}" data-gouv="${slug}"><title>${L2(esc(fr), esc(ar))} : ${n}</title><circle cx="${x}" cy="${y}" r="${slug === actif ? Math.max(r, 11) : r}"/>${n ? `<text x="${x}" y="${y}">${n}</text>` : ""}</a>`;
   }).join("");
-  return `<svg class="carte-tn" viewBox="0 0 232 462" role="img" aria-label="Carte de la Tunisie par gouvernorat"><path class="tn-terre" d="${TN_CONTOUR}"/><ellipse class="tn-terre" cx="${TN_DJERBA[0]}" cy="${TN_DJERBA[1]}" rx="9" ry="6.5"/>${bulles}</svg>`;
+  return `<svg class="carte-tn" viewBox="0 0 232 462" role="img" aria-label="${L2("Carte de la Tunisie par gouvernorat", "خريطة تونس حسب الولاية")}"><path class="tn-terre" d="${TN_CONTOUR}"/><ellipse class="tn-terre" cx="${TN_DJERBA[0]}" cy="${TN_DJERBA[1]}" rx="9" ry="6.5"/>${bulles}</svg>`;
 }
 
 const blocLiens = (titre, liens) => (liens || []).length ? `<section class="carte voir-aussi"><h2>${bi(esc(titre.fr), esc(titre.ar || titre.fr))}</h2><ul>${liens.map(l => `<li><a href="${esc(l.url)}" rel="noopener" target="_blank">${bi(esc(l.fr), esc(l.ar || l.fr))}</a>${l.note ? ` — ${bi(esc(l.note.fr), esc(l.note.ar || l.note.fr))}` : ""}</li>`).join("")}</ul></section>` : "";
 // grande carte d'un métier (accueil) : mène à la page du métier (21/10/2026)
-const carteMetier = m => `<a class="metier${m.photo ? " avec-photo" : ""}" href="metier/${m.id}/" data-m="${m.id}"${dCat(m.id)}>${m.photo ? `<img class="photo-metier" src="${esc(m.photo.fichier)}" alt="${esc((m.photo.alt || {}).fr || m.fr_pl)}" width="300" height="225" loading="lazy">` : ""}${imgMetier(m, "", 44)}<span>${biO({ fr: m.fr_pl, ar: m.ar_pl })}</span><span class="n">${FICHES.filter(f => f.metier === m.id).length}</span></a>`;
+const carteMetier = m => `<a class="metier${m.photo ? " avec-photo" : ""}" href="metier/${m.id}/" data-m="${m.id}"${dCat(m.id)}>${m.photo ? `<img class="photo-metier" src="${esc(m.photo.fichier)}" alt="${L2(esc((m.photo.alt || {}).fr || m.fr_pl), esc((m.photo.alt || {}).ar || m.ar_pl))}" width="300" height="225" loading="lazy">` : ""}${imgMetier(m, "", 44)}<span>${biO({ fr: m.fr_pl, ar: m.ar_pl })}</span><span class="n">${FICHES.filter(f => f.metier === m.id).length}</span></a>`;
 // 10/12/2026 (ANN.FILTRE) : « Tous les métiers » rangés en ARBRE catégorie -> métiers, chaque catégorie repliée (titre + nombres, § 66) ;
 // les photos d'une catégorie repliée ne sont pas chargées (loading=lazy) : accueil léger au téléphone (§ 60)
 const arbreMetiers = () => `<div class="arbre-metiers">${CATS.map(k => {
@@ -385,7 +391,8 @@ function listeHtml(liste, racine, dossier) {
 }
 {
   const ld = [{ "@context": "https://schema.org", "@type": "WebSite", name: C.nom.fr, url: URL_SITE, inLanguage: ["fr", "ar"] }];
-  pages[""] = tete({ titre: `${C.titre_accueil.fr} | ${C.nom.fr}`, desc: C.description, chemin: "", racine: "", jsonld: ld }) + `
+  pages[""] = tete({ titre: `${C.titre_accueil.fr} | ${C.nom.fr}`, desc: C.description, chemin: "", racine: "", jsonld: ld,
+    ar: { titre: `${C.titre_accueil.ar} | ${C.nom.ar}`, desc: (C.intro || {}).ar || C.titre_accueil.ar } }) + `
 <section class="hero hero-accueil">${P ? `<img class="hero-fond" src="${esc(P.fichier)}" alt="" width="${P.largeur}" height="${P.hauteur}">` : ""}<div class="wrap">
   <div class="hero-texte">
   <h1>${biO(C.titre_accueil)}</h1>
@@ -422,7 +429,8 @@ function listeHtml(liste, racine, dossier) {
 for (const [slug, fr, ar] of GOUVERNORATS) {
   const liste = FICHES.filter(f => f.gouvernorat === slug);
   const titre = `${metierPl.fr_pl} à ${fr} (${liste.length}) — adresse et téléphone, gratuit | ${C.nom.fr}`;
-  pages[`gouvernorat/${slug}/`] = tete({ titre, desc: `${metierPl.fr_pl} dans le gouvernorat de ${fr} : adresse, téléphone, WhatsApp et itinéraire. Annuaire gratuit en français et en arabe. ${metierPl.ar_pl} في ولاية ${ar}.`, chemin: `gouvernorat/${slug}/`, racine: "../../" }) + `
+  pages[`gouvernorat/${slug}/`] = tete({ titre, desc: `${metierPl.fr_pl} dans le gouvernorat de ${fr} : adresse, téléphone, WhatsApp et itinéraire. Annuaire gratuit en français et en arabe.`, chemin: `gouvernorat/${slug}/`, racine: "../../",
+    ar: { titre: `${metierPl.ar_pl} في ولاية ${ar} (${liste.length}): العنوان والهاتف | ${C.nom.ar}`, desc: `${metierPl.ar_pl} في ولاية ${ar}: العنوان والهاتف وواتساب والمسار. دليل مجاني بالعربية والفرنسية.` } }) + `
 <section class="hero hero-accueil">${fondPhoto(P, "../../")}<div class="wrap">
   <div class="hero-texte">
   ${fil("../../", bi(esc(fr), esc(ar)))}
@@ -464,7 +472,8 @@ function pageMetier({ m, slug, liste, compteMG }) {
   const lieuFr = g ? `à ${g[1]}` : "en Tunisie", lieuAr = g ? `في ولاية ${g[2]}` : "في تونس";
   const titre = `${m.fr_pl} ${lieuFr} (${liste.length}) — téléphone et adresse, gratuit | ${C.nom.fr}`;
   const autres = GOUVERNORATS.filter(x => compteMG[x[0]] && x[0] !== slug);
-  return tete({ titre, desc: `${m.fr_pl} ${lieuFr} : ${liste.length} fiche(s) avec téléphone, adresse, WhatsApp et itinéraire. Annuaire gratuit en français et en arabe. ${m.ar_pl} ${lieuAr}.`, chemin, racine }) + `
+  return tete({ titre, desc: `${m.fr_pl} ${lieuFr} : ${liste.length} fiche(s) avec téléphone, adresse, WhatsApp et itinéraire. Annuaire gratuit en français et en arabe.`, chemin, racine,
+    ar: { titre: `${m.ar_pl} ${lieuAr} (${liste.length}): الهاتف والعنوان | ${C.nom.ar}`, desc: `${m.ar_pl} ${lieuAr}: ${liste.length} بطاقة بالهاتف والعنوان وواتساب والمسار. دليل مجاني بالعربية والفرنسية.` } }) + `
 <section class="hero hero-photo">${fondPhoto(photoDe(m), racine)}<div class="wrap">
   ${fil(racine, g ? `<a href="${racine}metier/${m.id}/">${biO({ fr: m.fr_pl, ar: m.ar_pl })}</a>` : biO({ fr: m.fr_pl, ar: m.ar_pl }), ...(g ? [bi(esc(g[1]), esc(g[2]))] : []))}
   <h1 class="titre-fiche">${imgMetier(m, racine, 48)}<span>${bi(`${esc(m.fr_pl)} ${esc(lieuFr)}`, `${esc(m.ar_pl)} ${esc(lieuAr)}`)}</span></h1>
@@ -755,6 +764,7 @@ const CFS = { fr: `Comment fonctionne le site${NB}?`, ar: "كيف يعمل ال�
     [CATS.length > 1, "<strong>Catégories et métiers</strong> : comme dans les grands annuaires, on choisit d'abord une catégorie (Alimentation, Maison et travaux, Voiture…), puis la liste « Métier ou commerce » ne propose plus que les métiers de cette catégorie (ex. Alimentation : épicerie, boulangerie, boucherie, fruits secs…). On peut aussi choisir directement un métier : sa catégorie se choisit seule. En bas de l'accueil, « Tous les métiers » range chaque métier dans sa catégorie (parties repliées : touchez une catégorie pour l'ouvrir).", "<strong>الأصناف والمهن</strong>: كما في الأدلة الكبرى، تختار أولًا صنفًا (التغذية، المنزل والأشغال، السيارة…)، ثم لا تعرض قائمة « المهنة أو المحل » إلا مهن هذا الصنف (مثلًا التغذية: العطّارة، المخابز، الجزّارون، الحمّاصة…). يمكنك أيضًا اختيار مهنة مباشرة فيُختار صنفها وحده. وفي أسفل الصفحة الرئيسية، « كل المهن » ترتّب كل مهنة في صنفها (أجزاء مطويّة: اضغط على صنف لفتحه)."],
     [LIES.length > 0, `<strong>Annuaires spécialisés</strong> : ${LIES.map(l => esc(l.fr.toLowerCase())).join(" ; ")} ont leur propre annuaire, plus complet (listes officielles des Ordres) : un encadré sous les filtres y mène avec leur nombre de fiches, et la recherche (« avocat », « comptable ») propose ce lien. Leurs fiches ne sont pas copiées ici, pour qu'il n'y ait jamais deux nombres différents.`, `<strong>الأدلة المختصة</strong>: ${LIES.map(l => esc(l.ar)).join("؛ ")} لها دليلها الخاص الأكثر اكتمالًا (القوائم الرسمية للهيئات): يقود إليه إطار تحت المرشحات مع عدد بطاقاته، ويقترح البحث (« محامي »، « محاسب ») هذا الرابط. لا تُنسخ بطاقاتها هنا حتى لا يظهر عددان مختلفان أبدًا.`],
     [CATS.length > 1 || C.metiers.length > 1 || Object.values(SPECS).some(x => x.length), "<strong>Choix en puces et spécialités</strong> : touchez le champ sous « Gouvernorat » : les catégories (avec leur icône), puis les métiers, puis les spécialités (ex. Santé > Laboratoires > Biochimie ; Banques > BIAT) s'affichent en boutons, chacun avec son nombre de fiches entre parenthèses. Une spécialité n'apparaît que si elle a au moins une fiche ; la petite recherche du panneau reconnaît aussi un mot (« cardiologue ») et dit quand il n'y a pas encore de fiche. Le classement suit les listes officielles (spécialités médicales de la CNAM) et OpenStreetMap ; chaque fiche est rangée seule d'après sa source officielle, ses étiquettes OpenStreetMap et son nom.", "<strong>الاختيار بالأزرار والاختصاصات</strong>: اضغط على الخانة تحت « الولاية »: تظهر الأصناف (مع رمزها)، ثم المهن، ثم الاختصاصات (مثلًا الصحة > المخابر > الكيمياء الحيوية؛ البنوك > البيات) في شكل أزرار، مع عدد البطاقات بين قوسين. لا يظهر اختصاص إلا إذا كانت له بطاقة واحدة على الأقل؛ ويتعرّف البحث الصغير في اللوحة على الكلمة (« طبيب قلب ») ويقول إن لم توجد بطاقة بعد. يتبع الترتيب القوائم الرسمية (اختصاصات الكنام الطبية) وOpenStreetMap؛ وتُرتَّب كل بطاقة وحدها حسب مصدرها الرسمي وعلاماتها في OpenStreetMap واسمها."],
+    [true, "<strong>Français ou arabe</strong> : l'accueil, chaque gouvernorat et chaque métier ont une page en français et une page en arabe (adresse commençant par /ar/), chacune entièrement dans sa langue ; le bouton ع / Fr ou le lien « العربية / Français » sous l'en-tête mène à l'autre. Les fiches et l'espace professionnels restent sur une seule page, dans les deux langues.", "<strong>الفرنسية أو العربية</strong>: للصفحة الرئيسية ولكل ولاية ولكل مهنة صفحة بالفرنسية وصفحة بالعربية (عنوانها يبدأ بـ /ar/)، كل واحدة بلغتها كاملة؛ زر ع / Fr أو رابط « العربية / Français » تحت الشريط العلوي ينقلك إلى الأخرى. البطاقات وفضاء المهنيين في صفحة واحدة باللغتين."],
     [true, "<strong>Afficher 10, 20 ou 50</strong> : choisissez combien de fiches voir à la fois, puis passez d'une page à l'autre avec les numéros sous la liste.", "<strong>عرض 10 أو 20 أو 50</strong>: اختر عدد البطاقات المعروضة في كل مرة، ثم انتقل بين الصفحات بالأرقام تحت القائمة."],
     [AVEC_PAGES_METIER, "<strong>Page de chaque métier</strong> : touchez une carte de métier pour voir ce métier dans toute la Tunisie, puis dans chaque gouvernorat.", "<strong>صفحة كل مهنة</strong>: اضغط على بطاقة مهنة لترى هذه المهنة في كامل تونس ثم في كل ولاية."],
     [true, "<strong>Fiche d'un professionnel</strong> : adresse, horaires et site quand ils sont connus, avec les boutons <strong>Appeler</strong>, <strong>WhatsApp</strong> (numéros de portable) et <strong>Itinéraire</strong> (carte OpenStreetMap).", "<strong>بطاقة المهني</strong>: العنوان والتوقيت والموقع عند توفرها، مع أزرار <strong>اتصال</strong> و<strong>واتساب</strong> (أرقام الجوال) و<strong>الطريق</strong> (خريطة OpenStreetMap)."],
@@ -823,10 +833,16 @@ if (OUVERT) pages["conditions/"] = tete({ titre: `Conditions pour les profession
 
 /* ---------------- écriture ---------------- */
 // on efface les anciennes pages de fiches (une fiche retirée ne doit plus exister)
-for (const dossier of ["fiche", "gouvernorat", "metier", "conditions"]) if (existsSync(join(root, dossier))) rmSync(join(root, dossier), { recursive: true, force: true });
+for (const dossier of ["fiche", "gouvernorat", "metier", "conditions", "ar"]) if (existsSync(join(root, dossier))) rmSync(join(root, dossier), { recursive: true, force: true });
+// UNE ADRESSE PAR LANGUE (A.9, 11/12/2026, § 73 / § 73.6) : accueil, gouvernorats, métiers et métiers × gouvernorat en deux pages
+// (français à l'adresse habituelle, arabe sous ar/) ; fiches, inscription, À propos : une page bilingue (bouton ع). tools/langues.mjs
+export const DOUBLES = new Set(Object.keys(pages).filter(c => c === "" || /^(gouvernorat|metier)\//.test(c)));
+const ecrire = (chemin, html) => { const d = join(root, chemin); mkdirSync(d, { recursive: true }); writeFileSync(join(d, "index.html"), html, "utf8"); };
 for (const [chemin, html] of Object.entries(pages)) {
-  const d = join(root, chemin); mkdirSync(d, { recursive: true });
-  writeFileSync(join(d, "index.html"), html, "utf8");
+  if (DOUBLES.has(chemin)) {
+    const v = versions(html, chemin, { urlSite: URL_SITE, base: BASE, doubles: DOUBLES });
+    ecrire(chemin, v.fr); ecrire("ar/" + chemin, v.ar);
+  } else ecrire(chemin, resoudre(html, "deux").replace("<!--LANGUES-HEAD-->", '<meta http-equiv="content-language" content="fr">').replace("<!--LANGUES-LIEN-->\n", ""));
 }
 // listes légères (ANN.LISTE-LEGERE, 10/12/2026) : l'ancien gros fichier et l'ancien dossier de l'accueil sont effacés, puis réécrits
 for (const vieux of ["assets/liste-accueil.json", "assets/liste"]) if (existsSync(join(root, vieux))) rmSync(join(root, vieux), { recursive: true, force: true });
@@ -855,8 +871,11 @@ writeFileSync(join(root, "manifest.webmanifest"), JSON.stringify({ id: BASE, nam
   icons: [{ src: "assets/icons/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "assets/icons/icon-512.png", sizes: "512x512", type: "image/png" },
           { src: "assets/icons/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }] }, null, 2) + "\n", "utf8");
 writeFileSync(join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${Object.keys(pages).map(p => `  <url><loc>${URL_SITE}${p}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${Object.keys(pages).flatMap(p => { const j = new Date().toISOString().slice(0, 10);
+  if (!DOUBLES.has(p)) return [`  <url><loc>${URL_SITE}${p}</loc><lastmod>${j}</lastmod></url>`];
+  const alt = `<xhtml:link rel="alternate" hreflang="fr" href="${URL_SITE}${p}"/><xhtml:link rel="alternate" hreflang="ar" href="${URL_SITE}ar/${p}"/><xhtml:link rel="alternate" hreflang="x-default" href="${URL_SITE}${p}"/>`;
+  return [`  <url><loc>${URL_SITE}${p}</loc><lastmod>${j}</lastmod>${alt}</url>`, `  <url><loc>${URL_SITE}ar/${p}</loc><lastmod>${j}</lastmod>${alt}</url>`]; }).join("\n")}
 </urlset>
 `, "utf8");
 writeFileSync(join(root, "robots.txt"), `# Assistants IA qui répondent à une question en citant leur source : bienvenus (référencement sur les IA, 13/10/2026)
@@ -885,11 +904,11 @@ pagesVideo(root, {
   pages: [
     { chemin: "video/", video: "presentation", couverture: "couverture.jpg", apercu: "apercu-video.jpg", site: "",
       titre: { fr: "Vidéo de présentation", ar: "الفيديو التقديمي" },
-      description: { fr: `Vidéo de présentation : ${C.description}`, ar: `فيديو تقديمي: ${C.titre_accueil.ar}` },
+      description: { fr: descSeo(`Vidéo de présentation : ${C.description}`), ar: `فيديو تقديمي: ${C.titre_accueil.ar}` },
       bouton: { fr: "Ouvrir le site", ar: "افتح الموقع" } },
     { chemin: "video-pro/", video: "presentation-pro", couverture: "couverture-pro.jpg", apercu: "apercu-video-pro.jpg", site: "inscription/#offres",
       titre: { fr: "Professionnels, soyez trouvés", ar: "أيها المهنيون، اجعلوا الحرفاء يجدونكم" },
-      description: { fr: `Professionnels : fiche gratuite sur ${C.nom.fr}, formule Pro avec le 1er mois offert, sans engagement au-delà d'un an.`, ar: `للمهنيين: بطاقة مجانية، وصيغة Pro مع الشهر الأول مجانًا.` },
+      description: { fr: descSeo(`Professionnels : fiche gratuite sur ${C.nom.fr}, formule Pro avec le 1er mois offert, sans engagement au-delà d'un an.`), ar: `للمهنيين: بطاقة مجانية، وصيغة Pro مع الشهر الأول مجانًا.` },
       bouton: { fr: "Ouvrir le site", ar: "افتح الموقع" } },
   ] });
 /* ---------------- visiteur simulé (règle générale d'Ahmed du 18/10/2026) ----------------
@@ -924,8 +943,8 @@ pagesVideo(root, {
       { page: `gouvernorat/${g[0]}/`, nom: `page du gouvernorat (${g[1]}) : nombre de fiches affiché`, lire: ".hero .intro" },
       { page: `fiche/${f1.id}/`, nom: `fiche d'un professionnel (${f1.nom}) : bouton « Appeler » avec le numéro`, lire: '.fiche a[data-clic="tel"]' });
     if (AVEC_PAGES_METIER) sc.push({ page: `metier/${m.id}/${g[0]}/`, nom: `page « ${m.fr_pl} à ${g[1]} » : nombre de fiches affiché`, lire: ".hero .intro" });
-    // en DERNIER : la langue choisie reste en mémoire du navigateur pour les visites suivantes
-    sc.push({ page: "", nom: "accueil en arabe (bouton ع) : page lisible, nombre de résultats", etapes: [{ sel: "button.langue", clic: true }], lire: "#compte" });
+    // en DERNIER : la langue de la page reste en mémoire du navigateur pour les visites suivantes
+    sc.push({ page: "ar/", nom: "accueil en arabe (page ar/, une adresse par langue) : page lisible, nombre de résultats", lire: "#compte" });
   }
   writeFileSync(join(root, "tools", "scenarios-visiteur.json"), JSON.stringify(sc, null, 1) + "\n", "utf8");
 }

@@ -130,14 +130,8 @@
   "lire": ".hero .intro"
  },
  {
-  "page": "",
-  "nom": "accueil en arabe (bouton ع) : page lisible, nombre de résultats",
-  "etapes": [
-   {
-    "sel": "button.langue",
-    "clic": true
-   }
-  ],
+  "page": "ar/",
+  "nom": "accueil en arabe (page ar/, une adresse par langue) : page lisible, nombre de résultats",
   "lire": "#compte"
  }
 ]

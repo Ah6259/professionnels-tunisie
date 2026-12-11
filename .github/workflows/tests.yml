@@ -14,12 +14,16 @@ permissions:
 jobs:
   tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 40   # 11/12/2026 : test du site de Professionnels > 15 min depuis le doublement des fiches (robot coupé 3 fois le 10/12)
+    timeout-minutes: 60   # 11/12/2026 : test du site de Professionnels > 15 min depuis le doublement des fiches (robot coupé 3 fois le 10/12) ; + construction
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "20" }
       - run: npm install --no-save --no-package-lock jsdom
+      # 11/12/2026 (robot rouge : données INNORPI envoyées sans les pages) : les pages sont refaites ici à partir des données envoyées
+      # avant le test (rien n'est publié par ce robot) ; des données envoyées seules ne rendent plus le test rouge
+      - name: Pages refaites a partir des donnees
+        run: node tools/construire.mjs
       - run: node tools/test_site.mjs
       - name: Listes officielles sans reseau (INNORPI jamais de gerant, etat des listes)
         run: python3 tools/test_innorpi.py && python3 tools/test_ordres_etat.py

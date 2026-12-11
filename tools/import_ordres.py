@@ -553,7 +553,21 @@ def source_ona():
 INNORPI_URL = "https://catalog.data.gov.tn/dataset/tn-persones-morales"
 INNORPI_CSV = ("https://catalog.data.gov.tn/dataset/30dd0ce6-1ec6-499e-b705-41b77a9b9578/resource/"
                "5354cc7d-e555-455d-9259-f002c18d2a9b/download/pmrcc.csv")
-INNORPI_ACTIVITES = {"grossiste": r"بالجملة.*(مياه|ماء|مشروب|غازي|غذائي)|(مياه|ماء|مشروب|غازي|غذائي).*بالجملة"}
+INNORPI_ACTIVITES = {"grossiste": r"بالجملة.*(مياه|ماء|مشروب|غازي|غذائي|مواد البناء)|(مياه|ماء|مشروب|غازي|غذائي|مواد البناء).*بالجملة",
+                     # lot 1 (« oui » d'Ahmed, A.8, 11/12/2026) ; l'ordre compte : le 1er métier qui correspond l'emporte
+                     "pieces-auto": r"قطع (ال)?غيار",
+                     "patisserie": r"مرطبات|حلويات",
+                     "restaurant": r"(^|\s)(ال)?مطعم|المطاعم",
+                     "agence-voyage": r"وكال(ة|ات) (ال)?(أ|ا)سفار|وكالة سياحية|وكالة سفر",
+                     "location-voiture": r"كراء (ال)?سيارات",
+                     # lot 2 (11/12/2026, suite du « oui » d'Ahmed : informatique, bureaux d'études, formation, matériaux, cafés, boulangeries,
+                     # agences immobilières) ; matériaux de construction en gros = grossiste (expression ci-dessus)
+                     "informatique": r"(ال)?إعلامي|(ال)?اعلامي|برمجي|حواسيب|الحاسوب",
+                     "bureau-etudes": r"مكتب (ال)?دراسات|دراسات فنية|دراسات هندسية|هندسة مدنية",
+                     "centre-formation": r"تكوين",
+                     "cafe": r"مقهى|مقاهي",
+                     "boulangerie": r"مخبزة|مخابز",
+                     "agence-immobiliere": r"وكالة عقارية|وساطة عقارية|وكالة للعقارات"}
 INNORPI_CHAMPS = ("N_REGISTRE", "NOM_SOCIETE_FR", "NOM_SOCIETE_AR", "NOM_COMMERCIAL_FR", "NOM_COMMERCIAL_AR", "ADRESSE",
                   "DETAIL_ACTIVITE_AR", "GOUVERNORAT_AR")   # seules colonnes lues
 
@@ -564,6 +578,12 @@ def gouv_innorpi(g, adresse):
     n = re.sub(r"\s+", " ", n).strip()
     n = {"بنعروس": "بن عروس", "سيدي بو زيد": "سيدي بوزيد"}.get(n, n)
     return gouvernorat(n) or gouvernorat(n.replace("ا", "أ", 1)) or gouv_texte(adresse or "")
+
+
+def nom_innorpi(t):
+    """« STE X <ENSEIGNE> » -> « STE X « ENSEIGNE » » : les chevrons < > du registre ne vont jamais dans une page (titre trop long, 11/12/2026)."""
+    t = re.sub(r"<\s*([^<>]*?)\s*>", r"« \1 »", propre(t) or "")
+    return re.sub(r"\s+", " ", t.replace("<", " ").replace(">", " ")).strip() or None
 
 
 def source_innorpi(lire=None):
@@ -578,8 +598,8 @@ def source_innorpi(lire=None):
         if not metier:
             continue
         reg = re.sub(r"\D", "", x["N_REGISTRE"])
-        nom_fr = propre(x["NOM_COMMERCIAL_FR"]) or propre(x["NOM_SOCIETE_FR"])
-        nom_ar = propre(x["NOM_COMMERCIAL_AR"]) or propre(x["NOM_SOCIETE_AR"])
+        nom_fr = nom_innorpi(x["NOM_COMMERCIAL_FR"]) or nom_innorpi(x["NOM_SOCIETE_FR"])
+        nom_ar = nom_innorpi(x["NOM_COMMERCIAL_AR"]) or nom_innorpi(x["NOM_SOCIETE_AR"])
         adresse = propre(x["ADRESSE"])
         g = gouv_innorpi(x["GOUVERNORAT_AR"], adresse)
         if not reg or reg in vus or not g or not (nom_fr or nom_ar) or not adresse:

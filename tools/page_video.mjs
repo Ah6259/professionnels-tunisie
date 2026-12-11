@@ -41,7 +41,7 @@ export function pagesVideo(root, cfg = JSON.parse(readFileSync(join(root, "tools
       .replace(/<link rel="canonical"[^>]*>\s*/g, "")
       .replace(/<link rel="alternate" hreflang[^>]*>\s*/g, "")      // la page vidéo n'est pas une traduction de la page modèle (portail, 21/10/2026 : dans l'original)
       .replace(/<meta (property="og:[^"]*"|name="twitter:[^"]*")[^>]*>\s*/g, "")
-      .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(titre)} | ${esc(nom)}</title>`)
+      .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(`${titre} | ${nom}`.length <= 60 ? `${titre} | ${nom}` : titre)}</title>`)   // § 73.6 : titre <= 60
       .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
       .replace("</head>", og + "</head>")
       .replace(/(<body[^>]*\sdata-page=")[^"]*(")/, "$1video$2");

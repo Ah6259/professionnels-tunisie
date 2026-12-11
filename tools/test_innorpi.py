@@ -38,3 +38,7 @@ assert "innorpi" not in M.EN_ATTENTE and "innorpi" in M.SOURCES["professionnels-
 K = {x[0]: re.compile(x[3], re.I) for x in json.loads((OUTILS / "classement.json").read_text(encoding="utf-8"))["metiers"]["grossiste"]}
 assert K["eaux"].search(f[0]["specialites"][0]) and K["boissons"].search(f[1]["specialites"][0]) and K["alimentaire"].search(f[2]["specialites"][0])
 print("test_innorpi : TOUT PASSE")
+# 11/12/2026 : chevrons du registre (« STE X <ENSEIGNE> ») jamais dans une page (titre de fiche trop long, robot tests de Professionnels rouge)
+assert M.nom_innorpi("STE DE DISTIBUTION PROD HYGIEN <SODIPH>") == "STE DE DISTIBUTION PROD HYGIEN « SODIPH »", M.nom_innorpi("STE <X>")
+assert "<" not in M.nom_innorpi("A < B >") and ">" not in M.nom_innorpi("A < B >") and M.nom_innorpi("  ") is None
+print("test_innorpi : chevrons retirés des noms")
