@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,17 +44,20 @@
 <main class="wrap">
   
   
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   <label class="champ"><span class="champ-titre"><span data-l="fr">Gouvernorat</span><span data-l="ar">الولاية</span></span><select id="choix-g"><option value="" data-ar="الكل">Tous</option><option value="ariana" data-ar="أريانة">Ariana</option><option value="beja" data-ar="باجة">Béja</option><option value="ben-arous" data-ar="بن عروس">Ben Arous</option><option value="bizerte" data-ar="بنزرت">Bizerte</option><option value="gabes" data-ar="قابس">Gabès</option><option value="gafsa" data-ar="قفصة">Gafsa</option><option value="jendouba" data-ar="جندوبة">Jendouba</option><option value="kairouan" data-ar="القيروان">Kairouan</option><option value="kasserine" data-ar="القصرين">Kasserine</option><option value="kebili" data-ar="قبلي">Kébili</option><option value="le-kef" data-ar="الكاف">Le Kef</option><option value="mahdia" data-ar="المهدية">Mahdia</option><option value="la-manouba" data-ar="منوبة">La Manouba</option><option value="medenine" data-ar="مدنين">Médenine</option><option value="monastir" data-ar="المنستير">Monastir</option><option value="nabeul" data-ar="نابل">Nabeul</option><option value="sfax" data-ar="صفاقس">Sfax</option><option value="sidi-bouzid" data-ar="سيدي بوزيد">Sidi Bouzid</option><option value="siliana" data-ar="سليانة">Siliana</option><option value="sousse" data-ar="سوسة">Sousse</option><option value="tataouine" data-ar="تطاوين">Tataouine</option><option value="tozeur" data-ar="توزر">Tozeur</option><option value="tunis" data-ar="تونس">Tunis</option><option value="zaghouan" data-ar="زغوان">Zaghouan</option></select></label>
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="salle-des-fetes.salle" data-ar="قاعات الأفراح (29)" data-m="salle-des-fetes" data-nfr="Salles des fêtes" data-nar="قاعات الأفراح" data-n="29">Salles des fêtes (29)</option><option value="salle-des-fetes.espace-plein-air" data-ar="فضاءات في الهواء الطلق (13)" data-m="salle-des-fetes" data-nfr="Espaces en plein air et jardins" data-nar="فضاءات في الهواء الطلق" data-n="13">Espaces en plein air et jardins (13)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../metier/salle-des-fetes/liste/index.json?v=f962b36582" data-total="49"><a class="fiche-carte" href="../../fiche/ma-web-nabeul-arcadia/" data-cherche="Arcadia, espace des fêtes Dar Chaabane El Fehri Nabeul نابل Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس" data-g="nabeul" data-m="salle-des-fetes">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../metier/salle-des-fetes/liste/index.json?v=e5ffdd33ff" data-total="49"><a class="fiche-carte" href="../../fiche/ma-web-nabeul-arcadia/" data-cherche="Arcadia, espace des fêtes Dar Chaabane El Fehri Nabeul نابل Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس Espaces en plein air et jardins فضاءات في الهواء الطلق" data-g="nabeul" data-m="salle-des-fetes" data-s="salle-des-fetes.espace-plein-air">
   <img class="ill-metier" src="../../assets/metiers/salle-des-fetes.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Arcadia, espace des fêtes</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Dar Chaabane El Fehri · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Salle des fêtes</span><span data-l="ar">قاعة أفراح</span></span>
+  <span class="fc-metier"><span data-l="fr">Salle des fêtes · Espaces en plein air et jardins</span><span data-l="ar">قاعة أفراح · فضاءات في الهواء الطلق</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">52 727 298</bdi></span>
   
   
@@ -79,102 +82,102 @@
   <span class="fc-adresse">Route de Tunis km 1, Gabès</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/ma-web-mahdia-espace-dar-zouila/" data-cherche="Espace Dar Zouila Mahdia Quartier de Zouila Mahdia المهدية Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس" data-g="mahdia" data-m="salle-des-fetes">
+<a class="fiche-carte" href="../../fiche/ma-web-mahdia-espace-dar-zouila/" data-cherche="Espace Dar Zouila Mahdia Quartier de Zouila Mahdia المهدية Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس Espaces en plein air et jardins فضاءات في الهواء الطلق" data-g="mahdia" data-m="salle-des-fetes" data-s="salle-des-fetes.espace-plein-air">
   <img class="ill-metier" src="../../assets/metiers/salle-des-fetes.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Espace Dar Zouila</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Salle des fêtes</span><span data-l="ar">قاعة أفراح</span></span>
+  <span class="fc-metier"><span data-l="fr">Salle des fêtes · Espaces en plein air et jardins</span><span data-l="ar">قاعة أفراح · فضاءات في الهواء الطلق</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">23 333 313</bdi></span>
   <span class="fc-adresse">Quartier de Zouila</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/ma-web-tozeur-saraya-palace/" data-cherche="Espace de fêtes : Saraya Palace Tozeur Tozeur توزر Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس" data-g="tozeur" data-m="salle-des-fetes">
+<a class="fiche-carte" href="../../fiche/ma-web-tozeur-saraya-palace/" data-cherche="Espace de fêtes : Saraya Palace Tozeur Tozeur توزر Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس Espaces en plein air et jardins فضاءات في الهواء الطلق" data-g="tozeur" data-m="salle-des-fetes" data-s="salle-des-fetes.espace-plein-air">
   <img class="ill-metier" src="../../assets/metiers/salle-des-fetes.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Espace de fêtes : Saraya Palace</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tozeur · <span data-l="fr">Tozeur</span><span data-l="ar">توزر</span></span>
-  <span class="fc-metier"><span data-l="fr">Salle des fêtes</span><span data-l="ar">قاعة أفراح</span></span>
+  <span class="fc-metier"><span data-l="fr">Salle des fêtes · Espaces en plein air et jardins</span><span data-l="ar">قاعة أفراح · فضاءات في الهواء الطلق</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">24 088 702</bdi></span>
   
   
 </a>
-<a class="fiche-carte" href="../../fiche/ma-web-ariana-espace-des-fetes-aziza/" data-cherche="Espace des fêtes Aziza Ariana Ariana أريانة Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس" data-g="ariana" data-m="salle-des-fetes">
+<a class="fiche-carte" href="../../fiche/ma-web-ariana-espace-des-fetes-aziza/" data-cherche="Espace des fêtes Aziza Ariana Ariana أريانة Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس Espaces en plein air et jardins فضاءات في الهواء الطلق" data-g="ariana" data-m="salle-des-fetes" data-s="salle-des-fetes.espace-plein-air">
   <img class="ill-metier" src="../../assets/metiers/salle-des-fetes.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Espace des fêtes Aziza</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Salle des fêtes</span><span data-l="ar">قاعة أفراح</span></span>
+  <span class="fc-metier"><span data-l="fr">Salle des fêtes · Espaces en plein air et jardins</span><span data-l="ar">قاعة أفراح · فضاءات في الهواء الطلق</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">29 301 690</bdi></span>
   
   
 </a>
-<a class="fiche-carte" href="../../fiche/ma-web-le-kef-la-fontaine/" data-cherche="Espace Des Fêtes La Fontaine El Kef Route de Semmana Le Kef الكاف Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس" data-g="le-kef" data-m="salle-des-fetes">
+<a class="fiche-carte" href="../../fiche/ma-web-le-kef-la-fontaine/" data-cherche="Espace Des Fêtes La Fontaine El Kef Route de Semmana Le Kef الكاف Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس Espaces en plein air et jardins فضاءات في الهواء الطلق" data-g="le-kef" data-m="salle-des-fetes" data-s="salle-des-fetes.espace-plein-air">
   <img class="ill-metier" src="../../assets/metiers/salle-des-fetes.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Espace Des Fêtes La Fontaine</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Kef · <span data-l="fr">Le Kef</span><span data-l="ar">الكاف</span></span>
-  <span class="fc-metier"><span data-l="fr">Salle des fêtes</span><span data-l="ar">قاعة أفراح</span></span>
+  <span class="fc-metier"><span data-l="fr">Salle des fêtes · Espaces en plein air et jardins</span><span data-l="ar">قاعة أفراح · فضاءات في الهواء الطلق</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">54 783 009</bdi></span>
   <span class="fc-adresse">Route de Semmana</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/ma-web-mahdia-la-perla/" data-cherche="Espace des fêtes La Perla Mahdia Zone industrielle, route de Boumerdès Mahdia المهدية Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس" data-g="mahdia" data-m="salle-des-fetes">
+<a class="fiche-carte" href="../../fiche/ma-web-mahdia-la-perla/" data-cherche="Espace des fêtes La Perla Mahdia Zone industrielle, route de Boumerdès Mahdia المهدية Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس Espaces en plein air et jardins فضاءات في الهواء الطلق" data-g="mahdia" data-m="salle-des-fetes" data-s="salle-des-fetes.espace-plein-air">
   <img class="ill-metier" src="../../assets/metiers/salle-des-fetes.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Espace des fêtes La Perla</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Salle des fêtes</span><span data-l="ar">قاعة أفراح</span></span>
+  <span class="fc-metier"><span data-l="fr">Salle des fêtes · Espaces en plein air et jardins</span><span data-l="ar">قاعة أفراح · فضاءات في الهواء الطلق</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">53 288 309</bdi></span>
   <span class="fc-adresse">Zone industrielle, route de Boumerdès</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/ma-web-le-kef-le-verger/" data-cherche="Espace des fêtes Le Verger El Kef Zaafrana, route Le Kef - Tunis (GP5), à 12 km du Kef Le Kef الكاف Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس" data-g="le-kef" data-m="salle-des-fetes">
+<a class="fiche-carte" href="../../fiche/ma-web-le-kef-le-verger/" data-cherche="Espace des fêtes Le Verger El Kef Zaafrana, route Le Kef - Tunis (GP5), à 12 km du Kef Le Kef الكاف Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس Espaces en plein air et jardins فضاءات في الهواء الطلق" data-g="le-kef" data-m="salle-des-fetes" data-s="salle-des-fetes.espace-plein-air">
   <img class="ill-metier" src="../../assets/metiers/salle-des-fetes.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Espace des fêtes Le Verger</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Kef · <span data-l="fr">Le Kef</span><span data-l="ar">الكاف</span></span>
-  <span class="fc-metier"><span data-l="fr">Salle des fêtes</span><span data-l="ar">قاعة أفراح</span></span>
+  <span class="fc-metier"><span data-l="fr">Salle des fêtes · Espaces en plein air et jardins</span><span data-l="ar">قاعة أفراح · فضاءات في الهواء الطلق</span></span>
   
   <span class="fc-adresse">Zaafrana, route Le Kef - Tunis (GP5), à 12 km du Kef</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/ma-web-zaghouan-espace-yasmine/" data-cherche="Espace des fêtes Yasmine Zaghouan Route de Tunis Zaghouan زغوان Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس" data-g="zaghouan" data-m="salle-des-fetes">
+<a class="fiche-carte" href="../../fiche/ma-web-zaghouan-espace-yasmine/" data-cherche="Espace des fêtes Yasmine Zaghouan Route de Tunis Zaghouan زغوان Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس Espaces en plein air et jardins فضاءات في الهواء الطلق" data-g="zaghouan" data-m="salle-des-fetes" data-s="salle-des-fetes.espace-plein-air">
   <img class="ill-metier" src="../../assets/metiers/salle-des-fetes.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Espace des fêtes Yasmine</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Zaghouan · <span data-l="fr">Zaghouan</span><span data-l="ar">زغوان</span></span>
-  <span class="fc-metier"><span data-l="fr">Salle des fêtes</span><span data-l="ar">قاعة أفراح</span></span>
+  <span class="fc-metier"><span data-l="fr">Salle des fêtes · Espaces en plein air et jardins</span><span data-l="ar">قاعة أفراح · فضاءات في الهواء الطلق</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">96 000 882</bdi></span>
   <span class="fc-adresse">Route de Tunis</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/ma-web-nabeul-espace-la-cascade/" data-cherche="Espace La Cascade Nabeul Cité AFH 2 Nabeul نابل Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس" data-g="nabeul" data-m="salle-des-fetes">
+<a class="fiche-carte" href="../../fiche/ma-web-nabeul-espace-la-cascade/" data-cherche="Espace La Cascade Nabeul Cité AFH 2 Nabeul نابل Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس Espaces en plein air et jardins فضاءات في الهواء الطلق" data-g="nabeul" data-m="salle-des-fetes" data-s="salle-des-fetes.espace-plein-air">
   <img class="ill-metier" src="../../assets/metiers/salle-des-fetes.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Espace La Cascade</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Salle des fêtes</span><span data-l="ar">قاعة أفراح</span></span>
+  <span class="fc-metier"><span data-l="fr">Salle des fêtes · Espaces en plein air et jardins</span><span data-l="ar">قاعة أفراح · فضاءات في الهواء الطلق</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">54 191 919</bdi></span>
   <span class="fc-adresse">Cité AFH 2</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/ma-web-sfax-espace-la-sirene/" data-cherche="Espace la Sirène Sfax Route Sidi Mansour, Sfax Sfax صفاقس Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس" data-g="sfax" data-m="salle-des-fetes">
+<a class="fiche-carte" href="../../fiche/ma-web-sfax-espace-la-sirene/" data-cherche="Espace la Sirène Sfax Route Sidi Mansour, Sfax Sfax صفاقس Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس Espaces en plein air et jardins فضاءات في الهواء الطلق" data-g="sfax" data-m="salle-des-fetes" data-s="salle-des-fetes.espace-plein-air">
   <img class="ill-metier" src="../../assets/metiers/salle-des-fetes.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Espace la Sirène</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sfax · <span data-l="fr">Sfax</span><span data-l="ar">صفاقس</span></span>
-  <span class="fc-metier"><span data-l="fr">Salle des fêtes</span><span data-l="ar">قاعة أفراح</span></span>
+  <span class="fc-metier"><span data-l="fr">Salle des fêtes · Espaces en plein air et jardins</span><span data-l="ar">قاعة أفراح · فضاءات في الهواء الطلق</span></span>
   
   <span class="fc-adresse">Route Sidi Mansour, Sfax</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/ma-web-zaghouan-espace-mayline/" data-cherche="Espace Mayline Zaghouan 3 km de Zaghouan, direction Zriba Zaghouan زغوان Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس" data-g="zaghouan" data-m="salle-des-fetes">
+<a class="fiche-carte" href="../../fiche/ma-web-zaghouan-espace-mayline/" data-cherche="Espace Mayline Zaghouan 3 km de Zaghouan, direction Zriba Zaghouan زغوان Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس Espaces en plein air et jardins فضاءات في الهواء الطلق" data-g="zaghouan" data-m="salle-des-fetes" data-s="salle-des-fetes.espace-plein-air">
   <img class="ill-metier" src="../../assets/metiers/salle-des-fetes.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Espace Mayline</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Zaghouan · <span data-l="fr">Zaghouan</span><span data-l="ar">زغوان</span></span>
-  <span class="fc-metier"><span data-l="fr">Salle des fêtes</span><span data-l="ar">قاعة أفراح</span></span>
+  <span class="fc-metier"><span data-l="fr">Salle des fêtes · Espaces en plein air et jardins</span><span data-l="ar">قاعة أفراح · فضاءات في الهواء الطلق</span></span>
   
   <span class="fc-adresse">3 km de Zaghouan, direction Zriba</span>
   
@@ -189,22 +192,22 @@
   
   
 </a>
-<a class="fiche-carte" href="../../fiche/ma-web-sidi-bouzid-horchani-espace/" data-cherche="Horchani Espace Sidi Bouzid Avenue Habib Bourguiba, Sidi Bouzid Sidi Bouzid سيدي بوزيد Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس" data-g="sidi-bouzid" data-m="salle-des-fetes">
+<a class="fiche-carte" href="../../fiche/ma-web-sidi-bouzid-horchani-espace/" data-cherche="Horchani Espace Sidi Bouzid Avenue Habib Bourguiba, Sidi Bouzid Sidi Bouzid سيدي بوزيد Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس Espaces en plein air et jardins فضاءات في الهواء الطلق" data-g="sidi-bouzid" data-m="salle-des-fetes" data-s="salle-des-fetes.espace-plein-air">
   <img class="ill-metier" src="../../assets/metiers/salle-des-fetes.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Horchani Espace</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sidi Bouzid · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Salle des fêtes</span><span data-l="ar">قاعة أفراح</span></span>
+  <span class="fc-metier"><span data-l="fr">Salle des fêtes · Espaces en plein air et jardins</span><span data-l="ar">قاعة أفراح · فضاءات في الهواء الطلق</span></span>
   
   <span class="fc-adresse">Avenue Habib Bourguiba, Sidi Bouzid</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/ma-web-beja-al-amira/" data-cherche="La salle des Fêtes &quot;Al Amira&quot; Béja Route de Bizerte, km 2 Béja باجة Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس" data-g="beja" data-m="salle-des-fetes">
+<a class="fiche-carte" href="../../fiche/ma-web-beja-al-amira/" data-cherche="La salle des Fêtes &quot;Al Amira&quot; Béja Route de Bizerte, km 2 Béja باجة Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس Salles des fêtes قاعات الأفراح" data-g="beja" data-m="salle-des-fetes" data-s="salle-des-fetes.salle">
   <img class="ill-metier" src="../../assets/metiers/salle-des-fetes.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">La salle des Fêtes &quot;Al Amira&quot;</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Béja · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Salle des fêtes</span><span data-l="ar">قاعة أفراح</span></span>
+  <span class="fc-metier"><span data-l="fr">Salle des fêtes · Salles des fêtes</span><span data-l="ar">قاعة أفراح · قاعات الأفراح</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">98 526 573</bdi></span>
   <span class="fc-adresse">Route de Bizerte, km 2</span>
   
@@ -229,12 +232,12 @@
   <span class="fc-adresse">Route Bled El Hadhar</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/ma-web-sfax-le-palace-salle-de-fetes/" data-cherche="Le Palace Salle de fêtes Sfax Route Sidi Mansour, km 2 Sfax صفاقس Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس" data-g="sfax" data-m="salle-des-fetes">
+<a class="fiche-carte" href="../../fiche/ma-web-sfax-le-palace-salle-de-fetes/" data-cherche="Le Palace Salle de fêtes Sfax Route Sidi Mansour, km 2 Sfax صفاقس Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس Salles des fêtes قاعات الأفراح" data-g="sfax" data-m="salle-des-fetes" data-s="salle-des-fetes.salle">
   <img class="ill-metier" src="../../assets/metiers/salle-des-fetes.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Le Palace Salle de fêtes</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sfax · <span data-l="fr">Sfax</span><span data-l="ar">صفاقس</span></span>
-  <span class="fc-metier"><span data-l="fr">Salle des fêtes</span><span data-l="ar">قاعة أفراح</span></span>
+  <span class="fc-metier"><span data-l="fr">Salle des fêtes · Salles des fêtes</span><span data-l="ar">قاعة أفراح · قاعات الأفراح</span></span>
   
   <span class="fc-adresse">Route Sidi Mansour, km 2</span>
   
@@ -249,42 +252,42 @@
   
   
 </a>
-<a class="fiche-carte" href="../../fiche/ma-web-sfax-massaya/" data-cherche="Massaya, espace et salle des fêtes Sfax Route El Afrane km 10 Sfax صفاقس Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس" data-g="sfax" data-m="salle-des-fetes">
+<a class="fiche-carte" href="../../fiche/ma-web-sfax-massaya/" data-cherche="Massaya, espace et salle des fêtes Sfax Route El Afrane km 10 Sfax صفاقس Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس Salles des fêtes قاعات الأفراح Espaces en plein air et jardins فضاءات في الهواء الطلق" data-g="sfax" data-m="salle-des-fetes" data-s="salle-des-fetes.salle salle-des-fetes.espace-plein-air">
   <img class="ill-metier" src="../../assets/metiers/salle-des-fetes.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Massaya, espace et salle des fêtes</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sfax · <span data-l="fr">Sfax</span><span data-l="ar">صفاقس</span></span>
-  <span class="fc-metier"><span data-l="fr">Salle des fêtes</span><span data-l="ar">قاعة أفراح</span></span>
+  <span class="fc-metier"><span data-l="fr">Salle des fêtes · Salles des fêtes</span><span data-l="ar">قاعة أفراح · قاعات الأفراح</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">23 230 814</bdi></span>
   <span class="fc-adresse">Route El Afrane km 10</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/ma-web-gafsa-salle-de-fete-dream-house/" data-cherche="Salle de fête Dream House Gafsa Cité Ennour, en face du Magasin Général Gafsa قفصة Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس" data-g="gafsa" data-m="salle-des-fetes">
+<a class="fiche-carte" href="../../fiche/ma-web-gafsa-salle-de-fete-dream-house/" data-cherche="Salle de fête Dream House Gafsa Cité Ennour, en face du Magasin Général Gafsa قفصة Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس Salles des fêtes قاعات الأفراح" data-g="gafsa" data-m="salle-des-fetes" data-s="salle-des-fetes.salle">
   <img class="ill-metier" src="../../assets/metiers/salle-des-fetes.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Salle de fête Dream House</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Salle des fêtes</span><span data-l="ar">قاعة أفراح</span></span>
+  <span class="fc-metier"><span data-l="fr">Salle des fêtes · Salles des fêtes</span><span data-l="ar">قاعة أفراح · قاعات الأفراح</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">97 013 625</bdi></span>
   <span class="fc-adresse">Cité Ennour, en face du Magasin Général</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/ma-web-siliana-happy-life/" data-cherche="Salle de fête Happy Life Siliana Siliana سليانة Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس" data-g="siliana" data-m="salle-des-fetes">
+<a class="fiche-carte" href="../../fiche/ma-web-siliana-happy-life/" data-cherche="Salle de fête Happy Life Siliana Siliana سليانة Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس Salles des fêtes قاعات الأفراح" data-g="siliana" data-m="salle-des-fetes" data-s="salle-des-fetes.salle">
   <img class="ill-metier" src="../../assets/metiers/salle-des-fetes.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Salle de fête Happy Life</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Siliana · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Salle des fêtes</span><span data-l="ar">قاعة أفراح</span></span>
+  <span class="fc-metier"><span data-l="fr">Salle des fêtes · Salles des fêtes</span><span data-l="ar">قاعة أفراح · قاعات الأفراح</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">50 779 286</bdi></span>
   
   
 </a>
-<a class="fiche-carte" href="../../fiche/ma-web-gafsa-salle-de-fete-opera/" data-cherche="Salle de fête Opéra Gafsa Gafsa قفصة Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس" data-g="gafsa" data-m="salle-des-fetes">
+<a class="fiche-carte" href="../../fiche/ma-web-gafsa-salle-de-fete-opera/" data-cherche="Salle de fête Opéra Gafsa Gafsa قفصة Salle des fêtes قاعة أفراح salle des fêtes salle de mariage réception fête événement espace قاعة أفراح قاعة حفلات عرس Salles des fêtes قاعات الأفراح" data-g="gafsa" data-m="salle-des-fetes" data-s="salle-des-fetes.salle">
   <img class="ill-metier" src="../../assets/metiers/salle-des-fetes.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Salle de fête Opéra</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Salle des fêtes</span><span data-l="ar">قاعة أفراح</span></span>
+  <span class="fc-metier"><span data-l="fr">Salle des fêtes · Salles des fêtes</span><span data-l="ar">قاعة أفراح · قاعات الأفراح</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">94 878 555</bdi></span>
   
   

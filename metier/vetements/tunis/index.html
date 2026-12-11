@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,10 +44,13 @@
 <main class="wrap">
   
   
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="vetements.friperie" data-ar="فريب (5)" data-m="vetements" data-nfr="Friperies" data-nar="فريب" data-n="5">Friperies (5)</option></select></div>
 </div>
 <div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/osm-n10754534643/" data-cherche="Babolat Tunisie تونس 3 نهج مصطفى صفر Tunis تونس Vêtements ملابس vêtements habits prêt-à-porter boutique mode robe ملابس حوايج friperie fripe vêtements d'occasion seconde main فريب ملابس مستعملة" data-g="tunis" data-m="vetements">
   <img class="ill-metier" src="../../../assets/metiers/vetements.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
@@ -99,22 +102,22 @@
   <span class="fc-adresse">شارع الحبيب بورقيبة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n11149292897/" data-cherche="fripe سيدي حسين نهج الشادلي قلالة Tunis تونس Vêtements ملابس vêtements habits prêt-à-porter boutique mode robe ملابس حوايج friperie fripe vêtements d'occasion seconde main فريب ملابس مستعملة" data-g="tunis" data-m="vetements">
+<a class="fiche-carte" href="../../../fiche/osm-n11149292897/" data-cherche="fripe سيدي حسين نهج الشادلي قلالة Tunis تونس Vêtements ملابس vêtements habits prêt-à-porter boutique mode robe ملابس حوايج friperie fripe vêtements d'occasion seconde main فريب ملابس مستعملة Friperies فريب" data-g="tunis" data-m="vetements" data-s="vetements.friperie">
   <img class="ill-metier" src="../../../assets/metiers/vetements.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">fripe</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>سيدي حسين · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Vêtements</span><span data-l="ar">ملابس</span></span>
+  <span class="fc-metier"><span data-l="fr">Vêtements · Friperies</span><span data-l="ar">ملابس · فريب</span></span>
   
   <span class="fc-adresse">نهج الشادلي قلالة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n11143196912/" data-cherche="Fripe de luxe سيدي حسين rue 4853 Tunis تونس Vêtements ملابس vêtements habits prêt-à-porter boutique mode robe ملابس حوايج friperie fripe vêtements d'occasion seconde main فريب ملابس مستعملة" data-g="tunis" data-m="vetements">
+<a class="fiche-carte" href="../../../fiche/osm-n11143196912/" data-cherche="Fripe de luxe سيدي حسين rue 4853 Tunis تونس Vêtements ملابس vêtements habits prêt-à-porter boutique mode robe ملابس حوايج friperie fripe vêtements d'occasion seconde main فريب ملابس مستعملة Friperies فريب" data-g="tunis" data-m="vetements" data-s="vetements.friperie">
   <img class="ill-metier" src="../../../assets/metiers/vetements.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Fripe de luxe</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>سيدي حسين · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Vêtements</span><span data-l="ar">ملابس</span></span>
+  <span class="fc-metier"><span data-l="fr">Vêtements · Friperies</span><span data-l="ar">ملابس · فريب</span></span>
   
   <span class="fc-adresse">rue 4853</span>
   
@@ -139,12 +142,12 @@
   <span class="fc-adresse">rue 4853</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n7615291145/" data-cherche="Gabana Friperie العوينة شارع خالد بن الوليد Tunis تونس Vêtements ملابس vêtements habits prêt-à-porter boutique mode robe ملابس حوايج friperie fripe vêtements d'occasion seconde main فريب ملابس مستعملة" data-g="tunis" data-m="vetements">
+<a class="fiche-carte" href="../../../fiche/osm-n7615291145/" data-cherche="Gabana Friperie العوينة شارع خالد بن الوليد Tunis تونس Vêtements ملابس vêtements habits prêt-à-porter boutique mode robe ملابس حوايج friperie fripe vêtements d'occasion seconde main فريب ملابس مستعملة Friperies فريب" data-g="tunis" data-m="vetements" data-s="vetements.friperie">
   <img class="ill-metier" src="../../../assets/metiers/vetements.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Gabana Friperie</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>العوينة · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Vêtements</span><span data-l="ar">ملابس</span></span>
+  <span class="fc-metier"><span data-l="fr">Vêtements · Friperies</span><span data-l="ar">ملابس · فريب</span></span>
   
   <span class="fc-adresse">شارع خالد بن الوليد</span>
   
@@ -169,22 +172,22 @@
   <span class="fc-adresse">Bretelle Parallèle à la Route de La Marsa</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n11143560196/" data-cherche="Houssem fripe سيدي حسين rue 4853 Tunis تونس Vêtements ملابس vêtements habits prêt-à-porter boutique mode robe ملابس حوايج friperie fripe vêtements d'occasion seconde main فريب ملابس مستعملة" data-g="tunis" data-m="vetements">
+<a class="fiche-carte" href="../../../fiche/osm-n11143560196/" data-cherche="Houssem fripe سيدي حسين rue 4853 Tunis تونس Vêtements ملابس vêtements habits prêt-à-porter boutique mode robe ملابس حوايج friperie fripe vêtements d'occasion seconde main فريب ملابس مستعملة Friperies فريب" data-g="tunis" data-m="vetements" data-s="vetements.friperie">
   <img class="ill-metier" src="../../../assets/metiers/vetements.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Houssem fripe</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>سيدي حسين · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Vêtements</span><span data-l="ar">ملابس</span></span>
+  <span class="fc-metier"><span data-l="fr">Vêtements · Friperies</span><span data-l="ar">ملابس · فريب</span></span>
   
   <span class="fc-adresse">rue 4853</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n7615396837/" data-cherche="Issa Géant fripe العوينة شارع خالد بن الوليد Tunis تونس Vêtements ملابس vêtements habits prêt-à-porter boutique mode robe ملابس حوايج friperie fripe vêtements d'occasion seconde main فريب ملابس مستعملة" data-g="tunis" data-m="vetements">
+<a class="fiche-carte" href="../../../fiche/osm-n7615396837/" data-cherche="Issa Géant fripe العوينة شارع خالد بن الوليد Tunis تونس Vêtements ملابس vêtements habits prêt-à-porter boutique mode robe ملابس حوايج friperie fripe vêtements d'occasion seconde main فريب ملابس مستعملة Friperies فريب" data-g="tunis" data-m="vetements" data-s="vetements.friperie">
   <img class="ill-metier" src="../../../assets/metiers/vetements.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Issa Géant fripe</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>العوينة · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Vêtements</span><span data-l="ar">ملابس</span></span>
+  <span class="fc-metier"><span data-l="fr">Vêtements · Friperies</span><span data-l="ar">ملابس · فريب</span></span>
   
   <span class="fc-adresse">شارع خالد بن الوليد</span>
   

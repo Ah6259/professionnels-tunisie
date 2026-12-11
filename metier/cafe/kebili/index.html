@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,47 +44,50 @@
 <main class="wrap">
   
   
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="cafe.cafe" data-ar="مقاهي (4)" data-m="cafe" data-nfr="Cafés" data-nar="مقاهي" data-n="4">Cafés (4)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/osm-n2163903822/" data-cherche="Café La Rosa Douz نهج 14 جانفي 2011 Kébili قبلي Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="kebili" data-m="cafe">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/osm-n2163903822/" data-cherche="Café La Rosa Douz نهج 14 جانفي 2011 Kébili قبلي Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="kebili" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Café La Rosa</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Douz · <span data-l="fr">Kébili</span><span data-l="ar">قبلي</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">نهج 14 جانفي 2011</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n2163880221/" data-cherche="Café Republique Douz نهج 14 جانفي 2011 Kébili قبلي Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="kebili" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n2163880221/" data-cherche="Café Republique Douz نهج 14 جانفي 2011 Kébili قبلي Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="kebili" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Café Republique</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Douz · <span data-l="fr">Kébili</span><span data-l="ar">قبلي</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">نهج 14 جانفي 2011</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n7232306785/" data-cherche="Café Sahara Kébili قبلي Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="kebili" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n7232306785/" data-cherche="Café Sahara Kébili قبلي Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="kebili" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Café Sahara</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Kébili</span><span data-l="ar">قبلي</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">96 314 968</bdi></span>
   
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n5954404861/" data-cherche="Cafe turkia kebili 4200 rue de touzer Kébili قبلي Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="kebili" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n5954404861/" data-cherche="Cafe turkia kebili 4200 rue de touzer Kébili قبلي Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="kebili" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Cafe turkia</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>kebili · <span data-l="fr">Kébili</span><span data-l="ar">قبلي</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">94 320 362</bdi></span>
   <span class="fc-adresse">4200 rue de touzer</span>
   

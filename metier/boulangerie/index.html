@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,12 +44,15 @@
 <main class="wrap">
   
   
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   <label class="champ"><span class="champ-titre"><span data-l="fr">Gouvernorat</span><span data-l="ar">الولاية</span></span><select id="choix-g"><option value="" data-ar="الكل">Tous</option><option value="ariana" data-ar="أريانة">Ariana</option><option value="beja" data-ar="باجة">Béja</option><option value="ben-arous" data-ar="بن عروس">Ben Arous</option><option value="bizerte" data-ar="بنزرت">Bizerte</option><option value="gabes" data-ar="قابس">Gabès</option><option value="gafsa" data-ar="قفصة">Gafsa</option><option value="jendouba" data-ar="جندوبة">Jendouba</option><option value="kairouan" data-ar="القيروان">Kairouan</option><option value="kasserine" data-ar="القصرين">Kasserine</option><option value="kebili" data-ar="قبلي">Kébili</option><option value="le-kef" data-ar="الكاف">Le Kef</option><option value="mahdia" data-ar="المهدية">Mahdia</option><option value="la-manouba" data-ar="منوبة">La Manouba</option><option value="medenine" data-ar="مدنين">Médenine</option><option value="monastir" data-ar="المنستير">Monastir</option><option value="nabeul" data-ar="نابل">Nabeul</option><option value="sfax" data-ar="صفاقس">Sfax</option><option value="sidi-bouzid" data-ar="سيدي بوزيد">Sidi Bouzid</option><option value="siliana" data-ar="سليانة">Siliana</option><option value="sousse" data-ar="سوسة">Sousse</option><option value="tataouine" data-ar="تطاوين">Tataouine</option><option value="tozeur" data-ar="توزر">Tozeur</option><option value="tunis" data-ar="تونس">Tunis</option><option value="zaghouan" data-ar="زغوان">Zaghouan</option></select></label>
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="boulangerie.pain" data-ar="الخبز (15)" data-m="boulangerie" data-nfr="Pain et boulangerie" data-nar="الخبز" data-n="15">Pain et boulangerie (15)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../metier/boulangerie/liste/index.json?v=8f834d1256" data-total="31"><a class="fiche-carte" href="../../fiche/osm-n7314559285/" data-cherche="Bon goût شارع جلولي فارس رئيس المجلس التاسيسي Ariana أريانة Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات" data-g="ariana" data-m="boulangerie">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../metier/boulangerie/liste/index.json?v=2cfbb8ab89" data-total="31"><a class="fiche-carte" href="../../fiche/osm-n7314559285/" data-cherche="Bon goût شارع جلولي فارس رئيس المجلس التاسيسي Ariana أريانة Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات" data-g="ariana" data-m="boulangerie">
   <img class="ill-metier" src="../../assets/metiers/boulangerie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Bon goût</span>
   
@@ -59,112 +62,112 @@
   <span class="fc-adresse">شارع جلولي فارس رئيس المجلس التاسيسي</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n11607802269/" data-cherche="Boulangerie &amp; Pâtisserie Ben Bder مخبزة بن بدر Tozeur توزر Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات" data-g="tozeur" data-m="boulangerie">
+<a class="fiche-carte" href="../../fiche/osm-n11607802269/" data-cherche="Boulangerie &amp; Pâtisserie Ben Bder مخبزة بن بدر Tozeur توزر Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات Pain et boulangerie الخبز" data-g="tozeur" data-m="boulangerie" data-s="boulangerie.pain">
   <img class="ill-metier" src="../../assets/metiers/boulangerie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Boulangerie &amp; Pâtisserie Ben Bder <span class="fc-ar" lang="ar">مخبزة بن بدر</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Tozeur</span><span data-l="ar">توزر</span></span>
-  <span class="fc-metier"><span data-l="fr">Boulangerie</span><span data-l="ar">مخبزة</span></span>
+  <span class="fc-metier"><span data-l="fr">Boulangerie · Pain et boulangerie</span><span data-l="ar">مخبزة · الخبز</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">53 896 013</bdi></span>
   
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n13098766402/" data-cherche="Boulangerie &amp; Pâtisserie Flora 25037196 شارع المنجي قريرة Sousse سوسة Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات" data-g="sousse" data-m="boulangerie">
+<a class="fiche-carte" href="../../fiche/osm-n13098766402/" data-cherche="Boulangerie &amp; Pâtisserie Flora 25037196 شارع المنجي قريرة Sousse سوسة Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات Pain et boulangerie الخبز" data-g="sousse" data-m="boulangerie" data-s="boulangerie.pain">
   <img class="ill-metier" src="../../assets/metiers/boulangerie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Boulangerie &amp; Pâtisserie Flora</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Boulangerie</span><span data-l="ar">مخبزة</span></span>
+  <span class="fc-metier"><span data-l="fr">Boulangerie · Pain et boulangerie</span><span data-l="ar">مخبزة · الخبز</span></span>
   
   <span class="fc-adresse">25037196 شارع المنجي قريرة</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n11114718308/" data-cherche="Boulangerie Babay دار شعبان الفهري شارع الحرية Nabeul نابل Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات" data-g="nabeul" data-m="boulangerie">
+<a class="fiche-carte" href="../../fiche/osm-n11114718308/" data-cherche="Boulangerie Babay دار شعبان الفهري شارع الحرية Nabeul نابل Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات Pain et boulangerie الخبز" data-g="nabeul" data-m="boulangerie" data-s="boulangerie.pain">
   <img class="ill-metier" src="../../assets/metiers/boulangerie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Boulangerie Babay</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>دار شعبان الفهري · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Boulangerie</span><span data-l="ar">مخبزة</span></span>
+  <span class="fc-metier"><span data-l="fr">Boulangerie · Pain et boulangerie</span><span data-l="ar">مخبزة · الخبز</span></span>
   
   <span class="fc-adresse">شارع الحرية</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n5456293121/" data-cherche="Boulangerie charrad مخبزة الشراد hmadi el guebli zarzis Médenine مدنين Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات" data-g="medenine" data-m="boulangerie">
+<a class="fiche-carte" href="../../fiche/osm-n5456293121/" data-cherche="Boulangerie charrad مخبزة الشراد hmadi el guebli zarzis Médenine مدنين Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات Pain et boulangerie الخبز" data-g="medenine" data-m="boulangerie" data-s="boulangerie.pain">
   <img class="ill-metier" src="../../assets/metiers/boulangerie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Boulangerie charrad <span class="fc-ar" lang="ar">مخبزة الشراد</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Boulangerie</span><span data-l="ar">مخبزة</span></span>
+  <span class="fc-metier"><span data-l="fr">Boulangerie · Pain et boulangerie</span><span data-l="ar">مخبزة · الخبز</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">22 442 662</bdi></span>
   <span class="fc-adresse">hmadi el guebli zarzis</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n7647252698/" data-cherche="Boulangerie Chiha مخبزة شيحة دار شعبان الفهري شارع الحبيب بورقيبة Nabeul نابل Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات" data-g="nabeul" data-m="boulangerie">
+<a class="fiche-carte" href="../../fiche/osm-n7647252698/" data-cherche="Boulangerie Chiha مخبزة شيحة دار شعبان الفهري شارع الحبيب بورقيبة Nabeul نابل Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات Pain et boulangerie الخبز" data-g="nabeul" data-m="boulangerie" data-s="boulangerie.pain">
   <img class="ill-metier" src="../../assets/metiers/boulangerie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Boulangerie Chiha <span class="fc-ar" lang="ar">مخبزة شيحة</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>دار شعبان الفهري · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Boulangerie</span><span data-l="ar">مخبزة</span></span>
+  <span class="fc-metier"><span data-l="fr">Boulangerie · Pain et boulangerie</span><span data-l="ar">مخبزة · الخبز</span></span>
   
   <span class="fc-adresse">شارع الحبيب بورقيبة</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n3347927283/" data-cherche="Boulangerie Dâadâa الزهراء نهج الجيلاني مرشان Ben Arous بن عروس Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات" data-g="ben-arous" data-m="boulangerie">
+<a class="fiche-carte" href="../../fiche/osm-n3347927283/" data-cherche="Boulangerie Dâadâa الزهراء نهج الجيلاني مرشان Ben Arous بن عروس Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات Pain et boulangerie الخبز" data-g="ben-arous" data-m="boulangerie" data-s="boulangerie.pain">
   <img class="ill-metier" src="../../assets/metiers/boulangerie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Boulangerie Dâadâa</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>الزهراء · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Boulangerie</span><span data-l="ar">مخبزة</span></span>
+  <span class="fc-metier"><span data-l="fr">Boulangerie · Pain et boulangerie</span><span data-l="ar">مخبزة · الخبز</span></span>
   
   <span class="fc-adresse">نهج الجيلاني مرشان</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n9014142620/" data-cherche="Boulangerie el Ayeb شارع الحبيب بورقيبة Monastir المنستير Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات" data-g="monastir" data-m="boulangerie">
+<a class="fiche-carte" href="../../fiche/osm-n9014142620/" data-cherche="Boulangerie el Ayeb شارع الحبيب بورقيبة Monastir المنستير Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات Pain et boulangerie الخبز" data-g="monastir" data-m="boulangerie" data-s="boulangerie.pain">
   <img class="ill-metier" src="../../assets/metiers/boulangerie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Boulangerie el Ayeb</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Boulangerie</span><span data-l="ar">مخبزة</span></span>
+  <span class="fc-metier"><span data-l="fr">Boulangerie · Pain et boulangerie</span><span data-l="ar">مخبزة · الخبز</span></span>
   
   <span class="fc-adresse">شارع الحبيب بورقيبة</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n12941195781/" data-cherche="boulangerie ERRAHMA Bou Salem Jendouba جندوبة Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات" data-g="jendouba" data-m="boulangerie">
+<a class="fiche-carte" href="../../fiche/osm-n12941195781/" data-cherche="boulangerie ERRAHMA Bou Salem Jendouba جندوبة Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات Pain et boulangerie الخبز" data-g="jendouba" data-m="boulangerie" data-s="boulangerie.pain">
   <img class="ill-metier" src="../../assets/metiers/boulangerie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">boulangerie ERRAHMA</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bou Salem · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Boulangerie</span><span data-l="ar">مخبزة</span></span>
+  <span class="fc-metier"><span data-l="fr">Boulangerie · Pain et boulangerie</span><span data-l="ar">مخبزة · الخبز</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">55 446 206</bdi></span>
   
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n3715292801/" data-cherche="Boulangerie Patisserie Ben moussa 47 نهج المعز Tunis تونس Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات" data-g="tunis" data-m="boulangerie">
+<a class="fiche-carte" href="../../fiche/osm-n3715292801/" data-cherche="Boulangerie Patisserie Ben moussa 47 نهج المعز Tunis تونس Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات Pain et boulangerie الخبز" data-g="tunis" data-m="boulangerie" data-s="boulangerie.pain">
   <img class="ill-metier" src="../../assets/metiers/boulangerie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Boulangerie Patisserie Ben moussa</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Boulangerie</span><span data-l="ar">مخبزة</span></span>
+  <span class="fc-metier"><span data-l="fr">Boulangerie · Pain et boulangerie</span><span data-l="ar">مخبزة · الخبز</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 232 445</bdi></span>
   <span class="fc-adresse">47 نهج المعز</span>
   <span class="fc-web">facebook.com</span>
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n12455835901/" data-cherche="Boulangerie pâtisserie El Baya بنزرت 20 شارع 14 جانفي 2011 Bizerte بنزرت Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات" data-g="bizerte" data-m="boulangerie">
+<a class="fiche-carte" href="../../fiche/osm-n12455835901/" data-cherche="Boulangerie pâtisserie El Baya بنزرت 20 شارع 14 جانفي 2011 Bizerte بنزرت Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات Pain et boulangerie الخبز" data-g="bizerte" data-m="boulangerie" data-s="boulangerie.pain">
   <img class="ill-metier" src="../../assets/metiers/boulangerie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Boulangerie pâtisserie El Baya</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>بنزرت · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Boulangerie</span><span data-l="ar">مخبزة</span></span>
+  <span class="fc-metier"><span data-l="fr">Boulangerie · Pain et boulangerie</span><span data-l="ar">مخبزة · الخبز</span></span>
   
   <span class="fc-adresse">20 شارع 14 جانفي 2011</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n2335910732/" data-cherche="Boulangerie Patisserie Memmi 2 Ksar Helal Avenue Hadj Ali Soua Monastir المنستير Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات" data-g="monastir" data-m="boulangerie">
+<a class="fiche-carte" href="../../fiche/osm-n2335910732/" data-cherche="Boulangerie Patisserie Memmi 2 Ksar Helal Avenue Hadj Ali Soua Monastir المنستير Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات Pain et boulangerie الخبز" data-g="monastir" data-m="boulangerie" data-s="boulangerie.pain">
   <img class="ill-metier" src="../../assets/metiers/boulangerie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Boulangerie Patisserie Memmi 2</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ksar Helal · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Boulangerie</span><span data-l="ar">مخبزة</span></span>
+  <span class="fc-metier"><span data-l="fr">Boulangerie · Pain et boulangerie</span><span data-l="ar">مخبزة · الخبز</span></span>
   
   <span class="fc-adresse">Avenue Hadj Ali Soua</span>
   
@@ -219,12 +222,12 @@
   <span class="fc-adresse">2 نهج الطاهر ممي</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n9180411784/" data-cherche="Les Co'pains d'Abord Tunis تونس Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات" data-g="tunis" data-m="boulangerie">
+<a class="fiche-carte" href="../../fiche/osm-n9180411784/" data-cherche="Les Co'pains d'Abord Tunis تونس Boulangerie مخبزة boulangerie boulanger pain baguette tabouna khobz khobza mkhabza makhbaza مخبزة مخبز خبز خبّاز طابونة باقات Pain et boulangerie الخبز" data-g="tunis" data-m="boulangerie" data-s="boulangerie.pain">
   <img class="ill-metier" src="../../assets/metiers/boulangerie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Les Co'pains d'Abord</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Boulangerie</span><span data-l="ar">مخبزة</span></span>
+  <span class="fc-metier"><span data-l="fr">Boulangerie · Pain et boulangerie</span><span data-l="ar">مخبزة · الخبز</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">24 104 765</bdi></span>
   
   

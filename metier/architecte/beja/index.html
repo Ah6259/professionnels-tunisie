@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,237 +44,240 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://oat.tn/oat24/fr/finduser.html" rel="noopener" target="_blank"><span data-l="fr">OAT — Ordre des architectes de Tunisie</span><span data-l="ar">هيئة المهندسين المعماريين التونسيين</span></a> — <span data-l="fr">trouver un architecte inscrit à l'Ordre</span><span data-l="ar">البحث عن مهندس معماري مرسّم بالهيئة</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="architecte.architecte" data-ar="مهندسون معماريون (23)" data-m="architecte" data-nfr="Architectes (Ordre des architectes)" data-nar="مهندسون معماريون" data-n="23">Architectes (Ordre des architectes) (23)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/off-oat-A070779130800/" data-cherche="ABROUGUI Anis Medjez El Bab Rue Habib Bourguiba Imm.BNA Apt.N°5 - 9070 - Medjez El Bab Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/off-oat-A070779130800/" data-cherche="ABROUGUI Anis Medjez El Bab Rue Habib Bourguiba Imm.BNA Apt.N°5 - 9070 - Medjez El Bab Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ABROUGUI Anis</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Medjez El Bab · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Rue Habib Bourguiba Imm.BNA Apt.N°5 - 9070 - Medjez El Bab</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A949466171000/" data-cherche="AMRI Ezzeddine Béja Av.de France Imm. Mnekbi 2ème Etage - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A949466171000/" data-cherche="AMRI Ezzeddine Béja Av.de France Imm. Mnekbi 2ème Etage - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AMRI Ezzeddine</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Béja · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 451 395</bdi></span>
   <span class="fc-adresse">Av.de France Imm. Mnekbi 2ème Etage - 9000 - Béja</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A090983200900/" data-cherche="AMRI Naïm Béja Cité Belvue BP 400 Route Kasseb - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A090983200900/" data-cherche="AMRI Naïm Béja Cité Belvue BP 400 Route Kasseb - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AMRI Naïm</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Béja · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 440 526</bdi></span>
   <span class="fc-adresse">Cité Belvue BP 400 Route Kasseb - 9000 - Béja</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A090883210800/" data-cherche="AYADI Manel Béja 5 Av Okba Ibn Nafaa - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A090883210800/" data-cherche="AYADI Manel Béja 5 Av Okba Ibn Nafaa - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AYADI Manel</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Béja · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">31 401 219</bdi></span>
   <span class="fc-adresse">5 Av Okba Ibn Nafaa - 9000 - Béja</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A111183040100/" data-cherche="BELLIL Med Anis Béja 5 Av Okba Ibn Nafaa 3 ème Etage - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A111183040100/" data-cherche="BELLIL Med Anis Béja 5 Av Okba Ibn Nafaa 3 ème Etage - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BELLIL Med Anis</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Béja · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">31 401 219</bdi></span>
   <span class="fc-adresse">5 Av Okba Ibn Nafaa 3 ème Etage - 9000 - Béja</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A090984220401/" data-cherche="BEN HADJ SALAH Aymen Beja 05 Av.Abu el kacem chebbi,bureau n°3 -1er etg - 9000 - Beja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A090984220401/" data-cherche="BEN HADJ SALAH Aymen Beja 05 Av.Abu el kacem chebbi,bureau n°3 -1er etg - 9000 - Beja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN HADJ SALAH Aymen</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Beja · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">31 400 604</bdi></span>
   <span class="fc-adresse">05 Av.Abu el kacem chebbi,bureau n°3 -1er etg - 9000 - Beja</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A161590300300/" data-cherche="BEN YOHMES Dhia Téboursouk 153 Av de la republique - 9040 - Téboursouk Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A161590300300/" data-cherche="BEN YOHMES Dhia Téboursouk 153 Av de la republique - 9040 - Téboursouk Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN YOHMES Dhia</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Téboursouk · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 466 234</bdi></span>
   <span class="fc-adresse">153 Av de la republique - 9040 - Téboursouk</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A191891290600/" data-cherche="CHALBI Sind Testour Rue Jbal El Hendi - 9060 - Testour Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A191891290600/" data-cherche="CHALBI Sind Testour Rue Jbal El Hendi - 9060 - Testour Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">CHALBI Sind</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Testour · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Rue Jbal El Hendi - 9060 - Testour</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A141386130500/" data-cherche="HANNACHI Fatma Goubellat Cité des Blés App n°5 Imm Arfaoui - 9080 - Goubellat Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A141386130500/" data-cherche="HANNACHI Fatma Goubellat Cité des Blés App n°5 Imm Arfaoui - 9080 - Goubellat Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">HANNACHI Fatma</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Goubellat · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Cité des Blés App n°5 Imm Arfaoui - 9080 - Goubellat</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A080778181200/" data-cherche="HANNACHI Mourad Medjez El Bab 222 Av.H.Bourguiba-sidi raïs - 9070 - Medjez El Bab Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A080778181200/" data-cherche="HANNACHI Mourad Medjez El Bab 222 Av.H.Bourguiba-sidi raïs - 9070 - Medjez El Bab Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">HANNACHI Mourad</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Medjez El Bab · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 560 831</bdi></span>
   <span class="fc-adresse">222 Av.H.Bourguiba-sidi raïs - 9070 - Medjez El Bab</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A100983021200/" data-cherche="JBELI Bassem Teboursouk Avenue de la République - 9040 - Teboursouk Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A100983021200/" data-cherche="JBELI Bassem Teboursouk Avenue de la République - 9040 - Teboursouk Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">JBELI Bassem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Teboursouk · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 339 098</bdi></span>
   <span class="fc-adresse">Avenue de la République - 9040 - Teboursouk</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A111185150800/" data-cherche="JEBALI Mohamed Medjez El Beb 000 Place de l'Indépendance - 9070 - Medjez El Beb Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A111185150800/" data-cherche="JEBALI Mohamed Medjez El Beb 000 Place de l'Indépendance - 9070 - Medjez El Beb Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">JEBALI Mohamed</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Medjez El Beb · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">000 Place de l'Indépendance - 9070 - Medjez El Beb</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A101085090501/" data-cherche="JERBI Asma Béja 67 Cité Ibn Khaldoun - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A101085090501/" data-cherche="JERBI Asma Béja 67 Cité Ibn Khaldoun - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">JERBI Asma</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Béja · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">67 Cité Ibn Khaldoun - 9000 - Béja</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A989871101100/" data-cherche="MAGHRAOUI Montassar Béja Rue Ali Chaouachi - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A989871101100/" data-cherche="MAGHRAOUI Montassar Béja Rue Ali Chaouachi - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">MAGHRAOUI Montassar</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Béja · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 441 054</bdi></span>
   <span class="fc-adresse">Rue Ali Chaouachi - 9000 - Béja</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A111183161100/" data-cherche="MATOUSSI Raja Medjez El Bab Place de l'indépendance Rue El Andalous Imm Bouziri - 9070 - Medjez El Bab Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A111183161100/" data-cherche="MATOUSSI Raja Medjez El Bab Place de l'indépendance Rue El Andalous Imm Bouziri - 9070 - Medjez El Bab Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">MATOUSSI Raja</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Medjez El Bab · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Place de l'indépendance Rue El Andalous Imm Bouziri - 9070 - Medjez El Bab</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A888856100800/" data-cherche="MEDINI Chedly Béja Imm. UGTT- Place 7 Novembre - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A888856100800/" data-cherche="MEDINI Chedly Béja Imm. UGTT- Place 7 Novembre - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">MEDINI Chedly</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Béja · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Imm. UGTT- Place 7 Novembre - 9000 - Béja</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A121285190400/" data-cherche="MERZOUKI Riadh Béja Sud Rue Rahmani Mankebi Imm Bedouihtine - 9000 - Béja Sud Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A121285190400/" data-cherche="MERZOUKI Riadh Béja Sud Rue Rahmani Mankebi Imm Bedouihtine - 9000 - Béja Sud Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">MERZOUKI Riadh</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Béja Sud · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Rue Rahmani Mankebi Imm Bedouihtine - 9000 - Béja Sud</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A161681010200/" data-cherche="NOUAILI Bilel Nefza Av Habib Bourguiba - 9010 - Nefza Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A161681010200/" data-cherche="NOUAILI Bilel Nefza Av Habib Bourguiba - 9010 - Nefza Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">NOUAILI Bilel</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nefza · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Av Habib Bourguiba - 9010 - Nefza</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A212094011100/" data-cherche="NOUICHI Amal Teboursak Avenue Jamel Abdenaceur - 9040 - Teboursak Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A212094011100/" data-cherche="NOUICHI Amal Teboursak Avenue Jamel Abdenaceur - 9040 - Teboursak Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">NOUICHI Amal</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Teboursak · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Avenue Jamel Abdenaceur - 9040 - Teboursak</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A111083100900/" data-cherche="OMRANI Amira Béja 50 Cité Ibn Khaldoun Ksar Bardo - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A111083100900/" data-cherche="OMRANI Amira Béja 50 Cité Ibn Khaldoun Ksar Bardo - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">OMRANI Amira</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Béja · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">50 Cité Ibn Khaldoun Ksar Bardo - 9000 - Béja</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A070781010400/" data-cherche="OUERHANI Mohamed Badr Béja 32 Av. de la République Im.32 Et.3, bur 3 - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A070781010400/" data-cherche="OUERHANI Mohamed Badr Béja 32 Av. de la République Im.32 Et.3, bur 3 - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">OUERHANI Mohamed Badr</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Béja · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 459 402</bdi></span>
   <span class="fc-adresse">32 Av. de la République Im.32 Et.3, bur 3 - 9000 - Béja</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A100984161000/" data-cherche="SELMI Ghassen Béja 53 Avenue Mongi Slim - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A100984161000/" data-cherche="SELMI Ghassen Béja 53 Avenue Mongi Slim - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">SELMI Ghassen</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Béja · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">31 404 001</bdi></span>
   <span class="fc-adresse">53 Avenue Mongi Slim - 9000 - Béja</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A070778150900/" data-cherche="ZOUAGHI Walid Béja Im.Ctama-Av.H.Bourguiba-5è Et. Bur.1 - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="beja" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A070778150900/" data-cherche="ZOUAGHI Walid Béja Im.Ctama-Av.H.Bourguiba-5è Et. Bur.1 - 9000 - Béja Béja باجة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="beja" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ZOUAGHI Walid</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Béja · <span data-l="fr">Béja</span><span data-l="ar">باجة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 456 600</bdi></span>
   <span class="fc-adresse">Im.Ctama-Av.H.Bourguiba-5è Et. Bur.1 - 9000 - Béja</span>
   

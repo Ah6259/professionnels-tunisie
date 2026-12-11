@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,10 +44,13 @@
 <main class="wrap">
   
   
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="librairie-papeterie.librairie" data-ar="مكتبات (7)" data-m="librairie-papeterie" data-nfr="Librairies" data-nar="مكتبات" data-n="7">Librairies (7)</option></select></div>
 </div>
 <div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/osm-n14182552501/" data-cherche="Al Kitab 108 شارع يوغرطة Tunis تونس Librairie-papeterie مكتبة librairie papeterie livres fournitures scolaires cartable stylos مكتبة كتب أدوات مدرسية" data-g="tunis" data-m="librairie-papeterie">
   <img class="ill-metier" src="../../../assets/metiers/librairie-papeterie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
@@ -59,12 +62,12 @@
   <span class="fc-adresse">108 شارع يوغرطة</span>
   <span class="fc-web">alkitab.tn</span>
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n7863879721/" data-cherche="Ceresbookshop تونس 6 نهج آلان سافاري Tunis تونس Librairie-papeterie مكتبة librairie papeterie livres fournitures scolaires cartable stylos مكتبة كتب أدوات مدرسية" data-g="tunis" data-m="librairie-papeterie">
+<a class="fiche-carte" href="../../../fiche/osm-n7863879721/" data-cherche="Ceresbookshop تونس 6 نهج آلان سافاري Tunis تونس Librairie-papeterie مكتبة librairie papeterie livres fournitures scolaires cartable stylos مكتبة كتب أدوات مدرسية Librairies مكتبات" data-g="tunis" data-m="librairie-papeterie" data-s="librairie-papeterie.librairie">
   <img class="ill-metier" src="../../../assets/metiers/librairie-papeterie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Ceresbookshop</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>تونس · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Librairie-papeterie</span><span data-l="ar">مكتبة</span></span>
+  <span class="fc-metier"><span data-l="fr">Librairie-papeterie · Librairies</span><span data-l="ar">مكتبة · مكتبات</span></span>
   
   <span class="fc-adresse">6 نهج آلان سافاري</span>
   
@@ -89,22 +92,22 @@
   <span class="fc-adresse">79 شارع فرحات حشاد</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n3715294941/" data-cherche="Librairie El Moez مكتبة المعز تونس Tunis تونس Librairie-papeterie مكتبة librairie papeterie livres fournitures scolaires cartable stylos مكتبة كتب أدوات مدرسية" data-g="tunis" data-m="librairie-papeterie">
+<a class="fiche-carte" href="../../../fiche/osm-n3715294941/" data-cherche="Librairie El Moez مكتبة المعز تونس Tunis تونس Librairie-papeterie مكتبة librairie papeterie livres fournitures scolaires cartable stylos مكتبة كتب أدوات مدرسية Librairies مكتبات" data-g="tunis" data-m="librairie-papeterie" data-s="librairie-papeterie.librairie">
   <img class="ill-metier" src="../../../assets/metiers/librairie-papeterie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Librairie El Moez <span class="fc-ar" lang="ar">مكتبة المعز</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>تونس · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Librairie-papeterie</span><span data-l="ar">مكتبة</span></span>
+  <span class="fc-metier"><span data-l="fr">Librairie-papeterie · Librairies</span><span data-l="ar">مكتبة · مكتبات</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 238 270</bdi></span>
   
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n14252403901/" data-cherche="Maison Livre شارع الباجي قائد السبسي Tunis تونس Librairie-papeterie مكتبة librairie papeterie livres fournitures scolaires cartable stylos مكتبة كتب أدوات مدرسية" data-g="tunis" data-m="librairie-papeterie">
+<a class="fiche-carte" href="../../../fiche/osm-n14252403901/" data-cherche="Maison Livre شارع الباجي قائد السبسي Tunis تونس Librairie-papeterie مكتبة librairie papeterie livres fournitures scolaires cartable stylos مكتبة كتب أدوات مدرسية Librairies مكتبات" data-g="tunis" data-m="librairie-papeterie" data-s="librairie-papeterie.librairie">
   <img class="ill-metier" src="../../../assets/metiers/librairie-papeterie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Maison Livre</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Librairie-papeterie</span><span data-l="ar">مكتبة</span></span>
+  <span class="fc-metier"><span data-l="fr">Librairie-papeterie · Librairies</span><span data-l="ar">مكتبة · مكتبات</span></span>
   
   <span class="fc-adresse">شارع الباجي قائد السبسي</span>
   
@@ -129,42 +132,42 @@
   <span class="fc-adresse">53 نهج المعز</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n11146148802/" data-cherche="مكتبة اسراء سيدي حسين نهج خير الدين بربروس Tunis تونس Librairie-papeterie مكتبة librairie papeterie livres fournitures scolaires cartable stylos مكتبة كتب أدوات مدرسية" data-g="tunis" data-m="librairie-papeterie">
+<a class="fiche-carte" href="../../../fiche/osm-n11146148802/" data-cherche="مكتبة اسراء سيدي حسين نهج خير الدين بربروس Tunis تونس Librairie-papeterie مكتبة librairie papeterie livres fournitures scolaires cartable stylos مكتبة كتب أدوات مدرسية Librairies مكتبات" data-g="tunis" data-m="librairie-papeterie" data-s="librairie-papeterie.librairie">
   <img class="ill-metier" src="../../../assets/metiers/librairie-papeterie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">مكتبة اسراء</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>سيدي حسين · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Librairie-papeterie</span><span data-l="ar">مكتبة</span></span>
+  <span class="fc-metier"><span data-l="fr">Librairie-papeterie · Librairies</span><span data-l="ar">مكتبة · مكتبات</span></span>
   
   <span class="fc-adresse">نهج خير الدين بربروس</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n11164869929/" data-cherche="مكتبة النور سيدي حسين نهج الإمام الشافعي Tunis تونس Librairie-papeterie مكتبة librairie papeterie livres fournitures scolaires cartable stylos مكتبة كتب أدوات مدرسية" data-g="tunis" data-m="librairie-papeterie">
+<a class="fiche-carte" href="../../../fiche/osm-n11164869929/" data-cherche="مكتبة النور سيدي حسين نهج الإمام الشافعي Tunis تونس Librairie-papeterie مكتبة librairie papeterie livres fournitures scolaires cartable stylos مكتبة كتب أدوات مدرسية Librairies مكتبات" data-g="tunis" data-m="librairie-papeterie" data-s="librairie-papeterie.librairie">
   <img class="ill-metier" src="../../../assets/metiers/librairie-papeterie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">مكتبة النور</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>سيدي حسين · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Librairie-papeterie</span><span data-l="ar">مكتبة</span></span>
+  <span class="fc-metier"><span data-l="fr">Librairie-papeterie · Librairies</span><span data-l="ar">مكتبة · مكتبات</span></span>
   
   <span class="fc-adresse">نهج الإمام الشافعي</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n11144271140/" data-cherche="مكتبة خلود سيدي حسين rue 4853 Tunis تونس Librairie-papeterie مكتبة librairie papeterie livres fournitures scolaires cartable stylos مكتبة كتب أدوات مدرسية" data-g="tunis" data-m="librairie-papeterie">
+<a class="fiche-carte" href="../../../fiche/osm-n11144271140/" data-cherche="مكتبة خلود سيدي حسين rue 4853 Tunis تونس Librairie-papeterie مكتبة librairie papeterie livres fournitures scolaires cartable stylos مكتبة كتب أدوات مدرسية Librairies مكتبات" data-g="tunis" data-m="librairie-papeterie" data-s="librairie-papeterie.librairie">
   <img class="ill-metier" src="../../../assets/metiers/librairie-papeterie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">مكتبة خلود</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>سيدي حسين · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Librairie-papeterie</span><span data-l="ar">مكتبة</span></span>
+  <span class="fc-metier"><span data-l="fr">Librairie-papeterie · Librairies</span><span data-l="ar">مكتبة · مكتبات</span></span>
   
   <span class="fc-adresse">rue 4853</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n11164824082/" data-cherche="مكتبة سلمان سيدي حسين rue omar ibn el khattab Tunis تونس Librairie-papeterie مكتبة librairie papeterie livres fournitures scolaires cartable stylos مكتبة كتب أدوات مدرسية" data-g="tunis" data-m="librairie-papeterie">
+<a class="fiche-carte" href="../../../fiche/osm-n11164824082/" data-cherche="مكتبة سلمان سيدي حسين rue omar ibn el khattab Tunis تونس Librairie-papeterie مكتبة librairie papeterie livres fournitures scolaires cartable stylos مكتبة كتب أدوات مدرسية Librairies مكتبات" data-g="tunis" data-m="librairie-papeterie" data-s="librairie-papeterie.librairie">
   <img class="ill-metier" src="../../../assets/metiers/librairie-papeterie.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">مكتبة سلمان</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>سيدي حسين · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Librairie-papeterie</span><span data-l="ar">مكتبة</span></span>
+  <span class="fc-metier"><span data-l="fr">Librairie-papeterie · Librairies</span><span data-l="ar">مكتبة · مكتبات</span></span>
   
   <span class="fc-adresse">rue omar ibn el khattab</span>
   

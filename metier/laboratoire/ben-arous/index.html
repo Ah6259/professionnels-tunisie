@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,157 +44,160 @@
 <main class="wrap">
   
   
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="laboratoire.biologie-clinique" data-ar="البيولوجيا السريرية (11)" data-m="laboratoire" data-nfr="Biologie clinique (analyses générales)" data-nar="البيولوجيا السريرية" data-n="11">Biologie clinique (analyses générales) (11)</option><option value="laboratoire.hematologie" data-ar="أمراض الدم (تحاليل) (12)" data-m="laboratoire" data-nfr="Hématologie (sang)" data-nar="أمراض الدم (تحاليل)" data-n="12">Hématologie (sang) (12)</option><option value="laboratoire.biochimie" data-ar="الكيمياء الحيوية (5)" data-m="laboratoire" data-nfr="Biochimie" data-nar="الكيمياء الحيوية" data-n="5">Biochimie (5)</option><option value="laboratoire.microbiologie" data-ar="علم الجراثيم والأحياء الدقيقة (13)" data-m="laboratoire" data-nfr="Bactériologie et microbiologie" data-nar="علم الجراثيم والأحياء الدقيقة" data-n="13">Bactériologie et microbiologie (13)</option><option value="laboratoire.immunologie" data-ar="علم المناعة والفيروسات (1)" data-m="laboratoire" data-nfr="Immunologie et virologie" data-nar="علم المناعة والفيروسات" data-n="1">Immunologie et virologie (1)</option><option value="laboratoire.anatomie-pathologique" data-ar="التشريح المرضي (4)" data-m="laboratoire" data-nfr="Anatomie pathologique (biopsies)" data-nar="التشريح المرضي" data-n="4">Anatomie pathologique (biopsies) (4)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/laboratoire/ben-arous/liste/index.json?v=3cbc251ef2" data-total="47"><a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-3bf42fa7/" data-cherche="Laboratoire d'analyses Abderahman Allali Ben Arous Est 09 Bis Avenue Farhat Hached App 04 2013 Ben Arous Est Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/laboratoire/ben-arous/liste/index.json?v=d328977867" data-total="47"><a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-3bf42fa7/" data-cherche="Laboratoire d'analyses Abderahman Allali Ben Arous Est 09 Bis Avenue Farhat Hached App 04 2013 Ben Arous Est Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Abderahman Allali</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous Est · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">09 Bis Avenue Farhat Hached App 04 2013 Ben Arous Est</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-93c318ac/" data-cherche="Laboratoire d'analyses Abderaouf Drira Megrine 2 Avenue De Paris 2033 Megrine Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-93c318ac/" data-cherche="Laboratoire d'analyses Abderaouf Drira Megrine 2 Avenue De Paris 2033 Megrine Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Abderaouf Drira</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Megrine · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">2 Avenue De Paris 2033 Megrine</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-6b51efe0/" data-cherche="Laboratoire d'analyses Afef Menif M'Hamdia Autoroute N°3 Avenue De La Liberte En Face Mosquee Amor 1145 M'Hamdia Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-6b51efe0/" data-cherche="Laboratoire d'analyses Afef Menif M'Hamdia Autoroute N°3 Avenue De La Liberte En Face Mosquee Amor 1145 M'Hamdia Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Afef Menif</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>M'Hamdia · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Autoroute N°3 Avenue De La Liberte En Face Mosquee Amor 1145 M'Hamdia</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-13040f97/" data-cherche="Laboratoire d'analyses Amal Moussa Ben Arous Est 21 Avenue De France 2013 Ben Arous Est Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-13040f97/" data-cherche="Laboratoire d'analyses Amal Moussa Ben Arous Est 21 Avenue De France 2013 Ben Arous Est Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Amal Moussa</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous Est · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">21 Avenue De France 2013 Ben Arous Est</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-8de256ea/" data-cherche="Laboratoire d'analyses Asma Nasraoui El Mourouj I Avenue Des Martyrs Complexe Medical Mayar Mourouj3 2074 El Mourouj I Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-8de256ea/" data-cherche="Laboratoire d'analyses Asma Nasraoui El Mourouj I Avenue Des Martyrs Complexe Medical Mayar Mourouj3 2074 El Mourouj I Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Asma Nasraoui</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Mourouj I · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Avenue Des Martyrs Complexe Medical Mayar Mourouj3 2074 El Mourouj I</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-ac9410b8/" data-cherche="Laboratoire d'analyses Chiraz Ammar Mornag 73 Rue Farhat Hached 2090 Mornag Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-ac9410b8/" data-cherche="Laboratoire d'analyses Chiraz Ammar Mornag 73 Rue Farhat Hached 2090 Mornag Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Chiraz Ammar</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mornag · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">73 Rue Farhat Hached 2090 Mornag</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-0c4608e6/" data-cherche="Laboratoire d'analyses Dorra Bouchenak Hammam-Lif Centre Medical ''Ibn Rochd'' 1Er Etage N.B. 1-3-/ 24, Avenue Habib Bourguiba 2050 Hammam-Lif Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-0c4608e6/" data-cherche="Laboratoire d'analyses Dorra Bouchenak Hammam-Lif Centre Medical ''Ibn Rochd'' 1Er Etage N.B. 1-3-/ 24, Avenue Habib Bourguiba 2050 Hammam-Lif Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Dorra Bouchenak</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Hammam-Lif · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">Centre Medical ''Ibn Rochd'' 1Er Etage N.B. 1-3-/ 24, Avenue Habib Bourguiba 2050 Hammam-Lif</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-0b280743/" data-cherche="Laboratoire d'analyses Dorra Derouich Ezzahra 13, Rue Jilani Marchand 2034 Ezzahra Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-0b280743/" data-cherche="Laboratoire d'analyses Dorra Derouich Ezzahra 13, Rue Jilani Marchand 2034 Ezzahra Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Hématologie (sang) أمراض الدم (تحاليل)" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.hematologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Dorra Derouich</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ezzahra · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Hématologie (sang)</span><span data-l="ar">مخبر تحاليل · أمراض الدم (تحاليل)</span></span>
   
   <span class="fc-adresse">13, Rue Jilani Marchand 2034 Ezzahra</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-21e98706/" data-cherche="Laboratoire d'analyses Emna Sellem Megrine 27 Avenue Farhat Hached 1Er Etage Sidi Rezig 2033 Megrine Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-21e98706/" data-cherche="Laboratoire d'analyses Emna Sellem Megrine 27 Avenue Farhat Hached 1Er Etage Sidi Rezig 2033 Megrine Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Anatomie pathologique (biopsies) التشريح المرضي" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.anatomie-pathologique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Emna Sellem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Megrine · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Anatomie pathologique (biopsies)</span><span data-l="ar">مخبر تحاليل · التشريح المرضي</span></span>
   
   <span class="fc-adresse">27 Avenue Farhat Hached 1Er Etage Sidi Rezig 2033 Megrine</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-e72987c8/" data-cherche="Laboratoire d'analyses Fares Raddaoui Hammam-Lif App. N° 461 4Eme Etage, Imm. 4Bis Rue Hassen Hosni Abdelwaheb 2050 Hammam-Lif Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-e72987c8/" data-cherche="Laboratoire d'analyses Fares Raddaoui Hammam-Lif App. N° 461 4Eme Etage, Imm. 4Bis Rue Hassen Hosni Abdelwaheb 2050 Hammam-Lif Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Fares Raddaoui</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Hammam-Lif · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">App. N° 461 4Eme Etage, Imm. 4Bis Rue Hassen Hosni Abdelwaheb 2050 Hammam-Lif</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-347cb21e/" data-cherche="Laboratoire d'analyses Faten Ben Arous Est 38 Avenue Habib Bourguiba 2013 Ben Arous Est Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-347cb21e/" data-cherche="Laboratoire d'analyses Faten Ben Arous Est 38 Avenue Habib Bourguiba 2013 Ben Arous Est Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Immunologie et virologie علم المناعة والفيروسات" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.immunologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Faten</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous Est · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Immunologie et virologie</span><span data-l="ar">مخبر تحاليل · علم المناعة والفيروسات</span></span>
   
   <span class="fc-adresse">38 Avenue Habib Bourguiba 2013 Ben Arous Est</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-b4d134d5/" data-cherche="Laboratoire d'analyses Ghassen El Aiba M'Hamdia App 8-7 Centre Medical Zarai 1145 M'Hamdia Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-b4d134d5/" data-cherche="Laboratoire d'analyses Ghassen El Aiba M'Hamdia App 8-7 Centre Medical Zarai 1145 M'Hamdia Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Hématologie (sang) أمراض الدم (تحاليل)" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.hematologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Ghassen El Aiba</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>M'Hamdia · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Hématologie (sang)</span><span data-l="ar">مخبر تحاليل · أمراض الدم (تحاليل)</span></span>
   
   <span class="fc-adresse">App 8-7 Centre Medical Zarai 1145 M'Hamdia</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-17f711cf/" data-cherche="Laboratoire d'analyses Hamdi Chaabane Bir El Bey 1Er Etage Imm &quot; Dar Tabib&quot; App N° 6 120 Av 14 Janvier 2055 Bir El Bey Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-17f711cf/" data-cherche="Laboratoire d'analyses Hamdi Chaabane Bir El Bey 1Er Etage Imm &quot; Dar Tabib&quot; App N° 6 120 Av 14 Janvier 2055 Bir El Bey Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Hématologie (sang) أمراض الدم (تحاليل)" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.hematologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Hamdi Chaabane</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bir El Bey · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Hématologie (sang)</span><span data-l="ar">مخبر تحاليل · أمراض الدم (تحاليل)</span></span>
   
   <span class="fc-adresse">1Er Etage Imm &quot; Dar Tabib&quot; App N° 6 120 Av 14 Janvier 2055 Bir El Bey</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-4471fe3f/" data-cherche="Laboratoire d'analyses Hanen Hmissi Mornag Laboratoire D Analyses Morneg Medical App 4-5 1Er Etage 2090 Mornag Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-4471fe3f/" data-cherche="Laboratoire d'analyses Hanen Hmissi Mornag Laboratoire D Analyses Morneg Medical App 4-5 1Er Etage 2090 Mornag Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Hématologie (sang) أمراض الدم (تحاليل)" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.hematologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Hanen Hmissi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mornag · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Hématologie (sang)</span><span data-l="ar">مخبر تحاليل · أمراض الدم (تحاليل)</span></span>
   
   <span class="fc-adresse">Laboratoire D Analyses Morneg Medical App 4-5 1Er Etage 2090 Mornag</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-57f992ae/" data-cherche="Laboratoire d'analyses Hela Ourtani El Mourouj I &quot;Centre Challakh&quot; Bloc A Apt 16/17 2074 El Mourouj I Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-57f992ae/" data-cherche="Laboratoire d'analyses Hela Ourtani El Mourouj I &quot;Centre Challakh&quot; Bloc A Apt 16/17 2074 El Mourouj I Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Hela Ourtani</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Mourouj I · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">&quot;Centre Challakh&quot; Bloc A Apt 16/17 2074 El Mourouj I</span>
   
@@ -209,82 +212,82 @@
   <span class="fc-adresse">601 Rue De Maroc Medina Centre Appb6 2063 Medina Jedida</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-fac46b08/" data-cherche="Laboratoire d'analyses Ismahene Amari Megrine 2 Rue 1Er Juin 2033 Megrine Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-fac46b08/" data-cherche="Laboratoire d'analyses Ismahene Amari Megrine 2 Rue 1Er Juin 2033 Megrine Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Hématologie (sang) أمراض الدم (تحاليل)" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.hematologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Ismahene Amari</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Megrine · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Hématologie (sang)</span><span data-l="ar">مخبر تحاليل · أمراض الدم (تحاليل)</span></span>
   
   <span class="fc-adresse">2 Rue 1Er Juin 2033 Megrine</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-f1a56131/" data-cherche="Laboratoire d'analyses Jamila Ghodhben El Mourouj I Res Doret El Mourouj6 Etage A-2App 2 2074 El Mourouj I Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-f1a56131/" data-cherche="Laboratoire d'analyses Jamila Ghodhben El Mourouj I Res Doret El Mourouj6 Etage A-2App 2 2074 El Mourouj I Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Jamila Ghodhben</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Mourouj I · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">Res Doret El Mourouj6 Etage A-2App 2 2074 El Mourouj I</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-63a37c57/" data-cherche="Laboratoire d'analyses Kaouther Dhouib Medina Jedida 50, Avenue Faycel Ibn Abdelaziz 2063 Medina Jedida Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-63a37c57/" data-cherche="Laboratoire d'analyses Kaouther Dhouib Medina Jedida 50, Avenue Faycel Ibn Abdelaziz 2063 Medina Jedida Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Kaouther Dhouib</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Medina Jedida · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">50, Avenue Faycel Ibn Abdelaziz 2063 Medina Jedida</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-8de6573f/" data-cherche="Laboratoire d'analyses Mahmoud Ziraoui El Mourouj I Centre Medical Al Ahmadi Avenue 07 Novembre 3Ème Etage App. D 3-5 -El Mourouj4 2074 El Mourouj I Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-8de6573f/" data-cherche="Laboratoire d'analyses Mahmoud Ziraoui El Mourouj I Centre Medical Al Ahmadi Avenue 07 Novembre 3Ème Etage App. D 3-5 -El Mourouj4 2074 El Mourouj I Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Mahmoud Ziraoui</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Mourouj I · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Centre Medical Al Ahmadi Avenue 07 Novembre 3Ème Etage App. D 3-5 -El Mourouj4 2074 El Mourouj I</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-f8f50b38/" data-cherche="Laboratoire d'analyses Malek Bahri Naassen Avenue 20 Mars Naasen Ben Arous 1135 Naassen Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-f8f50b38/" data-cherche="Laboratoire d'analyses Malek Bahri Naassen Avenue 20 Mars Naasen Ben Arous 1135 Naassen Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Anatomie pathologique (biopsies) التشريح المرضي" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.anatomie-pathologique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Malek Bahri</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Naassen · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Anatomie pathologique (biopsies)</span><span data-l="ar">مخبر تحاليل · التشريح المرضي</span></span>
   
   <span class="fc-adresse">Avenue 20 Mars Naasen Ben Arous 1135 Naassen</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-5b2123ef/" data-cherche="Laboratoire d'analyses Meherzia Boussen Bou M'Hel Résidence Asma. App B2. Avenue De L'Environnement 2097 Bou M'Hel Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-5b2123ef/" data-cherche="Laboratoire d'analyses Meherzia Boussen Bou M'Hel Résidence Asma. App B2. Avenue De L'Environnement 2097 Bou M'Hel Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Meherzia Boussen</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bou M'Hel · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">Résidence Asma. App B2. Avenue De L'Environnement 2097 Bou M'Hel</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-96da8b41/" data-cherche="Laboratoire d'analyses Mohamed Gharsallah El Mourouj I 1 Avenue De Mahdia Carrefour Medical El Mourouj 1 2074 El Mourouj I Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-96da8b41/" data-cherche="Laboratoire d'analyses Mohamed Gharsallah El Mourouj I 1 Avenue De Mahdia Carrefour Medical El Mourouj 1 2074 El Mourouj I Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Mohamed Gharsallah</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Mourouj I · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">1 Avenue De Mahdia Carrefour Medical El Mourouj 1 2074 El Mourouj I</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-17ed07ad/" data-cherche="Laboratoire d'analyses Mohamed Hamza El Mourouj I Somai Centre Avenue Des Martyrs El Mourouj 3 2074 El Mourouj I Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ben-arous" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ben-arous-17ed07ad/" data-cherche="Laboratoire d'analyses Mohamed Hamza El Mourouj I Somai Centre Avenue Des Martyrs El Mourouj 3 2074 El Mourouj I Ben Arous بن عروس Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="ben-arous" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Mohamed Hamza</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Mourouj I · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">Somai Centre Avenue Des Martyrs El Mourouj 3 2074 El Mourouj I</span>
   

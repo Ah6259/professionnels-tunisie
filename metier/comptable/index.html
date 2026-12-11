@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,247 +44,250 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://oect.org.tn/annuaire-des-membres-de-lordre-des-experts-comptables-de-tunisie-a/" rel="noopener" target="_blank"><span data-l="fr">OECT — Ordre des experts-comptables de Tunisie</span><span data-l="ar">هيئة الخبراء المحاسبين بالبلاد التونسية</span></a> — <span data-l="fr">l'annuaire officiel des experts-comptables inscrits</span><span data-l="ar">الدليل الرسمي للخبراء المحاسبين المرسمين</span></li><li><a href="https://www.cct.tn/annuaire/" rel="noopener" target="_blank"><span data-l="fr">CCT — Compagnie des comptables de Tunisie</span><span data-l="ar">مجمع المحاسبين بالبلاد التونسية</span></a> — <span data-l="fr">l'annuaire des comptables membres, par région</span><span data-l="ar">دليل المحاسبين الأعضاء حسب الجهة</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   <label class="champ"><span class="champ-titre"><span data-l="fr">Gouvernorat</span><span data-l="ar">الولاية</span></span><select id="choix-g"><option value="" data-ar="الكل">Tous</option><option value="ariana" data-ar="أريانة">Ariana</option><option value="beja" data-ar="باجة">Béja</option><option value="ben-arous" data-ar="بن عروس">Ben Arous</option><option value="bizerte" data-ar="بنزرت">Bizerte</option><option value="gabes" data-ar="قابس">Gabès</option><option value="gafsa" data-ar="قفصة">Gafsa</option><option value="jendouba" data-ar="جندوبة">Jendouba</option><option value="kairouan" data-ar="القيروان">Kairouan</option><option value="kasserine" data-ar="القصرين">Kasserine</option><option value="kebili" data-ar="قبلي">Kébili</option><option value="le-kef" data-ar="الكاف">Le Kef</option><option value="mahdia" data-ar="المهدية">Mahdia</option><option value="la-manouba" data-ar="منوبة">La Manouba</option><option value="medenine" data-ar="مدنين">Médenine</option><option value="monastir" data-ar="المنستير">Monastir</option><option value="nabeul" data-ar="نابل">Nabeul</option><option value="sfax" data-ar="صفاقس">Sfax</option><option value="sidi-bouzid" data-ar="سيدي بوزيد">Sidi Bouzid</option><option value="siliana" data-ar="سليانة">Siliana</option><option value="sousse" data-ar="سوسة">Sousse</option><option value="tataouine" data-ar="تطاوين">Tataouine</option><option value="tozeur" data-ar="توزر">Tozeur</option><option value="tunis" data-ar="تونس">Tunis</option><option value="zaghouan" data-ar="زغوان">Zaghouan</option></select></label>
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="comptable.expert-comptable" data-ar="خبراء محاسبون (1837)" data-m="comptable" data-nfr="Experts-comptables (OECT)" data-nar="خبراء محاسبون" data-n="1837">Experts-comptables (OECT) (1837)</option><option value="comptable.comptable" data-ar="محاسبون (65)" data-m="comptable" data-nfr="Comptables (Ordre des comptables)" data-nar="محاسبون" data-n="65">Comptables (Ordre des comptables) (65)</option><option value="comptable.audit" data-ar="التدقيق ومراقبة الحسابات (302)" data-m="comptable" data-nfr="Audit et commissariat aux comptes" data-nar="التدقيق ومراقبة الحسابات" data-n="302">Audit et commissariat aux comptes (302)</option><option value="comptable.conseil" data-ar="الاستشارة والتصرف (246)" data-m="comptable" data-nfr="Conseil et gestion d'entreprise" data-nar="الاستشارة والتصرف" data-n="246">Conseil et gestion d'entreprise (246)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../metier/comptable/liste/index.json?v=b18035bd6b" data-total="1919"><a class="fiche-carte" href="../../fiche/co-off-oect-2538/" data-cherche="2 BO EXPERT AUDIT ET CONSEIL 2 BO EXPERT AUDIT ET CONSEIL Sousse 37 AVENUE DE LA REPUBLIQUE IMMEUBLE BOURAOUIA KAROUI 2EME ETAGE Sousse 4002 Sousse سوسة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="sousse" data-m="comptable">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../metier/comptable/liste/index.json?v=c9feb9757e" data-total="1919"><a class="fiche-carte" href="../../fiche/co-off-oect-2538/" data-cherche="2 BO EXPERT AUDIT ET CONSEIL 2 BO EXPERT AUDIT ET CONSEIL Sousse 37 AVENUE DE LA REPUBLIQUE IMMEUBLE BOURAOUIA KAROUI 2EME ETAGE Sousse 4002 Sousse سوسة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="sousse" data-m="comptable" data-s="comptable.expert-comptable comptable.audit comptable.conseil">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">2 BO EXPERT AUDIT ET CONSEIL 2 BO EXPERT AUDIT ET CONSEIL</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sousse · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">95 940 521</bdi></span>
   <span class="fc-adresse">37 AVENUE DE LA REPUBLIQUE IMMEUBLE BOURAOUIA KAROUI 2EME ETAGE Sousse 4002</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2577/" data-cherche="2A Auditors &amp; Advisors Ariana 15 Rue Bir El Radhouane Ennasr 2 Ariana 2037 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2577/" data-cherche="2A Auditors &amp; Advisors Ariana 15 Rue Bir El Radhouane Ennasr 2 Ariana 2037 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable comptable.audit">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">2A Auditors &amp; Advisors</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 811 340</bdi></span>
   <span class="fc-adresse">15 Rue Bir El Radhouane Ennasr 2 Ariana 2037</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2323/" data-cherche="2AI Accounting Auditing International Tunis 30 RUE D'IRAK 1ER ETAGE TUNIS 1002 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="tunis" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2323/" data-cherche="2AI Accounting Auditing International Tunis 30 RUE D'IRAK 1ER ETAGE TUNIS 1002 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات" data-g="tunis" data-m="comptable" data-s="comptable.expert-comptable comptable.audit">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">2AI Accounting Auditing International</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 822 477</bdi></span>
   <span class="fc-adresse">30 RUE D'IRAK 1ER ETAGE TUNIS 1002</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2345/" data-cherche="2AS Accounting &amp; Auditing Services Tunis RUE DU LAC LEMAN IMM MAK CROWN 2EME ETAGE APPT B2 LES BERGES DU LAC TUNIS 1053 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="tunis" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2345/" data-cherche="2AS Accounting &amp; Auditing Services Tunis RUE DU LAC LEMAN IMM MAK CROWN 2EME ETAGE APPT B2 LES BERGES DU LAC TUNIS 1053 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات" data-g="tunis" data-m="comptable" data-s="comptable.expert-comptable comptable.audit">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">2AS Accounting &amp; Auditing Services</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">36 366 672</bdi></span>
   <span class="fc-adresse">RUE DU LAC LEMAN IMM MAK CROWN 2EME ETAGE APPT B2 LES BERGES DU LAC TUNIS 1053</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2177/" data-cherche="2B AUDIT &amp; CONSULTING 2B AUDIT &amp; CONSULTING Tunis PROMED BUILDING 5EME ETAGE CENTRE URBAIN NORD TUNIS 1082 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="tunis" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2177/" data-cherche="2B AUDIT &amp; CONSULTING 2B AUDIT &amp; CONSULTING Tunis PROMED BUILDING 5EME ETAGE CENTRE URBAIN NORD TUNIS 1082 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="tunis" data-m="comptable" data-s="comptable.expert-comptable comptable.audit comptable.conseil">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">2B AUDIT &amp; CONSULTING 2B AUDIT &amp; CONSULTING</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 822 020</bdi></span>
   <span class="fc-adresse">PROMED BUILDING 5EME ETAGE CENTRE URBAIN NORD TUNIS 1082</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2209/" data-cherche="2CA CONSULTANT AUDITOR CHARTERED ACCOUNTANT Tunis 7 Bis, Rue Ali Ayari El Menzah 9A Tunis 1013 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="tunis" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2209/" data-cherche="2CA CONSULTANT AUDITOR CHARTERED ACCOUNTANT Tunis 7 Bis, Rue Ali Ayari El Menzah 9A Tunis 1013 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات" data-g="tunis" data-m="comptable" data-s="comptable.expert-comptable comptable.audit">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">2CA CONSULTANT AUDITOR CHARTERED ACCOUNTANT</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 888 965</bdi></span>
   <span class="fc-adresse">7 Bis, Rue Ali Ayari El Menzah 9A Tunis 1013</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2513/" data-cherche="2MED AUDIT 2MED AUDIT Sousse Avenue Yasser Arafet-IMM Serray-Bur A23-2ème étage Sousse 4000 Sousse سوسة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="sousse" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2513/" data-cherche="2MED AUDIT 2MED AUDIT Sousse Avenue Yasser Arafet-IMM Serray-Bur A23-2ème étage Sousse 4000 Sousse سوسة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات" data-g="sousse" data-m="comptable" data-s="comptable.expert-comptable comptable.audit">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">2MED AUDIT 2MED AUDIT</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sousse · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">98 947 581</bdi></span>
   <span class="fc-adresse">Avenue Yasser Arafet-IMM Serray-Bur A23-2ème étage Sousse 4000</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2324/" data-cherche="2SC 2S Consulting Tunis Immeuble Les Cascades App 4 Rue du Lac Huron Les Berges du Lac Tunis 1053 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="tunis" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2324/" data-cherche="2SC 2S Consulting Tunis Immeuble Les Cascades App 4 Rue du Lac Huron Les Berges du Lac Tunis 1053 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="tunis" data-m="comptable" data-s="comptable.expert-comptable comptable.conseil">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">2SC 2S Consulting</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 655 448</bdi></span>
   <span class="fc-adresse">Immeuble Les Cascades App 4 Rue du Lac Huron Les Berges du Lac Tunis 1053</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2478/" data-cherche="3A CONSULTING Tunis ESPACE TUNIS BLOC B BUREAU 1-4 1ER ETAGE MONTPLAISIR TUNIS 1073 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="tunis" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2478/" data-cherche="3A CONSULTING Tunis ESPACE TUNIS BLOC B BUREAU 1-4 1ER ETAGE MONTPLAISIR TUNIS 1073 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="tunis" data-m="comptable" data-s="comptable.expert-comptable comptable.conseil">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">3A CONSULTING</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 903 908</bdi></span>
   <span class="fc-adresse">ESPACE TUNIS BLOC B BUREAU 1-4 1ER ETAGE MONTPLAISIR TUNIS 1073</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2265/" data-cherche="4A Auditing Advisory Assistance &amp; Accounting Ariana 29 AVENUE DE L'INDEPENDANCE B15 AU 1ER ETAGE DE LA RESIDENCE MERIEM ARIANA 2080 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2265/" data-cherche="4A Auditing Advisory Assistance &amp; Accounting Ariana 29 AVENUE DE L'INDEPENDANCE B15 AU 1ER ETAGE DE LA RESIDENCE MERIEM ARIANA 2080 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable comptable.audit">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">4A Auditing Advisory Assistance &amp; Accounting</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 711 793</bdi></span>
   <span class="fc-adresse">29 AVENUE DE L'INDEPENDANCE B15 AU 1ER ETAGE DE LA RESIDENCE MERIEM ARIANA 2080</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2542/" data-cherche="A AND M CONSULTING Ben Arous 32 RUE SALMEN EL FARSI BOUMHAL BEN AROUS 2097 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2542/" data-cherche="A AND M CONSULTING Ben Arous 32 RUE SALMEN EL FARSI BOUMHAL BEN AROUS 2097 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable comptable.conseil">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">A AND M CONSULTING</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">36 286 382</bdi></span>
   <span class="fc-adresse">32 RUE SALMEN EL FARSI BOUMHAL BEN AROUS 2097</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2338/" data-cherche="A K ABDENNADHER ET KHEDHIRA Tunis 48 AVENUE OTHMAN IBN AFFANE IMM MESSAI MENZAH 8 TUNIS Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="tunis" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2338/" data-cherche="A K ABDENNADHER ET KHEDHIRA Tunis 48 AVENUE OTHMAN IBN AFFANE IMM MESSAI MENZAH 8 TUNIS Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="tunis" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">A K ABDENNADHER ET KHEDHIRA</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 703 467</bdi></span>
   <span class="fc-adresse">48 AVENUE OTHMAN IBN AFFANE IMM MESSAI MENZAH 8 TUNIS</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2229/" data-cherche="A.B.C.S. AUDIT BUSINESS &amp; CONSULTING SERVICES Tunis 77 RUE IBN KHALDOUN 2EME ETAGE TUNIS 1001 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="tunis" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2229/" data-cherche="A.B.C.S. AUDIT BUSINESS &amp; CONSULTING SERVICES Tunis 77 RUE IBN KHALDOUN 2EME ETAGE TUNIS 1001 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="tunis" data-m="comptable" data-s="comptable.expert-comptable comptable.audit comptable.conseil">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">A.B.C.S. AUDIT BUSINESS &amp; CONSULTING SERVICES</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">36 366 556</bdi></span>
   <span class="fc-adresse">77 RUE IBN KHALDOUN 2EME ETAGE TUNIS 1001</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2192/" data-cherche="A.G.C Audit Gestion &amp; Conseil Ariana CITE SOLEIL RUE ALI DOUAJI IMM I EL MENZAH 5 ARIANA 2091 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2192/" data-cherche="A.G.C Audit Gestion &amp; Conseil Ariana CITE SOLEIL RUE ALI DOUAJI IMM I EL MENZAH 5 ARIANA 2091 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable comptable.audit comptable.conseil">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">A.G.C Audit Gestion &amp; Conseil</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 234 203</bdi></span>
   <span class="fc-adresse">CITE SOLEIL RUE ALI DOUAJI IMM I EL MENZAH 5 ARIANA 2091</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2078/" data-cherche="A.S.I. Audit &amp; Systems International Tunis 14 RUE HASSEN IBN THABET MENZAH VII TUNIS 1004 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="tunis" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2078/" data-cherche="A.S.I. Audit &amp; Systems International Tunis 14 RUE HASSEN IBN THABET MENZAH VII TUNIS 1004 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات" data-g="tunis" data-m="comptable" data-s="comptable.expert-comptable comptable.audit">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">A.S.I. Audit &amp; Systems International</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 754 529</bdi></span>
   <span class="fc-adresse">14 RUE HASSEN IBN THABET MENZAH VII TUNIS 1004</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2462/" data-cherche="A&amp;B AUDIT ADVISORY FOR BUSINESS Tunis 14 RUE JAAFER EL BARMAKI MUTUELLEVILLE TUNIS 1082 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="tunis" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2462/" data-cherche="A&amp;B AUDIT ADVISORY FOR BUSINESS Tunis 14 RUE JAAFER EL BARMAKI MUTUELLEVILLE TUNIS 1082 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات" data-g="tunis" data-m="comptable" data-s="comptable.expert-comptable comptable.audit">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">A&amp;B AUDIT ADVISORY FOR BUSINESS</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">70 038 093</bdi></span>
   <span class="fc-adresse">14 RUE JAAFER EL BARMAKI MUTUELLEVILLE TUNIS 1082</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2393/" data-cherche="A2C Audit Comptabilité &amp; Conseil Tunis A32 RUE DE LAC LEMAN, RESIDENCE LAC 2001 IMMEUBLE PRIMA A TUNIS 1053 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="tunis" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2393/" data-cherche="A2C Audit Comptabilité &amp; Conseil Tunis A32 RUE DE LAC LEMAN, RESIDENCE LAC 2001 IMMEUBLE PRIMA A TUNIS 1053 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="tunis" data-m="comptable" data-s="comptable.expert-comptable comptable.audit comptable.conseil">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">A2C Audit Comptabilité &amp; Conseil</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 961 260</bdi></span>
   <span class="fc-adresse">A32 RUE DE LAC LEMAN, RESIDENCE LAC 2001 IMMEUBLE PRIMA A TUNIS 1053</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2554/" data-cherche="A2M2A AM MANAGEMENT AUDITING &amp; ACCOUNTING Tunis CENTRE URBAIN NORD INTERNATIONAL CITY CENTER 3 BLOC B - B1.3 TUNIS 1082 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="tunis" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2554/" data-cherche="A2M2A AM MANAGEMENT AUDITING &amp; ACCOUNTING Tunis CENTRE URBAIN NORD INTERNATIONAL CITY CENTER 3 BLOC B - B1.3 TUNIS 1082 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات" data-g="tunis" data-m="comptable" data-s="comptable.expert-comptable comptable.audit">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">A2M2A AM MANAGEMENT AUDITING &amp; ACCOUNTING</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">22 350 349</bdi></span>
   <span class="fc-adresse">CENTRE URBAIN NORD INTERNATIONAL CITY CENTER 3 BLOC B - B1.3 TUNIS 1082</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2289/" data-cherche="A3C Audit Accounting Advisory Consulting Tunis AV DU JAPON TOUR NARCISSE B 3-3 Montplaisir Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="tunis" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2289/" data-cherche="A3C Audit Accounting Advisory Consulting Tunis AV DU JAPON TOUR NARCISSE B 3-3 Montplaisir Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="tunis" data-m="comptable" data-s="comptable.expert-comptable comptable.audit comptable.conseil">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">A3C Audit Accounting Advisory Consulting</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 908 501</bdi></span>
   <span class="fc-adresse">AV DU JAPON TOUR NARCISSE B 3-3 Montplaisir</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2022/" data-cherche="AA Auditeurs Associés Tunis ESPACE EL AZIZ RUE 8366 BUREAU A-2-1 TUNIS 1073 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="tunis" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2022/" data-cherche="AA Auditeurs Associés Tunis ESPACE EL AZIZ RUE 8366 BUREAU A-2-1 TUNIS 1073 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات" data-g="tunis" data-m="comptable" data-s="comptable.expert-comptable comptable.audit">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AA Auditeurs Associés</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 782 616</bdi></span>
   <span class="fc-adresse">ESPACE EL AZIZ RUE 8366 BUREAU A-2-1 TUNIS 1073</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2141/" data-cherche="AAA Audit Accounting &amp; Assistance Tunis B5-1, IMMEUBLE INTERNATIONAL CITY CENTER III, CENTRE URBAIN NORD TUNIS 1082 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="tunis" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2141/" data-cherche="AAA Audit Accounting &amp; Assistance Tunis B5-1, IMMEUBLE INTERNATIONAL CITY CENTER III, CENTRE URBAIN NORD TUNIS 1082 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات" data-g="tunis" data-m="comptable" data-s="comptable.expert-comptable comptable.audit">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AAA Audit Accounting &amp; Assistance</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">70 817 038</bdi></span>
   <span class="fc-adresse">B5-1, IMMEUBLE INTERNATIONAL CITY CENTER III, CENTRE URBAIN NORD TUNIS 1082</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-web-gafsa-oect-aac/" data-cherche="AAC Gafsa AV JAMEL ABDENACEUR IMM NEW SPACE BUREAU B1 2EME ETAGE GAFSA 2100 Gafsa قفصة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="gafsa" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-web-gafsa-oect-aac/" data-cherche="AAC Gafsa AV JAMEL ABDENACEUR IMM NEW SPACE BUREAU B1 2EME ETAGE GAFSA 2100 Gafsa قفصة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="gafsa" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AAC</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">76 221 290</bdi></span>
   <span class="fc-adresse">AV JAMEL ABDENACEUR IMM NEW SPACE BUREAU B1 2EME ETAGE GAFSA 2100</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2624/" data-cherche="AAC Accounting Audit Consulting Tunis Bureau A7.2 Cléopâtre Center Centre Urbain Nord Tunis 1082 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="tunis" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2624/" data-cherche="AAC Accounting Audit Consulting Tunis Bureau A7.2 Cléopâtre Center Centre Urbain Nord Tunis 1082 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="tunis" data-m="comptable" data-s="comptable.expert-comptable comptable.audit comptable.conseil">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AAC Accounting Audit Consulting</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">95 680 651</bdi></span>
   <span class="fc-adresse">Bureau A7.2 Cléopâtre Center Centre Urbain Nord Tunis 1082</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/co-off-oect-2260/" data-cherche="AAC Audit &amp; Accounting Company Tunis 13 Rue Touhemi Negra Ennasr 2 Ariana 2037 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="tunis" data-m="comptable">
+<a class="fiche-carte" href="../../fiche/co-off-oect-2260/" data-cherche="AAC Audit &amp; Accounting Company Tunis 13 Rue Touhemi Negra Ennasr 2 Ariana 2037 Tunis تونس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات" data-g="tunis" data-m="comptable" data-s="comptable.expert-comptable comptable.audit">
   <img class="ill-metier" src="../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AAC Audit &amp; Accounting Company</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">70 738 102</bdi></span>
   <span class="fc-adresse">13 Rue Touhemi Negra Ennasr 2 Ariana 2037</span>
   

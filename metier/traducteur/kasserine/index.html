@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,10 +44,13 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://www.justice.gov.tn/index.php?id=368" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Justice — traducteurs assermentés par langue</span><span data-l="ar">وزارة العدل — جدول المترجمين المحلفين حسب الاختصاص</span></a> — <span data-l="fr">la liste officielle des traducteurs assermentés, langue par langue</span><span data-l="ar">الجدول الرسمي للمترجمين المحلفين حسب اللغة</span></li><li><a href="https://www.justice.gov.tn/index.php?id=369" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Justice — traducteurs assermentés par région</span><span data-l="ar">وزارة العدل — جدول المترجمين المحلفين حسب الدوائر</span></a> — <span data-l="fr">la même liste officielle, classée par tribunal</span><span data-l="ar">نفس الجدول الرسمي مرتّبًا حسب المحاكم</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="traducteur.anglais" data-ar="الإنجليزية (5)" data-m="traducteur" data-nfr="Anglais" data-nar="الإنجليزية" data-n="5">Anglais (5)</option><option value="traducteur.francais" data-ar="الفرنسية (2)" data-m="traducteur" data-nfr="Français" data-nar="الفرنسية" data-n="2">Français (2)</option><option value="traducteur.italien" data-ar="الإيطالية (1)" data-m="traducteur" data-nfr="Italien" data-nar="الإيطالية" data-n="1">Italien (1)</option><option value="traducteur.allemand" data-ar="الألمانية (1)" data-m="traducteur" data-nfr="Allemand" data-nar="الألمانية" data-n="1">Allemand (1)</option></select></div>
 </div>
 <div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/an-web-mj-traducteur-kasserine-2/" data-cherche="بلال الفالحي Kasserine نهج طارق ابن زياد قرب عيادة بدر الدين ميساوي القصرين 1200 Kasserine القصرين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="kasserine" data-m="traducteur">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
@@ -59,62 +62,62 @@
   <span class="fc-adresse">نهج طارق ابن زياد قرب عيادة بدر الدين ميساوي القصرين 1200</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-kasserine-c57a72c8/" data-cherche="خلود طرشي Kasserine شارع الحبيب بورقيبة القصرين 1200 Kasserine القصرين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="kasserine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-kasserine-c57a72c8/" data-cherche="خلود طرشي Kasserine شارع الحبيب بورقيبة القصرين 1200 Kasserine القصرين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="kasserine" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">خلود طرشي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kasserine · <span data-l="fr">Kasserine</span><span data-l="ar">القصرين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">55 110 057</bdi></span>
   <span class="fc-adresse">شارع الحبيب بورقيبة القصرين 1200</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-kasserine-978cc8ab/" data-cherche="ذكرى بالقاسمي Kasserine الطباقة حيدرة 1221 القصرين Kasserine القصرين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="kasserine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-kasserine-978cc8ab/" data-cherche="ذكرى بالقاسمي Kasserine الطباقة حيدرة 1221 القصرين Kasserine القصرين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="kasserine" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ذكرى بالقاسمي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kasserine · <span data-l="fr">Kasserine</span><span data-l="ar">القصرين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">24 232 261</bdi></span>
   <span class="fc-adresse">الطباقة حيدرة 1221 القصرين</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-kasserine-fa6bd6ff/" data-cherche="رفيق بنجدو Kasserine شارع 14 جانفي عمارة لطفي ميالد الطابق الثالث Kasserine القصرين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="kasserine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-kasserine-fa6bd6ff/" data-cherche="رفيق بنجدو Kasserine شارع 14 جانفي عمارة لطفي ميالد الطابق الثالث Kasserine القصرين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="kasserine" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">رفيق بنجدو</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kasserine · <span data-l="fr">Kasserine</span><span data-l="ar">القصرين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">51 942 924</bdi></span>
   <span class="fc-adresse">شارع 14 جانفي عمارة لطفي ميالد الطابق الثالث</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-kasserine-efd1f528/" data-cherche="سامي بوزيدي Kasserine شارع 14 جانفي عدد 303 مقابل نزل أميدرا القصرين Kasserine القصرين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="kasserine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-kasserine-efd1f528/" data-cherche="سامي بوزيدي Kasserine شارع 14 جانفي عدد 303 مقابل نزل أميدرا القصرين Kasserine القصرين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="kasserine" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">سامي بوزيدي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kasserine · <span data-l="fr">Kasserine</span><span data-l="ar">القصرين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">52 060 714</bdi></span>
   <span class="fc-adresse">شارع 14 جانفي عدد 303 مقابل نزل أميدرا القصرين</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-kasserine-c3dc98de/" data-cherche="سامية مناعي Kasserine شارع 13 أوت قبالة المحكمة االبتدائية القصرين عمارة السعداوي الطابق الأول Kasserine القصرين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="kasserine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-kasserine-c3dc98de/" data-cherche="سامية مناعي Kasserine شارع 13 أوت قبالة المحكمة االبتدائية القصرين عمارة السعداوي الطابق الأول Kasserine القصرين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="kasserine" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">سامية مناعي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kasserine · <span data-l="fr">Kasserine</span><span data-l="ar">القصرين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">98 927 173</bdi></span>
   <span class="fc-adresse">شارع 13 أوت قبالة المحكمة االبتدائية القصرين عمارة السعداوي الطابق الأول</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-kasserine-105a70a3/" data-cherche="سامية نداري Kasserine شارع الحبيب بورقيبة قرب قصر العدالة القصرين 1200 Kasserine القصرين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="kasserine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-kasserine-105a70a3/" data-cherche="سامية نداري Kasserine شارع الحبيب بورقيبة قرب قصر العدالة القصرين 1200 Kasserine القصرين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="kasserine" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">سامية نداري</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kasserine · <span data-l="fr">Kasserine</span><span data-l="ar">القصرين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">77 414 008</bdi></span>
   <span class="fc-adresse">شارع الحبيب بورقيبة قرب قصر العدالة القصرين 1200</span>
   
@@ -139,32 +142,32 @@
   <span class="fc-adresse">نهج الحبيب ثامر عدد 20 الطابق 2 شقة ب القصرين</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-kasserine-fa21bbfe/" data-cherche="محمد العابد Kasserine الفالجاة ماجل بن العابس القصرين Kasserine القصرين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="kasserine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-kasserine-fa21bbfe/" data-cherche="محمد العابد Kasserine الفالجاة ماجل بن العابس القصرين Kasserine القصرين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="kasserine" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">محمد العابد</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kasserine · <span data-l="fr">Kasserine</span><span data-l="ar">القصرين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">28 148 695</bdi></span>
   <span class="fc-adresse">الفالجاة ماجل بن العابس القصرين</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-kasserine-1bd4df5c/" data-cherche="مروه بلقاسمي Kasserine حي الجامع معتمدية حيدرة القصرين Kasserine القصرين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="kasserine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-kasserine-1bd4df5c/" data-cherche="مروه بلقاسمي Kasserine حي الجامع معتمدية حيدرة القصرين Kasserine القصرين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="kasserine" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">مروه بلقاسمي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kasserine · <span data-l="fr">Kasserine</span><span data-l="ar">القصرين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">99 291 217</bdi></span>
   <span class="fc-adresse">حي الجامع معتمدية حيدرة القصرين</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-kasserine-98b59ccb/" data-cherche="نهى سلطاني Kasserine نهج 13 أوت القصرين قبالة المحكمة االبتدائية Kasserine القصرين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="kasserine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-kasserine-98b59ccb/" data-cherche="نهى سلطاني Kasserine نهج 13 أوت القصرين قبالة المحكمة االبتدائية Kasserine القصرين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="kasserine" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">نهى سلطاني</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kasserine · <span data-l="fr">Kasserine</span><span data-l="ar">القصرين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">99 291 217</bdi></span>
   <span class="fc-adresse">نهج 13 أوت القصرين قبالة المحكمة االبتدائية</span>
   

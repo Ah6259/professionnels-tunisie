@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,17 +44,20 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://www.justice.gov.tn/index.php?id=368" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Justice — traducteurs assermentés par langue</span><span data-l="ar">وزارة العدل — جدول المترجمين المحلفين حسب الاختصاص</span></a> — <span data-l="fr">la liste officielle des traducteurs assermentés, langue par langue</span><span data-l="ar">الجدول الرسمي للمترجمين المحلفين حسب اللغة</span></li><li><a href="https://www.justice.gov.tn/index.php?id=369" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Justice — traducteurs assermentés par région</span><span data-l="ar">وزارة العدل — جدول المترجمين المحلفين حسب الدوائر</span></a> — <span data-l="fr">la même liste officielle, classée par tribunal</span><span data-l="ar">نفس الجدول الرسمي مرتّبًا حسب المحاكم</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="traducteur.anglais" data-ar="الإنجليزية (4)" data-m="traducteur" data-nfr="Anglais" data-nar="الإنجليزية" data-n="4">Anglais (4)</option><option value="traducteur.italien" data-ar="الإيطالية (5)" data-m="traducteur" data-nfr="Italien" data-nar="الإيطالية" data-n="5">Italien (5)</option><option value="traducteur.allemand" data-ar="الألمانية (3)" data-m="traducteur" data-nfr="Allemand" data-nar="الألمانية" data-n="3">Allemand (3)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-34654128/" data-cherche="أنيس واجه Mahdia نهج الحبيب ثامر المهدية Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="mahdia" data-m="traducteur">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-34654128/" data-cherche="أنيس واجه Mahdia نهج الحبيب ثامر المهدية Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="mahdia" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أنيس واجه</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">98 815 267</bdi></span>
   <span class="fc-adresse">نهج الحبيب ثامر المهدية</span>
   
@@ -69,22 +72,22 @@
   <span class="fc-adresse">شارع البشير صفر المهدية 5100</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-bdb82bc8/" data-cherche="حاتم الدريدي Mahdia عمارة لسعد الحاج رمضان نهج البشير صفر المهدية Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="mahdia" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-bdb82bc8/" data-cherche="حاتم الدريدي Mahdia عمارة لسعد الحاج رمضان نهج البشير صفر المهدية Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="mahdia" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">حاتم الدريدي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">54 878 008</bdi></span>
   <span class="fc-adresse">عمارة لسعد الحاج رمضان نهج البشير صفر المهدية</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-22d17e5e/" data-cherche="حمده تبرة Mahdia شارع 02 مارس 1934 عمارة المستقبل عبد الواحد محمد الطابق الأول مكتب عدد 4 المهدية Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="mahdia" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-22d17e5e/" data-cherche="حمده تبرة Mahdia شارع 02 مارس 1934 عمارة المستقبل عبد الواحد محمد الطابق الأول مكتب عدد 4 المهدية Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="mahdia" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">حمده تبرة</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">97 712 154</bdi></span>
   <span class="fc-adresse">شارع 02 مارس 1934 عمارة المستقبل عبد الواحد محمد الطابق الأول مكتب عدد 4 المهدية</span>
   
@@ -99,92 +102,92 @@
   <span class="fc-adresse">شارع الحبيب بورقيبة 5111 هيبون المهدية</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-33d5ef3b/" data-cherche="رحاب عالية Mahdia شارع 02 مارس هيبون المهدية Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="mahdia" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-33d5ef3b/" data-cherche="رحاب عالية Mahdia شارع 02 مارس هيبون المهدية Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="mahdia" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">رحاب عالية</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">26 719 167</bdi></span>
   <span class="fc-adresse">شارع 02 مارس هيبون المهدية</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-1259640a/" data-cherche="شوقي قاسم Mahdia شارع البشير صفر بجانب مكتب الإشهاد محمد الزدام 5100 المهدية Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="mahdia" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-1259640a/" data-cherche="شوقي قاسم Mahdia شارع البشير صفر بجانب مكتب الإشهاد محمد الزدام 5100 المهدية Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="mahdia" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">شوقي قاسم</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">92 761 762</bdi></span>
   <span class="fc-adresse">شارع البشير صفر بجانب مكتب الإشهاد محمد الزدام 5100 المهدية</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-7d746794/" data-cherche="عبد السالم بنور Mahdia 600 شارع الحبيب بورقيبة هيبون المهدية 5111 Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="mahdia" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-7d746794/" data-cherche="عبد السالم بنور Mahdia 600 شارع الحبيب بورقيبة هيبون المهدية 5111 Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="mahdia" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">عبد السالم بنور</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">21 181 329</bdi></span>
   <span class="fc-adresse">600 شارع الحبيب بورقيبة هيبون المهدية 5111</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-2f9bd5fe/" data-cherche="علي شوشاني Mahdia عمارة بوشناق شارع البشير صفر 5100 المهدية Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="mahdia" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-2f9bd5fe/" data-cherche="علي شوشاني Mahdia عمارة بوشناق شارع البشير صفر 5100 المهدية Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="mahdia" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">علي شوشاني</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">98 466 849</bdi></span>
   <span class="fc-adresse">عمارة بوشناق شارع البشير صفر 5100 المهدية</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-170a6ad5/" data-cherche="مالك االزعر Mahdia ساحة االستقالل رقم 07 سيدي علون المهدية Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="mahdia" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-170a6ad5/" data-cherche="مالك االزعر Mahdia ساحة االستقالل رقم 07 سيدي علون المهدية Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="mahdia" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">مالك االزعر</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">24 151 434</bdi></span>
   <span class="fc-adresse">ساحة االستقالل رقم 07 سيدي علون المهدية</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-f26065b6/" data-cherche="منى زنطور Mahdia نهج سيدي مسعود رجيش المهدية 5121 Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="mahdia" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-f26065b6/" data-cherche="منى زنطور Mahdia نهج سيدي مسعود رجيش المهدية 5121 Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="mahdia" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">منى زنطور</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">25 546 003</bdi></span>
   <span class="fc-adresse">نهج سيدي مسعود رجيش المهدية 5121</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-0de00538/" data-cherche="نائرة مبروك Mahdia عمارة حكيم الطابق الثاني مكتب عدد 7 شارع علي بلهوان قبالة قصر المالية المهدية Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="mahdia" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-0de00538/" data-cherche="نائرة مبروك Mahdia عمارة حكيم الطابق الثاني مكتب عدد 7 شارع علي بلهوان قبالة قصر المالية المهدية Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="mahdia" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">نائرة مبروك</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">41 781 861</bdi></span>
   <span class="fc-adresse">عمارة حكيم الطابق الثاني مكتب عدد 7 شارع علي بلهوان قبالة قصر المالية المهدية</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-2197f14d/" data-cherche="نادرة التومي Mahdia نهج المعري قصور الساف المهدية 5180 Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="mahdia" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-2197f14d/" data-cherche="نادرة التومي Mahdia نهج المعري قصور الساف المهدية 5180 Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="mahdia" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">نادرة التومي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">96 814 009</bdi></span>
   <span class="fc-adresse">نهج المعري قصور الساف المهدية 5180</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-0dc7e42a/" data-cherche="يسرى الصغير Mahdia نهج ساقية سيدي يوسف المهدية 5100 Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="mahdia" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-mahdia-0dc7e42a/" data-cherche="يسرى الصغير Mahdia نهج ساقية سيدي يوسف المهدية 5100 Mahdia المهدية Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="mahdia" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">يسرى الصغير</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">50 325 257</bdi></span>
   <span class="fc-adresse">نهج ساقية سيدي يوسف المهدية 5100</span>
   

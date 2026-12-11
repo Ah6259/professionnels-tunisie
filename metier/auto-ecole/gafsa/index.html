@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,27 +44,30 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://www.attt.com.tn/" rel="noopener" target="_blank"><span data-l="fr">ATTT — Agence technique des transports terrestres</span><span data-l="ar">الوكالة الفنية للنقل البري</span></a> — <span data-l="fr">l'organisme public des examens du permis de conduire (délais des examens)</span><span data-l="ar">الهيكل العمومي لامتحانات رخص السياقة (آجال الامتحانات)</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="auto-ecole.voiture" data-ar="رخصة السيارة (2)" data-m="auto-ecole" data-nfr="Permis voiture (B)" data-nar="رخصة السيارة" data-n="2">Permis voiture (B) (2)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/ae-web-gafsa-al-emtiez/" data-cherche="Auto Ecole Al Emtiez Gafsa Gafsa قفصة Auto-école مدرسة سياقة auto-école auto ecole école de conduite permis moniteur conduite مدرسة سياقة تعليم السياقة رخصة" data-g="gafsa" data-m="auto-ecole">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/ae-web-gafsa-al-emtiez/" data-cherche="Auto Ecole Al Emtiez Gafsa Gafsa قفصة Auto-école مدرسة سياقة auto-école auto ecole école de conduite permis moniteur conduite مدرسة سياقة تعليم السياقة رخصة Permis voiture (B) رخصة السيارة" data-g="gafsa" data-m="auto-ecole" data-s="auto-ecole.voiture">
   <img class="ill-metier" src="../../../assets/metiers/auto-ecole.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Auto Ecole Al Emtiez</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Auto-école</span><span data-l="ar">مدرسة سياقة</span></span>
+  <span class="fc-metier"><span data-l="fr">Auto-école · Permis voiture (B)</span><span data-l="ar">مدرسة سياقة · رخصة السيارة</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">26 269 555</bdi></span>
   
   
 </a>
-<a class="fiche-carte" href="../../../fiche/ae-web-gafsa-wassel-othman/" data-cherche="Auto école Wassel Othman مدرسة تعليم سياقة واصل عثمان Gafsa Rue Abidjan, cité des Jeunes, Gafsa Gafsa قفصة Auto-école مدرسة سياقة auto-école auto ecole école de conduite permis moniteur conduite مدرسة سياقة تعليم السياقة رخصة" data-g="gafsa" data-m="auto-ecole">
+<a class="fiche-carte" href="../../../fiche/ae-web-gafsa-wassel-othman/" data-cherche="Auto école Wassel Othman مدرسة تعليم سياقة واصل عثمان Gafsa Rue Abidjan, cité des Jeunes, Gafsa Gafsa قفصة Auto-école مدرسة سياقة auto-école auto ecole école de conduite permis moniteur conduite مدرسة سياقة تعليم السياقة رخصة Permis voiture (B) رخصة السيارة" data-g="gafsa" data-m="auto-ecole" data-s="auto-ecole.voiture">
   <img class="ill-metier" src="../../../assets/metiers/auto-ecole.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Auto école Wassel Othman <span class="fc-ar" lang="ar">مدرسة تعليم سياقة واصل عثمان</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Auto-école</span><span data-l="ar">مدرسة سياقة</span></span>
+  <span class="fc-metier"><span data-l="fr">Auto-école · Permis voiture (B)</span><span data-l="ar">مدرسة سياقة · رخصة السيارة</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">23 235 230</bdi></span>
   <span class="fc-adresse">Rue Abidjan, cité des Jeunes, Gafsa</span>
   

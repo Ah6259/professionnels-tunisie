@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,12 +44,15 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://www.justice.gov.tn/index.php?id=368" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Justice — traducteurs assermentés par langue</span><span data-l="ar">وزارة العدل — جدول المترجمين المحلفين حسب الاختصاص</span></a> — <span data-l="fr">la liste officielle des traducteurs assermentés, langue par langue</span><span data-l="ar">الجدول الرسمي للمترجمين المحلفين حسب اللغة</span></li><li><a href="https://www.justice.gov.tn/index.php?id=369" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Justice — traducteurs assermentés par région</span><span data-l="ar">وزارة العدل — جدول المترجمين المحلفين حسب الدوائر</span></a> — <span data-l="fr">la même liste officielle, classée par tribunal</span><span data-l="ar">نفس الجدول الرسمي مرتّبًا حسب المحاكم</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="traducteur.anglais" data-ar="الإنجليزية (8)" data-m="traducteur" data-nfr="Anglais" data-nar="الإنجليزية" data-n="8">Anglais (8)</option><option value="traducteur.francais" data-ar="الفرنسية (9)" data-m="traducteur" data-nfr="Français" data-nar="الفرنسية" data-n="9">Français (9)</option><option value="traducteur.italien" data-ar="الإيطالية (1)" data-m="traducteur" data-nfr="Italien" data-nar="الإيطالية" data-n="1">Italien (1)</option><option value="traducteur.allemand" data-ar="الألمانية (4)" data-m="traducteur" data-nfr="Allemand" data-nar="الألمانية" data-n="4">Allemand (4)</option><option value="traducteur.espagnol" data-ar="الإسبانية (2)" data-m="traducteur" data-nfr="Espagnol" data-nar="الإسبانية" data-n="2">Espagnol (2)</option><option value="traducteur.chinois" data-ar="الصينية (1)" data-m="traducteur" data-nfr="Chinois" data-nar="الصينية" data-n="1">Chinois (1)</option><option value="traducteur.signes" data-ar="لغة الإشارات (1)" data-m="traducteur" data-nfr="Langue des signes" data-nar="لغة الإشارات" data-n="1">Langue des signes (1)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/traducteur/medenine/liste/index.json?v=ad112cf7ab" data-total="30"><a class="fiche-carte" href="../../../fiche/an-web-medenine-kais-ben-slama/" data-cherche="Maître Kais Ben Slama, traducteur assermenté Djerba Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/traducteur/medenine/liste/index.json?v=2de6ea494b" data-total="30"><a class="fiche-carte" href="../../../fiche/an-web-medenine-kais-ben-slama/" data-cherche="Maître Kais Ben Slama, traducteur assermenté Djerba Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Maître Kais Ben Slama, traducteur assermenté</span>
   
@@ -59,32 +62,32 @@
   
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-b6b0c13f/" data-cherche="أسامة جراد Médenine 05 نهج سيدي عباس حومة السوق جربة 4180 Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-b6b0c13f/" data-cherche="أسامة جراد Médenine 05 نهج سيدي عباس حومة السوق جربة 4180 Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="medenine" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أسامة جراد</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">28 591 676</bdi></span>
   <span class="fc-adresse">05 نهج سيدي عباس حومة السوق جربة 4180</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-08a9f147/" data-cherche="أسماء بوسفارة Médenine شارع عبد الحميد القاضي أمام محطة أويلبيا حومة السوق جربة Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-08a9f147/" data-cherche="أسماء بوسفارة Médenine شارع عبد الحميد القاضي أمام محطة أويلبيا حومة السوق جربة Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="medenine" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أسماء بوسفارة</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">97 742 616</bdi></span>
   <span class="fc-adresse">شارع عبد الحميد القاضي أمام محطة أويلبيا حومة السوق جربة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-4c6a5506/" data-cherche="أمال بوضياف Médenine حي الرجاء مدنين الشرقية 4100 مدنين Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-4c6a5506/" data-cherche="أمال بوضياف Médenine حي الرجاء مدنين الشرقية 4100 مدنين Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="medenine" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أمال بوضياف</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">29 955 750</bdi></span>
   <span class="fc-adresse">حي الرجاء مدنين الشرقية 4100 مدنين</span>
   
@@ -99,42 +102,42 @@
   <span class="fc-adresse">شارع 2 ماي 1966 عمارة بوسعيد الطابق 2 مكتب 5 مدنين</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-4a283251/" data-cherche="إسراء الخرشاني Médenine عمارة التريكي الطابق الثاني شارع 2 ماي 1966 مدنين Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-4a283251/" data-cherche="إسراء الخرشاني Médenine عمارة التريكي الطابق الثاني شارع 2 ماي 1966 مدنين Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="medenine" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">إسراء الخرشاني</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">23 075 677</bdi></span>
   <span class="fc-adresse">عمارة التريكي الطابق الثاني شارع 2 ماي 1966 مدنين</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-1ec9fcd2/" data-cherche="إسراء حنيني Médenine مكتب عدد 24 الطابق الثاني مجمع المحطة ميدون قبالة المعهد الثانوي ميدون جربة Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-1ec9fcd2/" data-cherche="إسراء حنيني Médenine مكتب عدد 24 الطابق الثاني مجمع المحطة ميدون قبالة المعهد الثانوي ميدون جربة Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="medenine" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">إسراء حنيني</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">23 232 506</bdi></span>
   <span class="fc-adresse">مكتب عدد 24 الطابق الثاني مجمع المحطة ميدون قبالة المعهد الثانوي ميدون جربة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-a2d1f41e/" data-cherche="ابتهال كرونه Médenine مقر التوطين &quot; Domiciliation&quot; جربة ميدون مغازة كارفور ومعهد ميدون Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-a2d1f41e/" data-cherche="ابتهال كرونه Médenine مقر التوطين &quot; Domiciliation&quot; جربة ميدون مغازة كارفور ومعهد ميدون Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="medenine" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ابتهال كرونه</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">27 266 868</bdi></span>
   <span class="fc-adresse">مقر التوطين &quot; Domiciliation&quot; جربة ميدون مغازة كارفور ومعهد ميدون</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-69a9d9a2/" data-cherche="البشير دادي Médenine عمارة االسود جرجيس مدنين Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-69a9d9a2/" data-cherche="البشير دادي Médenine عمارة االسود جرجيس مدنين Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="medenine" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">البشير دادي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">21 497 166</bdi></span>
   <span class="fc-adresse">عمارة االسود جرجيس مدنين</span>
   
@@ -149,62 +152,62 @@
   <span class="fc-adresse">شارع الحبيب بورقيبة عدد 65 مدنين</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-084e7e85/" data-cherche="الوليد الشعافي Médenine مكتب التايب التايب الترجمة 65 شارع الحبيب بورقيبة –الطابق الأول مدنين 4100 Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-084e7e85/" data-cherche="الوليد الشعافي Médenine مكتب التايب التايب الترجمة 65 شارع الحبيب بورقيبة –الطابق الأول مدنين 4100 Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="medenine" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">الوليد الشعافي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">98 994 519</bdi></span>
   <span class="fc-adresse">مكتب التايب التايب الترجمة 65 شارع الحبيب بورقيبة –الطابق الأول مدنين 4100</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-9610cb7a/" data-cherche="حنان الورغي Médenine عمارة االمام الطابق االرضي طريق تطاوين – مدنين 4100 Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-9610cb7a/" data-cherche="حنان الورغي Médenine عمارة االمام الطابق االرضي طريق تطاوين – مدنين 4100 Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="medenine" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">حنان الورغي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">25 952 634</bdi></span>
   <span class="fc-adresse">عمارة االمام الطابق االرضي طريق تطاوين – مدنين 4100</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-afb90469/" data-cherche="رؤى الحاجي Médenine ساحة مختار عطية حومة السوق جربة 4180 Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-afb90469/" data-cherche="رؤى الحاجي Médenine ساحة مختار عطية حومة السوق جربة 4180 Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Espagnol الإسبانية" data-g="medenine" data-m="traducteur" data-s="traducteur.espagnol">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">رؤى الحاجي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Espagnol</span><span data-l="ar">مترجم · الإسبانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">98 470 445</bdi></span>
   <span class="fc-adresse">ساحة مختار عطية حومة السوق جربة 4180</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-a6221244/" data-cherche="راوية الشفار Médenine 48 نهج أبو القاسم الشابي 4170 جرجيس مدنين Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-a6221244/" data-cherche="راوية الشفار Médenine 48 نهج أبو القاسم الشابي 4170 جرجيس مدنين Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="medenine" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">راوية الشفار</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">29 577 116</bdi></span>
   <span class="fc-adresse">48 نهج أبو القاسم الشابي 4170 جرجيس مدنين</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-744e17ce/" data-cherche="ريم بوصفارة Médenine 93 شارع حبيب بورقيبة حومة السوق جربة Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-744e17ce/" data-cherche="ريم بوصفارة Médenine 93 شارع حبيب بورقيبة حومة السوق جربة Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="medenine" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ريم بوصفارة</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">22 889 319</bdi></span>
   <span class="fc-adresse">93 شارع حبيب بورقيبة حومة السوق جربة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-64bb7a5a/" data-cherche="زينب بن العروسي Médenine 18 جانفي مدنين الشمالية (مفترق الخالل ) Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-64bb7a5a/" data-cherche="زينب بن العروسي Médenine 18 جانفي مدنين الشمالية (مفترق الخالل ) Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="medenine" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">زينب بن العروسي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">75 603 260</bdi></span>
   <span class="fc-adresse">18 جانفي مدنين الشمالية (مفترق الخالل )</span>
   
@@ -219,72 +222,72 @@
   <span class="fc-adresse">شارع 18 جانفي مدنين 4100</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-d7cdbb22/" data-cherche="طارق الرايس Médenine شارع عبد الحميد القاضي حومة السوق 4180 جربة Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-d7cdbb22/" data-cherche="طارق الرايس Médenine شارع عبد الحميد القاضي حومة السوق 4180 جربة Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="medenine" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">طارق الرايس</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">20 921 258</bdi></span>
   <span class="fc-adresse">شارع عبد الحميد القاضي حومة السوق 4180 جربة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-1cda4d58/" data-cherche="عائشة المحضي Médenine 65 شارع الحبيب بورقيبة الطابق الأول مدنين Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-1cda4d58/" data-cherche="عائشة المحضي Médenine 65 شارع الحبيب بورقيبة الطابق الأول مدنين Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="medenine" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">عائشة المحضي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">99 404 080</bdi></span>
   <span class="fc-adresse">65 شارع الحبيب بورقيبة الطابق الأول مدنين</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-a41e5c55/" data-cherche="عفاف عبد الحميد Médenine 15 عمارة الصيد مكتب عدد 17 طريق تطاوين 4100 مدنين Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-a41e5c55/" data-cherche="عفاف عبد الحميد Médenine 15 عمارة الصيد مكتب عدد 17 طريق تطاوين 4100 مدنين Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Langue des signes لغة الإشارات" data-g="medenine" data-m="traducteur" data-s="traducteur.signes">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">عفاف عبد الحميد</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Langue des signes</span><span data-l="ar">مترجم · لغة الإشارات</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">52 819 546</bdi></span>
   <span class="fc-adresse">15 عمارة الصيد مكتب عدد 17 طريق تطاوين 4100 مدنين</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-df7e7be0/" data-cherche="علي نفخة Médenine حومة السوق جربة 4180 Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-df7e7be0/" data-cherche="علي نفخة Médenine حومة السوق جربة 4180 Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="medenine" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">علي نفخة</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">97 200 777</bdi></span>
   <span class="fc-adresse">حومة السوق جربة 4180</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-a08120df/" data-cherche="فائزه معالي Médenine طريق تطاوين 15 عمارة الصيد الطابق الثاني مكتب عدد 17 مدنين 4100 Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-a08120df/" data-cherche="فائزه معالي Médenine طريق تطاوين 15 عمارة الصيد الطابق الثاني مكتب عدد 17 مدنين 4100 Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="medenine" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">فائزه معالي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">26 091 650</bdi></span>
   <span class="fc-adresse">طريق تطاوين 15 عمارة الصيد الطابق الثاني مكتب عدد 17 مدنين 4100</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-6246d98d/" data-cherche="مفيدة الغول Médenine ساحة 14 جانفي مفترق الخالل عمارة سليم الطابق الثاني مدنين 4000 Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-6246d98d/" data-cherche="مفيدة الغول Médenine ساحة 14 جانفي مفترق الخالل عمارة سليم الطابق الثاني مدنين 4000 Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="medenine" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">مفيدة الغول</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">26 035 934</bdi></span>
   <span class="fc-adresse">ساحة 14 جانفي مفترق الخالل عمارة سليم الطابق الثاني مدنين 4000</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-35e30731/" data-cherche="منال ناجي Médenine طريق تطاوين 15 عمارة ضو الصيد مدرج 1 طابق 3 مدنين Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="medenine" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-medenine-35e30731/" data-cherche="منال ناجي Médenine طريق تطاوين 15 عمارة ضو الصيد مدرج 1 طابق 3 مدنين Médenine مدنين Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="medenine" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">منال ناجي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">54 935 033</bdi></span>
   <span class="fc-adresse">طريق تطاوين 15 عمارة ضو الصيد مدرج 1 طابق 3 مدنين</span>
   

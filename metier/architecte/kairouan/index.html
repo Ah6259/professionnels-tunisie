@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,247 +44,250 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://oat.tn/oat24/fr/finduser.html" rel="noopener" target="_blank"><span data-l="fr">OAT — Ordre des architectes de Tunisie</span><span data-l="ar">هيئة المهندسين المعماريين التونسيين</span></a> — <span data-l="fr">trouver un architecte inscrit à l'Ordre</span><span data-l="ar">البحث عن مهندس معماري مرسّم بالهيئة</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="architecte.architecte" data-ar="مهندسون معماريون (40)" data-m="architecte" data-nfr="Architectes (Ordre des architectes)" data-nar="مهندسون معماريون" data-n="40">Architectes (Ordre des architectes) (40)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/architecte/kairouan/liste/index.json?v=975964dff5" data-total="40"><a class="fiche-carte" href="../../../fiche/off-oat-A080883260900/" data-cherche="AISSA Nouha Kairouan Rue Soukaina Bent Houcine - Imm Rabaoui 3eme etg - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/architecte/kairouan/liste/index.json?v=520c7d7e6a" data-total="40"><a class="fiche-carte" href="../../../fiche/off-oat-A080883260900/" data-cherche="AISSA Nouha Kairouan Rue Soukaina Bent Houcine - Imm Rabaoui 3eme etg - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AISSA Nouha</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kairouan · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">77 232 430</bdi></span>
   <span class="fc-adresse">Rue Soukaina Bent Houcine - Imm Rabaoui 3eme etg - 3100 - Kairouan</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A100982221100/" data-cherche="AJRA Makrem Kairouan Rue Taib Mhiri imm Farah Bu D2 - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A100982221100/" data-cherche="AJRA Makrem Kairouan Rue Taib Mhiri imm Farah Bu D2 - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AJRA Makrem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kairouan · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">77 227 216</bdi></span>
   <span class="fc-adresse">Rue Taib Mhiri imm Farah Bu D2 - 3100 - Kairouan</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A898755311000/" data-cherche="ALLANI Mustapha Kairouan Rue Cadhi Nôomen Imm. Abdallah - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A898755311000/" data-cherche="ALLANI Mustapha Kairouan Rue Cadhi Nôomen Imm. Abdallah - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ALLANI Mustapha</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kairouan · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">77 228 597</bdi></span>
   <span class="fc-adresse">Rue Cadhi Nôomen Imm. Abdallah - 3100 - Kairouan</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A040477110100/" data-cherche="BELDI Lazhar Sbikha Avn Habib Bourguiba, imm N°9 , 1er etg, Bur N°4 - 3110 - Sbikha Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A040477110100/" data-cherche="BELDI Lazhar Sbikha Avn Habib Bourguiba, imm N°9 , 1er etg, Bur N°4 - 3110 - Sbikha Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BELDI Lazhar</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sbikha · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Avn Habib Bourguiba, imm N°9 , 1er etg, Bur N°4 - 3110 - Sbikha</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A080882050600/" data-cherche="BELHADJ Raouf Kairouan 14 Rue Ibn hazem - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A080882050600/" data-cherche="BELHADJ Raouf Kairouan 14 Rue Ibn hazem - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BELHADJ Raouf</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kairouan · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">77 230 655</bdi></span>
   <span class="fc-adresse">14 Rue Ibn hazem - 3100 - Kairouan</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A121184010401/" data-cherche="BEN SALHI Hamza Kairouan Av Talamsan Imm Jamiai 1ème Etage Bur n°2 - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A121184010401/" data-cherche="BEN SALHI Hamza Kairouan Av Talamsan Imm Jamiai 1ème Etage Bur n°2 - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN SALHI Hamza</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kairouan · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">77 602 011</bdi></span>
   <span class="fc-adresse">Av Talamsan Imm Jamiai 1ème Etage Bur n°2 - 3100 - Kairouan</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A121182150700/" data-cherche="BEN ZARROUK Yassine Kairouan 08Av Assad Ibn El Fourat Imm Siwar BuN°12 1ére éta - 3131 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A121182150700/" data-cherche="BEN ZARROUK Yassine Kairouan 08Av Assad Ibn El Fourat Imm Siwar BuN°12 1ére éta - 3131 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN ZARROUK Yassine</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kairouan · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">36 381 704</bdi></span>
   <span class="fc-adresse">08Av Assad Ibn El Fourat Imm Siwar BuN°12 1ére éta - 3131 - Kairouan</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A808052020800/" data-cherche="BOUDEN Ali Kairouan Rue Abou yoser Chibani - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A808052020800/" data-cherche="BOUDEN Ali Kairouan Rue Abou yoser Chibani - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BOUDEN Ali</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kairouan · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">77 231 772</bdi></span>
   <span class="fc-adresse">Rue Abou yoser Chibani - 3100 - Kairouan</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A050576280500/" data-cherche="BOUKHADDAJA Maher Kairouan 4 Rue El Khansa, EL Hajjem - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A050576280500/" data-cherche="BOUKHADDAJA Maher Kairouan 4 Rue El Khansa, EL Hajjem - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BOUKHADDAJA Maher</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kairouan · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">77 228 227</bdi></span>
   <span class="fc-adresse">4 Rue El Khansa, EL Hajjem - 3100 - Kairouan</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A191893281200/" data-cherche="CHAFRA Mohamed Bechir El Mansoura 1 Rue de l'Olivier - 3100 - El Mansoura Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A191893281200/" data-cherche="CHAFRA Mohamed Bechir El Mansoura 1 Rue de l'Olivier - 3100 - El Mansoura Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">CHAFRA Mohamed Bechir</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Mansoura · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">1 Rue de l'Olivier - 3100 - El Mansoura</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A222293061200/" data-cherche="CHRAIET Chamseddine Hajeb Layoun Rue Ali Zouaoui - 3160 - Hajeb Layoun Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A222293061200/" data-cherche="CHRAIET Chamseddine Hajeb Layoun Rue Ali Zouaoui - 3160 - Hajeb Layoun Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">CHRAIET Chamseddine</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Hajeb Layoun · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Rue Ali Zouaoui - 3160 - Hajeb Layoun</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A121183270700/" data-cherche="DHAHRI Nessim Kairouan Avenue ibn eljazzar imm elbaraka 1er étage bureau N°5 - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A121183270700/" data-cherche="DHAHRI Nessim Kairouan Avenue ibn eljazzar imm elbaraka 1er étage bureau N°5 - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">DHAHRI Nessim</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kairouan · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">77 226 010</bdi></span>
   <span class="fc-adresse">Avenue ibn eljazzar imm elbaraka 1er étage bureau N°5 - 3100 - Kairouan</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A100974010800/" data-cherche="DKHILI Najet El Mansoura Immeuble El Jamaii - 3100 - El Mansoura Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A100974010800/" data-cherche="DKHILI Najet El Mansoura Immeuble El Jamaii - 3100 - El Mansoura Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">DKHILI Najet</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Mansoura · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Immeuble El Jamaii - 3100 - El Mansoura</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A151489010100/" data-cherche="ESSID Raouend Kairouan Avn abu Zomaa Baloui, imm Gouiaa, 1er etg - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A151489010100/" data-cherche="ESSID Raouend Kairouan Avn abu Zomaa Baloui, imm Gouiaa, 1er etg - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ESSID Raouend</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kairouan · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">77 230 198</bdi></span>
   <span class="fc-adresse">Avn abu Zomaa Baloui, imm Gouiaa, 1er etg - 3100 - Kairouan</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A151288290200/" data-cherche="FALFOUL Aymen Mansoura 18 rue Ibn Hanbal V8 - 3131 - Mansoura Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A151288290200/" data-cherche="FALFOUL Aymen Mansoura 18 rue Ibn Hanbal V8 - 3131 - Mansoura Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">FALFOUL Aymen</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mansoura · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">77 232 810</bdi></span>
   <span class="fc-adresse">18 rue Ibn Hanbal V8 - 3131 - Mansoura</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A838257240100/" data-cherche="FALFOUL Samir Cité El Mansoura 18 Rue Ibn Hanbal - 3131 - Cité El Mansoura Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A838257240100/" data-cherche="FALFOUL Samir Cité El Mansoura 18 Rue Ibn Hanbal - 3131 - Cité El Mansoura Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">FALFOUL Samir</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cité El Mansoura · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">77 232 810</bdi></span>
   <span class="fc-adresse">18 Rue Ibn Hanbal - 3131 - Cité El Mansoura</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A100983250200/" data-cherche="FRIOUI Youssef Kairouan Rue Soukaina bent Hossein Imm Belhaj, 3eme etg - 3131 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A100983250200/" data-cherche="FRIOUI Youssef Kairouan Rue Soukaina bent Hossein Imm Belhaj, 3eme etg - 3131 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">FRIOUI Youssef</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kairouan · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">77 230 120</bdi></span>
   <span class="fc-adresse">Rue Soukaina bent Hossein Imm Belhaj, 3eme etg - 3131 - Kairouan</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A111185140900/" data-cherche="GAROUIA Mustapha Kairouan 10 Rue Ali Belhouane - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A111185140900/" data-cherche="GAROUIA Mustapha Kairouan 10 Rue Ali Belhouane - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">GAROUIA Mustapha</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kairouan · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">10 Rue Ali Belhouane - 3100 - Kairouan</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A070780010500/" data-cherche="GHARIANI Safouane Kairouan Cité Commercial imm Rabaoui - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A070780010500/" data-cherche="GHARIANI Safouane Kairouan Cité Commercial imm Rabaoui - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">GHARIANI Safouane</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kairouan · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">77 232 430</bdi></span>
   <span class="fc-adresse">Cité Commercial imm Rabaoui - 3100 - Kairouan</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A989661030400/" data-cherche="GHARSALLAOUI Mustapha Cherarda Cherarda Centre - 3116 - Cherarda Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A989661030400/" data-cherche="GHARSALLAOUI Mustapha Cherarda Cherarda Centre - 3116 - Cherarda Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">GHARSALLAOUI Mustapha</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cherarda · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 734 651</bdi></span>
   <span class="fc-adresse">Cherarda Centre - 3116 - Cherarda</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A111082160700/" data-cherche="HATTAB Yassine Kairouan 19 rue 2 mars Imm Faleh Chaibi 2ème Etage - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A111082160700/" data-cherche="HATTAB Yassine Kairouan 19 rue 2 mars Imm Faleh Chaibi 2ème Etage - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">HATTAB Yassine</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kairouan · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">77 226 010</bdi></span>
   <span class="fc-adresse">19 rue 2 mars Imm Faleh Chaibi 2ème Etage - 3100 - Kairouan</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A161690280600/" data-cherche="HENI Sondess Bouhajla Rue Farhat Hached - 3180 - Bouhajla Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A161690280600/" data-cherche="HENI Sondess Bouhajla Rue Farhat Hached - 3180 - Bouhajla Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">HENI Sondess</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bouhajla · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Rue Farhat Hached - 3180 - Bouhajla</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A212093020300/" data-cherche="HJIRI Mohamed Ennekhilette Taieb Mhiri nasrallah - 3170 - Ennekhilette Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A212093020300/" data-cherche="HJIRI Mohamed Ennekhilette Taieb Mhiri nasrallah - 3170 - Ennekhilette Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">HJIRI Mohamed</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ennekhilette · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Taieb Mhiri nasrallah - 3170 - Ennekhilette</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A060677160100/" data-cherche="IDRIS Mahmoud Kairouan 17 Rue Ali Ibn Abi Taleb El Hajjem - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="kairouan" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A060677160100/" data-cherche="IDRIS Mahmoud Kairouan 17 Rue Ali Ibn Abi Taleb El Hajjem - 3100 - Kairouan Kairouan القيروان Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="kairouan" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">IDRIS Mahmoud</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kairouan · <span data-l="fr">Kairouan</span><span data-l="ar">القيروان</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">17 Rue Ali Ibn Abi Taleb El Hajjem - 3100 - Kairouan</span>
   

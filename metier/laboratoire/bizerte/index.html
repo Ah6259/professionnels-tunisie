@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,207 +44,210 @@
 <main class="wrap">
   
   
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="laboratoire.biologie-clinique" data-ar="البيولوجيا السريرية (12)" data-m="laboratoire" data-nfr="Biologie clinique (analyses générales)" data-nar="البيولوجيا السريرية" data-n="12">Biologie clinique (analyses générales) (12)</option><option value="laboratoire.hematologie" data-ar="أمراض الدم (تحاليل) (1)" data-m="laboratoire" data-nfr="Hématologie (sang)" data-nar="أمراض الدم (تحاليل)" data-n="1">Hématologie (sang) (1)</option><option value="laboratoire.biochimie" data-ar="الكيمياء الحيوية (2)" data-m="laboratoire" data-nfr="Biochimie" data-nar="الكيمياء الحيوية" data-n="2">Biochimie (2)</option><option value="laboratoire.microbiologie" data-ar="علم الجراثيم والأحياء الدقيقة (3)" data-m="laboratoire" data-nfr="Bactériologie et microbiologie" data-nar="علم الجراثيم والأحياء الدقيقة" data-n="3">Bactériologie et microbiologie (3)</option><option value="laboratoire.anatomie-pathologique" data-ar="التشريح المرضي (2)" data-m="laboratoire" data-nfr="Anatomie pathologique (biopsies)" data-nar="التشريح المرضي" data-n="2">Anatomie pathologique (biopsies) (2)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-23985b7e/" data-cherche="Laboratoire d'analyses Abderazek Tekaya Bizerte 68 Rue 2 Mars 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-23985b7e/" data-cherche="Laboratoire d'analyses Abderazek Tekaya Bizerte 68 Rue 2 Mars 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Abderazek Tekaya</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">68 Rue 2 Mars 7000 Bizerte</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-15a91710/" data-cherche="Laboratoire d'analyses Amina Nouira Bizerte Avenue 15 Octobre App.Mb1 - Residence El Hana 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-15a91710/" data-cherche="Laboratoire d'analyses Amina Nouira Bizerte Avenue 15 Octobre App.Mb1 - Residence El Hana 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Anatomie pathologique (biopsies) التشريح المرضي" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.anatomie-pathologique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Amina Nouira</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Anatomie pathologique (biopsies)</span><span data-l="ar">مخبر تحاليل · التشريح المرضي</span></span>
   
   <span class="fc-adresse">Avenue 15 Octobre App.Mb1 - Residence El Hana 7000 Bizerte</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-ce7af5cf/" data-cherche="Laboratoire d'analyses Aziz Saidi Bizerte 40 Rue Moncef Bey 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-ce7af5cf/" data-cherche="Laboratoire d'analyses Aziz Saidi Bizerte 40 Rue Moncef Bey 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Aziz Saidi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">40 Rue Moncef Bey 7000 Bizerte</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-31c8d328/" data-cherche="Laboratoire d'analyses Emna Khalfaoui Menzel Jemil Immeuble Al Achkar Av. Habib Bourguiba 1Er Étage 7080 Menzel Jemil Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-31c8d328/" data-cherche="Laboratoire d'analyses Emna Khalfaoui Menzel Jemil Immeuble Al Achkar Av. Habib Bourguiba 1Er Étage 7080 Menzel Jemil Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Emna Khalfaoui</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Menzel Jemil · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">Immeuble Al Achkar Av. Habib Bourguiba 1Er Étage 7080 Menzel Jemil</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-7930f809/" data-cherche="Laboratoire d'analyses Emna Turki Bizerte Av 15 Octobre Residence Hana D 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-7930f809/" data-cherche="Laboratoire d'analyses Emna Turki Bizerte Av 15 Octobre Residence Hana D 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Hématologie (sang) أمراض الدم (تحاليل)" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.hematologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Emna Turki</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Hématologie (sang)</span><span data-l="ar">مخبر تحاليل · أمراض الدم (تحاليل)</span></span>
   
   <span class="fc-adresse">Av 15 Octobre Residence Hana D 7000 Bizerte</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-4784c6ef/" data-cherche="Laboratoire d'analyses Fatma Mansour Bizerte 02 Rue Pakistan-3Ème Étage App.3.2 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-4784c6ef/" data-cherche="Laboratoire d'analyses Fatma Mansour Bizerte 02 Rue Pakistan-3Ème Étage App.3.2 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Anatomie pathologique (biopsies) التشريح المرضي" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.anatomie-pathologique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Fatma Mansour</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Anatomie pathologique (biopsies)</span><span data-l="ar">مخبر تحاليل · التشريح المرضي</span></span>
   
   <span class="fc-adresse">02 Rue Pakistan-3Ème Étage App.3.2 7000 Bizerte</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-688bf7cc/" data-cherche="Laboratoire d'analyses Ghada Daoued Bizerte Avenue Hassen Nouri Immeuble &quot;Pf&quot; Bloc A App 105 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-688bf7cc/" data-cherche="Laboratoire d'analyses Ghada Daoued Bizerte Avenue Hassen Nouri Immeuble &quot;Pf&quot; Bloc A App 105 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Ghada Daoued</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Avenue Hassen Nouri Immeuble &quot;Pf&quot; Bloc A App 105 7000 Bizerte</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-5407acb7/" data-cherche="Laboratoire d'analyses Hamdi Dhaouadi Bizerte Angle Av D'Alger Place 08 Janvier 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-5407acb7/" data-cherche="Laboratoire d'analyses Hamdi Dhaouadi Bizerte Angle Av D'Alger Place 08 Janvier 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Hamdi Dhaouadi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Angle Av D'Alger Place 08 Janvier 7000 Bizerte</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-6b118a52/" data-cherche="Laboratoire d'analyses Ichraf Ben Hamed Mateur 10 Rue Errahma 7030 Mateur Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-6b118a52/" data-cherche="Laboratoire d'analyses Ichraf Ben Hamed Mateur 10 Rue Errahma 7030 Mateur Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Ichraf Ben Hamed</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mateur · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">10 Rue Errahma 7030 Mateur</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-1ba620a5/" data-cherche="Laboratoire d'analyses Imtinen Ben Jha Bizerte Appartement N°43, 1Ér Étage ; Immeuble 04 Avenues, Avenue Taieb M'Hiri 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-1ba620a5/" data-cherche="Laboratoire d'analyses Imtinen Ben Jha Bizerte Appartement N°43, 1Ér Étage ; Immeuble 04 Avenues, Avenue Taieb M'Hiri 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Imtinen Ben Jha</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Appartement N°43, 1Ér Étage ; Immeuble 04 Avenues, Avenue Taieb M'Hiri 7000 Bizerte</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-557ff32c/" data-cherche="Laboratoire d'analyses Jannette Essaghira Gabsi Menzel Bourguiba 17 Av. Hedi Chaker 7050 Menzel Bourguiba Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-557ff32c/" data-cherche="Laboratoire d'analyses Jannette Essaghira Gabsi Menzel Bourguiba 17 Av. Hedi Chaker 7050 Menzel Bourguiba Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Jannette Essaghira Gabsi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Menzel Bourguiba · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">17 Av. Hedi Chaker 7050 Menzel Bourguiba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-75e49e2a/" data-cherche="Laboratoire d'analyses Khaled Bousselmi Ras Jebel 11 Rue De Caire 7070 Ras Jebel Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-75e49e2a/" data-cherche="Laboratoire d'analyses Khaled Bousselmi Ras Jebel 11 Rue De Caire 7070 Ras Jebel Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Khaled Bousselmi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ras Jebel · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">11 Rue De Caire 7070 Ras Jebel</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-26fffd70/" data-cherche="Laboratoire d'analyses Lobna Temime Bizerte 153 Av. Habib Bourguiba Imm. Hyppocentre(Au Dessus Magasin Général)Bloc A Etg 2 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-26fffd70/" data-cherche="Laboratoire d'analyses Lobna Temime Bizerte 153 Av. Habib Bourguiba Imm. Hyppocentre(Au Dessus Magasin Général)Bloc A Etg 2 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Lobna Temime</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">153 Av. Habib Bourguiba Imm. Hyppocentre(Au Dessus Magasin Général)Bloc A Etg 2 7000 Bizerte</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-324f0d73/" data-cherche="Laboratoire d'analyses Mohamed Chakroun Bizerte &quot;Immeuble Dahech&quot; Étage N°1 Appartement N°2 Avenue 14 Janvier 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-324f0d73/" data-cherche="Laboratoire d'analyses Mohamed Chakroun Bizerte &quot;Immeuble Dahech&quot; Étage N°1 Appartement N°2 Avenue 14 Janvier 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Mohamed Chakroun</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">&quot;Immeuble Dahech&quot; Étage N°1 Appartement N°2 Avenue 14 Janvier 7000 Bizerte</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-2c13a0f9/" data-cherche="Laboratoire d'analyses Mustapha Kammoun Menzel Bourguiba Avenue De L'Independance Immeuble Aziz Centre 1Er Etage 7050 Menzel Bourguiba Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-2c13a0f9/" data-cherche="Laboratoire d'analyses Mustapha Kammoun Menzel Bourguiba Avenue De L'Independance Immeuble Aziz Centre 1Er Etage 7050 Menzel Bourguiba Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Mustapha Kammoun</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Menzel Bourguiba · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">Avenue De L'Independance Immeuble Aziz Centre 1Er Etage 7050 Menzel Bourguiba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-4a644f71/" data-cherche="Laboratoire d'analyses Nissab Gargouri Jarzouna Imm Hatem Baratli, 1Er Etage,Bureau N°4,Rue Ben Nigrou (Pres De La Poste) 7021 Jarzouna Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-4a644f71/" data-cherche="Laboratoire d'analyses Nissab Gargouri Jarzouna Imm Hatem Baratli, 1Er Etage,Bureau N°4,Rue Ben Nigrou (Pres De La Poste) 7021 Jarzouna Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Nissab Gargouri</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jarzouna · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Imm Hatem Baratli, 1Er Etage,Bureau N°4,Rue Ben Nigrou (Pres De La Poste) 7021 Jarzouna</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-5e80585f/" data-cherche="Laboratoire d'analyses Ridha Chaker Menzel Bourguiba Avenue 03 Août 7050 Menzel Bourguiba Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-5e80585f/" data-cherche="Laboratoire d'analyses Ridha Chaker Menzel Bourguiba Avenue 03 Août 7050 Menzel Bourguiba Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Ridha Chaker</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Menzel Bourguiba · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">Avenue 03 Août 7050 Menzel Bourguiba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-70d77450/" data-cherche="Laboratoire d'analyses Rim Idriss Bizerte &quot;Lab 2 S&quot; 40, Rue Moncef Bey 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-70d77450/" data-cherche="Laboratoire d'analyses Rim Idriss Bizerte &quot;Lab 2 S&quot; 40, Rue Moncef Bey 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Rim Idriss</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">&quot;Lab 2 S&quot; 40, Rue Moncef Bey 7000 Bizerte</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-f6c7f1d2/" data-cherche="Laboratoire d'analyses Samia Lazzem Bizerte 09 Rue Mohamed Kalai 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-f6c7f1d2/" data-cherche="Laboratoire d'analyses Samia Lazzem Bizerte 09 Rue Mohamed Kalai 7000 Bizerte Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Samia Lazzem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">09 Rue Mohamed Kalai 7000 Bizerte</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-ff5eb267/" data-cherche="Laboratoire d'analyses Taieb Barkaoui Mateur 18 Rue Essawaki 7030 Mateur Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="bizerte" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-bizerte-ff5eb267/" data-cherche="Laboratoire d'analyses Taieb Barkaoui Mateur 18 Rue Essawaki 7030 Mateur Bizerte بنزرت Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="bizerte" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Taieb Barkaoui</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mateur · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">18 Rue Essawaki 7030 Mateur</span>
   

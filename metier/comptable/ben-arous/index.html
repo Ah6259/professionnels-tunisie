@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,247 +44,250 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://oect.org.tn/annuaire-des-membres-de-lordre-des-experts-comptables-de-tunisie-a/" rel="noopener" target="_blank"><span data-l="fr">OECT — Ordre des experts-comptables de Tunisie</span><span data-l="ar">هيئة الخبراء المحاسبين بالبلاد التونسية</span></a> — <span data-l="fr">l'annuaire officiel des experts-comptables inscrits</span><span data-l="ar">الدليل الرسمي للخبراء المحاسبين المرسمين</span></li><li><a href="https://www.cct.tn/annuaire/" rel="noopener" target="_blank"><span data-l="fr">CCT — Compagnie des comptables de Tunisie</span><span data-l="ar">مجمع المحاسبين بالبلاد التونسية</span></a> — <span data-l="fr">l'annuaire des comptables membres, par région</span><span data-l="ar">دليل المحاسبين الأعضاء حسب الجهة</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="comptable.expert-comptable" data-ar="خبراء محاسبون (47)" data-m="comptable" data-nfr="Experts-comptables (OECT)" data-nar="خبراء محاسبون" data-n="47">Experts-comptables (OECT) (47)</option><option value="comptable.comptable" data-ar="محاسبون (2)" data-m="comptable" data-nfr="Comptables (Ordre des comptables)" data-nar="محاسبون" data-n="2">Comptables (Ordre des comptables) (2)</option><option value="comptable.audit" data-ar="التدقيق ومراقبة الحسابات (6)" data-m="comptable" data-nfr="Audit et commissariat aux comptes" data-nar="التدقيق ومراقبة الحسابات" data-n="6">Audit et commissariat aux comptes (6)</option><option value="comptable.conseil" data-ar="الاستشارة والتصرف (7)" data-m="comptable" data-nfr="Conseil et gestion d'entreprise" data-nar="الاستشارة والتصرف" data-n="7">Conseil et gestion d'entreprise (7)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/comptable/ben-arous/liste/index.json?v=c4ffaf401d" data-total="50"><a class="fiche-carte" href="../../../fiche/co-off-oect-2542/" data-cherche="A AND M CONSULTING Ben Arous 32 RUE SALMEN EL FARSI BOUMHAL BEN AROUS 2097 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/comptable/ben-arous/liste/index.json?v=c9cf987360" data-total="50"><a class="fiche-carte" href="../../../fiche/co-off-oect-2542/" data-cherche="A AND M CONSULTING Ben Arous 32 RUE SALMEN EL FARSI BOUMHAL BEN AROUS 2097 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable comptable.conseil">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">A AND M CONSULTING</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">36 286 382</bdi></span>
   <span class="fc-adresse">32 RUE SALMEN EL FARSI BOUMHAL BEN AROUS 2097</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-2580/" data-cherche="Abdelkrim Friga Ben Arous 3 Rue d'Alger Mourouj 3 Ben Arous Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-2580/" data-cherche="Abdelkrim Friga Ben Arous 3 Rue d'Alger Mourouj 3 Ben Arous Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Abdelkrim Friga</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">98 334 134</bdi></span>
   <span class="fc-adresse">3 Rue d'Alger Mourouj 3 Ben Arous</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1279/" data-cherche="Abderrazek Ben Larbi Ben Arous 19 RUE ELBAHJA MEGRINE BEN AROUS 2033 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1279/" data-cherche="Abderrazek Ben Larbi Ben Arous 19 RUE ELBAHJA MEGRINE BEN AROUS 2033 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Abderrazek Ben Larbi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 426 628</bdi></span>
   <span class="fc-adresse">19 RUE ELBAHJA MEGRINE BEN AROUS 2033</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-2600/" data-cherche="Accro Consulting Accro Consulting Ben Arous Résidence Narcisse 4ème étage App C3 El Mourouj 6 Ben Arous 2074 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-2600/" data-cherche="Accro Consulting Accro Consulting Ben Arous Résidence Narcisse 4ème étage App C3 El Mourouj 6 Ben Arous 2074 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable comptable.conseil">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Accro Consulting Accro Consulting</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">55 004 838</bdi></span>
   <span class="fc-adresse">Résidence Narcisse 4ème étage App C3 El Mourouj 6 Ben Arous 2074</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-11205/" data-cherche="Achraf Farjallah Ben Arous 012 RUE EL ENCHIRAH CITE EL HANA MORNAG BEN AROUS 2090 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-11205/" data-cherche="Achraf Farjallah Ben Arous 012 RUE EL ENCHIRAH CITE EL HANA MORNAG BEN AROUS 2090 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Achraf Farjallah</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">51 209 587</bdi></span>
   <span class="fc-adresse">012 RUE EL ENCHIRAH CITE EL HANA MORNAG BEN AROUS 2090</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1995/" data-cherche="Achref Jabri Ben Arous 4 RUE CHAABANE BHOURI APPT 2.1 TUNIS 1002 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1995/" data-cherche="Achref Jabri Ben Arous 4 RUE CHAABANE BHOURI APPT 2.1 TUNIS 1002 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Achref Jabri</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">29 309 065</bdi></span>
   <span class="fc-adresse">4 RUE CHAABANE BHOURI APPT 2.1 TUNIS 1002</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1601/" data-cherche="Afef Testouri Ep Allouche Ben Arous App27 Bloc Fella, Résidence Diar Ezzahra TUNIS 2034 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1601/" data-cherche="Afef Testouri Ep Allouche Ben Arous App27 Bloc Fella, Résidence Diar Ezzahra TUNIS 2034 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Afef Testouri Ep Allouche</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">79 483 846</bdi></span>
   <span class="fc-adresse">App27 Bloc Fella, Résidence Diar Ezzahra TUNIS 2034</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-11169/" data-cherche="Ahmed El Kadri Ben Arous 5 Avenue Elarbi Zarrouk, Mégrine Coteaux Bureau N°4. Mégrine Coteaux 2033 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-11169/" data-cherche="Ahmed El Kadri Ben Arous 5 Avenue Elarbi Zarrouk, Mégrine Coteaux Bureau N°4. Mégrine Coteaux 2033 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Ahmed El Kadri</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">27 421 965</bdi></span>
   <span class="fc-adresse">5 Avenue Elarbi Zarrouk, Mégrine Coteaux Bureau N°4. Mégrine Coteaux 2033</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-web-ben-arous-oct-ali-fadhlia/" data-cherche="Ali FADHLIA Ben Arous Avenue 15 octobre résidence Habib 1er étage Appt 4 Mourouj V 2074 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-web-ben-arous-oct-ali-fadhlia/" data-cherche="Ali FADHLIA Ben Arous Avenue 15 octobre résidence Habib 1er étage Appt 4 Mourouj V 2074 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Comptables (Ordre des comptables) محاسبون" data-g="ben-arous" data-m="comptable" data-s="comptable.comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Ali FADHLIA</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Comptables (Ordre des comptables)</span><span data-l="ar">محاسب · محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 470 548</bdi></span>
   <span class="fc-adresse">Avenue 15 octobre résidence Habib 1er étage Appt 4 Mourouj V 2074</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-11020/" data-cherche="Amal Bouaziz Ep Rekik Ben Arous RESIDENCE YASMINE 3 BLOC F APP 3.2 BEN AROUS 2013 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-11020/" data-cherche="Amal Bouaziz Ep Rekik Ben Arous RESIDENCE YASMINE 3 BLOC F APP 3.2 BEN AROUS 2013 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Amal Bouaziz Ep Rekik</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">99 904 570</bdi></span>
   <span class="fc-adresse">RESIDENCE YASMINE 3 BLOC F APP 3.2 BEN AROUS 2013</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1696/" data-cherche="Anis El Kebir Ben Arous Bloc I12 Appt n°479 Cité Habib Ezzahra Ezzahra 2065 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1696/" data-cherche="Anis El Kebir Ben Arous Bloc I12 Appt n°479 Cité Habib Ezzahra Ezzahra 2065 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Anis El Kebir</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 452 694</bdi></span>
   <span class="fc-adresse">Bloc I12 Appt n°479 Cité Habib Ezzahra Ezzahra 2065</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-11268/" data-cherche="Anis Mallek Ben Arous Immeuble International City Center 3 ; bureau n° B1-3 - 1er étage, Centre urbain nord Tunis Tunis 1082 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-11268/" data-cherche="Anis Mallek Ben Arous Immeuble International City Center 3 ; bureau n° B1-3 - 1er étage, Centre urbain nord Tunis Tunis 1082 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Anis Mallek</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">22 350 349</bdi></span>
   <span class="fc-adresse">Immeuble International City Center 3 ; bureau n° B1-3 - 1er étage, Centre urbain nord Tunis Tunis 1082</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-11100/" data-cherche="Anis Zarrouk Ben Arous Immeuble Nour City Bloc B 1er Etage Bureau B 1-3 Centre Urbain Nord TUNIS 1082 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-11100/" data-cherche="Anis Zarrouk Ben Arous Immeuble Nour City Bloc B 1er Etage Bureau B 1-3 Centre Urbain Nord TUNIS 1082 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Anis Zarrouk</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 903 908</bdi></span>
   <span class="fc-adresse">Immeuble Nour City Bloc B 1er Etage Bureau B 1-3 Centre Urbain Nord TUNIS 1082</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1603/" data-cherche="Anis Zekri Ben Arous A34 RESIDENCE FLAMANTS ROSES RADES MELIANE BEN AROUS 2040 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1603/" data-cherche="Anis Zekri Ben Arous A34 RESIDENCE FLAMANTS ROSES RADES MELIANE BEN AROUS 2040 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Anis Zekri</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 382 398</bdi></span>
   <span class="fc-adresse">A34 RESIDENCE FLAMANTS ROSES RADES MELIANE BEN AROUS 2040</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-2241/" data-cherche="BA Consulting BA Consulting Ben Arous 9 RUE DES USINES RéZIG CENTER BLOC C APPT C4 SIDI RéZIG MéGRINE BEN AROUS 2033 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-2241/" data-cherche="BA Consulting BA Consulting Ben Arous 9 RUE DES USINES RéZIG CENTER BLOC C APPT C4 SIDI RéZIG MéGRINE BEN AROUS 2033 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable comptable.conseil">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BA Consulting BA Consulting</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 427 480</bdi></span>
   <span class="fc-adresse">9 RUE DES USINES RéZIG CENTER BLOC C APPT C4 SIDI RéZIG MéGRINE BEN AROUS 2033</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-11382/" data-cherche="Bilel El Byr Ben Arous 15 Rue El Imen Nouvelle Medina 1 1er Etage Ben Arous 2063 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-11382/" data-cherche="Bilel El Byr Ben Arous 15 Rue El Imen Nouvelle Medina 1 1er Etage Ben Arous 2063 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Bilel El Byr</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">26 303 010</bdi></span>
   <span class="fc-adresse">15 Rue El Imen Nouvelle Medina 1 1er Etage Ben Arous 2063</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-2499/" data-cherche="CHAHED IBRAHMI &amp; ASSOCIATES Ben Arous Tour B Colisée Soula 5ème Etage El Manar II Tunis 2092 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-2499/" data-cherche="CHAHED IBRAHMI &amp; ASSOCIATES Ben Arous Tour B Colisée Soula 5ème Etage El Manar II Tunis 2092 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">CHAHED IBRAHMI &amp; ASSOCIATES</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">98 380 067</bdi></span>
   <span class="fc-adresse">Tour B Colisée Soula 5ème Etage El Manar II Tunis 2092</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-web-ben-arous-cherif-conseil/" data-cherche="Cherif Conseil Mégrine 24 rue Mokhtar Attia, Mégrine Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-web-ben-arous-cherif-conseil/" data-cherche="Cherif Conseil Mégrine 24 rue Mokhtar Attia, Mégrine Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="ben-arous" data-m="comptable" data-s="comptable.conseil">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Cherif Conseil</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mégrine · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Conseil et gestion d'entreprise</span><span data-l="ar">محاسب · الاستشارة والتصرف</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">20 837 999</bdi></span>
   <span class="fc-adresse">24 rue Mokhtar Attia, Mégrine</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-11361/" data-cherche="Dhouha Djelassi Ep Azakkour Ben Arous 23 Rue d'Alger, Hammam Echatt Ben Arous 1164 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-11361/" data-cherche="Dhouha Djelassi Ep Azakkour Ben Arous 23 Rue d'Alger, Hammam Echatt Ben Arous 1164 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Dhouha Djelassi Ep Azakkour</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   
   <span class="fc-adresse">23 Rue d'Alger, Hammam Echatt Ben Arous 1164</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-web-ben-arous-oect-faker-chouchane/" data-cherche="Faker CHOUCHANE Ben Arous 8 Rue des Andalous Cité des Jardins Mornag Ben Arous 2090 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-web-ben-arous-oect-faker-chouchane/" data-cherche="Faker CHOUCHANE Ben Arous 8 Rue des Andalous Cité des Jardins Mornag Ben Arous 2090 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Faker CHOUCHANE</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">93 007 896</bdi></span>
   <span class="fc-adresse">8 Rue des Andalous Cité des Jardins Mornag Ben Arous 2090</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1372/" data-cherche="Fethi Hamrouni Ben Arous 59 Avenue de France Ben Arous 2013 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1372/" data-cherche="Fethi Hamrouni Ben Arous 59 Avenue de France Ben Arous 2013 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Fethi Hamrouni</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 388 784</bdi></span>
   <span class="fc-adresse">59 Avenue de France Ben Arous 2013</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-2272/" data-cherche="FIDEX Audit FIDEX AUDIT Ben Arous 45BIS AVENUE 7 NOVEMBRE HAMMAM LIF BEN AROUS 2050 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-2272/" data-cherche="FIDEX Audit FIDEX AUDIT Ben Arous 45BIS AVENUE 7 NOVEMBRE HAMMAM LIF BEN AROUS 2050 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable comptable.audit">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">FIDEX Audit FIDEX AUDIT</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   
   <span class="fc-adresse">45BIS AVENUE 7 NOVEMBRE HAMMAM LIF BEN AROUS 2050</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-2544/" data-cherche="GATE GLOBAL AUDIT TAX EXPERTISE Ben Arous BUREAU N°1 RESIDENCE MALEK MEDINA JEDIDA BEN AROUS 2063 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-2544/" data-cherche="GATE GLOBAL AUDIT TAX EXPERTISE Ben Arous BUREAU N°1 RESIDENCE MALEK MEDINA JEDIDA BEN AROUS 2063 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable comptable.audit">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">GATE GLOBAL AUDIT TAX EXPERTISE</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 316 121</bdi></span>
   <span class="fc-adresse">BUREAU N°1 RESIDENCE MALEK MEDINA JEDIDA BEN AROUS 2063</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-11319/" data-cherche="Ghaith Mzeh Ben Arous Lot 310- rue El Khir-Nelle Medina Ben Arous 2063 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ben-arous" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-11319/" data-cherche="Ghaith Mzeh Ben Arous Lot 310- rue El Khir-Nelle Medina Ben Arous 2063 Ben Arous بن عروس Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ben-arous" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Ghaith Mzeh</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">55 395 316</bdi></span>
   <span class="fc-adresse">Lot 310- rue El Khir-Nelle Medina Ben Arous 2063</span>
   

@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,17 +44,20 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://www.mjs.tn/index.php/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%A8%D8%B9%D8%AB-%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9/%D9%83%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7.html" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Jeunesse et des Sports — cahiers des charges</span><span data-l="ar">وزارة الشباب والرياضة — كراسات الشروط</span></a> — <span data-l="fr">le cahier des charges officiel des salles de sport privées (en arabe)</span><span data-l="ar">كراس الشروط الرسمي للقاعات الخاصة للرياضة</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="salle-de-sport.musculation" data-ar="كمال الأجسام واللياقة (1)" data-m="salle-de-sport" data-nfr="Musculation et fitness" data-nar="كمال الأجسام واللياقة" data-n="1">Musculation et fitness (1)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/osm-n4745325923/" data-cherche="Olympe Gym شارع الطيب المهيري Sousse سوسة Salle de sport قاعة رياضة salle de sport gym fitness musculation coach entrainement abonnement club fitness gym قاعة رياضة جيم لياقة بدنية كمال أجسام صالة رياضية salle sport" data-g="sousse" data-m="salle-de-sport">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/osm-n4745325923/" data-cherche="Olympe Gym شارع الطيب المهيري Sousse سوسة Salle de sport قاعة رياضة salle de sport gym fitness musculation coach entrainement abonnement club fitness gym قاعة رياضة جيم لياقة بدنية كمال أجسام صالة رياضية salle sport Musculation et fitness كمال الأجسام واللياقة" data-g="sousse" data-m="salle-de-sport" data-s="salle-de-sport.musculation">
   <img class="ill-metier" src="../../../assets/metiers/salle-de-sport.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Olympe Gym</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Salle de sport</span><span data-l="ar">قاعة رياضة</span></span>
+  <span class="fc-metier"><span data-l="fr">Salle de sport · Musculation et fitness</span><span data-l="ar">قاعة رياضة · كمال الأجسام واللياقة</span></span>
   
   <span class="fc-adresse">شارع الطيب المهيري</span>
   

@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,247 +44,250 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://oat.tn/oat24/fr/finduser.html" rel="noopener" target="_blank"><span data-l="fr">OAT — Ordre des architectes de Tunisie</span><span data-l="ar">هيئة المهندسين المعماريين التونسيين</span></a> — <span data-l="fr">trouver un architecte inscrit à l'Ordre</span><span data-l="ar">البحث عن مهندس معماري مرسّم بالهيئة</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="architecte.architecte" data-ar="مهندسون معماريون (39)" data-m="architecte" data-nfr="Architectes (Ordre des architectes)" data-nar="مهندسون معماريون" data-n="39">Architectes (Ordre des architectes) (39)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/architecte/sidi-bouzid/liste/index.json?v=6e64319888" data-total="39"><a class="fiche-carte" href="../../../fiche/off-oat-A040476210100/" data-cherche="ABIDI Amor Regueb 70 Boulevard de l'environnement 1er Etage - 9170 - Regueb Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/architecte/sidi-bouzid/liste/index.json?v=3d8910dda0" data-total="39"><a class="fiche-carte" href="../../../fiche/off-oat-A040476210100/" data-cherche="ABIDI Amor Regueb 70 Boulevard de l'environnement 1er Etage - 9170 - Regueb Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ABIDI Amor</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Regueb · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">76 641 740</bdi></span>
   <span class="fc-adresse">70 Boulevard de l'environnement 1er Etage - 9170 - Regueb</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A090982281100/" data-cherche="AFI Houssem Sidi Bouzid Complexe Postal El wouroud - 9117 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A090982281100/" data-cherche="AFI Houssem Sidi Bouzid Complexe Postal El wouroud - 9117 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AFI Houssem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sidi Bouzid · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Complexe Postal El wouroud - 9117 - Sidi Bouzid</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A050569010400/" data-cherche="AKRIMI Hafedh Sidi Bouzid Rue Hassine Bouzayane Res. alya 3ème Etage - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A050569010400/" data-cherche="AKRIMI Hafedh Sidi Bouzid Rue Hassine Bouzayane Res. alya 3ème Etage - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AKRIMI Hafedh</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sidi Bouzid · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">76 626 470</bdi></span>
   <span class="fc-adresse">Rue Hassine Bouzayane Res. alya 3ème Etage - 9100 - Sidi Bouzid</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A222095290900/" data-cherche="AMAMI Hibat Allah Sidi Bouzid Rue Ibn Rochd - Immeuble KAD - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A222095290900/" data-cherche="AMAMI Hibat Allah Sidi Bouzid Rue Ibn Rochd - Immeuble KAD - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AMAMI Hibat Allah</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sidi Bouzid · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Rue Ibn Rochd - Immeuble KAD - 9100 - Sidi Bouzid</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A121186050600/" data-cherche="AOUANI Hajer Sidi Ali Ben Aoun Imm Ahmed 2éme étage bu 04 - 9100 - Sidi Ali Ben Aoun Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A121186050600/" data-cherche="AOUANI Hajer Sidi Ali Ben Aoun Imm Ahmed 2éme étage bu 04 - 9100 - Sidi Ali Ben Aoun Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AOUANI Hajer</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sidi Ali Ben Aoun · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">31 404 517</bdi></span>
   <span class="fc-adresse">Imm Ahmed 2éme étage bu 04 - 9100 - Sidi Ali Ben Aoun</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A131287290300/" data-cherche="BELTIFA Nesrine Sidi Bouzid Immeuble Dhifi App n°6 rue Mokhtar Ataya - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A131287290300/" data-cherche="BELTIFA Nesrine Sidi Bouzid Immeuble Dhifi App n°6 rue Mokhtar Ataya - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BELTIFA Nesrine</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sidi Bouzid · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">76 625 630</bdi></span>
   <span class="fc-adresse">Immeuble Dhifi App n°6 rue Mokhtar Ataya - 9100 - Sidi Bouzid</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A090983010100/" data-cherche="BNADLY Chaker Ben Aoun RN 3, Imm Zahou Bouguerra, 1 er etg - 9120 - Ben Aoun Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A090983010100/" data-cherche="BNADLY Chaker Ben Aoun RN 3, Imm Zahou Bouguerra, 1 er etg - 9120 - Ben Aoun Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BNADLY Chaker</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Aoun · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">76 661 124</bdi></span>
   <span class="fc-adresse">RN 3, Imm Zahou Bouguerra, 1 er etg - 9120 - Ben Aoun</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A050580160700/" data-cherche="BOUZAYANI Bassem Regueb Place Maghreb Arabe - 9170 - Regueb Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A050580160700/" data-cherche="BOUZAYANI Bassem Regueb Place Maghreb Arabe - 9170 - Regueb Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BOUZAYANI Bassem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Regueb · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Place Maghreb Arabe - 9170 - Regueb</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A121287180400/" data-cherche="BOUZAYANI Islem Regueb Rue de l'independance - 9170 - Regueb Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A121287180400/" data-cherche="BOUZAYANI Islem Regueb Rue de l'independance - 9170 - Regueb Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BOUZAYANI Islem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Regueb · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">76 641 197</bdi></span>
   <span class="fc-adresse">Rue de l'independance - 9170 - Regueb</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A070780020900/" data-cherche="BRAHMI Maher Sidi Bouzid Cité Aouled Belhédi - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A070780020900/" data-cherche="BRAHMI Maher Sidi Bouzid Cité Aouled Belhédi - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BRAHMI Maher</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sidi Bouzid · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Cité Aouled Belhédi - 9100 - Sidi Bouzid</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A070780021200/" data-cherche="CHOUCHANE Brahim Ouled Haffouz Imm, Sofiane Haffouz, Av. Habib Bourguiba - 9180 - Ouled Haffouz Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A070780021200/" data-cherche="CHOUCHANE Brahim Ouled Haffouz Imm, Sofiane Haffouz, Av. Habib Bourguiba - 9180 - Ouled Haffouz Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">CHOUCHANE Brahim</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ouled Haffouz · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 902 691</bdi></span>
   <span class="fc-adresse">Imm, Sofiane Haffouz, Av. Habib Bourguiba - 9180 - Ouled Haffouz</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A181792011200/" data-cherche="DALY Montassar Sidi Bouzid Pepinière Rte Gafsa - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A181792011200/" data-cherche="DALY Montassar Sidi Bouzid Pepinière Rte Gafsa - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">DALY Montassar</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sidi Bouzid · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Pepinière Rte Gafsa - 9100 - Sidi Bouzid</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A121186280400/" data-cherche="EDALY Hassen Sidi Bouzid Imm Jellali Av Habib Bourguiba - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A121186280400/" data-cherche="EDALY Hassen Sidi Bouzid Imm Jellali Av Habib Bourguiba - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">EDALY Hassen</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sidi Bouzid · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">31 403 110</bdi></span>
   <span class="fc-adresse">Imm Jellali Av Habib Bourguiba - 9100 - Sidi Bouzid</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A171692140201/" data-cherche="FARHANI Safa Sidi Bouzid Imm Ettabib 1er Etage - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A171692140201/" data-cherche="FARHANI Safa Sidi Bouzid Imm Ettabib 1er Etage - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">FARHANI Safa</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sidi Bouzid · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Imm Ettabib 1er Etage - 9100 - Sidi Bouzid</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A010173100500/" data-cherche="FENDOULI Faouzi Sidi Bouzid Im.Fadha à coté clinique Mejid Av.H.Bourguiba - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A010173100500/" data-cherche="FENDOULI Faouzi Sidi Bouzid Im.Fadha à coté clinique Mejid Av.H.Bourguiba - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">FENDOULI Faouzi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sidi Bouzid · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">76 621 191</bdi></span>
   <span class="fc-adresse">Im.Fadha à coté clinique Mejid Av.H.Bourguiba - 9100 - Sidi Bouzid</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A232398230100/" data-cherche="GAMMOUDI Amine Sidi Bouzid Appart. n°6 Imm. Dhif , Rue Mokhtar Attaya - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A232398230100/" data-cherche="GAMMOUDI Amine Sidi Bouzid Appart. n°6 Imm. Dhif , Rue Mokhtar Attaya - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">GAMMOUDI Amine</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sidi Bouzid · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Appart. n°6 Imm. Dhif , Rue Mokhtar Attaya - 9100 - Sidi Bouzid</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A131287010600/" data-cherche="GAMMOUDI Foued Sidi Bouzid Immeuble Dhifi App n°6 rue Mokhtar Ataya - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A131287010600/" data-cherche="GAMMOUDI Foued Sidi Bouzid Immeuble Dhifi App n°6 rue Mokhtar Ataya - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">GAMMOUDI Foued</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sidi Bouzid · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">76 625 630</bdi></span>
   <span class="fc-adresse">Immeuble Dhifi App n°6 rue Mokhtar Ataya - 9100 - Sidi Bouzid</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A232396090200/" data-cherche="GAMMOUDI Mouadh Meknassi Immeuble Omar Kaddousi - 9100 - Meknassi Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A232396090200/" data-cherche="GAMMOUDI Mouadh Meknassi Immeuble Omar Kaddousi - 9100 - Meknassi Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">GAMMOUDI Mouadh</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Meknassi · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Immeuble Omar Kaddousi - 9100 - Meknassi</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A212194140200/" data-cherche="GUEDRI Nesrine Sidi Bouzid Rue Ali Belhouane n° 7 - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A212194140200/" data-cherche="GUEDRI Nesrine Sidi Bouzid Rue Ali Belhouane n° 7 - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">GUEDRI Nesrine</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sidi Bouzid · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Rue Ali Belhouane n° 7 - 9100 - Sidi Bouzid</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A141488120500/" data-cherche="HAMDI Kais Menzel bouzaien Cité El Basatine - 9114 - Menzel bouzaien Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A141488120500/" data-cherche="HAMDI Kais Menzel bouzaien Cité El Basatine - 9114 - Menzel bouzaien Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">HAMDI Kais</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Menzel bouzaien · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Cité El Basatine - 9114 - Menzel bouzaien</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A232392181200/" data-cherche="HAMDOUNI Adnene Sidi Bouzid Rue Mongi Slim - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A232392181200/" data-cherche="HAMDOUNI Adnene Sidi Bouzid Rue Mongi Slim - 9100 - Sidi Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">HAMDOUNI Adnene</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sidi Bouzid · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Rue Mongi Slim - 9100 - Sidi Bouzid</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A878757100500/" data-cherche="HARRABI Abdelhamid S.Bouzid 94 Av. Habib Bourguiba - 9100 - S.Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A878757100500/" data-cherche="HARRABI Abdelhamid S.Bouzid 94 Av. Habib Bourguiba - 9100 - S.Bouzid Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">HARRABI Abdelhamid</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>S.Bouzid · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">76 621 020</bdi></span>
   <span class="fc-adresse">94 Av. Habib Bourguiba - 9100 - S.Bouzid</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A919161270600/" data-cherche="HARRATHI Med Achour Maknassy 28 bis Av. Habib Bourguiba - 9140 - Maknassy Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A919161270600/" data-cherche="HARRATHI Med Achour Maknassy 28 bis Av. Habib Bourguiba - 9140 - Maknassy Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">HARRATHI Med Achour</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Maknassy · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">76 645 484</bdi></span>
   <span class="fc-adresse">28 bis Av. Habib Bourguiba - 9140 - Maknassy</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A060679110900/" data-cherche="JABLI Maher Bir El Hfay Rés.Yagouta- Cité Ennassim - 9113 - Bir El Hfay Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="sidi-bouzid" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A060679110900/" data-cherche="JABLI Maher Bir El Hfay Rés.Yagouta- Cité Ennassim - 9113 - Bir El Hfay Sidi Bouzid سيدي بوزيد Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="sidi-bouzid" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">JABLI Maher</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bir El Hfay · <span data-l="fr">Sidi Bouzid</span><span data-l="ar">سيدي بوزيد</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Rés.Yagouta- Cité Ennassim - 9113 - Bir El Hfay</span>
   

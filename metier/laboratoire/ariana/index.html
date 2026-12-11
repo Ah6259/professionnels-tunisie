@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,247 +44,250 @@
 <main class="wrap">
   
   
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="laboratoire.biologie-clinique" data-ar="البيولوجيا السريرية (27)" data-m="laboratoire" data-nfr="Biologie clinique (analyses générales)" data-nar="البيولوجيا السريرية" data-n="27">Biologie clinique (analyses générales) (27)</option><option value="laboratoire.hematologie" data-ar="أمراض الدم (تحاليل) (5)" data-m="laboratoire" data-nfr="Hématologie (sang)" data-nar="أمراض الدم (تحاليل)" data-n="5">Hématologie (sang) (5)</option><option value="laboratoire.biochimie" data-ar="الكيمياء الحيوية (9)" data-m="laboratoire" data-nfr="Biochimie" data-nar="الكيمياء الحيوية" data-n="9">Biochimie (9)</option><option value="laboratoire.microbiologie" data-ar="علم الجراثيم والأحياء الدقيقة (10)" data-m="laboratoire" data-nfr="Bactériologie et microbiologie" data-nar="علم الجراثيم والأحياء الدقيقة" data-n="10">Bactériologie et microbiologie (10)</option><option value="laboratoire.anatomie-pathologique" data-ar="التشريح المرضي (6)" data-m="laboratoire" data-nfr="Anatomie pathologique (biopsies)" data-nar="التشريح المرضي" data-n="6">Anatomie pathologique (biopsies) (6)</option><option value="laboratoire.genetique" data-ar="التحاليل الجينية (1)" data-m="laboratoire" data-nfr="Génétique et ADN" data-nar="التحاليل الجينية" data-n="1">Génétique et ADN (1)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/laboratoire/ariana/liste/index.json?v=74707be838" data-total="57"><a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-29995f2a/" data-cherche="Laboratoire d'analyses Abdelkhalek Ben Rajab El Menzah 7 - Ennasr Ii &quot;Ennasr Medical&quot;. Av. De L'Ere Nouvelle . 2 Eme Etage . App 2 . (Ennasr 2). 2037 El Menzah 7 - Ennasr Ii Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/laboratoire/ariana/liste/index.json?v=81b1f742e2" data-total="57"><a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-29995f2a/" data-cherche="Laboratoire d'analyses Abdelkhalek Ben Rajab El Menzah 7 - Ennasr Ii &quot;Ennasr Medical&quot;. Av. De L'Ere Nouvelle . 2 Eme Etage . App 2 . (Ennasr 2). 2037 El Menzah 7 - Ennasr Ii Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Anatomie pathologique (biopsies) التشريح المرضي" data-g="ariana" data-m="laboratoire" data-s="laboratoire.anatomie-pathologique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Abdelkhalek Ben Rajab</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Menzah 7 - Ennasr Ii · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Anatomie pathologique (biopsies)</span><span data-l="ar">مخبر تحاليل · التشريح المرضي</span></span>
   
   <span class="fc-adresse">&quot;Ennasr Medical&quot;. Av. De L'Ere Nouvelle . 2 Eme Etage . App 2 . (Ennasr 2). 2037 El Menzah 7 - Ennasr Ii</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-c8f7110d/" data-cherche="Laboratoire d'analyses Abderraouf Khattech El Menzah 6 Cite Jamil Bloc 5 2091 El Menzah 6 Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-c8f7110d/" data-cherche="Laboratoire d'analyses Abderraouf Khattech El Menzah 6 Cite Jamil Bloc 5 2091 El Menzah 6 Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Anatomie pathologique (biopsies) التشريح المرضي" data-g="ariana" data-m="laboratoire" data-s="laboratoire.anatomie-pathologique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Abderraouf Khattech</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Menzah 6 · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Anatomie pathologique (biopsies)</span><span data-l="ar">مخبر تحاليل · التشريح المرضي</span></span>
   
   <span class="fc-adresse">Cite Jamil Bloc 5 2091 El Menzah 6</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-3596443b/" data-cherche="Laboratoire d'analyses Abir Abdelnnaji El Menzah 7 - Ennasr Ii Avenue L'Ere Nouvelle Centre Medical Kamoun 2037 El Menzah 7 - Ennasr Ii Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-3596443b/" data-cherche="Laboratoire d'analyses Abir Abdelnnaji El Menzah 7 - Ennasr Ii Avenue L'Ere Nouvelle Centre Medical Kamoun 2037 El Menzah 7 - Ennasr Ii Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="ariana" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Abir Abdelnnaji</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Menzah 7 - Ennasr Ii · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">Avenue L'Ere Nouvelle Centre Medical Kamoun 2037 El Menzah 7 - Ennasr Ii</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-b6f91277/" data-cherche="Laboratoire d'analyses Adnene Ennaifer Ariana Medina 9, Rue Freres Haffouz. 2080 Ariana Medina Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-b6f91277/" data-cherche="Laboratoire d'analyses Adnene Ennaifer Ariana Medina 9, Rue Freres Haffouz. 2080 Ariana Medina Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة Génétique et ADN التحاليل الجينية" data-g="ariana" data-m="laboratoire" data-s="laboratoire.microbiologie laboratoire.genetique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Adnene Ennaifer</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana Medina · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">9, Rue Freres Haffouz. 2080 Ariana Medina</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-f51350ec/" data-cherche="Laboratoire d'analyses Afef Laadhar Borj Louzir 7 Rye Tybar . Av. Abderrahmen Mami . 2073 Borj Louzir Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-f51350ec/" data-cherche="Laboratoire d'analyses Afef Laadhar Borj Louzir 7 Rye Tybar . Av. Abderrahmen Mami . 2073 Borj Louzir Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="ariana" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Afef Laadhar</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Borj Louzir · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">7 Rye Tybar . Av. Abderrahmen Mami . 2073 Borj Louzir</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-863d3b40/" data-cherche="Laboratoire d'analyses Alia Mansour El Menzah 7 - Ennasr Ii Centre Medical Les Violettes Avenue Hedi Nouira -Ennasr Ii 2037 El Menzah 7 - Ennasr Ii Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-863d3b40/" data-cherche="Laboratoire d'analyses Alia Mansour El Menzah 7 - Ennasr Ii Centre Medical Les Violettes Avenue Hedi Nouira -Ennasr Ii 2037 El Menzah 7 - Ennasr Ii Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="ariana" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Alia Mansour</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Menzah 7 - Ennasr Ii · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Centre Medical Les Violettes Avenue Hedi Nouira -Ennasr Ii 2037 El Menzah 7 - Ennasr Ii</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-43864981/" data-cherche="Laboratoire d'analyses Amal Saadaoui Borj Louzir 91 Av . Mustaphja Mohsen . Imm . Chifa Center . 2073 Borj Louzir Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-43864981/" data-cherche="Laboratoire d'analyses Amal Saadaoui Borj Louzir 91 Av . Mustaphja Mohsen . Imm . Chifa Center . 2073 Borj Louzir Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="ariana" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Amal Saadaoui</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Borj Louzir · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">91 Av . Mustaphja Mohsen . Imm . Chifa Center . 2073 Borj Louzir</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-991ac1c3/" data-cherche="Laboratoire d'analyses Amel Houissa Raoued Imm . Zakham . Av. Terre . Sidi Amor 2056 Raoued Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-991ac1c3/" data-cherche="Laboratoire d'analyses Amel Houissa Raoued Imm . Zakham . Av. Terre . Sidi Amor 2056 Raoued Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="ariana" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Amel Houissa</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Raoued · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Imm . Zakham . Av. Terre . Sidi Amor 2056 Raoued</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-a4b47b6a/" data-cherche="Laboratoire d'analyses Amira Knani La Gazelle Centre Alghazela Medical . Res. Omrane 10. Bloc E . B 9. 2083 La Gazelle Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-a4b47b6a/" data-cherche="Laboratoire d'analyses Amira Knani La Gazelle Centre Alghazela Medical . Res. Omrane 10. Bloc E . B 9. 2083 La Gazelle Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="ariana" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Amira Knani</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>La Gazelle · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Centre Alghazela Medical . Res. Omrane 10. Bloc E . B 9. 2083 La Gazelle</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-d998966e/" data-cherche="Laboratoire d'analyses Anis Ksontini Riadh Landalous 80 Av. Ibn Khaldoun . Res . Hamza . App C 1 . 2058 Riadh Landalous Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-d998966e/" data-cherche="Laboratoire d'analyses Anis Ksontini Riadh Landalous 80 Av. Ibn Khaldoun . Res . Hamza . App C 1 . 2058 Riadh Landalous Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="ariana" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Anis Ksontini</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Riadh Landalous · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">80 Av. Ibn Khaldoun . Res . Hamza . App C 1 . 2058 Riadh Landalous</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-e27e1c40/" data-cherche="Laboratoire d'analyses Asma Rym Ben Romdhane Cite Ettadhamen 1Er Etage Place De Lindependance Ksar Said 2 Ettadhamen 2041 Cite Ettadhamen Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-e27e1c40/" data-cherche="Laboratoire d'analyses Asma Rym Ben Romdhane Cite Ettadhamen 1Er Etage Place De Lindependance Ksar Said 2 Ettadhamen 2041 Cite Ettadhamen Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Hématologie (sang) أمراض الدم (تحاليل)" data-g="ariana" data-m="laboratoire" data-s="laboratoire.hematologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Asma Rym Ben Romdhane</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cite Ettadhamen · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Hématologie (sang)</span><span data-l="ar">مخبر تحاليل · أمراض الدم (تحاليل)</span></span>
   
   <span class="fc-adresse">1Er Etage Place De Lindependance Ksar Said 2 Ettadhamen 2041 Cite Ettadhamen</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-a10b297a/" data-cherche="Laboratoire d'analyses Aymen Elleuch Ariana Medina 11 Avenue Taib Mhiri 2080 Ariana Medina Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-a10b297a/" data-cherche="Laboratoire d'analyses Aymen Elleuch Ariana Medina 11 Avenue Taib Mhiri 2080 Ariana Medina Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="ariana" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Aymen Elleuch</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana Medina · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">11 Avenue Taib Mhiri 2080 Ariana Medina</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-21584934/" data-cherche="Laboratoire d'analyses Fadoua Ayed Kalâat Landlous 2 Av. Sadok Bel Hadj . 2022 Kalâat Landlous Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-21584934/" data-cherche="Laboratoire d'analyses Fadoua Ayed Kalâat Landlous 2 Av. Sadok Bel Hadj . 2022 Kalâat Landlous Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="ariana" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Fadoua Ayed</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kalâat Landlous · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">2 Av. Sadok Bel Hadj . 2022 Kalâat Landlous</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-5c3936d1/" data-cherche="Laboratoire d'analyses Fedia Hadiji La Gazelle Route Raoued - Res Oasis , Av Fethi Zouheir . Ap N 5 ;1Ere Etage 2083 La Gazelle Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-5c3936d1/" data-cherche="Laboratoire d'analyses Fedia Hadiji La Gazelle Route Raoued - Res Oasis , Av Fethi Zouheir . Ap N 5 ;1Ere Etage 2083 La Gazelle Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="ariana" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Fedia Hadiji</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>La Gazelle · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Route Raoued - Res Oasis , Av Fethi Zouheir . Ap N 5 ;1Ere Etage 2083 La Gazelle</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-3d1b437c/" data-cherche="Laboratoire d'analyses Habiba Abouda El Menzah 7 - Ennasr Ii Av. Hedi Nouira, Imm. L'Opera N° 2 - Ennasr Ii 2037 El Menzah 7 - Ennasr Ii Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-3d1b437c/" data-cherche="Laboratoire d'analyses Habiba Abouda El Menzah 7 - Ennasr Ii Av. Hedi Nouira, Imm. L'Opera N° 2 - Ennasr Ii 2037 El Menzah 7 - Ennasr Ii Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="ariana" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Habiba Abouda</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Menzah 7 - Ennasr Ii · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Av. Hedi Nouira, Imm. L'Opera N° 2 - Ennasr Ii 2037 El Menzah 7 - Ennasr Ii</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-4becf423/" data-cherche="Laboratoire d'analyses Hajer Tounsi Ariana Medina 1 Rue Hedi Khfacha . Imm Kouki N 3 2080 Ariana Medina Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-4becf423/" data-cherche="Laboratoire d'analyses Hajer Tounsi Ariana Medina 1 Rue Hedi Khfacha . Imm Kouki N 3 2080 Ariana Medina Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="ariana" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Hajer Tounsi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana Medina · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">1 Rue Hedi Khfacha . Imm Kouki N 3 2080 Ariana Medina</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-2f7aa5fb/" data-cherche="Laboratoire d'analyses Hatem Fendri Ariana Medina 8 Avenue De Carthage . 2080 Ariana Medina Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-2f7aa5fb/" data-cherche="Laboratoire d'analyses Hatem Fendri Ariana Medina 8 Avenue De Carthage . 2080 Ariana Medina Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="ariana" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Hatem Fendri</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana Medina · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">8 Avenue De Carthage . 2080 Ariana Medina</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-194629b1/" data-cherche="Laboratoire d'analyses Hela Kechrid Ariana Medina 2 Rue Mustapha Hjeij 2080 Ariana Medina Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-194629b1/" data-cherche="Laboratoire d'analyses Hela Kechrid Ariana Medina 2 Rue Mustapha Hjeij 2080 Ariana Medina Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Anatomie pathologique (biopsies) التشريح المرضي" data-g="ariana" data-m="laboratoire" data-s="laboratoire.anatomie-pathologique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Hela Kechrid</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana Medina · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Anatomie pathologique (biopsies)</span><span data-l="ar">مخبر تحاليل · التشريح المرضي</span></span>
   
   <span class="fc-adresse">2 Rue Mustapha Hjeij 2080 Ariana Medina</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-ce56a448/" data-cherche="Laboratoire d'analyses Hosni Zouari El Menzah 6 Cite Jamil 2091 El Menzah 6 Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-ce56a448/" data-cherche="Laboratoire d'analyses Hosni Zouari El Menzah 6 Cite Jamil 2091 El Menzah 6 Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="ariana" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Hosni Zouari</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Menzah 6 · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Cite Jamil 2091 El Menzah 6</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-63cb76e6/" data-cherche="Laboratoire d'analyses Ilhem Bouzoffara El Menzah 6 Av Othmen Ibn Affene Res Muguets Apt A2 2091 El Menzah 6 Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-63cb76e6/" data-cherche="Laboratoire d'analyses Ilhem Bouzoffara El Menzah 6 Av Othmen Ibn Affene Res Muguets Apt A2 2091 El Menzah 6 Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="ariana" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Ilhem Bouzoffara</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Menzah 6 · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Av Othmen Ibn Affene Res Muguets Apt A2 2091 El Menzah 6</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-04ff11b0/" data-cherche="Laboratoire d'analyses Ilhem Menif Ariana Medina 19 Rue 18 Janvier 1952. 2080 Ariana Medina Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-04ff11b0/" data-cherche="Laboratoire d'analyses Ilhem Menif Ariana Medina 19 Rue 18 Janvier 1952. 2080 Ariana Medina Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="ariana" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Ilhem Menif</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana Medina · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">19 Rue 18 Janvier 1952. 2080 Ariana Medina</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-e4968103/" data-cherche="Laboratoire d'analyses Imene Masmoudi Ariana Medina N 84 Bis . App B1-3 . Av. Habib Bourguiba . 2080 Ariana Medina Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-e4968103/" data-cherche="Laboratoire d'analyses Imene Masmoudi Ariana Medina N 84 Bis . App B1-3 . Av. Habib Bourguiba . 2080 Ariana Medina Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Hématologie (sang) أمراض الدم (تحاليل)" data-g="ariana" data-m="laboratoire" data-s="laboratoire.hematologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Imene Masmoudi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana Medina · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Hématologie (sang)</span><span data-l="ar">مخبر تحاليل · أمراض الدم (تحاليل)</span></span>
   
   <span class="fc-adresse">N 84 Bis . App B1-3 . Av. Habib Bourguiba . 2080 Ariana Medina</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-55a86243/" data-cherche="Laboratoire d'analyses Leila Kallel El Menzah 7 - Ennasr Ii Av. De L'Ere Nvlle, Residence Les Emeraudes Imm.1 App.1 2037 El Menzah 7 - Ennasr Ii Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-55a86243/" data-cherche="Laboratoire d'analyses Leila Kallel El Menzah 7 - Ennasr Ii Av. De L'Ere Nvlle, Residence Les Emeraudes Imm.1 App.1 2037 El Menzah 7 - Ennasr Ii Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="ariana" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Leila Kallel</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Menzah 7 - Ennasr Ii · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">Av. De L'Ere Nvlle, Residence Les Emeraudes Imm.1 App.1 2037 El Menzah 7 - Ennasr Ii</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-40457744/" data-cherche="Laboratoire d'analyses Lilia Zaouali Borj Louzir 2 Rue Barcelone. 2073 Borj Louzir Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="ariana" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-ariana-40457744/" data-cherche="Laboratoire d'analyses Lilia Zaouali Borj Louzir 2 Rue Barcelone. 2073 Borj Louzir Ariana أريانة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="ariana" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Lilia Zaouali</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Borj Louzir · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">2 Rue Barcelone. 2073 Borj Louzir</span>
   

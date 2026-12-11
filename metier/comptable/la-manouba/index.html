@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,77 +44,80 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://oect.org.tn/annuaire-des-membres-de-lordre-des-experts-comptables-de-tunisie-a/" rel="noopener" target="_blank"><span data-l="fr">OECT — Ordre des experts-comptables de Tunisie</span><span data-l="ar">هيئة الخبراء المحاسبين بالبلاد التونسية</span></a> — <span data-l="fr">l'annuaire officiel des experts-comptables inscrits</span><span data-l="ar">الدليل الرسمي للخبراء المحاسبين المرسمين</span></li><li><a href="https://www.cct.tn/annuaire/" rel="noopener" target="_blank"><span data-l="fr">CCT — Compagnie des comptables de Tunisie</span><span data-l="ar">مجمع المحاسبين بالبلاد التونسية</span></a> — <span data-l="fr">l'annuaire des comptables membres, par région</span><span data-l="ar">دليل المحاسبين الأعضاء حسب الجهة</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="comptable.expert-comptable" data-ar="خبراء محاسبون (4)" data-m="comptable" data-nfr="Experts-comptables (OECT)" data-nar="خبراء محاسبون" data-n="4">Experts-comptables (OECT) (4)</option><option value="comptable.comptable" data-ar="محاسبون (3)" data-m="comptable" data-nfr="Comptables (Ordre des comptables)" data-nar="محاسبون" data-n="3">Comptables (Ordre des comptables) (3)</option><option value="comptable.audit" data-ar="التدقيق ومراقبة الحسابات (2)" data-m="comptable" data-nfr="Audit et commissariat aux comptes" data-nar="التدقيق ومراقبة الحسابات" data-n="2">Audit et commissariat aux comptes (2)</option><option value="comptable.conseil" data-ar="الاستشارة والتصرف (2)" data-m="comptable" data-nfr="Conseil et gestion d'entreprise" data-nar="الاستشارة والتصرف" data-n="2">Conseil et gestion d'entreprise (2)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/co-web-la-manouba-oct-khaoula-guesmi/" data-cherche="Khaoula GUESMI Manouba 27 Rue d'orange Mannouba 2010 2010 La Manouba منوبة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="la-manouba" data-m="comptable">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/co-web-la-manouba-oct-khaoula-guesmi/" data-cherche="Khaoula GUESMI Manouba 27 Rue d'orange Mannouba 2010 2010 La Manouba منوبة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Comptables (Ordre des comptables) محاسبون" data-g="la-manouba" data-m="comptable" data-s="comptable.comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Khaoula GUESMI</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Manouba · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Comptables (Ordre des comptables)</span><span data-l="ar">محاسب · محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 602 716</bdi></span>
   <span class="fc-adresse">27 Rue d'orange Mannouba 2010 2010</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-web-la-manouba-oct-mohamed-ben-zaied/" data-cherche="Mohamed BEN ZAIED Manouba Résidence Essaada 2 N° 34 Manouba 2010 La Manouba منوبة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="la-manouba" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-web-la-manouba-oct-mohamed-ben-zaied/" data-cherche="Mohamed BEN ZAIED Manouba Résidence Essaada 2 N° 34 Manouba 2010 La Manouba منوبة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Comptables (Ordre des comptables) محاسبون" data-g="la-manouba" data-m="comptable" data-s="comptable.comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Mohamed BEN ZAIED</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Manouba · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Comptables (Ordre des comptables)</span><span data-l="ar">محاسب · محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">70 615 570</bdi></span>
   <span class="fc-adresse">Résidence Essaada 2 N° 34 Manouba 2010</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1059/" data-cherche="Mokhtar Mestiri La Manouba 4 Rue Hassen Hosni Abdelwaheb Manouba 2010 La Manouba منوبة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="la-manouba" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1059/" data-cherche="Mokhtar Mestiri La Manouba 4 Rue Hassen Hosni Abdelwaheb Manouba 2010 La Manouba منوبة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="la-manouba" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Mokhtar Mestiri</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>La Manouba · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 601 262</bdi></span>
   <span class="fc-adresse">4 Rue Hassen Hosni Abdelwaheb Manouba 2010</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-web-la-manouba-oect-mon-expertise-comptable-audit-conseil/" data-cherche="Mon Expertise Comptable Audit &amp; Conseil Manouba 10 Avenue Habib Thameur La Manouba 2010 La Manouba منوبة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="la-manouba" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-web-la-manouba-oect-mon-expertise-comptable-audit-conseil/" data-cherche="Mon Expertise Comptable Audit &amp; Conseil Manouba 10 Avenue Habib Thameur La Manouba 2010 La Manouba منوبة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="la-manouba" data-m="comptable" data-s="comptable.expert-comptable comptable.audit comptable.conseil">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Mon Expertise Comptable Audit &amp; Conseil</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Manouba · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">52 551 699</bdi></span>
   <span class="fc-adresse">10 Avenue Habib Thameur La Manouba 2010</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-web-la-manouba-oct-sofiene-jallouz/" data-cherche="Sofiene JALLOUZ Manouba 11 Rue Ibn rachik Oued ellil 2021 La Manouba منوبة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="la-manouba" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-web-la-manouba-oct-sofiene-jallouz/" data-cherche="Sofiene JALLOUZ Manouba 11 Rue Ibn rachik Oued ellil 2021 La Manouba منوبة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Comptables (Ordre des comptables) محاسبون" data-g="la-manouba" data-m="comptable" data-s="comptable.comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Sofiene JALLOUZ</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Manouba · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Comptables (Ordre des comptables)</span><span data-l="ar">محاسب · محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 535 185</bdi></span>
   <span class="fc-adresse">11 Rue Ibn rachik Oued ellil 2021</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1988/" data-cherche="Sofiène Weriemi La Manouba 5 Rue de Moknine La Manouba 2010 La Manouba منوبة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="la-manouba" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1988/" data-cherche="Sofiène Weriemi La Manouba 5 Rue de Moknine La Manouba 2010 La Manouba منوبة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="la-manouba" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Sofiène Weriemi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>La Manouba · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">25 337 739</bdi></span>
   <span class="fc-adresse">5 Rue de Moknine La Manouba 2010</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-web-la-manouba-oect-zha-audit-conseils/" data-cherche="ZHA Audit &amp; Conseils Manouba Rue de la Parfumerie Résidence El Ksar Bureau 514 Ksar Said La Manouba 2086 La Manouba منوبة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="la-manouba" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-web-la-manouba-oect-zha-audit-conseils/" data-cherche="ZHA Audit &amp; Conseils Manouba Rue de la Parfumerie Résidence El Ksar Bureau 514 Ksar Said La Manouba 2086 La Manouba منوبة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="la-manouba" data-m="comptable" data-s="comptable.expert-comptable comptable.audit comptable.conseil">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ZHA Audit &amp; Conseils</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Manouba · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">52 313 516</bdi></span>
   <span class="fc-adresse">Rue de la Parfumerie Résidence El Ksar Bureau 514 Ksar Said La Manouba 2086</span>
   

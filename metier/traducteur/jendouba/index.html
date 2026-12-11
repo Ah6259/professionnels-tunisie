@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,17 +44,20 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://www.justice.gov.tn/index.php?id=368" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Justice — traducteurs assermentés par langue</span><span data-l="ar">وزارة العدل — جدول المترجمين المحلفين حسب الاختصاص</span></a> — <span data-l="fr">la liste officielle des traducteurs assermentés, langue par langue</span><span data-l="ar">الجدول الرسمي للمترجمين المحلفين حسب اللغة</span></li><li><a href="https://www.justice.gov.tn/index.php?id=369" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Justice — traducteurs assermentés par région</span><span data-l="ar">وزارة العدل — جدول المترجمين المحلفين حسب الدوائر</span></a> — <span data-l="fr">la même liste officielle, classée par tribunal</span><span data-l="ar">نفس الجدول الرسمي مرتّبًا حسب المحاكم</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="traducteur.anglais" data-ar="الإنجليزية (2)" data-m="traducteur" data-nfr="Anglais" data-nar="الإنجليزية" data-n="2">Anglais (2)</option><option value="traducteur.francais" data-ar="الفرنسية (2)" data-m="traducteur" data-nfr="Français" data-nar="الفرنسية" data-n="2">Français (2)</option><option value="traducteur.italien" data-ar="الإيطالية (1)" data-m="traducteur" data-nfr="Italien" data-nar="الإيطالية" data-n="1">Italien (1)</option><option value="traducteur.allemand" data-ar="الألمانية (2)" data-m="traducteur" data-nfr="Allemand" data-nar="الألمانية" data-n="2">Allemand (2)</option><option value="traducteur.espagnol" data-ar="الإسبانية (1)" data-m="traducteur" data-nfr="Espagnol" data-nar="الإسبانية" data-n="1">Espagnol (1)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-jendouba-e296476c/" data-cherche="أسماء مرغمي Jendouba المراغمة وادي مليز جندوبة Jendouba جندوبة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="jendouba" data-m="traducteur">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-jendouba-e296476c/" data-cherche="أسماء مرغمي Jendouba المراغمة وادي مليز جندوبة Jendouba جندوبة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Espagnol الإسبانية" data-g="jendouba" data-m="traducteur" data-s="traducteur.espagnol">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أسماء مرغمي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Espagnol</span><span data-l="ar">مترجم · الإسبانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">56 065 145</bdi></span>
   <span class="fc-adresse">المراغمة وادي مليز جندوبة</span>
   
@@ -79,22 +82,22 @@
   <span class="fc-adresse">عمارة الزواوي نهج ساقية سيدي يوسف جندوبة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-jendouba-10461f87/" data-cherche="درة الجامعي Jendouba إقامة اليستان عدد 39 جندوبة Jendouba جندوبة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="jendouba" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-jendouba-10461f87/" data-cherche="درة الجامعي Jendouba إقامة اليستان عدد 39 جندوبة Jendouba جندوبة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="jendouba" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">درة الجامعي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">22 451 176</bdi></span>
   <span class="fc-adresse">إقامة اليستان عدد 39 جندوبة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-jendouba-03ccb339/" data-cherche="سها بنعبيد Jendouba 10نهج نهر النيل حي الهناء بوسالم جندوبة 8170 Jendouba جندوبة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="jendouba" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-jendouba-03ccb339/" data-cherche="سها بنعبيد Jendouba 10نهج نهر النيل حي الهناء بوسالم جندوبة 8170 Jendouba جندوبة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="jendouba" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">سها بنعبيد</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">22 778 499</bdi></span>
   <span class="fc-adresse">10نهج نهر النيل حي الهناء بوسالم جندوبة 8170</span>
   
@@ -109,52 +112,52 @@
   <span class="fc-adresse">حي التطوير قبالة مركز البريد جندوبة المقر العلوي لروضة الضمان الاجتماعي</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-jendouba-1677dc9c/" data-cherche="عالء دبوسي Jendouba حي االنطالقة –هادي بن قويدر دبوسي فرنانة 8140 Jendouba جندوبة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="jendouba" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-jendouba-1677dc9c/" data-cherche="عالء دبوسي Jendouba حي االنطالقة –هادي بن قويدر دبوسي فرنانة 8140 Jendouba جندوبة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="jendouba" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">عالء دبوسي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">27 878 462</bdi></span>
   <span class="fc-adresse">حي االنطالقة –هادي بن قويدر دبوسي فرنانة 8140</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-jendouba-e8fb3aaf/" data-cherche="علي الزواوي Jendouba 20 نهج الشعب طبرقة Jendouba جندوبة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="jendouba" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-jendouba-e8fb3aaf/" data-cherche="علي الزواوي Jendouba 20 نهج الشعب طبرقة Jendouba جندوبة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="jendouba" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">علي الزواوي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">97 558 681</bdi></span>
   <span class="fc-adresse">20 نهج الشعب طبرقة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-jendouba-0fccbfe3/" data-cherche="كريم الخذراوي Jendouba نهج فرحات حشاد عمارة محمد بن شادلي الطابق الثاني طبرقة 8110 Jendouba جندوبة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="jendouba" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-jendouba-0fccbfe3/" data-cherche="كريم الخذراوي Jendouba نهج فرحات حشاد عمارة محمد بن شادلي الطابق الثاني طبرقة 8110 Jendouba جندوبة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="jendouba" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">كريم الخذراوي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">52 209 705</bdi></span>
   <span class="fc-adresse">نهج فرحات حشاد عمارة محمد بن شادلي الطابق الثاني طبرقة 8110</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-jendouba-b951ba40/" data-cherche="منيه محمدي Jendouba شارع الهادي شاكر الطابق االول بوسالم ص- ب- 268 بوسالم جندوبة Jendouba جندوبة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="jendouba" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-jendouba-b951ba40/" data-cherche="منيه محمدي Jendouba شارع الهادي شاكر الطابق االول بوسالم ص- ب- 268 بوسالم جندوبة Jendouba جندوبة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="jendouba" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">منيه محمدي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">93 012 617</bdi></span>
   <span class="fc-adresse">شارع الهادي شاكر الطابق االول بوسالم ص- ب- 268 بوسالم جندوبة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-jendouba-dd062dc2/" data-cherche="هدى عشي Jendouba 19 نهج صالح بن يوسف بوسالم 8170 Jendouba جندوبة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="jendouba" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-jendouba-dd062dc2/" data-cherche="هدى عشي Jendouba 19 نهج صالح بن يوسف بوسالم 8170 Jendouba جندوبة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="jendouba" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">هدى عشي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">98 578 147</bdi></span>
   <span class="fc-adresse">19 نهج صالح بن يوسف بوسالم 8170</span>
   

@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,37 +44,40 @@
 <main class="wrap">
   
   
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="cafe.cafe" data-ar="مقاهي (46)" data-m="cafe" data-nfr="Cafés" data-nar="مقاهي" data-n="46">Cafés (46)</option><option value="cafe.coffee-shop" data-ar="مقاهي عصرية (3)" data-m="cafe" data-nfr="Coffee shops et chaînes" data-nar="مقاهي عصرية" data-n="3">Coffee shops et chaînes (3)</option><option value="cafe.chicha" data-ar="مقاهي الشيشة (1)" data-m="cafe" data-nfr="Cafés chicha" data-nar="مقاهي الشيشة" data-n="1">Cafés chicha (1)</option><option value="cafe.lounge" data-ar="مقاهي ومطاعم (1)" data-m="cafe" data-nfr="Lounges et cafés-restaurants" data-nar="مقاهي ومطاعم" data-n="1">Lounges et cafés-restaurants (1)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/cafe/tunis/liste/index.json?v=3a4bd28e5c" data-total="74"><a class="fiche-carte" href="../../../fiche/osm-n1446289206/" data-cherche="Barista's Cafe Tunis Rue du Lac Windermere Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/cafe/tunis/liste/index.json?v=4fdbb37f6c" data-total="74"><a class="fiche-carte" href="../../../fiche/osm-n1446289206/" data-cherche="Barista's Cafe Tunis Rue du Lac Windermere Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي Coffee shops et chaînes مقاهي عصرية" data-g="tunis" data-m="cafe" data-s="cafe.cafe cafe.coffee-shop">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Barista's Cafe</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">Rue du Lac Windermere</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n11159569905/" data-cherche="Barista's Les Jardins de Carthage نهج نبتون Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n11159569905/" data-cherche="Barista's Les Jardins de Carthage نهج نبتون Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Coffee shops et chaînes مقاهي عصرية" data-g="tunis" data-m="cafe" data-s="cafe.coffee-shop">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Barista's Les Jardins de Carthage</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Coffee shops et chaînes</span><span data-l="ar">مقهى ومثلّجات · مقاهي عصرية</span></span>
   
   <span class="fc-adresse">نهج نبتون</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n2613641343/" data-cherche="Ben's Café Tunis-Les Berges du Lac Rue du Lac Inari Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n2613641343/" data-cherche="Ben's Café Tunis-Les Berges du Lac Rue du Lac Inari Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Ben's Café</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis-Les Berges du Lac · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">Rue du Lac Inari</span>
   
@@ -89,202 +92,202 @@
   <span class="fc-adresse">Avenue Abdelaziz el Saud</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n7615487279/" data-cherche="Café Ali Baba العوينة شارع خالد بن الوليد Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n7615487279/" data-cherche="Café Ali Baba العوينة شارع خالد بن الوليد Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Café Ali Baba</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>العوينة · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">شارع خالد بن الوليد</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n10875768883/" data-cherche="cafe anas sidi hassine شارع البيئة Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n10875768883/" data-cherche="cafe anas sidi hassine شارع البيئة Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">cafe anas</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>sidi hassine · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">شارع البيئة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n11148092739/" data-cherche="Café Atlas سيدي حسين Rue Hannibal Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n11148092739/" data-cherche="Café Atlas سيدي حسين Rue Hannibal Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Café Atlas</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>سيدي حسين · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">Rue Hannibal</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n14201145301/" data-cherche="Café Bardo Tej نهج مراكش Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n14201145301/" data-cherche="Café Bardo Tej نهج مراكش Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Café Bardo Tej</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">نهج مراكش</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n2524094006/" data-cherche="café ben daha سيدي حسين شارع الحبيب بورقيبة Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n2524094006/" data-cherche="café ben daha سيدي حسين شارع الحبيب بورقيبة Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">café ben daha</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>سيدي حسين · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">شارع الحبيب بورقيبة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n7121626775/" data-cherche="Café Ben Yedder 66 Rue Hassen Hosni Abdelwaheb Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n7121626775/" data-cherche="Café Ben Yedder 66 Rue Hassen Hosni Abdelwaheb Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Café Ben Yedder</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">66 Rue Hassen Hosni Abdelwaheb</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n11114521457/" data-cherche="Café Derbi سيدي حسين شارع الحبيب بورقيبة Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n11114521457/" data-cherche="Café Derbi سيدي حسين شارع الحبيب بورقيبة Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Café Derbi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>سيدي حسين · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">شارع الحبيب بورقيبة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n5219569825/" data-cherche="Cafe Downtown Tunis Avenue de l'Environnement Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n5219569825/" data-cherche="Cafe Downtown Tunis Avenue de l'Environnement Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Cafe Downtown</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 760 110</bdi></span>
   <span class="fc-adresse">Avenue de l'Environnement</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n6070895186/" data-cherche="Cafe El M’rabet Souk el-Trouk Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n6070895186/" data-cherche="Cafe El M’rabet Souk el-Trouk Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Cafe El M’rabet</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">Souk el-Trouk</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n4988341671/" data-cherche="Café em تونس Rue Dabdaba Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n4988341671/" data-cherche="Café em تونس Rue Dabdaba Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Café em</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>تونس · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">Rue Dabdaba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n2767558019/" data-cherche="Café Essanawber مقها الصنوبر قمرت 140 شارع البيئة Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n2767558019/" data-cherche="Café Essanawber مقها الصنوبر قمرت 140 شارع البيئة Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Café Essanawber <span class="fc-ar" lang="ar">مقها الصنوبر</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>قمرت · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">140 شارع البيئة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n5907339385/" data-cherche="café ettawfik نهج درغوث باشا Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n5907339385/" data-cherche="café ettawfik نهج درغوث باشا Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">café ettawfik</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">نهج درغوث باشا</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-w824172542/" data-cherche="Café Frère Bou Okka تونس Rue Fadden Essouk Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-w824172542/" data-cherche="Café Frère Bou Okka تونس Rue Fadden Essouk Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Café Frère Bou Okka</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>تونس · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">Rue Fadden Essouk</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n11118829923/" data-cherche="café GALAXY سيدي حسين شارع الحبيب بورقيبة Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n11118829923/" data-cherche="café GALAXY سيدي حسين شارع الحبيب بورقيبة Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">café GALAXY</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>سيدي حسين · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">شارع الحبيب بورقيبة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n11078706860/" data-cherche="café Gloria سيدي حسين شارع الحبيب بورقيبة Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n11078706860/" data-cherche="café Gloria سيدي حسين شارع الحبيب بورقيبة Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">café Gloria</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>سيدي حسين · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">شارع الحبيب بورقيبة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-w181424874/" data-cherche="Café Journal المرسى 6 Rue Hannibal Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-w181424874/" data-cherche="Café Journal المرسى 6 Rue Hannibal Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Café Journal</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>المرسى · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 727 636</bdi></span>
   <span class="fc-adresse">6 Rue Hannibal</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n10779750069/" data-cherche="cafe locale sidi hssine 1956شارع 20 مارس Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n10779750069/" data-cherche="cafe locale sidi hssine 1956شارع 20 مارس Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">cafe locale</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>sidi hssine · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">1956شارع 20 مارس</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n11146159716/" data-cherche="café Marseille سيدي حسين شارع الحبيب بورقيبة Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n11146159716/" data-cherche="café Marseille سيدي حسين شارع الحبيب بورقيبة Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">café Marseille</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>سيدي حسين · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">شارع الحبيب بورقيبة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n2157231104/" data-cherche="Café Milanello تونس شارع جان جوريس Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n2157231104/" data-cherche="Café Milanello تونس شارع جان جوريس Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Café Milanello</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>تونس · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">شارع جان جوريس</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n11143294386/" data-cherche="Café milano سيدي حسين rue 4853 Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص" data-g="tunis" data-m="cafe">
+<a class="fiche-carte" href="../../../fiche/osm-n11143294386/" data-cherche="Café milano سيدي حسين rue 4853 Tunis تونس Café, salon de thé, glacier مقهى ومثلّجات café salon de thé terrasse qahwa مقهى قهوة glacier glace crème glacée gelato مثلجات قلاص Cafés مقاهي" data-g="tunis" data-m="cafe" data-s="cafe.cafe">
   <img class="ill-metier" src="../../../assets/metiers/cafe.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Café milano</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>سيدي حسين · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier</span><span data-l="ar">مقهى ومثلّجات</span></span>
+  <span class="fc-metier"><span data-l="fr">Café, salon de thé, glacier · Cafés</span><span data-l="ar">مقهى ومثلّجات · مقاهي</span></span>
   
   <span class="fc-adresse">rue 4853</span>
   

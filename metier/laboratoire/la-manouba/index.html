@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,167 +44,170 @@
 <main class="wrap">
   
   
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="laboratoire.biologie-clinique" data-ar="البيولوجيا السريرية (8)" data-m="laboratoire" data-nfr="Biologie clinique (analyses générales)" data-nar="البيولوجيا السريرية" data-n="8">Biologie clinique (analyses générales) (8)</option><option value="laboratoire.hematologie" data-ar="أمراض الدم (تحاليل) (3)" data-m="laboratoire" data-nfr="Hématologie (sang)" data-nar="أمراض الدم (تحاليل)" data-n="3">Hématologie (sang) (3)</option><option value="laboratoire.biochimie" data-ar="الكيمياء الحيوية (4)" data-m="laboratoire" data-nfr="Biochimie" data-nar="الكيمياء الحيوية" data-n="4">Biochimie (4)</option><option value="laboratoire.anatomie-pathologique" data-ar="التشريح المرضي (1)" data-m="laboratoire" data-nfr="Anatomie pathologique (biopsies)" data-nar="التشريح المرضي" data-n="1">Anatomie pathologique (biopsies) (1)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-c9d7f351/" data-cherche="Laboratoire d'analyses Amina Elkadhi Manouba 2 Rue De L 'Union Du Maghreb Arabe 2010 Manouba La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="la-manouba" data-m="laboratoire">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-c9d7f351/" data-cherche="Laboratoire d'analyses Amina Elkadhi Manouba 2 Rue De L 'Union Du Maghreb Arabe 2010 Manouba La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Hématologie (sang) أمراض الدم (تحاليل)" data-g="la-manouba" data-m="laboratoire" data-s="laboratoire.hematologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Amina Elkadhi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Manouba · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Hématologie (sang)</span><span data-l="ar">مخبر تحاليل · أمراض الدم (تحاليل)</span></span>
   
   <span class="fc-adresse">2 Rue De L 'Union Du Maghreb Arabe 2010 Manouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-ffa87fbd/" data-cherche="Laboratoire d'analyses Faten Zahaf Manouba 2 Avenue De L Union Du Maghreb Arabe Manouba 2010 2010 Manouba La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="la-manouba" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-ffa87fbd/" data-cherche="Laboratoire d'analyses Faten Zahaf Manouba 2 Avenue De L Union Du Maghreb Arabe Manouba 2010 2010 Manouba La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="la-manouba" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Faten Zahaf</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Manouba · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">2 Avenue De L Union Du Maghreb Arabe Manouba 2010 2010 Manouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-3f76b3dc/" data-cherche="Laboratoire d'analyses Hana Jedaida 59 Av. Habib Bourguiba 1124 Jedaida La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="la-manouba" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-3f76b3dc/" data-cherche="Laboratoire d'analyses Hana Jedaida 59 Av. Habib Bourguiba 1124 Jedaida La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="la-manouba" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Hana</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jedaida · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">59 Av. Habib Bourguiba 1124 Jedaida</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-1b68f1d4/" data-cherche="Laboratoire d'analyses Insaf Abbouz Den Den 2 Rue De Monastir 2011 Den Den La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="la-manouba" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-1b68f1d4/" data-cherche="Laboratoire d'analyses Insaf Abbouz Den Den 2 Rue De Monastir 2011 Den Den La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="la-manouba" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Insaf Abbouz</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Den Den · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">2 Rue De Monastir 2011 Den Den</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-cfa6d1a6/" data-cherche="Laboratoire d'analyses Meriem Boujlel Mornaguia 6 Bis Rue El Basatine Cite Essaada 1110 Mornaguia La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="la-manouba" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-cfa6d1a6/" data-cherche="Laboratoire d'analyses Meriem Boujlel Mornaguia 6 Bis Rue El Basatine Cite Essaada 1110 Mornaguia La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="la-manouba" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Meriem Boujlel</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mornaguia · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">6 Bis Rue El Basatine Cite Essaada 1110 Mornaguia</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-0d658130/" data-cherche="Laboratoire d'analyses Meriem Turki Douar Hicher Centre Medical Omar Cabinet N6 Avenue Khaled Ibn Walid Douar Hicher 2086 Douar Hicher La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="la-manouba" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-0d658130/" data-cherche="Laboratoire d'analyses Meriem Turki Douar Hicher Centre Medical Omar Cabinet N6 Avenue Khaled Ibn Walid Douar Hicher 2086 Douar Hicher La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="la-manouba" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Meriem Turki</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Douar Hicher · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Centre Medical Omar Cabinet N6 Avenue Khaled Ibn Walid Douar Hicher 2086 Douar Hicher</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-44a665ca/" data-cherche="Laboratoire d'analyses Nigar Mami Jedaida Avenue De La Revolution (En Face De Carrefour Express) 1124 Jedaida La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="la-manouba" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-44a665ca/" data-cherche="Laboratoire d'analyses Nigar Mami Jedaida Avenue De La Revolution (En Face De Carrefour Express) 1124 Jedaida La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="la-manouba" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Nigar Mami</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jedaida · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Avenue De La Revolution (En Face De Carrefour Express) 1124 Jedaida</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-6dabf02b/" data-cherche="Laboratoire d'analyses Ons Ben Ayed Manouba Av 2 Mars Rue Argentine N 3 2010 Manouba La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="la-manouba" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-6dabf02b/" data-cherche="Laboratoire d'analyses Ons Ben Ayed Manouba Av 2 Mars Rue Argentine N 3 2010 Manouba La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Anatomie pathologique (biopsies) التشريح المرضي" data-g="la-manouba" data-m="laboratoire" data-s="laboratoire.anatomie-pathologique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Ons Ben Ayed</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Manouba · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Anatomie pathologique (biopsies)</span><span data-l="ar">مخبر تحاليل · التشريح المرضي</span></span>
   
   <span class="fc-adresse">Av 2 Mars Rue Argentine N 3 2010 Manouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-aa3069e8/" data-cherche="Laboratoire d'analyses Rabeh Blibech Tebourba 11 Bis Avenue Habib Bourguiba 1130 Tebourba La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="la-manouba" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-aa3069e8/" data-cherche="Laboratoire d'analyses Rabeh Blibech Tebourba 11 Bis Avenue Habib Bourguiba 1130 Tebourba La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Hématologie (sang) أمراض الدم (تحاليل)" data-g="la-manouba" data-m="laboratoire" data-s="laboratoire.hematologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Rabeh Blibech</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tebourba · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Hématologie (sang)</span><span data-l="ar">مخبر تحاليل · أمراض الدم (تحاليل)</span></span>
   
   <span class="fc-adresse">11 Bis Avenue Habib Bourguiba 1130 Tebourba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-90648d00/" data-cherche="Laboratoire d'analyses Rahma Raddaoui Manouba 02 Rue Maaser Ezit Roumaniya, Diar Ben Mahmoud . El Agba 2010 Manouba La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="la-manouba" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-90648d00/" data-cherche="Laboratoire d'analyses Rahma Raddaoui Manouba 02 Rue Maaser Ezit Roumaniya, Diar Ben Mahmoud . El Agba 2010 Manouba La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="la-manouba" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Rahma Raddaoui</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Manouba · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">02 Rue Maaser Ezit Roumaniya, Diar Ben Mahmoud . El Agba 2010 Manouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-6e3c5057/" data-cherche="Laboratoire d'analyses Raja Aissaoui Ep. Bitri Tebourba Avenue Mongi Slim Centre Medical Avicenne 1130 Tebourba La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="la-manouba" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-6e3c5057/" data-cherche="Laboratoire d'analyses Raja Aissaoui Ep. Bitri Tebourba Avenue Mongi Slim Centre Medical Avicenne 1130 Tebourba La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="la-manouba" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Raja Aissaoui Ep. Bitri</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tebourba · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Avenue Mongi Slim Centre Medical Avicenne 1130 Tebourba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-04a2f3bd/" data-cherche="Laboratoire d'analyses Raja Bel Hadj Abdallah Den Den Imm &quot;Hassen Palace&quot; Av De L'Independance 1Er Etage App 1 2011 Den Den La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="la-manouba" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-04a2f3bd/" data-cherche="Laboratoire d'analyses Raja Bel Hadj Abdallah Den Den Imm &quot;Hassen Palace&quot; Av De L'Independance 1Er Etage App 1 2011 Den Den La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="la-manouba" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Raja Bel Hadj Abdallah</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Den Den · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">Imm &quot;Hassen Palace&quot; Av De L'Independance 1Er Etage App 1 2011 Den Den</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-f7b5de25/" data-cherche="Laboratoire d'analyses Raoudha Hmida Manouba 7 Avenue Habib Thameur App B2 2010 Manouba La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="la-manouba" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-f7b5de25/" data-cherche="Laboratoire d'analyses Raoudha Hmida Manouba 7 Avenue Habib Thameur App B2 2010 Manouba La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="la-manouba" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Raoudha Hmida</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Manouba · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">7 Avenue Habib Thameur App B2 2010 Manouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-3fea1e54/" data-cherche="Laboratoire d'analyses Soumaya Touil Oued Ellil 03 Avenue 14 Janvier Oued Ellil 2021 Oued Ellil La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="la-manouba" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-3fea1e54/" data-cherche="Laboratoire d'analyses Soumaya Touil Oued Ellil 03 Avenue 14 Janvier Oued Ellil 2021 Oued Ellil La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="la-manouba" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Soumaya Touil</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Oued Ellil · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">03 Avenue 14 Janvier Oued Ellil 2021 Oued Ellil</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-d0783241/" data-cherche="Laboratoire d'analyses Zeineb Ennigrou Oued Ellil 26 Avenue De L Environnement 2021 Oued Ellil La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="la-manouba" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-d0783241/" data-cherche="Laboratoire d'analyses Zeineb Ennigrou Oued Ellil 26 Avenue De L Environnement 2021 Oued Ellil La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Hématologie (sang) أمراض الدم (تحاليل)" data-g="la-manouba" data-m="laboratoire" data-s="laboratoire.hematologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Zeineb Ennigrou</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Oued Ellil · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Hématologie (sang)</span><span data-l="ar">مخبر تحاليل · أمراض الدم (تحاليل)</span></span>
   
   <span class="fc-adresse">26 Avenue De L Environnement 2021 Oued Ellil</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-0a8a563d/" data-cherche="Laboratoire d'analyses Zeineb Guermazi Mornaguia Rue Habib Bourguiba 1110 Mornaguia La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="la-manouba" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-la-manouba-0a8a563d/" data-cherche="Laboratoire d'analyses Zeineb Guermazi Mornaguia Rue Habib Bourguiba 1110 Mornaguia La Manouba منوبة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="la-manouba" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Zeineb Guermazi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mornaguia · <span data-l="fr">La Manouba</span><span data-l="ar">منوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">Rue Habib Bourguiba 1110 Mornaguia</span>
   

@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,17 +44,20 @@
 <main class="wrap">
   
   
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="restaurant.poisson" data-ar="أسماك وثمار البحر (1)" data-m="restaurant" data-nfr="Poissons et fruits de mer" data-nar="أسماك وثمار البحر" data-n="1">Poissons et fruits de mer (1)</option><option value="restaurant.grillades" data-ar="مشاوي ولحوم (1)" data-m="restaurant" data-nfr="Grillades et viandes" data-nar="مشاوي ولحوم" data-n="1">Grillades et viandes (1)</option><option value="restaurant.burger" data-ar="برغر (1)" data-m="restaurant" data-nfr="Burgers" data-nar="برغر" data-n="1">Burgers (1)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/osm-n7271608187/" data-cherche="BABA SLIM BURGER بابا سليم برجر شارع 14 كانون الثاني Médenine مدنين Restaurant مطعم restaurant resto couscous poisson grillade مطعم أكلة" data-g="medenine" data-m="restaurant">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/osm-n7271608187/" data-cherche="BABA SLIM BURGER بابا سليم برجر شارع 14 كانون الثاني Médenine مدنين Restaurant مطعم restaurant resto couscous poisson grillade مطعم أكلة Burgers برغر" data-g="medenine" data-m="restaurant" data-s="restaurant.burger">
   <img class="ill-metier" src="../../../assets/metiers/restaurant.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BABA SLIM BURGER <span class="fc-ar" lang="ar">بابا سليم برجر</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Restaurant</span><span data-l="ar">مطعم</span></span>
+  <span class="fc-metier"><span data-l="fr">Restaurant · Burgers</span><span data-l="ar">مطعم · برغر</span></span>
   
   <span class="fc-adresse">شارع 14 كانون الثاني</span>
   
@@ -109,12 +112,12 @@
   <span class="fc-adresse">الطريق الجهوية رقم 209</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-w998483114/" data-cherche="Plancha Avenue djerba Médenine مدنين Restaurant مطعم restaurant resto couscous poisson grillade مطعم أكلة" data-g="medenine" data-m="restaurant">
+<a class="fiche-carte" href="../../../fiche/osm-w998483114/" data-cherche="Plancha Avenue djerba Médenine مدنين Restaurant مطعم restaurant resto couscous poisson grillade مطعم أكلة Grillades et viandes مشاوي ولحوم" data-g="medenine" data-m="restaurant" data-s="restaurant.grillades">
   <img class="ill-metier" src="../../../assets/metiers/restaurant.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Plancha Avenue</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>djerba · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Restaurant</span><span data-l="ar">مطعم</span></span>
+  <span class="fc-metier"><span data-l="fr">Restaurant · Grillades et viandes</span><span data-l="ar">مطعم · مشاوي ولحوم</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">94 424 101</bdi></span>
   
   
@@ -159,12 +162,12 @@
   <span class="fc-adresse">شارع البيئة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n12269733488/" data-cherche="Restaurant Le Pêcheur Ajim Médenine مدنين Restaurant مطعم restaurant resto couscous poisson grillade مطعم أكلة" data-g="medenine" data-m="restaurant">
+<a class="fiche-carte" href="../../../fiche/osm-n12269733488/" data-cherche="Restaurant Le Pêcheur Ajim Médenine مدنين Restaurant مطعم restaurant resto couscous poisson grillade مطعم أكلة Poissons et fruits de mer أسماك وثمار البحر" data-g="medenine" data-m="restaurant" data-s="restaurant.poisson">
   <img class="ill-metier" src="../../../assets/metiers/restaurant.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Restaurant Le Pêcheur</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ajim · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Restaurant</span><span data-l="ar">مطعم</span></span>
+  <span class="fc-metier"><span data-l="fr">Restaurant · Poissons et fruits de mer</span><span data-l="ar">مطعم · أسماك وثمار البحر</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">98 566 867</bdi></span>
   
   

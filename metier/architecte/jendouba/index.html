@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,247 +44,250 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://oat.tn/oat24/fr/finduser.html" rel="noopener" target="_blank"><span data-l="fr">OAT — Ordre des architectes de Tunisie</span><span data-l="ar">هيئة المهندسين المعماريين التونسيين</span></a> — <span data-l="fr">trouver un architecte inscrit à l'Ordre</span><span data-l="ar">البحث عن مهندس معماري مرسّم بالهيئة</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="architecte.architecte" data-ar="مهندسون معماريون (24)" data-m="architecte" data-nfr="Architectes (Ordre des architectes)" data-nar="مهندسون معماريون" data-n="24">Architectes (Ordre des architectes) (24)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/off-oat-A191791090800/" data-cherche="ABIDI Ali Bousalem 249 Av. 20 Mars - 8170 - Bousalem Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/off-oat-A191791090800/" data-cherche="ABIDI Ali Bousalem 249 Av. 20 Mars - 8170 - Bousalem Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ABIDI Ali</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bousalem · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">249 Av. 20 Mars - 8170 - Bousalem</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A090982140100/" data-cherche="ALBOUCHI Karim Jendouba 5 rue du Jasmin Cité les palmiers I - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A090982140100/" data-cherche="ALBOUCHI Karim Jendouba 5 rue du Jasmin Cité les palmiers I - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ALBOUCHI Karim</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">5 rue du Jasmin Cité les palmiers I - 8100 - Jendouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A090881170400/" data-cherche="AOUADI Dhouha Jendouba 24 , Avn Taieb El Mhiri , 1 er etage - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A090881170400/" data-cherche="AOUADI Dhouha Jendouba 24 , Avn Taieb El Mhiri , 1 er etage - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AOUADI Dhouha</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">24 , Avn Taieb El Mhiri , 1 er etage - 8100 - Jendouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A151489091000/" data-cherche="ARFAOUI Abdallah Jendouba 000.Habib Bougatfa Z2 - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A151489091000/" data-cherche="ARFAOUI Abdallah Jendouba 000.Habib Bougatfa Z2 - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ARFAOUI Abdallah</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">000.Habib Bougatfa Z2 - 8100 - Jendouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A049774010900/" data-cherche="ARFAOUI Monia Bousalem Av. Kheireddine -Imm.mhirsi -1er Et. - 8170 - Bousalem Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A049774010900/" data-cherche="ARFAOUI Monia Bousalem Av. Kheireddine -Imm.mhirsi -1er Et. - 8170 - Bousalem Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ARFAOUI Monia</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bousalem · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 634 664</bdi></span>
   <span class="fc-adresse">Av. Kheireddine -Imm.mhirsi -1er Et. - 8170 - Bousalem</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A101083170400/" data-cherche="AYED Hichem Tabarka Blob B App 47 Residence Coralis - 8110 - Tabarka Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A101083170400/" data-cherche="AYED Hichem Tabarka Blob B App 47 Residence Coralis - 8110 - Tabarka Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AYED Hichem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tabarka · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Blob B App 47 Residence Coralis - 8110 - Tabarka</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A090980211100/" data-cherche="BELDI CHAMROUKHI Houria Tabarka 042. Habib Bourguiba - 8110 - Tabarka Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A090980211100/" data-cherche="BELDI CHAMROUKHI Houria Tabarka 042. Habib Bourguiba - 8110 - Tabarka Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BELDI CHAMROUKHI Houria</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tabarka · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">042. Habib Bourguiba - 8110 - Tabarka</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A191991200200/" data-cherche="BEN HENDA Wassim Jendouba 000, ROUMET Z1, JENDOUBA Z1 - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A191991200200/" data-cherche="BEN HENDA Wassim Jendouba 000, ROUMET Z1, JENDOUBA Z1 - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN HENDA Wassim</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">000, ROUMET Z1, JENDOUBA Z1 - 8100 - Jendouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A121185140300/" data-cherche="BENKSIR Asma Jendouba Rue Khemais Hajri - IMM Ayari Porte N°02 - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A121185140300/" data-cherche="BENKSIR Asma Jendouba Rue Khemais Hajri - IMM Ayari Porte N°02 - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BENKSIR Asma</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 602 410</bdi></span>
   <span class="fc-adresse">Rue Khemais Hajri - IMM Ayari Porte N°02 - 8100 - Jendouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A040479221000/" data-cherche="GHANJATI Fayçal Jendouba BP 426 - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A040479221000/" data-cherche="GHANJATI Fayçal Jendouba BP 426 - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">GHANJATI Fayçal</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">BP 426 - 8100 - Jendouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A201993170500/" data-cherche="GHAZOUANI Mariem Jendouba 000.Cité Palamier 3 Z2 - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A201993170500/" data-cherche="GHAZOUANI Mariem Jendouba 000.Cité Palamier 3 Z2 - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">GHAZOUANI Mariem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">000.Cité Palamier 3 Z2 - 8100 - Jendouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A080883260100/" data-cherche="JEMAI Zied Jendouba Nord 218 Cité El Ons - 8189 - Jendouba Nord Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A080883260100/" data-cherche="JEMAI Zied Jendouba Nord 218 Cité El Ons - 8189 - Jendouba Nord Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">JEMAI Zied</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba Nord · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 606 853</bdi></span>
   <span class="fc-adresse">218 Cité El Ons - 8189 - Jendouba Nord</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A141382120600/" data-cherche="JEMAYEI Chokri Tabarka ZI 61 Rue d'Alger Immeuble Zouaoui -2eme Etage - 8110 - Tabarka ZI Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A141382120600/" data-cherche="JEMAYEI Chokri Tabarka ZI 61 Rue d'Alger Immeuble Zouaoui -2eme Etage - 8110 - Tabarka ZI Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">JEMAYEI Chokri</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tabarka ZI · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 610 775</bdi></span>
   <span class="fc-adresse">61 Rue d'Alger Immeuble Zouaoui -2eme Etage - 8110 - Tabarka ZI</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A010171220200/" data-cherche="KILANI Nabil Jendouba 11 Av. Habib Bourguiba - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A010171220200/" data-cherche="KILANI Nabil Jendouba 11 Av. Habib Bourguiba - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">KILANI Nabil</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 612 906</bdi></span>
   <span class="fc-adresse">11 Av. Habib Bourguiba - 8100 - Jendouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A131285210400/" data-cherche="MEJRI Rym Jendouba Imm Mabrouk Oueslati - 8122 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A131285210400/" data-cherche="MEJRI Rym Jendouba Imm Mabrouk Oueslati - 8122 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">MEJRI Rym</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 610 775</bdi></span>
   <span class="fc-adresse">Imm Mabrouk Oueslati - 8122 - Jendouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A050579131000/" data-cherche="MHIMDI Wassim Tabarka Rue Farhat Hached B.P 133 - 8110 - Tabarka Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A050579131000/" data-cherche="MHIMDI Wassim Tabarka Rue Farhat Hached B.P 133 - 8110 - Tabarka Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">MHIMDI Wassim</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tabarka · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 673 183</bdi></span>
   <span class="fc-adresse">Rue Farhat Hached B.P 133 - 8110 - Tabarka</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A050579231000/" data-cherche="MOHSNI Inès Jendouba 7 Rue du Kendi Cité El Faïez - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A050579231000/" data-cherche="MOHSNI Inès Jendouba 7 Rue du Kendi Cité El Faïez - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">MOHSNI Inès</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 600 934</bdi></span>
   <span class="fc-adresse">7 Rue du Kendi Cité El Faïez - 8100 - Jendouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A080783080800/" data-cherche="MOUELHI Khaoula Jendouba 67 Rue Imam Sahnoun - Rés.Akremi - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A080783080800/" data-cherche="MOUELHI Khaoula Jendouba 67 Rue Imam Sahnoun - Rés.Akremi - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">MOUELHI Khaoula</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 604 389</bdi></span>
   <span class="fc-adresse">67 Rue Imam Sahnoun - Rés.Akremi - 8100 - Jendouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A939363291000/" data-cherche="OCHI Kamel Jendouba 6 Rue Erriadh- Cité Erriadh - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A939363291000/" data-cherche="OCHI Kamel Jendouba 6 Rue Erriadh- Cité Erriadh - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">OCHI Kamel</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">6 Rue Erriadh- Cité Erriadh - 8100 - Jendouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A111074290400/" data-cherche="OUESLATI Arbi Jendouba 21 Rue Khmeies El Hajri - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A111074290400/" data-cherche="OUESLATI Arbi Jendouba 21 Rue Khmeies El Hajri - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">OUESLATI Arbi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 607 573</bdi></span>
   <span class="fc-adresse">21 Rue Khmeies El Hajri - 8100 - Jendouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A080882211200/" data-cherche="REBHI Hassene Jendouba Rue Ibn Khaldoun - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A080882211200/" data-cherche="REBHI Hassene Jendouba Rue Ibn Khaldoun - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">REBHI Hassene</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 614 208</bdi></span>
   <span class="fc-adresse">Rue Ibn Khaldoun - 8100 - Jendouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A080879231100/" data-cherche="SOLTANI Atef Jendouba Rue Farhat Hached Imm. Aouled Idaa 2è Et. - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A080879231100/" data-cherche="SOLTANI Atef Jendouba Rue Farhat Hached Imm. Aouled Idaa 2è Et. - 8100 - Jendouba Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">SOLTANI Atef</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jendouba · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 608 326</bdi></span>
   <span class="fc-adresse">Rue Farhat Hached Imm. Aouled Idaa 2è Et. - 8100 - Jendouba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A111085080300/" data-cherche="ZNAIDI Béchir Tabarka 10 Rue du Peuple- 2è Et. - 8110 - Tabarka Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A111085080300/" data-cherche="ZNAIDI Béchir Tabarka 10 Rue du Peuple- 2è Et. - 8110 - Tabarka Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ZNAIDI Béchir</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tabarka · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 671 308</bdi></span>
   <span class="fc-adresse">10 Rue du Peuple- 2è Et. - 8110 - Tabarka</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A989867020300/" data-cherche="ZOUAOUI Chokri Tabarka 57 Cité des Arts Im.Warda - 8110 - Tabarka Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="jendouba" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A989867020300/" data-cherche="ZOUAOUI Chokri Tabarka 57 Cité des Arts Im.Warda - 8110 - Tabarka Jendouba جندوبة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="jendouba" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ZOUAOUI Chokri</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tabarka · <span data-l="fr">Jendouba</span><span data-l="ar">جندوبة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 671 300</bdi></span>
   <span class="fc-adresse">57 Cité des Arts Im.Warda - 8110 - Tabarka</span>
   

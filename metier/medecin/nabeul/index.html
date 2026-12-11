@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,17 +44,20 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://ordremedecins.tn/tableau-ordre.html" rel="noopener" target="_blank"><span data-l="fr">CNOM — Conseil national de l'Ordre des médecins de Tunisie</span><span data-l="ar">المجلس الوطني لعمادة الأطباء بتونس</span></a> — <span data-l="fr">le tableau officiel des médecins inscrits, recherche par spécialité et gouvernorat</span><span data-l="ar">الجدول الرسمي للأطباء المرسّمين، بحث حسب الاختصاص والولاية</span></li><li><a href="https://santetunisie.rns.tn/fr/component/specialistes/" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Santé — médecins spécialistes</span><span data-l="ar">وزارة الصحة — دليل الأطباء المختصين</span></a> — <span data-l="fr">l'annuaire officiel des spécialistes, par spécialité et gouvernorat</span><span data-l="ar">الدليل الرسمي للأطباء المختصين حسب الاختصاص والولاية</span></li><li><a href="https://santetunisie.rns.tn/fr/component/annuaire/?view=medecinsgeneralistes" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Santé — médecins généralistes</span><span data-l="ar">وزارة الصحة — دليل أطباء الطب العام</span></a> — <span data-l="fr">l'annuaire officiel des généralistes, par gouvernorat</span><span data-l="ar">الدليل الرسمي لأطباء الطب العام حسب الولاية</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="medecin.gastro-enterologie" data-ar="أمراض الجهاز الهضمي (1)" data-m="medecin" data-nfr="Gastro-entérologie" data-nar="أمراض الجهاز الهضمي" data-n="1" data-gfr="Médecine" data-gar="الطب">Gastro-entérologie (1)</option><option value="medecin.neurologie" data-ar="أمراض المخ والأعصاب (1)" data-m="medecin" data-nfr="Neurologie" data-nar="أمراض المخ والأعصاب" data-n="1" data-gfr="Médecine" data-gar="الطب">Neurologie (1)</option><option value="medecin.hematologie-clinique" data-ar="أمراض الدم (1)" data-m="medecin" data-nfr="Hématologie clinique" data-nar="أمراض الدم" data-n="1" data-gfr="Médecine" data-gar="الطب">Hématologie clinique (1)</option><option value="medecin.acupuncture-osteopathie" data-ar="الوخز بالإبر وتقويم العظام (2)" data-m="medecin" data-nfr="Acupuncture et ostéopathie" data-nar="الوخز بالإبر وتقويم العظام" data-n="2" data-gfr="Médecine" data-gar="الطب">Acupuncture et ostéopathie (2)</option><option value="medecin.chirurgie-orthopedique" data-ar="جراحة العظام والمفاصل (2)" data-m="medecin" data-nfr="Chirurgie orthopédique et traumatologie" data-nar="جراحة العظام والمفاصل" data-n="2" data-gfr="Chirurgie" data-gar="الجراحة">Chirurgie orthopédique et traumatologie (2)</option><option value="medecin.chirurgie-cardio-vasculaire" data-ar="جراحة القلب والشرايين (1)" data-m="medecin" data-nfr="Chirurgie cardio-vasculaire" data-nar="جراحة القلب والشرايين" data-n="1" data-gfr="Chirurgie" data-gar="الجراحة">Chirurgie cardio-vasculaire (1)</option><option value="medecin.urologie" data-ar="جراحة المسالك البولية (1)" data-m="medecin" data-nfr="Urologie" data-nar="جراحة المسالك البولية" data-n="1" data-gfr="Chirurgie" data-gar="الجراحة">Urologie (1)</option><option value="medecin.ophtalmologie" data-ar="طب العيون (1)" data-m="medecin" data-nfr="Ophtalmologie" data-nar="طب العيون" data-n="1" data-gfr="Yeux, oreilles, peau" data-gar="العيون والأذن والجلد">Ophtalmologie (1)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/osm-n5271973522/" data-cherche="Cabinet D'osteopathe ,Acupuncteure خزانة تقويم العظام والوخز بالابر قربة 19 نهج عقبة بن نافع Nabeul نابل Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام" data-g="nabeul" data-m="medecin">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/osm-n5271973522/" data-cherche="Cabinet D'osteopathe ,Acupuncteure خزانة تقويم العظام والوخز بالابر قربة 19 نهج عقبة بن نافع Nabeul نابل Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام Acupuncture et ostéopathie الوخز بالإبر وتقويم العظام Chirurgie orthopédique et traumatologie جراحة العظام والمفاصل" data-g="nabeul" data-m="medecin" data-s="medecin.acupuncture-osteopathie medecin.chirurgie-orthopedique">
   <img class="ill-metier" src="../../../assets/metiers/medecin.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Cabinet D'osteopathe ,Acupuncteure <span class="fc-ar" lang="ar">خزانة تقويم العظام والوخز بالابر</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>قربة · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Médecin</span><span data-l="ar">طبيب</span></span>
+  <span class="fc-metier"><span data-l="fr">Médecin · Acupuncture et ostéopathie</span><span data-l="ar">طبيب · الوخز بالإبر وتقويم العظام</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 384 703</bdi></span>
   <span class="fc-adresse">19 نهج عقبة بن نافع</span>
   
@@ -79,12 +82,12 @@
   <span class="fc-adresse">شارع الحبيب بورقيبة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n4498535296/" data-cherche="Dr wahib el asmi ophtalmo 49 شارع الحبيب بورقيبة Nabeul نابل Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام" data-g="nabeul" data-m="medecin">
+<a class="fiche-carte" href="../../../fiche/osm-n4498535296/" data-cherche="Dr wahib el asmi ophtalmo 49 شارع الحبيب بورقيبة Nabeul نابل Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام Ophtalmologie طب العيون" data-g="nabeul" data-m="medecin" data-s="medecin.ophtalmologie">
   <img class="ill-metier" src="../../../assets/metiers/medecin.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Dr wahib el asmi ophtalmo</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Médecin</span><span data-l="ar">طبيب</span></span>
+  <span class="fc-metier"><span data-l="fr">Médecin · Ophtalmologie</span><span data-l="ar">طبيب · طب العيون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 232 831</bdi></span>
   <span class="fc-adresse">49 شارع الحبيب بورقيبة</span>
   
@@ -99,42 +102,42 @@
   <span class="fc-adresse">37 شارع الحبيب بورقيبة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n3976767600/" data-cherche="Nabiha Derwiche: Gastro-Enterologie, Endoscopie الدكتورة نبيهة الدرويش اختصاصية في امراض المعدة و الكبد و العذر و الكشف بالمنظار 21 نهج عبد القادر زهيوة Nabeul نابل Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام" data-g="nabeul" data-m="medecin">
+<a class="fiche-carte" href="../../../fiche/osm-n3976767600/" data-cherche="Nabiha Derwiche: Gastro-Enterologie, Endoscopie الدكتورة نبيهة الدرويش اختصاصية في امراض المعدة و الكبد و العذر و الكشف بالمنظار 21 نهج عبد القادر زهيوة Nabeul نابل Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام Gastro-entérologie أمراض الجهاز الهضمي" data-g="nabeul" data-m="medecin" data-s="medecin.gastro-enterologie">
   <img class="ill-metier" src="../../../assets/metiers/medecin.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Nabiha Derwiche: Gastro-Enterologie, Endoscopie <span class="fc-ar" lang="ar">الدكتورة نبيهة الدرويش اختصاصية في امراض المعدة و الكبد و العذر و الكشف بالمنظار</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Médecin</span><span data-l="ar">طبيب</span></span>
+  <span class="fc-metier"><span data-l="fr">Médecin · Gastro-entérologie</span><span data-l="ar">طبيب · أمراض الجهاز الهضمي</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 349 679</bdi></span>
   <span class="fc-adresse">21 نهج عبد القادر زهيوة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n4430592490/" data-cherche="Neurologue أخصائية في أمراض الدماغ و الأعصاب 39 نهج ابن الجزار Nabeul نابل Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام" data-g="nabeul" data-m="medecin">
+<a class="fiche-carte" href="../../../fiche/osm-n4430592490/" data-cherche="Neurologue أخصائية في أمراض الدماغ و الأعصاب 39 نهج ابن الجزار Nabeul نابل Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام Neurologie أمراض المخ والأعصاب Hématologie clinique أمراض الدم Urologie جراحة المسالك البولية" data-g="nabeul" data-m="medecin" data-s="medecin.neurologie medecin.hematologie-clinique medecin.urologie">
   <img class="ill-metier" src="../../../assets/metiers/medecin.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Neurologue <span class="fc-ar" lang="ar">أخصائية في أمراض الدماغ و الأعصاب</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Médecin</span><span data-l="ar">طبيب</span></span>
+  <span class="fc-metier"><span data-l="fr">Médecin · Neurologie</span><span data-l="ar">طبيب · أمراض المخ والأعصاب</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 275 275</bdi></span>
   <span class="fc-adresse">39 نهج ابن الجزار</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n4809912126/" data-cherche="Osteopathe. Acupuncteur أخصائي في تقويم العظام. والوخز بالابر شارع الحبيب بورقيبة Nabeul نابل Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام" data-g="nabeul" data-m="medecin">
+<a class="fiche-carte" href="../../../fiche/osm-n4809912126/" data-cherche="Osteopathe. Acupuncteur أخصائي في تقويم العظام. والوخز بالابر شارع الحبيب بورقيبة Nabeul نابل Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام Acupuncture et ostéopathie الوخز بالإبر وتقويم العظام Chirurgie orthopédique et traumatologie جراحة العظام والمفاصل" data-g="nabeul" data-m="medecin" data-s="medecin.acupuncture-osteopathie medecin.chirurgie-orthopedique">
   <img class="ill-metier" src="../../../assets/metiers/medecin.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Osteopathe. Acupuncteur <span class="fc-ar" lang="ar">أخصائي في تقويم العظام. والوخز بالابر</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Médecin</span><span data-l="ar">طبيب</span></span>
+  <span class="fc-metier"><span data-l="fr">Médecin · Acupuncture et ostéopathie</span><span data-l="ar">طبيب · الوخز بالإبر وتقويم العظام</span></span>
   
   <span class="fc-adresse">شارع الحبيب بورقيبة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n3967148493/" data-cherche="الدكتور فريد بوسلامة اختصاص امراض الشرايين الدكتور فريد بوسلامة اختصاص امراض الشرايين نابل Nabeul نابل Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام" data-g="nabeul" data-m="medecin">
+<a class="fiche-carte" href="../../../fiche/osm-n3967148493/" data-cherche="الدكتور فريد بوسلامة اختصاص امراض الشرايين الدكتور فريد بوسلامة اختصاص امراض الشرايين نابل Nabeul نابل Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام Chirurgie cardio-vasculaire جراحة القلب والشرايين" data-g="nabeul" data-m="medecin" data-s="medecin.chirurgie-cardio-vasculaire">
   <img class="ill-metier" src="../../../assets/metiers/medecin.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">الدكتور فريد بوسلامة اختصاص امراض الشرايين <span class="fc-ar" lang="ar">الدكتور فريد بوسلامة اختصاص امراض الشرايين</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>نابل · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Médecin</span><span data-l="ar">طبيب</span></span>
+  <span class="fc-metier"><span data-l="fr">Médecin · Chirurgie cardio-vasculaire</span><span data-l="ar">طبيب · جراحة القلب والشرايين</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 271 746</bdi></span>
   
   

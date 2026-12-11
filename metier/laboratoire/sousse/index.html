@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,247 +44,250 @@
 <main class="wrap">
   
   
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="laboratoire.biologie-clinique" data-ar="البيولوجيا السريرية (33)" data-m="laboratoire" data-nfr="Biologie clinique (analyses générales)" data-nar="البيولوجيا السريرية" data-n="33">Biologie clinique (analyses générales) (33)</option><option value="laboratoire.hematologie" data-ar="أمراض الدم (تحاليل) (3)" data-m="laboratoire" data-nfr="Hématologie (sang)" data-nar="أمراض الدم (تحاليل)" data-n="3">Hématologie (sang) (3)</option><option value="laboratoire.biochimie" data-ar="الكيمياء الحيوية (6)" data-m="laboratoire" data-nfr="Biochimie" data-nar="الكيمياء الحيوية" data-n="6">Biochimie (6)</option><option value="laboratoire.microbiologie" data-ar="علم الجراثيم والأحياء الدقيقة (10)" data-m="laboratoire" data-nfr="Bactériologie et microbiologie" data-nar="علم الجراثيم والأحياء الدقيقة" data-n="10">Bactériologie et microbiologie (10)</option><option value="laboratoire.anatomie-pathologique" data-ar="التشريح المرضي (5)" data-m="laboratoire" data-nfr="Anatomie pathologique (biopsies)" data-nar="التشريح المرضي" data-n="5">Anatomie pathologique (biopsies) (5)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/laboratoire/sousse/liste/index.json?v=35cfb1d6c7" data-total="57"><a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-07d7632b/" data-cherche="Laboratoire d'analyses Abdelaziz Ifaoui Sousse Riadh Laboratoire D'Analyses Cite Erriadh 4023 Sousse Riadh Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/laboratoire/sousse/liste/index.json?v=2881f8f84c" data-total="57"><a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-07d7632b/" data-cherche="Laboratoire d'analyses Abdelaziz Ifaoui Sousse Riadh Laboratoire D'Analyses Cite Erriadh 4023 Sousse Riadh Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="sousse" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Abdelaziz Ifaoui</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sousse Riadh · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Laboratoire D'Analyses Cite Erriadh 4023 Sousse Riadh</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-01ff3200/" data-cherche="Laboratoire d'analyses Abdessalem Louedi Sousse Medina 1 Av. Sedar Senghor 4000 Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-01ff3200/" data-cherche="Laboratoire d'analyses Abdessalem Louedi Sousse Medina 1 Av. Sedar Senghor 4000 Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="sousse" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Abdessalem Louedi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sousse Medina · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">1 Av. Sedar Senghor 4000 Sousse Medina</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-2602681b/" data-cherche="Laboratoire d'analyses Ali Chouaieb Sousse Medina 1,Rue Ahmed El Karoui 4000 Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-2602681b/" data-cherche="Laboratoire d'analyses Ali Chouaieb Sousse Medina 1,Rue Ahmed El Karoui 4000 Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="sousse" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Ali Chouaieb</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sousse Medina · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">1,Rue Ahmed El Karoui 4000 Sousse Medina</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-112cff6d/" data-cherche="Laboratoire d'analyses Anis Ben Amor Hammam Sousse Medina Appart. B2 Imm. Hedi Mani Route De Tunis 4011 Hammam Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-112cff6d/" data-cherche="Laboratoire d'analyses Anis Ben Amor Hammam Sousse Medina Appart. B2 Imm. Hedi Mani Route De Tunis 4011 Hammam Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="sousse" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Anis Ben Amor</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Hammam Sousse Medina · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Appart. B2 Imm. Hedi Mani Route De Tunis 4011 Hammam Sousse Medina</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-7914db0c/" data-cherche="Laboratoire d'analyses Asma Sghaier Sousse Riadh 06 Avenue Ettaoufik Cite Erriadh Sousse 4023 Sousse Riadh Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-7914db0c/" data-cherche="Laboratoire d'analyses Asma Sghaier Sousse Riadh 06 Avenue Ettaoufik Cite Erriadh Sousse 4023 Sousse Riadh Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="sousse" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Asma Sghaier</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sousse Riadh · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">06 Avenue Ettaoufik Cite Erriadh Sousse 4023 Sousse Riadh</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-7921b880/" data-cherche="Laboratoire d'analyses Chiranda Cyrine Kammoun Sousse Riadh Ave Ettawfik 4023 Sousse Riadh Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-7921b880/" data-cherche="Laboratoire d'analyses Chiranda Cyrine Kammoun Sousse Riadh Ave Ettawfik 4023 Sousse Riadh Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="sousse" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Chiranda Cyrine Kammoun</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sousse Riadh · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Ave Ettawfik 4023 Sousse Riadh</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-4d113188/" data-cherche="Laboratoire d'analyses Emna Hachicha Kalaa El Kebira Avenue Farhat Hached Eljorf 4060 Kalaa El Kebira Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-4d113188/" data-cherche="Laboratoire d'analyses Emna Hachicha Kalaa El Kebira Avenue Farhat Hached Eljorf 4060 Kalaa El Kebira Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="sousse" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Emna Hachicha</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kalaa El Kebira · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Avenue Farhat Hached Eljorf 4060 Kalaa El Kebira</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-311a0ae2/" data-cherche="Laboratoire d'analyses Fairouz Slama Sousse Khezama Boulevard 7 Novembre Immeuble Cheniti 4051 Sousse Khezama Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-311a0ae2/" data-cherche="Laboratoire d'analyses Fairouz Slama Sousse Khezama Boulevard 7 Novembre Immeuble Cheniti 4051 Sousse Khezama Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="sousse" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Fairouz Slama</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sousse Khezama · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">Boulevard 7 Novembre Immeuble Cheniti 4051 Sousse Khezama</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-548b009a/" data-cherche="Laboratoire d'analyses Faiza Ben Mansour Enfidha Ave De La Republique Devant Le Musee 4030 Enfidha Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-548b009a/" data-cherche="Laboratoire d'analyses Faiza Ben Mansour Enfidha Ave De La Republique Devant Le Musee 4030 Enfidha Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="sousse" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Faiza Ben Mansour</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Enfidha · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">Ave De La Republique Devant Le Musee 4030 Enfidha</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-06114276/" data-cherche="Laboratoire d'analyses Farah Ben Khadija M'Saken Route De Lycee Technique 4070 M'Saken Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-06114276/" data-cherche="Laboratoire d'analyses Farah Ben Khadija M'Saken Route De Lycee Technique 4070 M'Saken Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="sousse" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Farah Ben Khadija</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>M'Saken · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Route De Lycee Technique 4070 M'Saken</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-7cbabd5f/" data-cherche="Laboratoire d'analyses Fatma Sousse Medina 10 Tue 15 Octobre 1963 Bouhsina 4000 Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-7cbabd5f/" data-cherche="Laboratoire d'analyses Fatma Sousse Medina 10 Tue 15 Octobre 1963 Bouhsina 4000 Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="sousse" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Fatma</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sousse Medina · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">10 Tue 15 Octobre 1963 Bouhsina 4000 Sousse Medina</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-485c4d32/" data-cherche="Laboratoire d'analyses Hana Ben Chikh Hammam Sousse Medina Immeuble Jgham 4Ieme Etage Avenue Ouahrane Menchia 4011 Hammam Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-485c4d32/" data-cherche="Laboratoire d'analyses Hana Ben Chikh Hammam Sousse Medina Immeuble Jgham 4Ieme Etage Avenue Ouahrane Menchia 4011 Hammam Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="sousse" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Hana Ben Chikh</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Hammam Sousse Medina · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Immeuble Jgham 4Ieme Etage Avenue Ouahrane Menchia 4011 Hammam Sousse Medina</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-9032a307/" data-cherche="Laboratoire d'analyses Hassen Triki Enfidha Cite Yasmine Immeuble Mabrouk Lahmar 4030 Enfidha Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-9032a307/" data-cherche="Laboratoire d'analyses Hassen Triki Enfidha Cite Yasmine Immeuble Mabrouk Lahmar 4030 Enfidha Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="sousse" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Hassen Triki</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Enfidha · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Cite Yasmine Immeuble Mabrouk Lahmar 4030 Enfidha</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-d415c367/" data-cherche="Laboratoire d'analyses Heger Zeglaoui Sousse Medina Rue Dr Moreau Imm Ibn Rochd 2E Etage 4000 Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-d415c367/" data-cherche="Laboratoire d'analyses Heger Zeglaoui Sousse Medina Rue Dr Moreau Imm Ibn Rochd 2E Etage 4000 Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="sousse" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Heger Zeglaoui</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sousse Medina · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Rue Dr Moreau Imm Ibn Rochd 2E Etage 4000 Sousse Medina</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-f0caf2bf/" data-cherche="Laboratoire d'analyses Houssem Guedouar Sousse Medina 22 Rue Mohamed El Karoui Immeuble El Baraka 4000 Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-f0caf2bf/" data-cherche="Laboratoire d'analyses Houssem Guedouar Sousse Medina 22 Rue Mohamed El Karoui Immeuble El Baraka 4000 Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="sousse" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Houssem Guedouar</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sousse Medina · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">22 Rue Mohamed El Karoui Immeuble El Baraka 4000 Sousse Medina</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-f0ccff6f/" data-cherche="Laboratoire d'analyses Ismail Hachicha Bouficha Imm Boujnah Ave De L'Environnement 4010 Bouficha Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-f0ccff6f/" data-cherche="Laboratoire d'analyses Ismail Hachicha Bouficha Imm Boujnah Ave De L'Environnement 4010 Bouficha Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="sousse" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Ismail Hachicha</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bouficha · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Imm Boujnah Ave De L'Environnement 4010 Bouficha</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-0d5a8c46/" data-cherche="Laboratoire d'analyses Jdidi Ben Khalifa M'Saken 29 Avenue De La Republique 4070 M'Saken Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-0d5a8c46/" data-cherche="Laboratoire d'analyses Jdidi Ben Khalifa M'Saken 29 Avenue De La Republique 4070 M'Saken Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="sousse" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Jdidi Ben Khalifa</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>M'Saken · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">29 Avenue De La Republique 4070 M'Saken</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-3fb48fc0/" data-cherche="Laboratoire d'analyses Karim Boukadida Kalaa El Kebira Ave 14 Janvier Kalaa Kbira 4060 Kalaa El Kebira Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-3fb48fc0/" data-cherche="Laboratoire d'analyses Karim Boukadida Kalaa El Kebira Ave 14 Janvier Kalaa Kbira 4060 Kalaa El Kebira Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="sousse" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Karim Boukadida</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kalaa El Kebira · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">Ave 14 Janvier Kalaa Kbira 4060 Kalaa El Kebira</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-93ad739d/" data-cherche="Laboratoire d'analyses Khalil Abdelkefi Messadine Immeuble Graiet Rue 14 Janvier 4013 Messadine Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-93ad739d/" data-cherche="Laboratoire d'analyses Khalil Abdelkefi Messadine Immeuble Graiet Rue 14 Janvier 4013 Messadine Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="sousse" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Khalil Abdelkefi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Messadine · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Immeuble Graiet Rue 14 Janvier 4013 Messadine</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-86f3632b/" data-cherche="Laboratoire d'analyses Khaoula Khouaja Sousse Medina 14 Avenue Mohamed Maarouf 4000 Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-86f3632b/" data-cherche="Laboratoire d'analyses Khaoula Khouaja Sousse Medina 14 Avenue Mohamed Maarouf 4000 Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="sousse" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Khaoula Khouaja</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sousse Medina · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">14 Avenue Mohamed Maarouf 4000 Sousse Medina</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-043b548a/" data-cherche="Laboratoire d'analyses Leila Ben Ncir Sousse Medina Imm El Akouas Ave Ibn El Jazzar B19 4000 Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-043b548a/" data-cherche="Laboratoire d'analyses Leila Ben Ncir Sousse Medina Imm El Akouas Ave Ibn El Jazzar B19 4000 Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="sousse" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Leila Ben Ncir</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sousse Medina · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">Imm El Akouas Ave Ibn El Jazzar B19 4000 Sousse Medina</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-55ca07c8/" data-cherche="Laboratoire d'analyses Lilia Abid Sousse Medina Croisement Des Rues Ibn Jazzar Et Essikli Imm. Avicenne App. B 601 4000 Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-55ca07c8/" data-cherche="Laboratoire d'analyses Lilia Abid Sousse Medina Croisement Des Rues Ibn Jazzar Et Essikli Imm. Avicenne App. B 601 4000 Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Anatomie pathologique (biopsies) التشريح المرضي" data-g="sousse" data-m="laboratoire" data-s="laboratoire.anatomie-pathologique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Lilia Abid</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sousse Medina · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Anatomie pathologique (biopsies)</span><span data-l="ar">مخبر تحاليل · التشريح المرضي</span></span>
   
   <span class="fc-adresse">Croisement Des Rues Ibn Jazzar Et Essikli Imm. Avicenne App. B 601 4000 Sousse Medina</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-c3574a02/" data-cherche="Laboratoire d'analyses Mahmoud Erriba Sousse Medina Rue 22 Janvier 1952 4000 Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-c3574a02/" data-cherche="Laboratoire d'analyses Mahmoud Erriba Sousse Medina Rue 22 Janvier 1952 4000 Sousse Medina Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="sousse" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Mahmoud Erriba</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sousse Medina · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">Rue 22 Janvier 1952 4000 Sousse Medina</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-cb4a1834/" data-cherche="Laboratoire d'analyses Malak Haouas M'Saken Av De La Republique - Imm Bouhlel - 4Eme Etage 4070 M'Saken Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="sousse" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-sousse-cb4a1834/" data-cherche="Laboratoire d'analyses Malak Haouas M'Saken Av De La Republique - Imm Bouhlel - 4Eme Etage 4070 M'Saken Sousse سوسة Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="sousse" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Malak Haouas</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>M'Saken · <span data-l="fr">Sousse</span><span data-l="ar">سوسة</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Av De La Republique - Imm Bouhlel - 4Eme Etage 4070 M'Saken</span>
   

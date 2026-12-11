@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,247 +44,250 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://www.justice.gov.tn/index.php?id=368" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Justice — traducteurs assermentés par langue</span><span data-l="ar">وزارة العدل — جدول المترجمين المحلفين حسب الاختصاص</span></a> — <span data-l="fr">la liste officielle des traducteurs assermentés, langue par langue</span><span data-l="ar">الجدول الرسمي للمترجمين المحلفين حسب اللغة</span></li><li><a href="https://www.justice.gov.tn/index.php?id=369" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Justice — traducteurs assermentés par région</span><span data-l="ar">وزارة العدل — جدول المترجمين المحلفين حسب الدوائر</span></a> — <span data-l="fr">la même liste officielle, classée par tribunal</span><span data-l="ar">نفس الجدول الرسمي مرتّبًا حسب المحاكم</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="traducteur.anglais" data-ar="الإنجليزية (36)" data-m="traducteur" data-nfr="Anglais" data-nar="الإنجليزية" data-n="36">Anglais (36)</option><option value="traducteur.francais" data-ar="الفرنسية (38)" data-m="traducteur" data-nfr="Français" data-nar="الفرنسية" data-n="38">Français (38)</option><option value="traducteur.italien" data-ar="الإيطالية (30)" data-m="traducteur" data-nfr="Italien" data-nar="الإيطالية" data-n="30">Italien (30)</option><option value="traducteur.allemand" data-ar="الألمانية (14)" data-m="traducteur" data-nfr="Allemand" data-nar="الألمانية" data-n="14">Allemand (14)</option><option value="traducteur.espagnol" data-ar="الإسبانية (9)" data-m="traducteur" data-nfr="Espagnol" data-nar="الإسبانية" data-n="9">Espagnol (9)</option><option value="traducteur.russe" data-ar="الروسية (8)" data-m="traducteur" data-nfr="Russe" data-nar="الروسية" data-n="8">Russe (8)</option><option value="traducteur.chinois" data-ar="الصينية (2)" data-m="traducteur" data-nfr="Chinois" data-nar="الصينية" data-n="2">Chinois (2)</option><option value="traducteur.hebreu" data-ar="العبرية (1)" data-m="traducteur" data-nfr="Hébreu" data-nar="العبرية" data-n="1">Hébreu (1)</option><option value="traducteur.suedois" data-ar="السويدية واللغات الإسكندنافية (1)" data-m="traducteur" data-nfr="Suédois et langues nordiques" data-nar="السويدية واللغات الإسكندنافية" data-n="1">Suédois et langues nordiques (1)</option><option value="traducteur.signes" data-ar="لغة الإشارات (2)" data-m="traducteur" data-nfr="Langue des signes" data-nar="لغة الإشارات" data-n="2">Langue des signes (2)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/traducteur/tunis/liste/index.json?v=7cdf3ff601" data-total="144"><a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-4446bb37/" data-cherche="آمال البادري Tunis 02 شارع باب بنات 1006 تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/traducteur/tunis/liste/index.json?v=0b53b4f8dd" data-total="144"><a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-4446bb37/" data-cherche="آمال البادري Tunis 02 شارع باب بنات 1006 تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="tunis" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">آمال البادري</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">21 074 113</bdi></span>
   <span class="fc-adresse">02 شارع باب بنات 1006 تونس</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-22b3ac5b/" data-cherche="آمنة الشرفي Tunis 45 شارع آالن سفاري &quot;البلفيدير &quot; تونس 1002 Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-22b3ac5b/" data-cherche="آمنة الشرفي Tunis 45 شارع آالن سفاري &quot;البلفيدير &quot; تونس 1002 Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Espagnol الإسبانية" data-g="tunis" data-m="traducteur" data-s="traducteur.espagnol">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">آمنة الشرفي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Espagnol</span><span data-l="ar">مترجم · الإسبانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">98 523 455</bdi></span>
   <span class="fc-adresse">45 شارع آالن سفاري &quot;البلفيدير &quot; تونس 1002</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-c2ced476/" data-cherche="آمنة عويديدي Tunis 16 نهج إلياس الحدائق العوينة 2045 Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-c2ced476/" data-cherche="آمنة عويديدي Tunis 16 نهج إلياس الحدائق العوينة 2045 Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Espagnol الإسبانية" data-g="tunis" data-m="traducteur" data-s="traducteur.espagnol">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">آمنة عويديدي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Espagnol</span><span data-l="ar">مترجم · الإسبانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">98 385 749</bdi></span>
   <span class="fc-adresse">16 نهج إلياس الحدائق العوينة 2045</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-7da6f1f2/" data-cherche="أحالم الجبالي Tunis 04 نهج القارص شارع باب بنات (بجناب بنك الزيتونة )1006 Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-7da6f1f2/" data-cherche="أحالم الجبالي Tunis 04 نهج القارص شارع باب بنات (بجناب بنك الزيتونة )1006 Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Russe الروسية" data-g="tunis" data-m="traducteur" data-s="traducteur.russe">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أحالم الجبالي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Russe</span><span data-l="ar">مترجم · الروسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">29 258 971</bdi></span>
   <span class="fc-adresse">04 نهج القارص شارع باب بنات (بجناب بنك الزيتونة )1006</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-04f949ee/" data-cherche="أحالم قيقة Tunis 11 نهج بلجيكيا 1000 تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-04f949ee/" data-cherche="أحالم قيقة Tunis 11 نهج بلجيكيا 1000 تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="tunis" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أحالم قيقة</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">97 342 200</bdi></span>
   <span class="fc-adresse">11 نهج بلجيكيا 1000 تونس</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-b4cd29df/" data-cherche="أحمد بن سالم Tunis 27 نهج محمد بن صالح حي ابن خلدون 2062 تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-b4cd29df/" data-cherche="أحمد بن سالم Tunis 27 نهج محمد بن صالح حي ابن خلدون 2062 تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="tunis" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أحمد بن سالم</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">41 749 616</bdi></span>
   <span class="fc-adresse">27 نهج محمد بن صالح حي ابن خلدون 2062 تونس</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-6933637d/" data-cherche="أحمد بن فرحات Tunis 43 نهج الجزيرة ط2 تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-6933637d/" data-cherche="أحمد بن فرحات Tunis 43 نهج الجزيرة ط2 تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Suédois et langues nordiques السويدية واللغات الإسكندنافية" data-g="tunis" data-m="traducteur" data-s="traducteur.suedois">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أحمد بن فرحات</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Suédois et langues nordiques</span><span data-l="ar">مترجم · السويدية واللغات الإسكندنافية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 329 135</bdi></span>
   <span class="fc-adresse">43 نهج الجزيرة ط2 تونس</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-6b612360/" data-cherche="أحمد سعيد الشابي Tunis 28 شارع باب بنات 1019 تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-6b612360/" data-cherche="أحمد سعيد الشابي Tunis 28 شارع باب بنات 1019 تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="tunis" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أحمد سعيد الشابي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 563 673</bdi></span>
   <span class="fc-adresse">28 شارع باب بنات 1019 تونس</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-22cae65f/" data-cherche="أريج رحال Tunis إقامة سليم شارع البروق ضفاف البحيرة 2 تونس 5 -3 Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-22cae65f/" data-cherche="أريج رحال Tunis إقامة سليم شارع البروق ضفاف البحيرة 2 تونس 5 -3 Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="tunis" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أريج رحال</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">53 035 611</bdi></span>
   <span class="fc-adresse">إقامة سليم شارع البروق ضفاف البحيرة 2 تونس 5 -3</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-a49a52f3/" data-cherche="أسماء الشنقيطي Tunis 56 شارع الحرية مكتب رقم 20 الطابق الثالث Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-a49a52f3/" data-cherche="أسماء الشنقيطي Tunis 56 شارع الحرية مكتب رقم 20 الطابق الثالث Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="tunis" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أسماء الشنقيطي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">52 533 144</bdi></span>
   <span class="fc-adresse">56 شارع الحرية مكتب رقم 20 الطابق الثالث</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-a1d77a5d/" data-cherche="أسماء خالص Tunis 102 نهج يوغسالفيا ممر القطار الطابق 2تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-a1d77a5d/" data-cherche="أسماء خالص Tunis 102 نهج يوغسالفيا ممر القطار الطابق 2تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="tunis" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أسماء خالص</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 336 946</bdi></span>
   <span class="fc-adresse">102 نهج يوغسالفيا ممر القطار الطابق 2تونس</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-c095b738/" data-cherche="ألفة البجاوي Tunis 05 نهج زياد الله االول باردو Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-c095b738/" data-cherche="ألفة البجاوي Tunis 05 نهج زياد الله االول باردو Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="tunis" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ألفة البجاوي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">92 608 902</bdi></span>
   <span class="fc-adresse">05 نهج زياد الله االول باردو</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-2ef1f9e6/" data-cherche="ألفة التونسي Tunis أ- 403 إقامة نرجس 2045 العوينة تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-2ef1f9e6/" data-cherche="ألفة التونسي Tunis أ- 403 إقامة نرجس 2045 العوينة تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="tunis" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ألفة التونسي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">52 863 346</bdi></span>
   <span class="fc-adresse">أ- 403 إقامة نرجس 2045 العوينة تونس</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-fc76047a/" data-cherche="أمال الزريبي Tunis 5 نهج المزونة العوينة تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-fc76047a/" data-cherche="أمال الزريبي Tunis 5 نهج المزونة العوينة تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="tunis" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أمال الزريبي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">28 647 938</bdi></span>
   <span class="fc-adresse">5 نهج المزونة العوينة تونس</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-a8b025ef/" data-cherche="أمال الطياشي Tunis 1 نهج مصر – الفيات الطابق االول – المكتب عدد 1002 - 8 – تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-a8b025ef/" data-cherche="أمال الطياشي Tunis 1 نهج مصر – الفيات الطابق االول – المكتب عدد 1002 - 8 – تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="tunis" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أمال الطياشي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">92 522 002</bdi></span>
   <span class="fc-adresse">1 نهج مصر – الفيات الطابق االول – المكتب عدد 1002 - 8 – تونس</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-c428c5c6/" data-cherche="أمال غزي Tunis 11 نهج عاصمة الجزائر 1001 تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-c428c5c6/" data-cherche="أمال غزي Tunis 11 نهج عاصمة الجزائر 1001 تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="tunis" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أمال غزي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 341 525</bdi></span>
   <span class="fc-adresse">11 نهج عاصمة الجزائر 1001 تونس</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-0bdce1fd/" data-cherche="أمنة النفزي Tunis 24 شارع باب بنات الطابق االرضي 2052 Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-0bdce1fd/" data-cherche="أمنة النفزي Tunis 24 شارع باب بنات الطابق االرضي 2052 Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="tunis" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أمنة النفزي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">20 046 214</bdi></span>
   <span class="fc-adresse">24 شارع باب بنات الطابق االرضي 2052</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-333836ac/" data-cherche="أميرة السديري Tunis 16مكرر شارع باب بنات –الطابق االرضي - تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-333836ac/" data-cherche="أميرة السديري Tunis 16مكرر شارع باب بنات –الطابق االرضي - تونس Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="tunis" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أميرة السديري</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">22 919 333</bdi></span>
   <span class="fc-adresse">16مكرر شارع باب بنات –الطابق االرضي - تونس</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-5965dbcc/" data-cherche="أنيس الحاج ساسي Tunis المركز ااروسي للعلوم والتقافة بتونس 34 شارع الحرية تونس 1002 Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-5965dbcc/" data-cherche="أنيس الحاج ساسي Tunis المركز ااروسي للعلوم والتقافة بتونس 34 شارع الحرية تونس 1002 Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Russe الروسية" data-g="tunis" data-m="traducteur" data-s="traducteur.russe">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أنيس الحاج ساسي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Russe</span><span data-l="ar">مترجم · الروسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 780 953</bdi></span>
   <span class="fc-adresse">المركز ااروسي للعلوم والتقافة بتونس 34 شارع الحرية تونس 1002</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-be96fce4/" data-cherche="أيمن االندلسي Tunis 6 زنقة بوزرارة نهج بوصندل باب سويقة Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-be96fce4/" data-cherche="أيمن االندلسي Tunis 6 زنقة بوزرارة نهج بوصندل باب سويقة Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="tunis" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أيمن االندلسي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">51 083 242</bdi></span>
   <span class="fc-adresse">6 زنقة بوزرارة نهج بوصندل باب سويقة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-7e20a84d/" data-cherche="أيمن شلبي Tunis 3 نهج الطاهر بن عاشور المرسى 2070 Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-7e20a84d/" data-cherche="أيمن شلبي Tunis 3 نهج الطاهر بن عاشور المرسى 2070 Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="tunis" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أيمن شلبي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 743 632</bdi></span>
   <span class="fc-adresse">3 نهج الطاهر بن عاشور المرسى 2070</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-428bbdb4/" data-cherche="إبراهيم بن رمضان Tunis الكوليزي عدد 45 -43 شارع الحبيب بورقيبة تونس 1000 Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-428bbdb4/" data-cherche="إبراهيم بن رمضان Tunis الكوليزي عدد 45 -43 شارع الحبيب بورقيبة تونس 1000 Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="tunis" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">إبراهيم بن رمضان</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">22 696 048</bdi></span>
   <span class="fc-adresse">الكوليزي عدد 45 -43 شارع الحبيب بورقيبة تونس 1000</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-fd5597ba/" data-cherche="إسالم المنجلي Tunis إقامة روائع البحيرة قبالة &quot;TUNISIA MOLLE &quot; ضفاف البحيرة 2 نهج ورقة القيقب الطابق 1 المكتب أ1.1 العمارة &quot;أ&quot; Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-fd5597ba/" data-cherche="إسالم المنجلي Tunis إقامة روائع البحيرة قبالة &quot;TUNISIA MOLLE &quot; ضفاف البحيرة 2 نهج ورقة القيقب الطابق 1 المكتب أ1.1 العمارة &quot;أ&quot; Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="tunis" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">إسالم المنجلي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">90 090 948</bdi></span>
   <span class="fc-adresse">إقامة روائع البحيرة قبالة &quot;TUNISIA MOLLE &quot; ضفاف البحيرة 2 نهج ورقة القيقب الطابق 1 المكتب أ1.1 العمارة &quot;أ&quot;</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-fa143e94/" data-cherche="إيمان الجلجلي Tunis 25 نهج صالمبو باردو 2000 Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="tunis" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-tunis-fa143e94/" data-cherche="إيمان الجلجلي Tunis 25 نهج صالمبو باردو 2000 Tunis تونس Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="tunis" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">إيمان الجلجلي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">24 352 395</bdi></span>
   <span class="fc-adresse">25 نهج صالمبو باردو 2000</span>
   

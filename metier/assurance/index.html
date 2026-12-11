@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,17 +44,20 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://www.cga.gov.tn/" rel="noopener" target="_blank"><span data-l="fr">CGA — Comité général des assurances</span><span data-l="ar">الهيئة العامة للتأمين</span></a> — <span data-l="fr">l'autorité qui agrée et contrôle les compagnies et intermédiaires d'assurance</span><span data-l="ar">الهيكل الذي يرخّص لشركات ووسطاء التأمين ويراقبهم</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   <label class="champ"><span class="champ-titre"><span data-l="fr">Gouvernorat</span><span data-l="ar">الولاية</span></span><select id="choix-g"><option value="" data-ar="الكل">Tous</option><option value="ariana" data-ar="أريانة">Ariana</option><option value="beja" data-ar="باجة">Béja</option><option value="ben-arous" data-ar="بن عروس">Ben Arous</option><option value="bizerte" data-ar="بنزرت">Bizerte</option><option value="gabes" data-ar="قابس">Gabès</option><option value="gafsa" data-ar="قفصة">Gafsa</option><option value="jendouba" data-ar="جندوبة">Jendouba</option><option value="kairouan" data-ar="القيروان">Kairouan</option><option value="kasserine" data-ar="القصرين">Kasserine</option><option value="kebili" data-ar="قبلي">Kébili</option><option value="le-kef" data-ar="الكاف">Le Kef</option><option value="mahdia" data-ar="المهدية">Mahdia</option><option value="la-manouba" data-ar="منوبة">La Manouba</option><option value="medenine" data-ar="مدنين">Médenine</option><option value="monastir" data-ar="المنستير">Monastir</option><option value="nabeul" data-ar="نابل">Nabeul</option><option value="sfax" data-ar="صفاقس">Sfax</option><option value="sidi-bouzid" data-ar="سيدي بوزيد">Sidi Bouzid</option><option value="siliana" data-ar="سليانة">Siliana</option><option value="sousse" data-ar="سوسة">Sousse</option><option value="tataouine" data-ar="تطاوين">Tataouine</option><option value="tozeur" data-ar="توزر">Tozeur</option><option value="tunis" data-ar="تونس">Tunis</option><option value="zaghouan" data-ar="زغوان">Zaghouan</option></select></label>
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="assurance.auto" data-ar="تأمين السيارات (1)" data-m="assurance" data-nfr="Assurance auto" data-nar="تأمين السيارات" data-n="1">Assurance auto (1)</option><option value="assurance.star" data-ar="الستار (1)" data-m="assurance" data-nfr="STAR" data-nar="الستار" data-n="1">STAR (1)</option><option value="assurance.comar" data-ar="كومار (1)" data-m="assurance" data-nfr="COMAR" data-nar="كومار" data-n="1">COMAR (1)</option><option value="assurance.gat" data-ar="قات (2)" data-m="assurance" data-nfr="GAT" data-nar="قات" data-n="2">GAT (2)</option><option value="assurance.ami" data-ar="آمي للتأمين (2)" data-m="assurance" data-nfr="AMI Assurances" data-nar="آمي للتأمين" data-n="2">AMI Assurances (2)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../fiche/osm-n9014209317/" data-cherche="Assurance AMI شارع الحبيب بورقيبة Monastir المنستير Assurance تأمين assurance assureur agence assurance auto habitation تأمين" data-g="monastir" data-m="assurance">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../fiche/osm-n9014209317/" data-cherche="Assurance AMI شارع الحبيب بورقيبة Monastir المنستير Assurance تأمين assurance assureur agence assurance auto habitation تأمين AMI Assurances آمي للتأمين" data-g="monastir" data-m="assurance" data-s="assurance.ami">
   <img class="ill-metier" src="../../assets/metiers/assurance.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Assurance AMI</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Assurance</span><span data-l="ar">تأمين</span></span>
+  <span class="fc-metier"><span data-l="fr">Assurance · AMI Assurances</span><span data-l="ar">تأمين · آمي للتأمين</span></span>
   
   <span class="fc-adresse">شارع الحبيب بورقيبة</span>
   
@@ -69,62 +72,62 @@
   <span class="fc-adresse">12 Avenue Mongi Slim résidence salma bloc E</span>
   <span class="fc-web">facebook.com</span>
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n7612763695/" data-cherche="Assurances AMI العوينة شارع المنجي سليم Tunis تونس Assurance تأمين assurance assureur agence assurance auto habitation تأمين" data-g="tunis" data-m="assurance">
+<a class="fiche-carte" href="../../fiche/osm-n7612763695/" data-cherche="Assurances AMI العوينة شارع المنجي سليم Tunis تونس Assurance تأمين assurance assureur agence assurance auto habitation تأمين AMI Assurances آمي للتأمين" data-g="tunis" data-m="assurance" data-s="assurance.ami">
   <img class="ill-metier" src="../../assets/metiers/assurance.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Assurances AMI</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>العوينة · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Assurance</span><span data-l="ar">تأمين</span></span>
+  <span class="fc-metier"><span data-l="fr">Assurance · AMI Assurances</span><span data-l="ar">تأمين · آمي للتأمين</span></span>
   
   <span class="fc-adresse">شارع المنجي سليم</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n5949845086/" data-cherche="Assurances COMAR تأمينات كومار شارع الحبيب بورقيبة Tunis تونس Assurance تأمين assurance assureur agence assurance auto habitation تأمين" data-g="tunis" data-m="assurance">
+<a class="fiche-carte" href="../../fiche/osm-n5949845086/" data-cherche="Assurances COMAR تأمينات كومار شارع الحبيب بورقيبة Tunis تونس Assurance تأمين assurance assureur agence assurance auto habitation تأمين COMAR كومار" data-g="tunis" data-m="assurance" data-s="assurance.comar">
   <img class="ill-metier" src="../../assets/metiers/assurance.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Assurances COMAR <span class="fc-ar" lang="ar">تأمينات كومار</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Assurance</span><span data-l="ar">تأمين</span></span>
+  <span class="fc-metier"><span data-l="fr">Assurance · COMAR</span><span data-l="ar">تأمين · كومار</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 340 899</bdi></span>
   <span class="fc-adresse">شارع الحبيب بورقيبة</span>
   <span class="fc-web">comar.tn</span>
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n9305047529/" data-cherche="GAT assurance تونس 89 شارع الهادي شاكر Tunis تونس Assurance تأمين assurance assureur agence assurance auto habitation تأمين" data-g="tunis" data-m="assurance">
+<a class="fiche-carte" href="../../fiche/osm-n9305047529/" data-cherche="GAT assurance تونس 89 شارع الهادي شاكر Tunis تونس Assurance تأمين assurance assureur agence assurance auto habitation تأمين GAT قات" data-g="tunis" data-m="assurance" data-s="assurance.gat">
   <img class="ill-metier" src="../../assets/metiers/assurance.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">GAT assurance</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>تونس · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Assurance</span><span data-l="ar">تأمين</span></span>
+  <span class="fc-metier"><span data-l="fr">Assurance · GAT</span><span data-l="ar">تأمين · قات</span></span>
   
   <span class="fc-adresse">89 شارع الهادي شاكر</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n10024540380/" data-cherche="GAT Mrezga Wafa Ben Taarit Nabeul cité El Wafa AFH Mrezga Nabeul نابل Assurance تأمين assurance assureur agence assurance auto habitation تأمين" data-g="nabeul" data-m="assurance">
+<a class="fiche-carte" href="../../fiche/osm-n10024540380/" data-cherche="GAT Mrezga Wafa Ben Taarit Nabeul cité El Wafa AFH Mrezga Nabeul نابل Assurance تأمين assurance assureur agence assurance auto habitation تأمين GAT قات" data-g="nabeul" data-m="assurance" data-s="assurance.gat">
   <img class="ill-metier" src="../../assets/metiers/assurance.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">GAT Mrezga Wafa Ben Taarit</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Assurance</span><span data-l="ar">تأمين</span></span>
+  <span class="fc-metier"><span data-l="fr">Assurance · GAT</span><span data-l="ar">تأمين · قات</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">20 389 897</bdi></span>
   <span class="fc-adresse">cité El Wafa AFH Mrezga</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n12084959247/" data-cherche="Nextcare Tunis تونس Assurance تأمين assurance assureur agence assurance auto habitation تأمين" data-g="tunis" data-m="assurance">
+<a class="fiche-carte" href="../../fiche/osm-n12084959247/" data-cherche="Nextcare Tunis تونس Assurance تأمين assurance assureur agence assurance auto habitation تأمين Assurance auto تأمين السيارات" data-g="tunis" data-m="assurance" data-s="assurance.auto">
   <img class="ill-metier" src="../../assets/metiers/assurance.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Nextcare</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Assurance</span><span data-l="ar">تأمين</span></span>
+  <span class="fc-metier"><span data-l="fr">Assurance · Assurance auto</span><span data-l="ar">تأمين · تأمين السيارات</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 846 400</bdi></span>
   
   <span class="fc-web">nextcarehealth.com</span>
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n7647110071/" data-cherche="Star دار شعبان الفهري 104 شارع الحبيب بورقيبة Nabeul نابل Assurance تأمين assurance assureur agence assurance auto habitation تأمين" data-g="nabeul" data-m="assurance">
+<a class="fiche-carte" href="../../fiche/osm-n7647110071/" data-cherche="Star دار شعبان الفهري 104 شارع الحبيب بورقيبة Nabeul نابل Assurance تأمين assurance assureur agence assurance auto habitation تأمين STAR الستار" data-g="nabeul" data-m="assurance" data-s="assurance.star">
   <img class="ill-metier" src="../../assets/metiers/assurance.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Star</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>دار شعبان الفهري · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Assurance</span><span data-l="ar">تأمين</span></span>
+  <span class="fc-metier"><span data-l="fr">Assurance · STAR</span><span data-l="ar">تأمين · الستار</span></span>
   
   <span class="fc-adresse">104 شارع الحبيب بورقيبة</span>
   

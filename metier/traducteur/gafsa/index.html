@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,127 +44,130 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://www.justice.gov.tn/index.php?id=368" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Justice — traducteurs assermentés par langue</span><span data-l="ar">وزارة العدل — جدول المترجمين المحلفين حسب الاختصاص</span></a> — <span data-l="fr">la liste officielle des traducteurs assermentés, langue par langue</span><span data-l="ar">الجدول الرسمي للمترجمين المحلفين حسب اللغة</span></li><li><a href="https://www.justice.gov.tn/index.php?id=369" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Justice — traducteurs assermentés par région</span><span data-l="ar">وزارة العدل — جدول المترجمين المحلفين حسب الدوائر</span></a> — <span data-l="fr">la même liste officielle, classée par tribunal</span><span data-l="ar">نفس الجدول الرسمي مرتّبًا حسب المحاكم</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="traducteur.anglais" data-ar="الإنجليزية (5)" data-m="traducteur" data-nfr="Anglais" data-nar="الإنجليزية" data-n="5">Anglais (5)</option><option value="traducteur.francais" data-ar="الفرنسية (3)" data-m="traducteur" data-nfr="Français" data-nar="الفرنسية" data-n="3">Français (3)</option><option value="traducteur.allemand" data-ar="الألمانية (2)" data-m="traducteur" data-nfr="Allemand" data-nar="الألمانية" data-n="2">Allemand (2)</option><option value="traducteur.espagnol" data-ar="الإسبانية (1)" data-m="traducteur" data-nfr="Espagnol" data-nar="الإسبانية" data-n="1">Espagnol (1)</option><option value="traducteur.chinois" data-ar="الصينية (2)" data-m="traducteur" data-nfr="Chinois" data-nar="الصينية" data-n="2">Chinois (2)</option><option value="traducteur.signes" data-ar="لغة الإشارات (1)" data-m="traducteur" data-nfr="Langue des signes" data-nar="لغة الإشارات" data-n="1">Langue des signes (1)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-5742f160/" data-cherche="أمنة قوادر Gafsa شارع فرحات حشاد خلف مقر الهالل الأحمر قفصة المدينة 2100 Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="gafsa" data-m="traducteur">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-5742f160/" data-cherche="أمنة قوادر Gafsa شارع فرحات حشاد خلف مقر الهالل الأحمر قفصة المدينة 2100 Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="gafsa" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أمنة قوادر</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">50 988 789</bdi></span>
   <span class="fc-adresse">شارع فرحات حشاد خلف مقر الهالل الأحمر قفصة المدينة 2100</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-880f7a05/" data-cherche="انتصار خلف الله Gafsa نهج محمد علي ويتوني قفصة 2100 Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="gafsa" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-880f7a05/" data-cherche="انتصار خلف الله Gafsa نهج محمد علي ويتوني قفصة 2100 Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Langue des signes لغة الإشارات" data-g="gafsa" data-m="traducteur" data-s="traducteur.signes">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">انتصار خلف الله</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Langue des signes</span><span data-l="ar">مترجم · لغة الإشارات</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">95 582 572</bdi></span>
   <span class="fc-adresse">نهج محمد علي ويتوني قفصة 2100</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-448b8d04/" data-cherche="بلبابة الشعيري Gafsa 1 نهج أبو القاسم الشابي 2100 قفصة Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="gafsa" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-448b8d04/" data-cherche="بلبابة الشعيري Gafsa 1 نهج أبو القاسم الشابي 2100 قفصة Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Chinois الصينية" data-g="gafsa" data-m="traducteur" data-s="traducteur.chinois">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">بلبابة الشعيري</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Chinois</span><span data-l="ar">مترجم · الصينية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">97 381 605</bdi></span>
   <span class="fc-adresse">1 نهج أبو القاسم الشابي 2100 قفصة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-57539dbf/" data-cherche="توفيق كحيل Gafsa نهج االزهار خلف منطقة الأمن الوطني بقفصة Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="gafsa" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-57539dbf/" data-cherche="توفيق كحيل Gafsa نهج االزهار خلف منطقة الأمن الوطني بقفصة Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="gafsa" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">توفيق كحيل</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">76 226 493</bdi></span>
   <span class="fc-adresse">نهج االزهار خلف منطقة الأمن الوطني بقفصة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-9a0a8cd5/" data-cherche="رانية بن سليمان Gafsa نهج فرحات حشاد قفصة الطابق الأول Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="gafsa" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-9a0a8cd5/" data-cherche="رانية بن سليمان Gafsa نهج فرحات حشاد قفصة الطابق الأول Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="gafsa" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">رانية بن سليمان</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">25 499 656</bdi></span>
   <span class="fc-adresse">نهج فرحات حشاد قفصة الطابق الأول</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-a555fe29/" data-cherche="رمزي الباهي Gafsa حي المحطة السند قفصة Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="gafsa" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-a555fe29/" data-cherche="رمزي الباهي Gafsa حي المحطة السند قفصة Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Espagnol الإسبانية" data-g="gafsa" data-m="traducteur" data-s="traducteur.espagnol">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">رمزي الباهي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Espagnol</span><span data-l="ar">مترجم · الإسبانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">22 622 993</bdi></span>
   <span class="fc-adresse">حي المحطة السند قفصة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-dea96d2f/" data-cherche="عزيزة عيساوي Gafsa نهج الكيالني المطوي قفصة Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="gafsa" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-dea96d2f/" data-cherche="عزيزة عيساوي Gafsa نهج الكيالني المطوي قفصة Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="gafsa" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">عزيزة عيساوي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">21 478 334</bdi></span>
   <span class="fc-adresse">نهج الكيالني المطوي قفصة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-70342e3e/" data-cherche="كريم التليلي Gafsa شارع سيدي عبد الملك القصر قفصة Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="gafsa" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-70342e3e/" data-cherche="كريم التليلي Gafsa شارع سيدي عبد الملك القصر قفصة Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="gafsa" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">كريم التليلي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">22 612 992</bdi></span>
   <span class="fc-adresse">شارع سيدي عبد الملك القصر قفصة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-33fcaa0b/" data-cherche="مالك نصيب Gafsa شارع كيالنيال مطوي Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="gafsa" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-33fcaa0b/" data-cherche="مالك نصيب Gafsa شارع كيالنيال مطوي Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="gafsa" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">مالك نصيب</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">58 088 179</bdi></span>
   <span class="fc-adresse">شارع كيالنيال مطوي</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-2edcb83a/" data-cherche="محرز الحمايدي Gafsa 1 شارع الجالء 2100 قفصة Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="gafsa" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-2edcb83a/" data-cherche="محرز الحمايدي Gafsa 1 شارع الجالء 2100 قفصة Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="gafsa" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">محرز الحمايدي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">21 261 011</bdi></span>
   <span class="fc-adresse">1 شارع الجالء 2100 قفصة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-f1c61b6d/" data-cherche="مروى سدايرية Gafsa نهج كيالني المطوي قفصة Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="gafsa" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-f1c61b6d/" data-cherche="مروى سدايرية Gafsa نهج كيالني المطوي قفصة Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="gafsa" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">مروى سدايرية</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">94 935 093</bdi></span>
   <span class="fc-adresse">نهج كيالني المطوي قفصة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-633ac0a0/" data-cherche="نسرين خميري Gafsa مكتب االستاذة منى ضو المحامية نهج الكيالني المطوي قفصة 2100 Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="gafsa" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-633ac0a0/" data-cherche="نسرين خميري Gafsa مكتب االستاذة منى ضو المحامية نهج الكيالني المطوي قفصة 2100 Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Chinois الصينية" data-g="gafsa" data-m="traducteur" data-s="traducteur.chinois">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">نسرين خميري</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Chinois</span><span data-l="ar">مترجم · الصينية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">26 532 559</bdi></span>
   <span class="fc-adresse">مكتب االستاذة منى ضو المحامية نهج الكيالني المطوي قفصة 2100</span>
   
@@ -189,12 +192,12 @@
   <span class="fc-adresse">نهج محمد علي الزيتوني قفصة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-8637f9c8/" data-cherche="وائل حيدر Gafsa شارع الجمهورية المتلوي Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="gafsa" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-8637f9c8/" data-cherche="وائل حيدر Gafsa شارع الجمهورية المتلوي Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="gafsa" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">وائل حيدر</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">29 563 586</bdi></span>
   <span class="fc-adresse">شارع الجمهورية المتلوي</span>
   
@@ -209,12 +212,12 @@
   <span class="fc-adresse">112 نهج البلدية القصر قفصة 2111</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-f3475685/" data-cherche="يوسف قمودي Gafsa نهج محمد علي زيتوني قفصة Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="gafsa" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-gafsa-f3475685/" data-cherche="يوسف قمودي Gafsa نهج محمد علي زيتوني قفصة Gafsa قفصة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="gafsa" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">يوسف قمودي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">52 415 868</bdi></span>
   <span class="fc-adresse">نهج محمد علي زيتوني قفصة</span>
   

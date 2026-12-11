@@ -1,0 +1,698 @@
+{"_lisezmoi": "3e niveau (spécialités) des métiers des annuaires (moteur commun, 10/12/2026). Une spécialité = [id, libellé FR, libellé AR, expression cherchée sans casse dans : nom + nom arabe + spécialités de la source officielle + nom de la source + étiquettes OpenStreetMap gardées (healthcare:speciality, cuisine, brand…), groupe FR/AR facultatif]. Médecins : liste officielle des spécialités de la CNAM (données ouvertes, catalog.data.gov.tn) ; une spécialité sans fiche n'est jamais affichée, elle apparaît seule dès la 1re fiche (construire.mjs).",
+"metiers": {
+"medecin": [
+ ["generaliste", "Médecine générale et de famille", "الطب العام وطب العائلة", "m[ée]decine g[ée]n[ée]rale|m[ée]decine de famille|g[ée]n[ée]raliste|\\bgeneral\\b|family|طب عام|الطب العام|طبيب عام|طب العائلة", ["Médecine", "الطب"]],
+ ["medecine-interne", "Médecine interne", "الطب الباطني", "m[ée]decine interne|interniste|internal|الطب الباطني|أمراض باطنية", ["Médecine", "الطب"]],
+ ["cardiologie", "Cardiologie", "أمراض القلب والشرايين", "cardiolog|cardiaque|cardiology|القلب", ["Médecine", "الطب"]],
+ ["endocrinologie", "Endocrinologie et diabète", "الغدد الصماء والسكري", "endocrin|diab[ée]t|endocrinology|الغدد|السكري", ["Médecine", "الطب"]],
+ ["nutrition", "Nutrition", "التغذية", "nutrition|di[ée]t[ée]ti|nutritionist|التغذية", ["Médecine", "الطب"]],
+ ["gastro-enterologie", "Gastro-entérologie", "أمراض الجهاز الهضمي", "gastro|h[ée]pato|endoscop|gastroenterology|الجهاز الهضمي|المعدة", ["Médecine", "الطب"]],
+ ["nephrologie", "Néphrologie", "أمراض الكلى", "n[ée]phrolog|nephrology|الكلى", ["Médecine", "الطب"]],
+ ["neurologie", "Neurologie", "أمراض المخ والأعصاب", "neurolog(?!.*chir)|neurology|المخ والأعصاب|الأعصاب", ["Médecine", "الطب"]],
+ ["pneumologie", "Pneumologie", "أمراض الرئة والحساسية", "pneumo|phtisio|allergo|pulmonology|الرئة|الصدر|الحساسية", ["Médecine", "الطب"]],
+ ["rhumatologie", "Rhumatologie", "أمراض المفاصل والروماتيزم", "rhumato|rheumatology|الروماتيزم|المفاصل", ["Médecine", "الطب"]],
+ ["hematologie-clinique", "Hématologie clinique", "أمراض الدم", "h[ée]matologie clinique|haematology|أمراض الدم", ["Médecine", "الطب"]],
+ ["maladies-infectieuses", "Maladies infectieuses", "الأمراض المعدية", "infectieu|infectious|الأمراض المعدية|الأمراض الجرثومية", ["Médecine", "الطب"]],
+ ["oncologie", "Cancérologie (oncologie médicale)", "طب الأورام", "carcinologi|oncolog|canc[ée]r|الأورام|السرطان", ["Médecine", "الطب"]],
+ ["radiotherapie", "Radiothérapie", "العلاج بالأشعة", "radioth[ée]rap|radiotherapy|العلاج بالأشعة", ["Médecine", "الطب"]],
+ ["medecine-physique", "Médecine physique et rééducation", "الطب الفيزيائي وإعادة التأهيل", "m[ée]decine physique|r[ée][ée]ducation fonctionnelle|physical_medicine|الطب الفيزيائي|تقويم الأعضاء", ["Médecine", "الطب"]],
+ ["medecine-urgence", "Médecine d'urgence", "طب الاستعجالي", "urgence|emergency|الاستعجالي|الاستعجالات", ["Médecine", "الطب"]],
+ ["anesthesie", "Anesthésie et réanimation", "التخدير والإنعاش", "anesth[ée]s|r[ée]animation|anaesthetics|التخدير|الإنعاش", ["Médecine", "الطب"]],
+ ["medecine-travail", "Médecine du travail", "طب الشغل", "m[ée]decine du travail|occupational|طب الشغل", ["Médecine", "الطب"]],
+ ["medecine-esthetique", "Médecine esthétique", "الطب التجميلي", "m[ée]decine esth[ée]tique|laser|botox|الطب التجميلي", ["Médecine", "الطب"]],
+ ["medecine-sport", "Médecine du sport", "الطب الرياضي", "m[ée]decine du sport|sport medicine|الطب الرياضي", ["Médecine", "الطب"]],
+ ["acupuncture-osteopathie", "Acupuncture et ostéopathie", "الوخز بالإبر وتقويم العظام", "acupunct|ost[ée]opath|osteopathy|الوخز|الحجامة", ["Médecine", "الطب"]],
+ ["chirurgie-generale", "Chirurgie générale", "الجراحة العامة", "chirurgie g[ée]n[ée]rale|chirurgien(?! dentiste)|general_surgery|الجراحة العامة|جراح", ["Chirurgie", "الجراحة"]],
+ ["chirurgie-orthopedique", "Chirurgie orthopédique et traumatologie", "جراحة العظام والمفاصل", "chirurgie orthop|orthop[ée]di(?!e dento)|traumatolog|orthopaedics|جراحة العظام|العظام", ["Chirurgie", "الجراحة"]],
+ ["chirurgie-cardio-vasculaire", "Chirurgie cardio-vasculaire", "جراحة القلب والشرايين", "chirurgie cardio|vasculaire|vascular|الشرايين|جراحة القلب", ["Chirurgie", "الجراحة"]],
+ ["neurochirurgie", "Neurochirurgie", "جراحة المخ والأعصاب", "neuro-?chirurg|neurosurgery|جراحة المخ", ["Chirurgie", "الجراحة"]],
+ ["chirurgie-pediatrique", "Chirurgie pédiatrique", "جراحة الأطفال", "chirurgie p[ée]diatri|paediatric_surgery|جراحة الأطفال", ["Chirurgie", "الجراحة"]],
+ ["chirurgie-plastique", "Chirurgie plastique et esthétique", "جراحة التجميل والترميم", "chirurgie plastique|chirurgie esth[ée]tique|r[ée]paratrice|plastic_surgery|التجميل|الترميم", ["Chirurgie", "الجراحة"]],
+ ["chirurgie-carcinologique", "Chirurgie des cancers", "جراحة الأورام", "chirurgie carcinolog|surgical_oncology|جراحة الأورام", ["Chirurgie", "الجراحة"]],
+ ["chirurgie-bariatrique", "Chirurgie de l'obésité", "جراحة السمنة", "bariatri|ob[ée]sit[ée]|السمنة", ["Chirurgie", "الجراحة"]],
+ ["urologie", "Urologie", "جراحة المسالك البولية", "urolog|urology|المسالك البولية", ["Chirurgie", "الجراحة"]],
+ ["stomatologie", "Stomatologie et chirurgie maxillo-faciale", "جراحة الوجه والفكين", "stomatolog|maxillo|oral_surgery|الفكين|الفم", ["Chirurgie", "الجراحة"]],
+ ["gynecologie", "Gynécologie-obstétrique", "أمراض النساء والتوليد", "gyn[ée]co|obst[ée]tri|gynaecology|أمراض النساء|التوليد", ["Femme et enfant", "المرأة والطفل"]],
+ ["pediatrie", "Pédiatrie", "طب الأطفال", "p[ée]diatr(?!ique)|paediatrics|pediatrics|طب الأطفال|أمراض الأطفال", ["Femme et enfant", "المرأة والطفل"]],
+ ["ophtalmologie", "Ophtalmologie", "طب العيون", "ophtalm|ophthalmology|العيون", ["Yeux, oreilles, peau", "العيون والأذن والجلد"]],
+ ["orl", "ORL (oreilles, nez, gorge)", "أمراض الأنف والأذن والحنجرة", "o\\.?r\\.?l\\b|oto-?rhino|otolaryngology|الأنف والأذن|الحنجرة", ["Yeux, oreilles, peau", "العيون والأذن والجلد"]],
+ ["dermatologie", "Dermatologie", "الأمراض الجلدية", "dermato|v[ée]n[ée]r[ée]o|dermatology|الجلد|الجلدية", ["Yeux, oreilles, peau", "العيون والأذن والجلد"]],
+ ["psychiatrie", "Psychiatrie", "الطب النفسي", "psychiatr(?!ie infantile)|psychiatry|الطب النفسي|الأمراض النفسية", ["Santé mentale", "الصحة النفسية"]],
+ ["pedopsychiatrie", "Psychiatrie de l'enfant", "الطب النفسي للأطفال", "psychiatrie infantile|p[ée]dopsychiatr|child_psychiatry|النفسي للأطفال", ["Santé mentale", "الصحة النفسية"]],
+ ["radiologie", "Radiologie et imagerie", "الأشعة والتصوير الطبي", "radiolog|imagerie|[ée]chograph|radiology|الأشعة|التصوير", ["Examens et imagerie", "الفحوص والتصوير"]],
+ ["medecine-nucleaire", "Médecine nucléaire", "الطب النووي", "nucl[ée]aire|biophysique|nuclear|الطب النووي", ["Examens et imagerie", "الفحوص والتصوير"]],
+ ["anatomie-pathologique", "Anatomie pathologique", "التشريح المرضي", "anatomie patholog|anatomie et cytolog|pathology|التشريح", ["Examens et imagerie", "الفحوص والتصوير"]],
+ ["biologie-medicale", "Biologie médicale", "البيولوجيا الطبية", "biologie clinique|biologie m[ée]dicale|biochimie|bact[ée]rio|h[ée]matologie biolog|البيولوجيا", ["Examens et imagerie", "الفحوص والتصوير"]],
+ ["physiologie", "Physiologie et explorations fonctionnelles", "الفيزيولوجيا والاستكشاف الوظيفي", "physiologie|exploration fonctionnelle|الاستكشاف الوظيفي", ["Examens et imagerie", "الفحوص والتصوير"]],
+ ["genetique", "Génétique", "علم الوراثة", "g[ée]n[ée]tique|genetics|الوراثة", ["Examens et imagerie", "الفحوص والتصوير"]],
+ ["medecine-legale", "Médecine légale", "الطب الشرعي", "m[ée]decine l[ée]gale|l[ée]giste|forensic|الطب الشرعي", ["Examens et imagerie", "الفحوص والتصوير"]]
+],
+"dentiste": [
+ ["dentisterie-generale", "Médecine dentaire générale", "طب الأسنان العام", "medecin dentiste|m[ée]decine dentaire|cabinet dentaire|dentiste|طب الأسنان"],
+ ["orthodontie", "Orthodontie (orthopédie dento-faciale)", "تقويم الأسنان", "orthodont|orthop[ée]die dento|orthodontics|تقويم الأسنان"],
+ ["implantologie", "Implants et prothèses dentaires", "زراعة الأسنان والتركيبات", "implant|proth[èe]s|زراعة|تركيب"],
+ ["pedodontie", "Dentiste pour enfants", "طب أسنان الأطفال", "p[ée]dodont|enfant|أسنان الأطفال"],
+ ["parodontie", "Parodontie (gencives)", "أمراض اللثة", "parodont|gencive|periodontics|اللثة"],
+ ["esthetique-dentaire", "Esthétique dentaire et blanchiment", "تجميل الأسنان وتبييضها", "esth[ée]tique dentaire|blanchiment|smile|تجميل الأسنان|تبييض"],
+ ["chirurgie-orale", "Chirurgie orale et maxillo-faciale", "جراحة الفم والفكين", "chirurgie (orale|buccale)|stomatolog|maxillo|oral_surgery|جراحة الفم"],
+ ["centre-dentaire", "Centres et cliniques dentaires", "مراكز ومصحات الأسنان", "centre dentaire|clinique dentaire|polyclinique dentaire|مركز الأسنان|مصحة الأسنان"]
+],
+"clinique": [
+ ["multidisciplinaire", "Cliniques et polycliniques générales", "مصحات متعددة الاختصاصات", "polyclinique|multidisciplinaire|clinique g[ée]n[ée]rale|مجمع|متعددة"],
+ ["cardiologique", "Cliniques du cœur", "مصحات القلب", "cardio|القلب"],
+ ["ophtalmologique", "Cliniques des yeux", "مصحات العيون", "ophtalm|العيون"],
+ ["dialyse", "Hémodialyse", "تصفية الدم", "dialys|تصفية|الكلى"],
+ ["imagerie", "Imagerie médicale (IRM, scanner)", "التصوير الطبي (الرنين، السكانير)", "imagerie|radiolog|irm|scanner|الرنين|الأشعة"],
+ ["maternite", "Maternités", "مصحات التوليد", "maternit[ée]|accouchement|obst[ée]tri|التوليد|الولادة"],
+ ["esthetique", "Chirurgie esthétique", "جراحة التجميل", "esth[ée]tique|plastique|التجميل"],
+ ["reeducation", "Rééducation et physiothérapie", "إعادة التأهيل والعلاج الطبيعي", "r[ée][ée]ducation|physio|kin[ée]|علاج طبيعي|تأهيل"],
+ ["dentaire", "Cliniques dentaires", "مصحات الأسنان", "dentaire|odontolog|الأسنان"],
+ ["psychiatrique", "Cliniques psychiatriques", "مصحات الطب النفسي", "psychiatr|النفسي"],
+ ["veterinaire", "Cliniques vétérinaires", "مصحات بيطرية", "v[ée]t[ée]rinaire|بيطري"]
+],
+"hopital": [
+ ["chu", "Hôpitaux universitaires (CHU)", "المستشفيات الجامعية", "\\bchu\\b|universitaire|university|الجامعي"],
+ ["regional", "Hôpitaux régionaux", "المستشفيات الجهوية", "r[ée]gional|الجهوي"],
+ ["local", "Hôpitaux locaux et de circonscription", "المستشفيات المحلية", "\\blocal\\b|circonscription|المحلي"],
+ ["militaire", "Hôpitaux militaires", "المستشفيات العسكرية", "militaire|military|العسكري"],
+ ["specialise", "Instituts et hôpitaux spécialisés", "المعاهد والمستشفيات المختصة", "institut|sp[ée]cialis[ée]|centre de traumatologie|المعهد|المختص"],
+ ["sante-base", "Centres de santé de base", "مراكز الصحة الأساسية", "sant[ée] de base|\\bcsb\\b|dispensaire|الصحة الأساسية|مستوصف"]
+],
+"pharmacie": [
+ ["nuit", "Pharmacies de nuit", "صيدليات ليلية", "de nuit|officine de nuit|24 ?h|24/24|night|ليلي|الليلية"],
+ ["jour", "Pharmacies de jour", "صيدليات نهارية", "de jour|officine de jour|نهاري"]
+],
+"laboratoire": [
+ ["biologie-clinique", "Biologie clinique (analyses générales)", "البيولوجيا السريرية", "biologie clinique|biologie m[ée]dicale|البيولوجيا"],
+ ["hematologie", "Hématologie (sang)", "أمراض الدم (تحاليل)", "h[ée]matolog|الدم"],
+ ["biochimie", "Biochimie", "الكيمياء الحيوية", "biochimi|الكيمياء الحيوية"],
+ ["microbiologie", "Bactériologie et microbiologie", "علم الجراثيم والأحياء الدقيقة", "bact[ée]rio|microbio|الجراثيم"],
+ ["immunologie", "Immunologie et virologie", "علم المناعة والفيروسات", "immuno|virolog|المناعة"],
+ ["anatomie-pathologique", "Anatomie pathologique (biopsies)", "التشريح المرضي", "anatomie|cytolog|patholog|التشريح"],
+ ["genetique", "Génétique et ADN", "التحاليل الجينية", "g[ée]n[ée]tique|adn|dna|الجيني|الوراثة"]
+],
+"kinesitherapeute": [
+ ["physiotherapie", "Kinésithérapie et physiothérapie", "العلاج الطبيعي", "physioth[ée]rap|kin[ée]|العلاج الطبيعي|ترويض"],
+ ["reeducation", "Centres de rééducation fonctionnelle", "مراكز إعادة التأهيل", "r[ée][ée]ducation|readaptation|تأهيل"],
+ ["osteopathie", "Ostéopathie", "تقويم العظام اليدوي", "ost[ée]opath|osteopathy"],
+ ["thalasso", "Balnéothérapie et thalassothérapie", "العلاج بمياه البحر والمياه المعدنية", "thalasso|baln[ée]o|thermal|المياه المعدنية"],
+ ["sport", "Kiné du sport", "العلاج الطبيعي الرياضي", "sport|رياضي"]
+],
+"orthophoniste": [
+ ["parole-langage", "Parole et langage", "النطق واللغة", "parole|langage|orthophon|النطق"],
+ ["audition", "Audition et surdité", "السمع", "audition|surdit[ée]|audiolog|السمع"],
+ ["enfants", "Enfants (dys, autisme)", "الأطفال (عسر التعلم، التوحد)", "enfant|dys|autis|التوحد|الأطفال"]
+],
+"opticien": [
+ ["lunettes", "Lunettes de vue et de soleil", "نظارات طبية وشمسية", "lunette|optique|optic|نظارات|بصريات"],
+ ["lentilles", "Lentilles de contact", "عدسات لاصقة", "lentille|contact lens|عدسات"],
+ ["audition", "Optique et audition (appareils auditifs)", "البصريات والسمعيات", "audition|auditif|acoustique|hearing|السمع|سمعيات"]
+],
+"materiel-medical": [
+ ["parapharmacie", "Parapharmacies", "شبه صيدليات", "parapharm|شبه صيدلية"],
+ ["materiel", "Matériel médical et paramédical", "معدات طبية وشبه طبية", "mat[ée]riel m[ée]dical|[ée]quipement m[ée]dical|medical_supply|paramédical|معدات طبية"],
+ ["orthopedie", "Orthopédie, orthèses et prothèses", "أجهزة تقويم العظام والأطراف", "orthop[ée]d|orth[èe]se|proth[èe]se|تقويم|أطراف"],
+ ["audition", "Appareils auditifs", "أجهزة السمع", "auditif|audition|hearing|السمع"]
+],
+"veterinaire": [
+ ["compagnie", "Chiens, chats et animaux de compagnie", "الحيوانات الأليفة", "chien|chat|compagnie|pet|الأليفة|القطط|الكلاب"],
+ ["clinique", "Cliniques vétérinaires", "مصحات بيطرية", "clinique|مصحة"],
+ ["elevage", "Animaux d'élevage et chevaux", "الماشية والخيول", "[ée]levage|b[ée]tail|cheva|[ée]quin|rural|الماشية|الخيول"]
+],
+"radiologie": [
+ ["radiologie", "Radiologie (radios)", "الأشعة", "radiolog|radio|الأشعة"],
+ ["irm-scanner", "IRM et scanner", "الرنين المغناطيسي والسكانير", "\\birm\\b|scanner|mri|الرنين|سكانير"],
+ ["echographie", "Échographie et mammographie", "الصدى وتصوير الثدي", "[ée]chograph|mammograph|الصدى|الثدي"],
+ ["medecine-nucleaire", "Médecine nucléaire", "الطب النووي", "nucl[ée]aire|scintigraph|الطب النووي"],
+ ["radiotherapie", "Radiothérapie", "العلاج بالأشعة", "radioth[ée]rap|العلاج بالأشعة"]
+],
+"centre-medical": [
+ ["sante-base", "Centres de santé de base", "مراكز الصحة الأساسية", "sant[ée] de base|\\bcsb\\b|dispensaire|الصحة الأساسية|مستوصف"],
+ ["prive", "Centres médicaux privés et cabinets de groupe", "مراكز طبية خاصة", "centre m[ée]dical|cabinet de groupe|complexe m[ée]dical|مركز طبي|مجمع طبي"],
+ ["reeducation", "Centres de rééducation", "مراكز إعادة التأهيل", "r[ée][ée]ducation|تأهيل"],
+ ["medico-social", "Centres médico-sociaux", "المراكز الطبية الاجتماعية", "m[ée]dico-?social|الطبي الاجتماعي"],
+ ["planning", "Santé de la mère et planning familial", "صحة الأم والتنظيم العائلي", "planning|famille|onfp|maternelle|التنظيم العائلي|الأم"]
+],
+"ambulance": [
+ ["privee", "Ambulances privées", "إسعاف خاص", "ambulance|transport sanitaire|إسعاف"],
+ ["samu", "SAMU et secours", "الإسعاف الطبي الاستعجالي", "samu|smur|secours|الحماية المدنية"]
+],
+"centre-dialyse": [
+ ["hemodialyse", "Hémodialyse", "تصفية الدم", "dialys|تصفية"]
+],
+"avocat": [
+ ["affaires", "Droit des affaires et des sociétés", "قانون الأعمال والشركات", "affaires|soci[ée]t[ée]s|business|corporate|الأعمال|الشركات"],
+ ["famille", "Droit de la famille (divorce, héritage)", "قانون الأسرة (طلاق، ميراث)", "famille|divorce|succession|h[ée]ritage|الأسرة|الطلاق|الميراث"],
+ ["penal", "Droit pénal", "القانون الجزائي", "p[ée]nal|criminel|الجزائي|الجنائي"],
+ ["immobilier", "Droit immobilier et foncier", "القانون العقاري", "immobilier|foncier|العقاري"],
+ ["travail", "Droit du travail", "قانون الشغل", "du travail|social|الشغل"],
+ ["fiscal", "Droit fiscal", "القانون الجبائي", "fiscal|الجبائي"],
+ ["cabinet", "Cabinets et sociétés d'avocats", "مكاتب وشركات المحاماة", "cabinet|associ[ée]s|law firm|\\bscp\\b|مكتب|شركة محاماة"]
+],
+"notaire": [
+ ["immobilier", "Actes immobiliers", "العقود العقارية", "immobili|عقار"],
+ ["famille", "Mariage, héritage et famille", "الزواج والميراث", "mariage|succession|h[ée]ritage|زواج|ميراث"]
+],
+"huissier": [
+ ["constat", "Constats et significations", "المعاينات والتبليغ", "constat|signification|معاينة|تبليغ"],
+ ["recouvrement", "Recouvrement et exécution", "الاستخلاص والتنفيذ", "recouvrement|ex[ée]cution|استخلاص|تنفيذ"]
+],
+"traducteur": [
+ ["anglais", "Anglais", "الإنجليزية", "anglais|english|ن[قفجك][لا][يا]?ز"],
+ ["francais", "Français", "الفرنسية", "fran[çc]ais|french|ا?فرنس[يي]?ة|فرنسة"],
+ ["italien", "Italien", "الإيطالية", "italien|italian|[اإ]يطالية"],
+ ["allemand", "Allemand", "الألمانية", "allemand|german|[أا]لمانية"],
+ ["espagnol", "Espagnol", "الإسبانية", "espagnol|spanish|[إا]سبانية"],
+ ["russe", "Russe", "الروسية", "russe|russian|روسية"],
+ ["chinois", "Chinois", "الصينية", "chinois|chinese|صينية"],
+ ["turc", "Turc", "التركية", "turc|turkish|تركية"],
+ ["hebreu", "Hébreu", "العبرية", "h[ée]breu|hebrew|عبرية"],
+ ["suedois", "Suédois et langues nordiques", "السويدية واللغات الإسكندنافية", "su[ée]dois|swedish|سويدية|نرويجية|دنماركية"],
+ ["signes", "Langue des signes", "لغة الإشارات", "signes|sign language|شارات"]
+],
+"comptable": [
+ ["expert-comptable", "Experts-comptables (OECT)", "خبراء محاسبون", "experts comptables|expert-?comptable|oect|خبير محاسب|الخبراء المحاسبين"],
+ ["comptable", "Comptables (Ordre des comptables)", "محاسبون", "ordre des comptables|comptable agr[ée]{2}|محاسب"],
+ ["audit", "Audit et commissariat aux comptes", "التدقيق ومراقبة الحسابات", "audit|commissa|مراقب الحسابات|تدقيق"],
+ ["conseil", "Conseil et gestion d'entreprise", "الاستشارة والتصرف", "conseil|consulting|gestion|استشارة"]
+],
+"conseiller-fiscal": [
+ ["conseil-fiscal", "Conseil fiscal", "الاستشارة الجبائية", "fiscal|tax|جبائي"],
+ ["declaration", "Déclarations et liasses fiscales", "التصاريح الجبائية", "d[ée]claration|liasse|تصريح"]
+],
+"assurance": [
+ ["auto", "Assurance auto", "تأمين السيارات", "auto|voiture|car|سيارات"],
+ ["sante-vie", "Santé, vie et prévoyance", "تأمين الصحة والحياة", "sant[ée]|vie|pr[ée]voyance|health|life|الحياة|الصحة"],
+ ["habitation", "Habitation et entreprise", "تأمين المسكن والمؤسسات", "habitation|maison|entreprise|المسكن"],
+ ["star", "STAR", "الستار", "\\bstar\\b|ستار"],
+ ["comar", "COMAR", "كومار", "comar|كومار"],
+ ["gat", "GAT", "قات", "\\bgat\\b"],
+ ["ami", "AMI Assurances", "آمي للتأمين", "\\bami\\b"],
+ ["maghrebia", "Maghrebia", "المغاربية", "maghrebia|المغاربية"],
+ ["carte", "Assurances CARTE", "كارت للتأمين", "\\bcarte\\b"],
+ ["lloyd", "Lloyd Assurances", "لويد", "lloyd"],
+ ["biat-assurance", "Assurances BIAT", "تأمينات البيات", "biat"],
+ ["astree", "Astrée", "أستري", "astr[ée]e"],
+ ["zitouna-takaful", "Zitouna Takaful et assurance islamique", "الزيتونة تكافل والتأمين التكافلي", "takaful|zitouna|تكافل|الزيتونة"],
+ ["ctama", "CTAMA (agricole)", "الصندوق التونسي للتأمين التعاوني الفلاحي", "ctama|mutuelle"]
+],
+"expert-judiciaire": [
+ ["batiment", "Bâtiment et immobilier", "البناء والعقارات", "b[âa]timent|g[ée]nie civil|immobili|architect|البناء|عقار"],
+ ["comptable", "Comptabilité et finance", "المحاسبة والمالية", "comptab|financ|المحاسبة"],
+ ["automobile", "Automobile et accidents", "السيارات والحوادث", "automobile|accident|v[ée]hicule|السيارات"],
+ ["medical", "Médecine", "الطب", "m[ée]dic|m[ée]decin|الطب"],
+ ["agricole", "Agriculture", "الفلاحة", "agricol|agronom|الفلاحة"],
+ ["informatique", "Informatique", "الإعلامية", "informati|الإعلامية"],
+ ["ecriture", "Écritures et traduction", "الخطوط والترجمة", "[ée]criture|grapholog|traduct|الخطوط"]
+],
+"epicerie": [
+ ["alimentation-generale", "Alimentation générale", "عطرية", "alimentation|g[ée]n[ée]rale|عطرية|مواد غذائية"],
+ ["superette", "Supérettes et minimarchés", "متاجر صغيرة", "sup[ée]rette|mini ?march|minimarket|proxi"],
+ ["bio", "Produits bio et du terroir", "منتجات طبيعية ومحلية", "\\bbio\\b|terroir|naturel|organic|طبيعي"],
+ ["laiterie", "Laiteries et fromageries", "محلات الألبان والأجبان", "lait|fromag|dairy|cheese|حليب|ألبان|أجبان"]
+],
+"supermarche": [
+ ["carrefour", "Carrefour", "كارفور", "carrefour|كارفور"],
+ ["monoprix", "Monoprix", "مونوبري", "monoprix|مونوبري"],
+ ["magasin-general", "Magasin Général", "المغازة العامة", "magasin g[ée]n[ée]ral|المغازة العامة"],
+ ["geant", "Géant", "جيان", "g[ée]ant"],
+ ["aziza", "Aziza", "عزيزة", "aziza|عزيزة"],
+ ["mg-maxi", "MG Maxi et hypermarchés", "مساحات كبرى", "maxi|hyper"],
+ ["autres", "Supermarchés indépendants", "مساحات تجارية مستقلة", "supermarch|market|march[ée]|سوبر"]
+],
+"boulangerie": [
+ ["pain", "Pain et boulangerie", "الخبز", "boulang|pain|bakery|مخبزة|خبز"],
+ ["tabouna", "Pain tabouna et traditionnel", "خبز الطابونة والملاوي", "tabouna|tabouna|mlaoui|طابونة|ملاوي"],
+ ["viennoiserie", "Viennoiseries", "معجنات", "viennoiser|croissant|معجنات"]
+],
+"patisserie": [
+ ["tunisienne", "Pâtisserie tunisienne (baklawa, kaak)", "حلويات تونسية", "tunisien|traditionn|baklaw|kaak|makroudh|ghraiba|بقلاوة|كعك|مقروض|غريبة|حلويات تقليدية"],
+ ["francaise", "Pâtisserie française et gâteaux", "حلويات عصرية وكعك", "g[âa]teau|cake|fran[çc]ais|cr[èe]me|tarte|كعك|قاطو"],
+ ["glacier", "Glaciers", "مثلجات", "glac|ice ?cream|gelato|مثلجات|بوظة"],
+ ["chocolat", "Chocolatiers et confiseries", "الشوكولاتة والحلويات", "chocola|confiser|bonbon|شوكولاتة"]
+],
+"boucherie": [
+ ["viande-rouge", "Viande rouge", "اللحوم الحمراء", "viande|boucher|butcher|لحوم|قصاب|جزار"],
+ ["volaille", "Volailles", "الدواجن", "volaille|poulet|dinde|poultry|دواجن|دجاج"],
+ ["charcuterie", "Charcuterie halal", "المرقاز واللحوم المحولة", "charcuter|merguez|salami|مرقاز"]
+],
+"primeur": [
+ ["fruits-legumes", "Fruits et légumes", "الخضر والغلال", "fruit|l[ée]gume|primeur|خضر|غلال"],
+ ["dattes", "Dattes", "التمور", "datte|deglet|تمور|تمر"]
+],
+"fruits-secs": [
+ ["hammas", "Hammas et fruits secs", "حماص وفواكه جافة", "hammas|fruits secs|amande|pistache|nuts|حماص|فواكه جافة|لوز"],
+ ["confiserie", "Confiseries et bonbons", "الحلويات والسكاكر", "confiser|bonbon|candy|حلويات"]
+],
+"epices": [
+ ["epices", "Épices", "التوابل", "[ée]pice|spice|بهارات|توابل"],
+ ["cafe-the", "Café et thé", "القهوة والشاي", "caf[ée]|th[ée]|coffee|tea|قهوة|شاي"],
+ ["fromages", "Fromages et épicerie fine", "الأجبان والمواد الرفيعة", "fromag|fine|deli|cheese|أجبان"],
+ ["huile-olive", "Huile d'olive et produits du terroir", "زيت الزيتون ومنتجات محلية", "huile|olive|terroir|زيت|زيتون"],
+ ["miel", "Miel", "العسل", "miel|honey|عسل"]
+],
+"poissonnerie": [
+ ["poissons", "Poissons frais", "الأسماك الطازجة", "poisson|fish|سمك|حوت"],
+ ["fruits-de-mer", "Fruits de mer", "ثمار البحر", "fruits de mer|crevette|seafood|ثمار البحر|قمبري"]
+],
+"restaurant": [
+ ["tunisien", "Cuisine tunisienne", "أكلات تونسية", "tunisi|tunisian|regional|traditionn|couscous|lablabi|ojja|\\bdar\\b|\\bdarna\\b|دار|كسكسي|لبلابي|تونسي"],
+ ["poisson", "Poissons et fruits de mer", "أسماك وثمار البحر", "poisson|fruits de mer|seafood|fish|p[êe]cheu?r|\\bmarin|\\bmare\\b|sir[èe]ne|سمك|حوت"],
+ ["pizzeria", "Pizzerias", "بيتزا", "pizz|بيتزا"],
+ ["italien", "Cuisine italienne", "أكلات إيطالية", "italian|italien|trattoria|pasta|piazza|sicilian|forno|gusto|momenti|bella|إيطالي"],
+ ["grillades", "Grillades et viandes", "مشاوي ولحوم", "grill|barbecue|steak|m[ée]choui|plancha|c[ôo]telette|مشوي|شواء"],
+ ["asiatique", "Cuisine asiatique et sushi", "أكلات آسيوية وسوشي", "asia|sushi|japan|japon|chin|thai|wok|bambou|origami|سوشي|صيني"],
+ ["orientale", "Cuisine orientale et libanaise", "أكلات شرقية ولبنانية", "oriental|lebanese|liban|syri|turk|كباب|شرقي|لبناني|سوري"],
+ ["francaise", "Cuisine française et internationale", "أكلات فرنسية وعالمية", "french|fran[çc]ais|international|bistro|brasserie"],
+ ["creperie", "Crêperies", "كريب", "cr[êe]pe|crepe|كريب"],
+ ["burger", "Burgers", "برغر", "burger|برغر"],
+ ["hotel", "Restaurants d'hôtel", "مطاعم النزل", "h[ôo]tel|mercure|نزل"]
+],
+"cafe": [
+ ["salon-de-the", "Salons de thé", "قاعات شاي", "salon de th[ée]|tea|th[ée]|شاي"],
+ ["cafe", "Cafés", "مقاهي", "caf[ée]|coffee|مقهى|قهوة"],
+ ["glacier", "Glaciers", "مثلجات", "glac|ice ?cream|gelato|مثلجات"],
+ ["coffee-shop", "Coffee shops et chaînes", "مقاهي عصرية", "coffee shop|starbucks|costa|barista|espresso|caf[ée] shop|torr[ée]f"],
+ ["chicha", "Cafés chicha", "مقاهي الشيشة", "chicha|shisha|narguil|شيشة|نرجيلة"],
+ ["lounge", "Lounges et cafés-restaurants", "مقاهي ومطاعم", "lounge|resto|restaurant|bistro|مطعم"]
+],
+"fast-food": [
+ ["pizza", "Pizza", "بيتزا", "pizz|بيتزا"],
+ ["burger", "Burgers", "برغر", "burger|برغر"],
+ ["tunisien", "Casse-croûte tunisien (kafteji, chapati, mlaoui)", "أكلات تونسية سريعة (كفتاجي، شباتي، ملاوي)", "kaft|chapati|mlaoui|lablabi|fricass|tabouna|كفتاجي|شباتي|ملاوي|ملفوف|طابونة|لبلابي"],
+ ["poulet", "Poulet", "دجاج", "poulet|chicken|kfc|popeye|دجاج"],
+ ["tacos", "Tacos et sandwichs", "تاكوس وسندويتش", "tacos|sandwich|panini|chaneb|baguette|سندويتش|تاكوس"],
+ ["crepes", "Crêpes et gaufres", "كريب وقوفر", "cr[êe]pe|gaufre|waffle|كريب"],
+ ["jus", "Jus et smoothies", "عصائر", "\\bjus\\b|juice|smoothie|cocktail|عصير|كوكتال"]
+],
+"hotel": [
+ ["hotel", "Hôtels", "نزل", "h[ôo]tel|resort|نزل|فندق"],
+ ["maison-hotes", "Maisons d'hôtes et dars", "دور الضيافة", "maison d'h[ôo]tes|guest|\\bdar\\b|riad|دار|ضيافة"],
+ ["appart-hotel", "Résidences et appart-hôtels", "إقامات ونزل شقق", "r[ée]sidence|appart|suites|إقامة"],
+ ["auberge", "Auberges et campings", "نزل الشباب والتخييم", "auberge|hostel|camping|bivouac|campement|تخييم"]
+],
+"vetements": [
+ ["femme", "Mode femme", "ملابس نسائية", "femme|lady|woman|women|نساء|نسائية"],
+ ["homme", "Mode homme", "ملابس رجالية", "homme|\\bmen\\b|man|رجال"],
+ ["enfant", "Enfants et bébés", "ملابس الأطفال", "enfant|kid|b[ée]b[ée]|baby|أطفال"],
+ ["friperie", "Friperies", "فريب", "fripe|friperie|فريب"],
+ ["traditionnel", "Habits traditionnels", "اللباس التقليدي", "traditionn|jebba|blouza|kaftan|caftan|جبة|بلوزة|قفطان|تقليدي"],
+ ["mariee", "Robes de mariée et de soirée", "فساتين العرس والسهرة", "mari[ée]e|soir[ée]e|wedding|عروس|سهرة"],
+ ["sport", "Sportswear", "ملابس رياضية", "sport|رياضية"],
+ ["lingerie", "Lingerie", "ملابس داخلية", "lingerie|ملابس داخلية"]
+],
+"chaussures": [
+ ["femme", "Chaussures femme", "أحذية نسائية", "femme|lady|نسائية"],
+ ["homme", "Chaussures homme", "أحذية رجالية", "homme|\\bmen\\b|رجالية"],
+ ["enfant", "Chaussures enfant", "أحذية أطفال", "enfant|kid|أطفال"],
+ ["sport", "Baskets et chaussures de sport", "أحذية رياضية", "sport|basket|sneaker|رياضية"]
+],
+"bijouterie": [
+ ["or", "Or et bijoux", "الذهب والمجوهرات", "\\bor\\b|bijou|gold|jewel|ذهب|مصوغ"],
+ ["argent", "Argent et bijoux fantaisie", "الفضة والحلي", "argent|silver|fantaisie|فضة"],
+ ["montres", "Montres", "الساعات", "montre|watch|horlog|ساعات"]
+],
+"librairie-papeterie": [
+ ["librairie", "Librairies", "مكتبات", "librairie|livre|book|مكتبة|كتب"],
+ ["papeterie", "Papeteries et fournitures scolaires", "الأدوات المدرسية والمكتبية", "papeter|fourniture|scolaire|stationery|أدوات مدرسية"],
+ ["arabe", "Livres en arabe et religieux", "الكتب العربية والدينية", "arabe|islami|coran|الكتب العربية|القرآن|إسلامية"]
+],
+"tabac-journaux": [
+ ["tabac", "Tabacs", "التبغ", "tabac|tobacco|تبغ|دخان"],
+ ["journaux", "Kiosques à journaux", "أكشاك الصحف", "journa|kiosque|presse|newsagent|جرائد|صحف|كشك"]
+],
+"jouets": [
+ ["jouets", "Jouets", "اللعب", "jouet|toy|لعب"],
+ ["bebe", "Puériculture et articles bébé", "مستلزمات الرضع", "b[ée]b[ée]|baby|pu[ée]ricult|رضع"]
+],
+"articles-sport": [
+ ["sport", "Articles de sport", "معدات رياضية", "sport|رياضة"],
+ ["peche-chasse", "Pêche et chasse", "الصيد", "p[êe]che|chasse|fishing|hunting|صيد"],
+ ["velo-fitness", "Fitness et musculation", "معدات اللياقة", "fitness|muscu|gym|لياقة"]
+],
+"bazar": [
+ ["menage", "Articles ménagers", "أدوات منزلية", "m[ée]nag|houseware|منزلية"],
+ ["tout-a-1dt", "Bazars et tout à petit prix", "بازار", "bazar|discount|variety|بازار"],
+ ["plastique", "Plastique et vaisselle", "البلاستيك والأواني", "plastique|vaisselle|أواني|بلاستيك"]
+],
+"centre-commercial": [
+ ["mall", "Grands centres commerciaux", "المراكز التجارية الكبرى", "mall|centre commercial|city center|tunisia mall|azur|مركز تجاري"],
+ ["galerie", "Galeries marchandes", "أروقة تجارية", "galerie|passage|souk|سوق|رواق"]
+],
+"cadeaux-artisanat": [
+ ["mode", "Mode, accessoires et parfums artisanaux", "اللباس وأكسسوارات الموضة والعطورات", "اللباس|الموضة|العطورات|mode|accessoire"],
+ ["decoration", "Décoration intérieure et extérieure", "التزويق الداخلي والخارجي", "التزويق|d[ée]coration"],
+ ["tapis", "Tapis, tissage et literie", "الزربية والمفروشات والنسيج", "الزربية|المفروشات|النسيج|tapis|tissage|carpet"],
+ ["mobilier", "Mobilier traditionnel", "الأثاث التقليدي", "الأثاث|mobilier"],
+ ["arts-table", "Arts de la table (poterie, céramique)", "فنون الطاولة", "الطاولة|arts de la table|poterie|c[ée]ramique|فخار"],
+ ["matieres", "Matières premières de l'artisanat", "المواد الأولية", "المواد الأولية|mati[èe]res"],
+ ["souvenirs", "Souvenirs et cadeaux", "الهدايا والتذكارات", "souvenir|cadeau|gift|هدايا"]
+],
+"animalerie": [
+ ["animaux", "Animaleries", "محلات الحيوانات", "animal|pet|حيوانات"],
+ ["aquariophilie", "Aquariums et oiseaux", "أحواض السمك والطيور", "aquari|oiseau|bird|poisson|طيور|أسماك"],
+ ["aliments", "Aliments pour animaux", "علف الحيوانات", "aliment|croquette|food|علف"]
+],
+"fleuriste": [
+ ["fleurs", "Fleuristes", "بائعو الزهور", "fleur|flower|florist|زهور|ورد"],
+ ["jardinerie", "Jardineries et pépinières", "المشاتل", "jardin|p[ée]pini[èe]r|garden|مشتل"]
+],
+"instruments-musique": [
+ ["instruments", "Instruments de musique", "الآلات الموسيقية", "instrument|musique|music|آلات|موسيق"],
+ ["traditionnels", "Instruments traditionnels (oud, darbouka)", "الآلات التقليدية (عود، دربوكة)", "oud|darbouk|traditionn|عود|دربوكة"]
+],
+"grossiste": [
+ ["alimentaire", "Grossistes alimentaires", "تجارة الجملة الغذائية", "aliment|food|غذائية"],
+ ["textile", "Grossistes textile", "تجارة الجملة للملابس", "textile|tissu|v[êe]tement|ملابس|نسيج"],
+ ["materiaux", "Grossistes matériaux et quincaillerie", "تجارة الجملة لمواد البناء", "mat[ée]riau|quincaill|بناء"]
+],
+"plombier": [
+ ["plomberie", "Plomberie et fuites", "السباكة والتسربات", "plomb|fuite|plumber|سباك|ترصيص"],
+ ["sanitaire", "Sanitaire et salle de bain", "الأدوات الصحية", "sanitaire|salle de bain|صحية"],
+ ["chauffe-eau", "Chauffe-eau et gaz", "سخانات الماء والغاز", "chauffe|gaz|غاز|سخان"]
+],
+"electricien": [
+ ["batiment", "Électricité du bâtiment", "كهرباء المباني", "[ée]lectric|كهرباء"],
+ ["solaire", "Panneaux solaires", "الطاقة الشمسية", "solaire|photovolta|solar|شمسية"],
+ ["securite", "Alarmes et caméras", "الإنذار والكاميرات", "alarme|cam[ée]ra|surveillance|s[ée]curit[ée]|كاميرا"]
+],
+"menuisier": [
+ ["bois", "Menuiserie bois", "نجارة الخشب", "bois|wood|خشب|نجار"],
+ ["cuisine", "Cuisines et dressings", "المطابخ والخزائن", "cuisine|dressing|placard|مطابخ"],
+ ["portes", "Portes et fenêtres", "الأبواب والنوافذ", "porte|fen[êe]tre|أبواب|نوافذ"]
+],
+"aluminium-vitrerie": [
+ ["aluminium", "Aluminium", "الألمنيوم", "alumin|ألمنيوم"],
+ ["vitrerie", "Vitrerie et miroiterie", "البلور والمرايا", "vitr|verre|miroir|glass|بلور|مرايا"],
+ ["pvc", "PVC et volets", "الـ PVC والستائر المعدنية", "pvc|volet|store"]
+],
+"peintre": [
+ ["peinture", "Peinture du bâtiment", "دهن المباني", "peint|paint|دهان|طلاء"],
+ ["decoration", "Peinture décorative et staff", "الديكور والجبس", "d[ée]cor|staff|gypse|plâtre|جبس"],
+ ["etancheite", "Étanchéité", "العزل المائي", "[ée]tanch|isolation|عزل"]
+],
+"climatisation": [
+ ["climatisation", "Climatisation", "التكييف", "clim|air condition|تكييف|مكيف"],
+ ["chauffage", "Chauffage", "التدفئة", "chauff|heating|تدفئة"],
+ ["froid", "Froid et frigoriste", "التبريد", "froid|frigo|r[ée]friger|تبريد"]
+],
+"serrurier": [
+ ["serrurerie", "Serrurerie et clés", "الأقفال والمفاتيح", "serrur|cl[ée]|lock|key|أقفال|مفاتيح"],
+ ["blindage", "Portes blindées et coffres", "الأبواب المصفحة", "blind|coffre|safe|مصفحة"]
+],
+"macon-carreleur": [
+ ["maconnerie", "Maçonnerie", "البناء", "ma[çc]on|construct|بناء"],
+ ["carrelage", "Carrelage et marbre", "الجليز والرخام", "carrel|marbre|tile|marble|جليز|رخام"],
+ ["ferronnerie", "Ferronnerie et métallerie", "الحدادة", "ferron|m[ée]tall|forge|fer forg|حداد"]
+],
+"quincaillerie": [
+ ["quincaillerie", "Quincailleries", "العقاقير", "quincaill|hardware|عقاقير"],
+ ["droguerie", "Drogueries et peinture", "مواد الدهن والتنظيف", "droguer|peinture|paint|دهن"],
+ ["materiaux", "Matériaux de construction", "مواد البناء", "mat[ée]riau|ciment|construction|بناء"],
+ ["outillage", "Outillage", "المعدات والآلات", "outil|tool|معدات"]
+],
+"meubles": [
+ ["salon", "Salons et canapés", "الصالونات", "salon|canap[ée]|sofa|صالون"],
+ ["chambre", "Chambres et literie", "غرف النوم والأفرشة", "chambre|literie|matelas|bed|غرف النوم|أفرشة"],
+ ["bureau", "Mobilier de bureau", "أثاث المكاتب", "bureau|office|مكاتب"],
+ ["cuisine", "Cuisines", "المطابخ", "cuisine|kitchen|مطابخ"],
+ ["jardin", "Mobilier de jardin", "أثاث الحدائق", "jardin|outdoor|حدائق"]
+],
+"electromenager": [
+ ["gros", "Gros électroménager", "الأجهزة الكهرومنزلية الكبيرة", "[ée]lectrom[ée]nager|frigo|machine|appliance|كهرومنزلية"],
+ ["tv-son", "TV et son", "التلفزة والصوت", "\\btv\\b|t[ée]l[ée]|son|audio|تلفز"],
+ ["materiel-electrique", "Matériel électrique et éclairage", "المعدات الكهربائية والإنارة", "[ée]clairage|luminaire|mat[ée]riel [ée]lectrique|lighting|إنارة"]
+],
+"decoration": [
+ ["tapissier", "Tapissiers", "منجدون", "tapissier|upholster|منجد"],
+ ["rideaux", "Rideaux et voilages", "الستائر", "rideau|voilage|curtain|ستائر"],
+ ["tapis", "Tapis et moquettes", "الزرابي والموكيت", "tapis|moquette|carpet|زرابي"],
+ ["decoration", "Décoration intérieure", "التزويق الداخلي", "d[ée]co|interior|ديكور"]
+],
+"architecte": [
+ ["architecte", "Architectes (Ordre des architectes)", "مهندسون معماريون", "ordre des architectes|architecte|architect|معماري"],
+ ["interieur", "Architectes d'intérieur", "مهندسو الديكور الداخلي", "int[ée]rieur|interior|décor|داخلي"],
+ ["urbanisme-paysage", "Urbanisme et paysage", "التعمير والمناظر الطبيعية", "urbanis|paysag|landscape|تعمير"]
+],
+"bureau-etudes": [
+ ["bureau-etudes", "Bureaux d'études", "مكاتب الدراسات", "[ée]tudes|engineering|ing[ée]nier|دراسات"],
+ ["geometre", "Géomètres-topographes", "مهندسو المساحة", "g[ée]om[èe]tre|topograph|surveyor|مساح"],
+ ["controle", "Contrôle technique du bâtiment", "المراقبة الفنية للبناء", "contr[ôo]le|inspection|مراقبة"]
+],
+"agence-immobiliere": [
+ ["vente", "Vente", "البيع", "vente|sale|بيع"],
+ ["location", "Location", "الكراء", "location|rent|كراء"],
+ ["promoteur", "Promoteurs immobiliers", "الباعثون العقاريون", "promot|r[ée]sidence|developer|باعث"],
+ ["gestion", "Gestion et syndic", "التصرف في العقارات", "gestion|syndic|management|تصرف"]
+],
+"auto-ecole": [
+ ["voiture", "Permis voiture (B)", "رخصة السيارة", "\\bb\\b|voiture|auto|سيارة"],
+ ["poids-lourd", "Poids lourds et bus (C, D)", "الشاحنات والحافلات", "poids lourd|camion|bus|\\bc\\b|\\bd\\b|شاحنة|حافلة"],
+ ["moto", "Moto (A)", "الدراجة النارية", "moto|\\ba\\b|نارية"],
+ ["taxi-louage", "Taxi et louage", "التاكسي واللواج", "taxi|louage|تاكسي|لواج"]
+],
+"mecanicien": [
+ ["mecanique-generale", "Mécanique générale", "الميكانيك العامة", "m[ée]cani|garage|repair|ميكانيك"],
+ ["boite-vitesse", "Boîtes de vitesse", "علب السرعة", "bo[îi]te|vitesse|transmission|علبة السرعة"],
+ ["freins-amortisseurs", "Freins et amortisseurs", "الفرامل ومخففات الصدمات", "frein|amortisseur|brake|فرامل"],
+ ["marque", "Garages agréés par marque", "ورشات معتمدة", "agr[ée][ée]|peugeot|renault|kia|hyundai|toyota|volkswagen|vw|citro[eë]n|fiat|bmw|mercedes"]
+],
+"pneus": [
+ ["pneus", "Pneus neufs", "العجلات الجديدة", "pneu|tyre|tire|عجلات"],
+ ["vulcanisation", "Vulcanisation et réparation", "إصلاح العجلات", "vulcan|r[ée]paration|إصلاح"],
+ ["geometrie", "Géométrie et équilibrage", "الموازنة", "g[ée]om[ée]trie|parall[ée]lisme|[ée]quilibrage|موازنة"]
+],
+"demenagement": [
+ ["demenagement", "Déménagement", "نقل الأثاث", "d[ée]m[ée]nag|moving|نقل الأثاث"],
+ ["transport", "Transport de marchandises", "نقل البضائع", "transport|logisti|نقل البضائع"]
+],
+"location-voiture": [
+ ["location", "Location de voitures", "كراء السيارات", "location|rent|كراء"],
+ ["aeroport", "À l'aéroport", "في المطار", "a[ée]roport|airport|مطار"],
+ ["avec-chauffeur", "Avec chauffeur et minibus", "مع سائق وحافلات صغيرة", "chauffeur|minibus|van|سائق"]
+],
+"agence-voyage": [
+ ["omra-hajj", "Omra et Hajj", "العمرة والحج", "omra|umrah|hajj|العمرة|الحج"],
+ ["voyages", "Voyages et circuits", "الرحلات", "voyage|travel|tour|circuit|رحلات|أسفار"],
+ ["billets", "Billets d'avion", "تذاكر الطيران", "billet|ticket|airline|vol|تذاكر"]
+],
+"lavage-auto": [
+ ["lavage", "Lavage auto", "غسل السيارات", "lavage|wash|غسل"],
+ ["detailing", "Nettoyage complet et detailing", "تنظيف شامل", "detail|polish|nettoyage|تلميع"]
+],
+"pieces-auto": [
+ ["pieces-moteur", "Pièces moteur et entretien", "قطع المحرك والصيانة", "moteur|filtre|engine|محرك"],
+ ["carrosserie", "Pièces de carrosserie et optiques", "قطع الهيكل والأضواء", "carross|optique|phare|هيكل"],
+ ["marque", "Pièces d'origine par marque", "قطع أصلية", "origine|peugeot|renault|kia|hyundai|toyota|volkswagen|citro[eë]n|fiat|isuzu|mazda"],
+ ["poids-lourds", "Pièces poids lourds", "قطع الشاحنات", "poids lourd|camion|truck|شاحنات"]
+],
+"concessionnaire": [
+ ["neuf", "Voitures neuves", "سيارات جديدة", "neuf|new|concession|dealer|جديدة"],
+ ["occasion", "Voitures d'occasion", "سيارات مستعملة", "occasion|used|مستعملة"],
+ ["utilitaires", "Utilitaires et camions", "سيارات نفعية وشاحنات", "utilitaire|camion|truck|isuzu|iveco|نفعية"]
+],
+"pieces-occasion": [
+ ["casse", "Casses auto", "قطع مستعملة", "casse|occasion|مستعمل"]
+],
+"batteries": [
+ ["batteries", "Batteries", "البطاريات", "batter|accu|بطارية"]
+],
+"huiles-lubrifiants": [
+ ["vidange", "Vidange et lubrifiants", "تغيير الزيت", "vidange|huile|lubrif|oil|زيت"]
+],
+"carrossier": [
+ ["tolerie", "Tôlerie", "الطولة", "t[ôo]l|carross|طولة"],
+ ["peinture", "Peinture auto", "دهن السيارات", "peint|paint|دهن"]
+],
+"electricien-auto": [
+ ["electricite", "Électricité auto", "كهرباء السيارات", "[ée]lectri|كهرباء"]
+],
+"vitrage-auto": [
+ ["pare-brise", "Pare-brise et vitres", "البلور الأمامي", "pare|vitr|glass|بلور"]
+],
+"diagnostic-auto": [
+ ["valise", "Diagnostic électronique (valise)", "التشخيص الإلكتروني", "diagnos|valise|scanner|تشخيص"]
+],
+"echappement": [
+ ["echappement", "Pots d'échappement", "العادم", "[ée]chappement|exhaust|عادم"]
+],
+"climatisation-auto": [
+ ["clim-auto", "Climatisation auto", "تكييف السيارات", "clim|air|تكييف"]
+],
+"sellerie-auto": [
+ ["sellerie", "Sellerie et housses", "تنجيد السيارات", "sell|housse|tapiss|تنجيد"]
+],
+"accessoires-auto": [
+ ["accessoires", "Accessoires auto", "إكسسوارات السيارات", "accessoire|accessor|إكسسوار"],
+ ["audio-gps", "Audio, GPS et alarmes", "الصوت وأجهزة الإنذار", "audio|gps|alarme|radio|إنذار"]
+],
+"depannage-auto": [
+ ["remorquage", "Remorquage", "الجر", "remorq|d[ée]pann|tow|جر|ديباناج"],
+ ["assistance", "Assistance 24 h/24", "مساعدة على مدار الساعة", "24|assistance|مساعدة"]
+],
+"preparation-moteur": [
+ ["reprogrammation", "Reprogrammation et préparation", "برمجة وتعديل المحرك", "reprog|tuning|pr[ée]paration|برمجة"]
+],
+"cles-auto": [
+ ["cles", "Clés et télécommandes auto", "مفاتيح السيارات", "cl[ée]|key|مفاتيح"]
+],
+"station-service": [
+ ["shell", "Shell", "شل", "shell|شل"],
+ ["agil", "Agil", "عجيل", "agil|عجيل"],
+ ["total", "TotalEnergies", "طوطال", "total|طوطال"],
+ ["ola", "OiLibya / Ola Energy", "أولا", "oi?l+ibya|\\bola\\b|أولا|ليبيا"],
+ ["staroil", "Star Oil", "ستار أويل", "star ?oil"],
+ ["autres", "Autres stations", "محطات أخرى", "texaco|esso|mobil|independ"]
+],
+"motos": [
+ ["vente", "Vente de motos et scooters", "بيع الدراجات النارية", "vente|dealer|بيع"],
+ ["reparation", "Réparation", "الإصلاح", "r[ée]par|m[ée]cani|repair|إصلاح"]
+],
+"radiateurs-auto": [
+ ["radiateurs", "Radiateurs", "المبردات", "radiat|رادياتور"]
+],
+"velos": [
+ ["vente", "Vente de vélos", "بيع الدراجات", "vente|shop|بيع"],
+ ["reparation", "Réparation de vélos", "إصلاح الدراجات", "r[ée]par|repair|إصلاح"]
+],
+"reparation-telephone": [
+ ["reparation", "Réparation de téléphones", "إصلاح الهواتف", "r[ée]par|repair|gsm|إصلاح"],
+ ["vente", "Vente de téléphones et accessoires", "بيع الهواتف والإكسسوارات", "vente|shop|store|accessoire|بيع"],
+ ["apple", "iPhone et Apple", "آيفون", "iphone|apple|آيفون"]
+],
+"operateurs-telecom": [
+ ["ooredoo", "Ooredoo", "أوريدو", "ooredoo|أوريدو|tunisiana"],
+ ["orange", "Orange", "أورنج", "orange|أورنج"],
+ ["tunisie-telecom", "Tunisie Télécom", "اتصالات تونس", "tunisie t[ée]l[ée]com|\\btt\\b|اتصالات تونس"],
+ ["internet", "Internet et fibre", "الإنترنت والألياف", "internet|fibre|globalnet|topnet|hexabyte|إنترنت"]
+],
+"informatique": [
+ ["vente", "Vente d'ordinateurs", "بيع الحواسيب", "vente|store|shop|ordinateur|computer|بيع"],
+ ["reparation", "Réparation et maintenance", "الإصلاح والصيانة", "r[ée]par|maintenance|repair|إصلاح|صيانة"],
+ ["services", "Services et développement web", "الخدمات وتطوير المواقع", "web|d[ée]velopp|logiciel|software|service|برمجيات"],
+ ["impression", "Imprimantes et consommables", "الطابعات ومستلزماتها", "imprimant|toner|cartouche|printer|طابعات"]
+],
+"electronique": [
+ ["electronique", "Électronique grand public", "الإلكترونيات", "[ée]lectroni|إلكترون"],
+ ["composants", "Composants et réparation", "القطع والإصلاح", "composant|r[ée]par|repair|قطع"],
+ ["securite", "Caméras et sécurité", "الكاميرات والحماية", "cam[ée]ra|s[ée]curit|alarme|كاميرا"]
+],
+"coiffure-beaute": [
+ ["coiffure-femme", "Coiffure femme", "حلاقة نسائية", "femme|dame|lady|ladies|nisa|نسائية|نساء|كوافير"],
+ ["coiffure-homme", "Coiffeurs pour homme et barbiers", "حلاقة رجالية", "homme|barb|\\bmen\\b|رجالية|حلاق"],
+ ["esthetique", "Instituts de beauté et esthétique", "معاهد التجميل", "esth[ée]ti|beaut[ée]|institut|beauty|تجميل"],
+ ["ongles", "Ongles et manucure", "الأظافر", "ongle|nail|manucure|أظافر"],
+ ["spa", "Spa et massage", "سبا وتدليك", "spa|massage|تدليك"]
+],
+"cosmetique-parfumerie": [
+ ["parfums", "Parfumeries", "العطورات", "parfum|perfume|عطور"],
+ ["cosmetiques", "Cosmétiques et maquillage", "مستحضرات التجميل", "cosm[ée]ti|maquill|makeup|beauty|تجميل"],
+ ["naturel", "Produits naturels", "منتجات طبيعية", "naturel|bio|argan|طبيعي"]
+],
+"salle-de-sport": [
+ ["musculation", "Musculation et fitness", "كمال الأجسام واللياقة", "muscu|fitness|gym|body|لياقة"],
+ ["arts-martiaux", "Arts martiaux", "الفنون القتالية", "karat|judo|taekwondo|boxe|kick|mma|martial|قتالية"],
+ ["femmes", "Salles pour femmes", "قاعات للنساء", "femme|lady|ladies|نساء"],
+ ["piscine", "Piscines et natation", "المسابح والسباحة", "piscine|natation|swim|مسبح"],
+ ["danse-yoga", "Danse, yoga et pilates", "الرقص واليوغا", "danse|yoga|pilates|zumba|رقص"],
+ ["foot", "Foot à 5 et terrains", "ملاعب كرة القدم", "foot|soccer|terrain|stade|ملعب"]
+],
+"hammam": [
+ ["hammam", "Hammams", "الحمامات", "hammam|حمام"],
+ ["spa", "Spa et soins", "سبا وعلاجات", "spa|soin|wellness|سبا"]
+],
+"salle-des-fetes": [
+ ["salle", "Salles des fêtes", "قاعات الأفراح", "salle|hall|قاعة"],
+ ["espace-plein-air", "Espaces en plein air et jardins", "فضاءات في الهواء الطلق", "jardin|plein air|espace|garden|حديقة|فضاء"],
+ ["hotel", "Salles d'hôtel", "قاعات النزل", "h[ôo]tel|نزل"]
+],
+"photographe": [
+ ["mariage", "Photographes de mariage", "تصوير الأعراس", "mariage|wedding|عرس|أعراس"],
+ ["studio", "Studios photo", "استوديوهات التصوير", "studio|استوديو"],
+ ["video", "Vidéo et drone", "الفيديو والدرون", "vid[ée]o|drone|film|فيديو"]
+],
+"traiteur": [
+ ["mariage", "Traiteurs de mariage", "ممونو الأعراس", "mariage|f[êe]te|wedding|عرس|أفراح"],
+ ["entreprise", "Traiteurs pour entreprises", "ممونو المؤسسات", "entreprise|s[ée]minaire|corporate|مؤسسات"],
+ ["patisserie", "Gâteaux et pièces montées", "الحلويات والكعك", "g[âa]teau|p[âa]tisser|pi[èe]ce mont|حلويات"]
+],
+"creche": [
+ ["creche", "Crèches (bébés)", "المحاضن", "cr[èe]che|nursery|محضنة"],
+ ["jardin-enfants", "Jardins d'enfants", "رياض الأطفال", "jardin d'enfants|kindergarten|maternelle|روضة|رياض"],
+ ["koutteb", "Kouttebs", "الكتاتيب", "koutt?[ae]b|كتاب|الكتاتيب"]
+],
+"enseignement-superieur-prive": [
+ ["ingenieurs", "Écoles d'ingénieurs", "مدارس المهندسين", "ing[ée]nieur|engineering|polytech|esprit|هندسة"],
+ ["commerce-gestion", "Commerce et gestion", "التجارة والتصرف", "commerce|gestion|business|management|تجارة|تصرف"],
+ ["sante", "Santé et paramédical", "الصحة وشبه الطبي", "sant[ée]|param[ée]dical|infirm|medical|صحة"],
+ ["arts-design", "Arts, design et architecture", "الفنون والتصميم", "art|design|architect|فنون"],
+ ["droit", "Droit", "الحقوق", "droit|law|حقوق"]
+],
+"ecole-privee": [
+ ["primaire", "Écoles primaires", "المدارس الابتدائية", "primaire|[ée]l[ée]mentaire|primary|ابتدائي"],
+ ["college-lycee", "Collèges et lycées", "الإعداديات والمعاهد", "coll[èe]ge|lyc[ée]e|secondaire|إعدادي|معهد"],
+ ["internationale", "Écoles internationales et étrangères", "المدارس الدولية", "international|fran[çc]ais|american|british|canadi|دولية"]
+],
+"centre-formation": [
+ ["professionnelle", "Formation professionnelle", "التكوين المهني", "professionn|m[ée]tier|vocational|مهني"],
+ ["informatique", "Informatique et numérique", "الإعلامية والرقمية", "informati|digital|num[ée]rique|web|إعلامية"],
+ ["beaute-coiffure", "Coiffure et esthétique", "الحلاقة والتجميل", "coiff|esth[ée]ti|beaut|حلاقة|تجميل"],
+ ["sante", "Santé et paramédical", "الصحة وشبه الطبي", "sant[ée]|param[ée]dical|aide-soignant|صحة"],
+ ["conduite-engins", "Engins et transport", "الآلات الثقيلة والنقل", "engin|cariste|transport|آلات"]
+],
+"cours-langues": [
+ ["anglais", "Anglais", "الإنجليزية", "anglais|english|british|انجليزية|إنجليزية"],
+ ["francais", "Français", "الفرنسية", "fran[çc]ais|french|alliance|فرنسية"],
+ ["allemand", "Allemand", "الألمانية", "allemand|german|deutsch|goethe|ألمانية"],
+ ["italien-espagnol", "Italien et espagnol", "الإيطالية والإسبانية", "italien|espagnol|italian|spanish|إيطالية|إسبانية"],
+ ["arabe", "Arabe", "العربية", "arabe|arabic|العربية"]
+],
+"cours-soutien": [
+ ["soutien", "Soutien scolaire", "الدروس الخصوصية", "soutien|cours|tutor|دروس"],
+ ["bac", "Préparation au bac", "الإعداد للباكالوريا", "\\bbac\\b|baccalaur|باكالوريا"],
+ ["calcul-mental", "Calcul mental et éveil", "الحساب الذهني", "calcul|abacus|[ée]veil|ذهني"]
+],
+"couturier": [
+ ["couture", "Couture et retouches", "الخياطة والتعديل", "couture|retouche|tailleur|tailor|خياط"],
+ ["tissus", "Tissus et mercerie", "الأقمشة والخردوات", "tissu|mercerie|fabric|أقمشة"],
+ ["traditionnel", "Habits traditionnels sur mesure", "اللباس التقليدي", "traditionn|jebba|blouza|جبة|بلوزة"]
+],
+"pressing": [
+ ["pressing", "Pressings", "التنظيف الجاف", "pressing|dry ?clean|sec|تنظيف"],
+ ["laverie", "Laveries", "المغاسل", "laverie|laundr|lavomatique|مغسلة"]
+],
+"cordonnier": [
+ ["cordonnerie", "Cordonnerie", "إصلاح الأحذية", "cordonn|shoe|أحذية"],
+ ["horlogerie", "Horlogerie", "إصلاح الساعات", "horlog|montre|watch|ساعات"],
+ ["cles", "Clés minute", "نسخ المفاتيح", "cl[ée]|key|مفاتيح"]
+],
+"imprimerie-photocopie": [
+ ["imprimerie", "Imprimeries", "المطابع", "imprim|print|مطبعة"],
+ ["photocopie", "Photocopie et publinet", "النسخ والإنترنت العمومي", "photocop|publinet|copy|نسخ"],
+ ["signaletique", "Enseignes et signalétique", "اللافتات", "enseigne|signal|sign|لافتات"]
+],
+"banque": [
+ ["biat", "BIAT", "البنك العربي لتونس", "\\bbiat\\b|البنك العربي لتونس"],
+ ["stb", "STB", "الشركة التونسية للبنك", "\\bstb\\b|soci[ée]t[ée] tunisienne de banque|الشركة التونسية للبنك"],
+ ["bna", "BNA", "البنك الوطني الفلاحي", "\\bbna\\b|banque nationale agricole|البنك الوطني الفلاحي"],
+ ["attijari", "Attijari bank", "التجاري بنك", "attijari|التجاري"],
+ ["amen", "Amen Bank", "بنك الأمان", "amen ?bank|\\bamen\\b|بنك الأمان"],
+ ["ubci", "UBCI", "الاتحاد البنكي للتجارة والصناعة", "\\bubci\\b"],
+ ["uib", "UIB", "الاتحاد الدولي للبنوك", "\\buib\\b|union internationale de banques"],
+ ["atb", "ATB", "البنك العربي التونسي", "\\batb\\b|arab tunisian bank"],
+ ["bh", "BH Bank", "بنك الإسكان", "\\bbh\\b|banque de l'habitat|بنك الإسكان"],
+ ["bt", "Banque de Tunisie (BT)", "بنك تونس", "\\bbt\\b|banque de tunisie|بنك تونس"],
+ ["islamique", "Banques islamiques (Zitouna, Al Baraka, Wifak)", "البنوك الإسلامية", "zitouna|baraka|wifak|islami|الزيتونة|البركة|الوفاق"],
+ ["autres-banques", "Autres banques (BTE, BTS, QNB, Tsb, ABC…)", "بنوك أخرى", "\\bbte\\b|\\bbts\\b|\\bqnb\\b|\\btsb\\b|\\babc\\b|citibank|stusid|btk|btl|al ?bank"],
+ ["poste", "La Poste (mandats, épargne)", "البريد التونسي", "\\bposte\\b|البريد"],
+ ["change-transfert", "Change et transfert d'argent", "الصرف وتحويل الأموال", "change|western|moneygram|transfert|ria\\b|صرف|تحويل"]
+],
+"publicite-evenementiel": [
+ ["publicite", "Publicité et communication", "الإشهار والاتصال", "publicit|communication|marketing|إشهار"],
+ ["evenementiel", "Événementiel", "تنظيم التظاهرات", "[ée]v[ée]nement|event|تظاهرات"]
+],
+"emploi-coworking": [
+ ["emploi", "Agences d'emploi et intérim", "مكاتب التشغيل", "emploi|int[ée]rim|recrut|job|تشغيل"],
+ ["coworking", "Coworking et bureaux partagés", "فضاءات العمل المشترك", "cowork|bureau|office|espace|فضاء"]
+]
+}}

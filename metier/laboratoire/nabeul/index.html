@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,197 +44,200 @@
 <main class="wrap">
   
   
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="laboratoire.biologie-clinique" data-ar="البيولوجيا السريرية (20)" data-m="laboratoire" data-nfr="Biologie clinique (analyses générales)" data-nar="البيولوجيا السريرية" data-n="20">Biologie clinique (analyses générales) (20)</option><option value="laboratoire.hematologie" data-ar="أمراض الدم (تحاليل) (4)" data-m="laboratoire" data-nfr="Hématologie (sang)" data-nar="أمراض الدم (تحاليل)" data-n="4">Hématologie (sang) (4)</option><option value="laboratoire.biochimie" data-ar="الكيمياء الحيوية (2)" data-m="laboratoire" data-nfr="Biochimie" data-nar="الكيمياء الحيوية" data-n="2">Biochimie (2)</option><option value="laboratoire.microbiologie" data-ar="علم الجراثيم والأحياء الدقيقة (17)" data-m="laboratoire" data-nfr="Bactériologie et microbiologie" data-nar="علم الجراثيم والأحياء الدقيقة" data-n="17">Bactériologie et microbiologie (17)</option><option value="laboratoire.immunologie" data-ar="علم المناعة والفيروسات (1)" data-m="laboratoire" data-nfr="Immunologie et virologie" data-nar="علم المناعة والفيروسات" data-n="1">Immunologie et virologie (1)</option><option value="laboratoire.anatomie-pathologique" data-ar="التشريح المرضي (3)" data-m="laboratoire" data-nfr="Anatomie pathologique (biopsies)" data-nar="التشريح المرضي" data-n="3">Anatomie pathologique (biopsies) (3)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/laboratoire/nabeul/liste/index.json?v=60df834cab" data-total="50"><a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-ef89fdf1/" data-cherche="Laboratoire d'analyses Abdelfattah Thabet Hammamet Av. Habib Bourguiba Angle Rue Du Colonnel Bezzez 8050 Hammamet Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/laboratoire/nabeul/liste/index.json?v=3ad9385c1d" data-total="50"><a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-ef89fdf1/" data-cherche="Laboratoire d'analyses Abdelfattah Thabet Hammamet Av. Habib Bourguiba Angle Rue Du Colonnel Bezzez 8050 Hammamet Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Abdelfattah Thabet</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Hammamet · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">Av. Habib Bourguiba Angle Rue Du Colonnel Bezzez 8050 Hammamet</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-ff76a872/" data-cherche="Laboratoire d'analyses Abdelkader Khayati Nabeul 68 Av. Hedi Chaker 8000 Nabeul Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-ff76a872/" data-cherche="Laboratoire d'analyses Abdelkader Khayati Nabeul 68 Av. Hedi Chaker 8000 Nabeul Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Abdelkader Khayati</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">68 Av. Hedi Chaker 8000 Nabeul</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-6350e0be/" data-cherche="Laboratoire d'analyses Ahlem Jemaa Hammamet 77 Av De La Republique 8050 Hammamet Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-6350e0be/" data-cherche="Laboratoire d'analyses Ahlem Jemaa Hammamet 77 Av De La Republique 8050 Hammamet Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Ahlem Jemaa</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Hammamet · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">77 Av De La Republique 8050 Hammamet</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-50108a79/" data-cherche="Laboratoire d'analyses Amen Fehri Menzel Temime Rue Abdelkader Zhioua 8080 Menzel Temime Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-50108a79/" data-cherche="Laboratoire d'analyses Amen Fehri Menzel Temime Rue Abdelkader Zhioua 8080 Menzel Temime Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Amen Fehri</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Menzel Temime · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">Rue Abdelkader Zhioua 8080 Menzel Temime</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-233cb553/" data-cherche="Laboratoire d'analyses Chiraz Mokaddem Dar Chaabane 109 Avenue Habib Bourguiba Impasse &quot;Elfehri&quot; 8011 Dar Chaabane Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-233cb553/" data-cherche="Laboratoire d'analyses Chiraz Mokaddem Dar Chaabane 109 Avenue Habib Bourguiba Impasse &quot;Elfehri&quot; 8011 Dar Chaabane Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Hématologie (sang) أمراض الدم (تحاليل)" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.hematologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Chiraz Mokaddem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Dar Chaabane · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Hématologie (sang)</span><span data-l="ar">مخبر تحاليل · أمراض الدم (تحاليل)</span></span>
   
   <span class="fc-adresse">109 Avenue Habib Bourguiba Impasse &quot;Elfehri&quot; 8011 Dar Chaabane</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-9084ba47/" data-cherche="Laboratoire d'analyses Dorsaf Hariga Nabeul Av Hedi Chaker Immeuble Amara Ben Amara 1Er Etage (B 104) 8000 Nabeul Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-9084ba47/" data-cherche="Laboratoire d'analyses Dorsaf Hariga Nabeul Av Hedi Chaker Immeuble Amara Ben Amara 1Er Etage (B 104) 8000 Nabeul Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Dorsaf Hariga</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">Av Hedi Chaker Immeuble Amara Ben Amara 1Er Etage (B 104) 8000 Nabeul</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-29f05e0e/" data-cherche="Laboratoire d'analyses Fatma Chaabane Korba Centre Medical &quot;Chifa&quot; 52 Av De La Liberte 8070 Korba Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-29f05e0e/" data-cherche="Laboratoire d'analyses Fatma Chaabane Korba Centre Medical &quot;Chifa&quot; 52 Av De La Liberte 8070 Korba Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Fatma Chaabane</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Korba · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">Centre Medical &quot;Chifa&quot; 52 Av De La Liberte 8070 Korba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-a6c3784a/" data-cherche="Laboratoire d'analyses Ferid Ben Fadhel Kelibia Ouest Place De La Republique -1Er Etage- (À Coté De La Stb) 8090 Kelibia Ouest Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-a6c3784a/" data-cherche="Laboratoire d'analyses Ferid Ben Fadhel Kelibia Ouest Place De La Republique -1Er Etage- (À Coté De La Stb) 8090 Kelibia Ouest Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Ferid Ben Fadhel</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kelibia Ouest · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">Place De La Republique -1Er Etage- (À Coté De La Stb) 8090 Kelibia Ouest</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-9133eddd/" data-cherche="Laboratoire d'analyses Fethi Ben Mabrouk Beni Khalled Place 23 Janvie R 1952 8021 Beni Khalled Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-9133eddd/" data-cherche="Laboratoire d'analyses Fethi Ben Mabrouk Beni Khalled Place 23 Janvie R 1952 8021 Beni Khalled Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Fethi Ben Mabrouk</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Beni Khalled · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Place 23 Janvie R 1952 8021 Beni Khalled</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-cfac4c7f/" data-cherche="Laboratoire d'analyses Hassen Mami Grombalia Apt 4 Et 5-2Eme Etage Immeuble A Centre Medical &quot;Chfa&quot; Avenue Habib Bourguiba 8030 Grombalia Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-cfac4c7f/" data-cherche="Laboratoire d'analyses Hassen Mami Grombalia Apt 4 Et 5-2Eme Etage Immeuble A Centre Medical &quot;Chfa&quot; Avenue Habib Bourguiba 8030 Grombalia Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Hématologie (sang) أمراض الدم (تحاليل)" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.hematologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Hassen Mami</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Grombalia · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Hématologie (sang)</span><span data-l="ar">مخبر تحاليل · أمراض الدم (تحاليل)</span></span>
   
   <span class="fc-adresse">Apt 4 Et 5-2Eme Etage Immeuble A Centre Medical &quot;Chfa&quot; Avenue Habib Bourguiba 8030 Grombalia</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-a2fb40ec/" data-cherche="Laboratoire d'analyses Houda Nabeul 603 Rue Habib Thameur Immeuble &quot;Essalama&quot; 8000 Nabeul Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-a2fb40ec/" data-cherche="Laboratoire d'analyses Houda Nabeul 603 Rue Habib Thameur Immeuble &quot;Essalama&quot; 8000 Nabeul Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Houda</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">603 Rue Habib Thameur Immeuble &quot;Essalama&quot; 8000 Nabeul</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-32413a15/" data-cherche="Laboratoire d'analyses Houda Fennia Nabeul Av Hedi Nouira Immeuble &quot;Aicha&quot; 3Eme Etage Appt B 4-3 8000 Nabeul Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-32413a15/" data-cherche="Laboratoire d'analyses Houda Fennia Nabeul Av Hedi Nouira Immeuble &quot;Aicha&quot; 3Eme Etage Appt B 4-3 8000 Nabeul Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Anatomie pathologique (biopsies) التشريح المرضي" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.anatomie-pathologique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Houda Fennia</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Anatomie pathologique (biopsies)</span><span data-l="ar">مخبر تحاليل · التشريح المرضي</span></span>
   
   <span class="fc-adresse">Av Hedi Nouira Immeuble &quot;Aicha&quot; 3Eme Etage Appt B 4-3 8000 Nabeul</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-3b40f393/" data-cherche="Laboratoire d'analyses Imen Tounsi Soliman 1 Rue Sidi Abdelali 1 Etage 8020 Soliman Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-3b40f393/" data-cherche="Laboratoire d'analyses Imen Tounsi Soliman 1 Rue Sidi Abdelali 1 Etage 8020 Soliman Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Imen Tounsi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Soliman · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">1 Rue Sidi Abdelali 1 Etage 8020 Soliman</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-c6256507/" data-cherche="Laboratoire d'analyses Ines Attaoui Dar Chaabane 19 Avenue Habib Bourguiba 8011 Dar Chaabane Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-c6256507/" data-cherche="Laboratoire d'analyses Ines Attaoui Dar Chaabane 19 Avenue Habib Bourguiba 8011 Dar Chaabane Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Ines Attaoui</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Dar Chaabane · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">19 Avenue Habib Bourguiba 8011 Dar Chaabane</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-fded3b3a/" data-cherche="Laboratoire d'analyses Kheireddine Belkhirat Hammamet 24 Avenue De La Republique 8050 Hammamet Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-fded3b3a/" data-cherche="Laboratoire d'analyses Kheireddine Belkhirat Hammamet 24 Avenue De La Republique 8050 Hammamet Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Kheireddine Belkhirat</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Hammamet · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">24 Avenue De La Republique 8050 Hammamet</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-7ffe8d20/" data-cherche="Laboratoire d'analyses Khemais Zouaoui Kelibia Ouest Avenue Ali Balhouene Imm. Tanit 8090 Kelibia Ouest Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-7ffe8d20/" data-cherche="Laboratoire d'analyses Khemais Zouaoui Kelibia Ouest Avenue Ali Balhouene Imm. Tanit 8090 Kelibia Ouest Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Khemais Zouaoui</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kelibia Ouest · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Avenue Ali Balhouene Imm. Tanit 8090 Kelibia Ouest</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-7b1a38b9/" data-cherche="Laboratoire d'analyses Khira Jerbi Beni Khalled Av Habib Bourguiba Immeuble Hargam App N 311 3 Etage 8021 Beni Khalled Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-7b1a38b9/" data-cherche="Laboratoire d'analyses Khira Jerbi Beni Khalled Av Habib Bourguiba Immeuble Hargam App N 311 3 Etage 8021 Beni Khalled Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Khira Jerbi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Beni Khalled · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Av Habib Bourguiba Immeuble Hargam App N 311 3 Etage 8021 Beni Khalled</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-8bb89872/" data-cherche="Laboratoire d'analyses Malek Souissi Korba 260 Av Habib Bourguiba 8070 Korba Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-8bb89872/" data-cherche="Laboratoire d'analyses Malek Souissi Korba 260 Av Habib Bourguiba 8070 Korba Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Immunologie et virologie علم المناعة والفيروسات" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.immunologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Malek Souissi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Korba · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Immunologie et virologie</span><span data-l="ar">مخبر تحاليل · علم المناعة والفيروسات</span></span>
   
   <span class="fc-adresse">260 Av Habib Bourguiba 8070 Korba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-15b2a2e0/" data-cherche="Laboratoire d'analyses Marwa Majdoubi Hammamet 93, Av Du Koweit 8050 Hammamet Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-15b2a2e0/" data-cherche="Laboratoire d'analyses Marwa Majdoubi Hammamet 93, Av Du Koweit 8050 Hammamet Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Marwa Majdoubi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Hammamet · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">93, Av Du Koweit 8050 Hammamet</span>
   
@@ -259,32 +262,32 @@
   <span class="fc-adresse">Avenue Habib Thamer</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-96205c64/" data-cherche="Laboratoire d'analyses Mohamed Ali Ben Salem Grombalia Appt 213 Centre &quot;Ilyes&quot; Avenue Habib Bourguiba 8030 Grombalia Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-96205c64/" data-cherche="Laboratoire d'analyses Mohamed Ali Ben Salem Grombalia Appt 213 Centre &quot;Ilyes&quot; Avenue Habib Bourguiba 8030 Grombalia Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Mohamed Ali Ben Salem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Grombalia · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">Appt 213 Centre &quot;Ilyes&quot; Avenue Habib Bourguiba 8030 Grombalia</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-9ee28024/" data-cherche="Laboratoire d'analyses Mohamed Kotti Menzel Bouzelfa 89 Av H Bourguiba 8010 Menzel Bouzelfa Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-9ee28024/" data-cherche="Laboratoire d'analyses Mohamed Kotti Menzel Bouzelfa 89 Av H Bourguiba 8010 Menzel Bouzelfa Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Mohamed Kotti</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Menzel Bouzelfa · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">89 Av H Bourguiba 8010 Menzel Bouzelfa</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-240e5ca3/" data-cherche="Laboratoire d'analyses Mohamed Nebil Khaddar Nabeul 71Av Habib Bourguiba 8000 Nabeul Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="nabeul" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-nabeul-240e5ca3/" data-cherche="Laboratoire d'analyses Mohamed Nebil Khaddar Nabeul 71Av Habib Bourguiba 8000 Nabeul Nabeul نابل Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="nabeul" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Mohamed Nebil Khaddar</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">71Av Habib Bourguiba 8000 Nabeul</span>
   

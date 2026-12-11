@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,247 +44,250 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://oat.tn/oat24/fr/finduser.html" rel="noopener" target="_blank"><span data-l="fr">OAT — Ordre des architectes de Tunisie</span><span data-l="ar">هيئة المهندسين المعماريين التونسيين</span></a> — <span data-l="fr">trouver un architecte inscrit à l'Ordre</span><span data-l="ar">البحث عن مهندس معماري مرسّم بالهيئة</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="architecte.architecte" data-ar="مهندسون معماريون (32)" data-m="architecte" data-nfr="Architectes (Ordre des architectes)" data-nar="مهندسون معماريون" data-n="32">Architectes (Ordre des architectes) (32)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/architecte/siliana/liste/index.json?v=a59fed2bc2" data-total="32"><a class="fiche-carte" href="../../../fiche/off-oat-A050580270300/" data-cherche="ARFAOUI Wafa Bouarada 12 Cité Essafaa, Rue de Madrid - 6180 - Bouarada Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/architecte/siliana/liste/index.json?v=e8d0a88efc" data-total="32"><a class="fiche-carte" href="../../../fiche/off-oat-A050580270300/" data-cherche="ARFAOUI Wafa Bouarada 12 Cité Essafaa, Rue de Madrid - 6180 - Bouarada Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ARFAOUI Wafa</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bouarada · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 849 446</bdi></span>
   <span class="fc-adresse">12 Cité Essafaa, Rue de Madrid - 6180 - Bouarada</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A070781150500/" data-cherche="BELGHITH Naïm Makthar 15 Rue Abou Kacem Echebbi Cité El Ons - 6140 - Makthar Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A070781150500/" data-cherche="BELGHITH Naïm Makthar 15 Rue Abou Kacem Echebbi Cité El Ons - 6140 - Makthar Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BELGHITH Naïm</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Makthar · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 826 426</bdi></span>
   <span class="fc-adresse">15 Rue Abou Kacem Echebbi Cité El Ons - 6140 - Makthar</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A090983120200/" data-cherche="BELLILI Khaled Siliana 25 Av. de la République-2 ème étage - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A090983120200/" data-cherche="BELLILI Khaled Siliana 25 Av. de la République-2 ème étage - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BELLILI Khaled</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Siliana · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 873 636</bdi></span>
   <span class="fc-adresse">25 Av. de la République-2 ème étage - 6100 - Siliana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A151489270600/" data-cherche="BEN HASSINE Samar Siliana Imm Salah Zribi Rue de la république - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A151489270600/" data-cherche="BEN HASSINE Samar Siliana Imm Salah Zribi Rue de la république - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN HASSINE Samar</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Siliana · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 871 059</bdi></span>
   <span class="fc-adresse">Imm Salah Zribi Rue de la république - 6100 - Siliana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A131285271000/" data-cherche="BEN MALEK Oumaya Siliana Rue Habib Thameur - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A131285271000/" data-cherche="BEN MALEK Oumaya Siliana Rue Habib Thameur - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN MALEK Oumaya</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Siliana · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 874 313</bdi></span>
   <span class="fc-adresse">Rue Habib Thameur - 6100 - Siliana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A191981130100/" data-cherche="BEN MOHAMED SGHAIER Hate Bouarada m7 Rue Mongi Slim Cité Erriadh - 6180 - Bouarada Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A191981130100/" data-cherche="BEN MOHAMED SGHAIER Hate Bouarada m7 Rue Mongi Slim Cité Erriadh - 6180 - Bouarada Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN MOHAMED SGHAIER Hate</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bouarada · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 805 177</bdi></span>
   <span class="fc-adresse">m7 Rue Mongi Slim Cité Erriadh - 6180 - Bouarada</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A191991281200/" data-cherche="BOUGUERRA Sabrine Siliana Farhat Hached - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A191991281200/" data-cherche="BOUGUERRA Sabrine Siliana Farhat Hached - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BOUGUERRA Sabrine</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Siliana · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Farhat Hached - 6100 - Siliana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A909063250500/" data-cherche="BOUNEB Abdelwaheb Siliana Avenue Farhat Hached Imm. STB 2ème Etage - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A909063250500/" data-cherche="BOUNEB Abdelwaheb Siliana Avenue Farhat Hached Imm. STB 2ème Etage - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BOUNEB Abdelwaheb</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Siliana · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 871 631</bdi></span>
   <span class="fc-adresse">Avenue Farhat Hached Imm. STB 2ème Etage - 6100 - Siliana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A100982020700/" data-cherche="BOUNEB Aymen Siliana Av. Ahmed Ibn Abi Dhief, Imm. Boughrarou - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A100982020700/" data-cherche="BOUNEB Aymen Siliana Av. Ahmed Ibn Abi Dhief, Imm. Boughrarou - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BOUNEB Aymen</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Siliana · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 873 204</bdi></span>
   <span class="fc-adresse">Av. Ahmed Ibn Abi Dhief, Imm. Boughrarou - 6100 - Siliana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A242195061100/" data-cherche="BOUNEB Wael Siliana 180.Avenue janvier - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A242195061100/" data-cherche="BOUNEB Wael Siliana 180.Avenue janvier - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BOUNEB Wael</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Siliana · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">180.Avenue janvier - 6100 - Siliana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A151590240500/" data-cherche="BOUZAYEN Zied Siliana Rue Ibn Khafaja Cité El Ons - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A151590240500/" data-cherche="BOUZAYEN Zied Siliana Rue Ibn Khafaja Cité El Ons - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BOUZAYEN Zied</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Siliana · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 878 801</bdi></span>
   <span class="fc-adresse">Rue Ibn Khafaja Cité El Ons - 6100 - Siliana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A212195030500/" data-cherche="CHOUIKHA Arbia Makther Cité de la république - 6140 - Makther Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A212195030500/" data-cherche="CHOUIKHA Arbia Makther Cité de la république - 6140 - Makther Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">CHOUIKHA Arbia</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Makther · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Cité de la république - 6140 - Makther</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A121185301001/" data-cherche="DAOUDI Jihed Siliana Cité de la République - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A121185301001/" data-cherche="DAOUDI Jihed Siliana Cité de la République - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">DAOUDI Jihed</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Siliana · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Cité de la République - 6100 - Siliana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A080067160500/" data-cherche="DELLALI Néji Siliana 13 Rue Okba Ibn Nefaa 2 éme étage - 6150 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A080067160500/" data-cherche="DELLALI Néji Siliana 13 Rue Okba Ibn Nefaa 2 éme étage - 6150 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">DELLALI Néji</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Siliana · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 870 576</bdi></span>
   <span class="fc-adresse">13 Rue Okba Ibn Nefaa 2 éme étage - 6150 - Siliana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A131285180200/" data-cherche="ELOUAERI Anis Siliana 10 Rue Hannibal N°10 , 2ème étage - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A131285180200/" data-cherche="ELOUAERI Anis Siliana 10 Rue Hannibal N°10 , 2ème étage - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ELOUAERI Anis</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Siliana · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 871 238</bdi></span>
   <span class="fc-adresse">10 Rue Hannibal N°10 , 2ème étage - 6100 - Siliana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A080879251000/" data-cherche="FERCHICHI Néji Gaafour Av. Hedi Chaker Immeuble Jawher - 6110 - Gaafour Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A080879251000/" data-cherche="FERCHICHI Néji Gaafour Av. Hedi Chaker Immeuble Jawher - 6110 - Gaafour Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">FERCHICHI Néji</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gaafour · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 818 319</bdi></span>
   <span class="fc-adresse">Av. Hedi Chaker Immeuble Jawher - 6110 - Gaafour</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A191887200900/" data-cherche="GUITOUNI Assala Bouarada Av. Farhat Hached - 6180 - Bouarada Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A191887200900/" data-cherche="GUITOUNI Assala Bouarada Av. Farhat Hached - 6180 - Bouarada Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">GUITOUNI Assala</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bouarada · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Av. Farhat Hached - 6180 - Bouarada</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A090982120400/" data-cherche="HAMMAMI Nabil Siliana 26 Rue Ahmed Ibn Abi Dhief Imm Chayma - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A090982120400/" data-cherche="HAMMAMI Nabil Siliana 26 Rue Ahmed Ibn Abi Dhief Imm Chayma - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">HAMMAMI Nabil</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Siliana · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 874 677</bdi></span>
   <span class="fc-adresse">26 Rue Ahmed Ibn Abi Dhief Imm Chayma - 6100 - Siliana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A161589251100/" data-cherche="HAMMAMI Naji Siliana Rue Ibn Abi Dhiaf résidence Chaima bur. n°1 - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A161589251100/" data-cherche="HAMMAMI Naji Siliana Rue Ibn Abi Dhiaf résidence Chaima bur. n°1 - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">HAMMAMI Naji</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Siliana · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 873 223</bdi></span>
   <span class="fc-adresse">Rue Ibn Abi Dhiaf résidence Chaima bur. n°1 - 6100 - Siliana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A979769300800/" data-cherche="ISMAIL-AMARA Najet Makther Cité El Ouns - 6140 - Makther Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A979769300800/" data-cherche="ISMAIL-AMARA Najet Makther Cité El Ouns - 6140 - Makther Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ISMAIL-AMARA Najet</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Makther · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 825 889</bdi></span>
   <span class="fc-adresse">Cité El Ouns - 6140 - Makther</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A131387170700/" data-cherche="KHARROUBI Aymen Siliana Rue Abou El Kacem chebbi, Imm Adel Testouri 1er ét - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A131387170700/" data-cherche="KHARROUBI Aymen Siliana Rue Abou El Kacem chebbi, Imm Adel Testouri 1er ét - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">KHARROUBI Aymen</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Siliana · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">78 870 489</bdi></span>
   <span class="fc-adresse">Rue Abou El Kacem chebbi, Imm Adel Testouri 1er ét - 6100 - Siliana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A131388260900/" data-cherche="KHENCHOULI Amel Siliana Cité Monji Slim - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A131388260900/" data-cherche="KHENCHOULI Amel Siliana Cité Monji Slim - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">KHENCHOULI Amel</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Siliana · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Cité Monji Slim - 6100 - Siliana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A111082020501/" data-cherche="KHIARI Jamel Siliana Cité Meskia 2 - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A111082020501/" data-cherche="KHIARI Jamel Siliana Cité Meskia 2 - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">KHIARI Jamel</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Siliana · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 963 873</bdi></span>
   <span class="fc-adresse">Cité Meskia 2 - 6100 - Siliana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A191892050700/" data-cherche="MEJRI Ahmed Siliana Av. Habib Bourguiba - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="siliana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A191892050700/" data-cherche="MEJRI Ahmed Siliana Av. Habib Bourguiba - 6100 - Siliana Siliana سليانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="siliana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">MEJRI Ahmed</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Siliana · <span data-l="fr">Siliana</span><span data-l="ar">سليانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">70 688 884</bdi></span>
   <span class="fc-adresse">Av. Habib Bourguiba - 6100 - Siliana</span>
   

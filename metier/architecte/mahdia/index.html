@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,247 +44,250 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://oat.tn/oat24/fr/finduser.html" rel="noopener" target="_blank"><span data-l="fr">OAT — Ordre des architectes de Tunisie</span><span data-l="ar">هيئة المهندسين المعماريين التونسيين</span></a> — <span data-l="fr">trouver un architecte inscrit à l'Ordre</span><span data-l="ar">البحث عن مهندس معماري مرسّم بالهيئة</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="architecte.architecte" data-ar="مهندسون معماريون (63)" data-m="architecte" data-nfr="Architectes (Ordre des architectes)" data-nar="مهندسون معماريون" data-n="63">Architectes (Ordre des architectes) (63)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/architecte/mahdia/liste/index.json?v=5a824e0a0c" data-total="63"><a class="fiche-carte" href="../../../fiche/off-oat-A090984230300/" data-cherche="ABBES Jassem Mahdia Rue 2 Mars 1934 Imm El Amra Appt 4 - 5100 - Mahdia Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/architecte/mahdia/liste/index.json?v=2ba7544c30" data-total="63"><a class="fiche-carte" href="../../../fiche/off-oat-A090984230300/" data-cherche="ABBES Jassem Mahdia Rue 2 Mars 1934 Imm El Amra Appt 4 - 5100 - Mahdia Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ABBES Jassem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">73 695 711</bdi></span>
   <span class="fc-adresse">Rue 2 Mars 1934 Imm El Amra Appt 4 - 5100 - Mahdia</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A080781140500/" data-cherche="AMOR Nabil Mahdia Imm mouthak rue bachir sfar Mahdia - 5100 - Mahdia Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A080781140500/" data-cherche="AMOR Nabil Mahdia Imm mouthak rue bachir sfar Mahdia - 5100 - Mahdia Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AMOR Nabil</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">31 404 230</bdi></span>
   <span class="fc-adresse">Imm mouthak rue bachir sfar Mahdia - 5100 - Mahdia</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A131387150500/" data-cherche="ATTIA Becem Ksour Essaf Cité Samaala - El Ghodhbana - 5136 - Ksour Essaf Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A131387150500/" data-cherche="ATTIA Becem Ksour Essaf Cité Samaala - El Ghodhbana - 5136 - Ksour Essaf Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ATTIA Becem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ksour Essaf · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">73 669 391</bdi></span>
   <span class="fc-adresse">Cité Samaala - El Ghodhbana - 5136 - Ksour Essaf</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A030373191100/" data-cherche="BEN ABDALLAH Mahmoud Abde Mahdia Avenue Bechir Sfar Imm Lajnef 1ér étage - 5100 - Mahdia Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A030373191100/" data-cherche="BEN ABDALLAH Mahmoud Abde Mahdia Avenue Bechir Sfar Imm Lajnef 1ér étage - 5100 - Mahdia Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN ABDALLAH Mahmoud Abde</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">73 655 034</bdi></span>
   <span class="fc-adresse">Avenue Bechir Sfar Imm Lajnef 1ér étage - 5100 - Mahdia</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A161692010101/" data-cherche="BEN ALI Adem La chebba Bur11 imm intilaka avenue hbib bourguiba - 5170 - La chebba Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A161692010101/" data-cherche="BEN ALI Adem La chebba Bur11 imm intilaka avenue hbib bourguiba - 5170 - La chebba Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN ALI Adem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>La chebba · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Bur11 imm intilaka avenue hbib bourguiba - 5170 - La chebba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A212194301200/" data-cherche="BEN HASSEN Mohamed Hedi Eljem Rue mohamed ali Nouvelle cité - 5160 - Eljem Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A212194301200/" data-cherche="BEN HASSEN Mohamed Hedi Eljem Rue mohamed ali Nouvelle cité - 5160 - Eljem Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN HASSEN Mohamed Hedi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Eljem · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Rue mohamed ali Nouvelle cité - 5160 - Eljem</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A222297100800/" data-cherche="BEN MANSOUR Salma Hiboun Rue Emna Bent Waheb - 5111 - Hiboun Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A222297100800/" data-cherche="BEN MANSOUR Salma Hiboun Rue Emna Bent Waheb - 5111 - Hiboun Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN MANSOUR Salma</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Hiboun · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Rue Emna Bent Waheb - 5111 - Hiboun</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A161689120900/" data-cherche="BEN MESSAOUD Aymen Mahdia Avenue de Tunis Cité Erraoudha - 5100 - Mahdia Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A161689120900/" data-cherche="BEN MESSAOUD Aymen Mahdia Avenue de Tunis Cité Erraoudha - 5100 - Mahdia Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN MESSAOUD Aymen</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">73 673 730</bdi></span>
   <span class="fc-adresse">Avenue de Tunis Cité Erraoudha - 5100 - Mahdia</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A100976211200/" data-cherche="BEN MOHAMED Saïd Ezzahra Mahdia Rue El Khouloud - 5199 - Ezzahra Mahdia Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A100976211200/" data-cherche="BEN MOHAMED Saïd Ezzahra Mahdia Rue El Khouloud - 5199 - Ezzahra Mahdia Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN MOHAMED Saïd</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ezzahra Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">73 690 474</bdi></span>
   <span class="fc-adresse">Rue El Khouloud - 5199 - Ezzahra Mahdia</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A191891060500/" data-cherche="BEN TAHER Mohamed Hedi Ksour Essef Av. Mongi Slim - 5180 - Ksour Essef Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A191891060500/" data-cherche="BEN TAHER Mohamed Hedi Ksour Essef Av. Mongi Slim - 5180 - Ksour Essef Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN TAHER Mohamed Hedi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ksour Essef · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Av. Mongi Slim - 5180 - Ksour Essef</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A100983270700/" data-cherche="BERRICHE Inès La Chebba 5, Rue de Bizerte - 5170 - La Chebba Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A100983270700/" data-cherche="BERRICHE Inès La Chebba 5, Rue de Bizerte - 5170 - La Chebba Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BERRICHE Inès</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>La Chebba · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">5, Rue de Bizerte - 5170 - La Chebba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A060678070800/" data-cherche="BIRI Kamel Ksour Essaf Rue Kheireddine - 5180 - Ksour Essaf Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A060678070800/" data-cherche="BIRI Kamel Ksour Essaf Rue Kheireddine - 5180 - Ksour Essaf Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BIRI Kamel</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ksour Essaf · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">73 662 213</bdi></span>
   <span class="fc-adresse">Rue Kheireddine - 5180 - Ksour Essaf</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A141489210200/" data-cherche="BOUCHNAK Hamza Ezzahra 351 Cité Borj Arif - 5199 - Ezzahra Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A141489210200/" data-cherche="BOUCHNAK Hamza Ezzahra 351 Cité Borj Arif - 5199 - Ezzahra Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BOUCHNAK Hamza</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ezzahra · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">73 656 109</bdi></span>
   <span class="fc-adresse">351 Cité Borj Arif - 5199 - Ezzahra</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A101082121000/" data-cherche="BOUKHRIS Ali Boumerdes 19 Rue Ibn Khouldoun - 5110 - Boumerdes Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A101082121000/" data-cherche="BOUKHRIS Ali Boumerdes 19 Rue Ibn Khouldoun - 5110 - Boumerdes Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BOUKHRIS Ali</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Boumerdes · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">36 216 772</bdi></span>
   <span class="fc-adresse">19 Rue Ibn Khouldoun - 5110 - Boumerdes</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A040477120900/" data-cherche="BOUKHRIS Majed Ksour Essaf Rue de Raoudha - 5180 - Ksour Essaf Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A040477120900/" data-cherche="BOUKHRIS Majed Ksour Essaf Rue de Raoudha - 5180 - Ksour Essaf Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BOUKHRIS Majed</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ksour Essaf · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">73 664 553</bdi></span>
   <span class="fc-adresse">Rue de Raoudha - 5180 - Ksour Essaf</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A161691100100/" data-cherche="BOUSSOFFARA Cherif Mahdia 9 Avenue Habib Bourguiba Imp 24 - 5100 - Mahdia Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A161691100100/" data-cherche="BOUSSOFFARA Cherif Mahdia 9 Avenue Habib Bourguiba Imp 24 - 5100 - Mahdia Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BOUSSOFFARA Cherif</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">9 Avenue Habib Bourguiba Imp 24 - 5100 - Mahdia</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A141387210700/" data-cherche="CHAMMARI Achref Mohamed Mahdia Ali Belhareth App 03 - 5100 - Mahdia Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A141387210700/" data-cherche="CHAMMARI Achref Mohamed Mahdia Ali Belhareth App 03 - 5100 - Mahdia Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">CHAMMARI Achref Mohamed</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Ali Belhareth App 03 - 5100 - Mahdia</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A201993091000/" data-cherche="CHIHA Insaf Chebba Avenue Sidi Marzouk n°1 - 5170 - Chebba Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A201993091000/" data-cherche="CHIHA Insaf Chebba Avenue Sidi Marzouk n°1 - 5170 - Chebba Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">CHIHA Insaf</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Chebba · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">73 680 179</bdi></span>
   <span class="fc-adresse">Avenue Sidi Marzouk n°1 - 5170 - Chebba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A171691111000/" data-cherche="CHNITI Amal Ksour Essef 14 Janvier - 5180 - Ksour Essef Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A171691111000/" data-cherche="CHNITI Amal Ksour Essef 14 Janvier - 5180 - Ksour Essef Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">CHNITI Amal</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ksour Essef · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">14 Janvier - 5180 - Ksour Essef</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A131287230700/" data-cherche="EL AIBA Mehdi La Chebba B.P n°61 - 5170 - La Chebba Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A131287230700/" data-cherche="EL AIBA Mehdi La Chebba B.P n°61 - 5170 - La Chebba Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">EL AIBA Mehdi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>La Chebba · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">B.P n°61 - 5170 - La Chebba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A999670280700/" data-cherche="EL HADDAD Yasser Chebba 99 Rue Hédi Chaker - 5170 - Chebba Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A999670280700/" data-cherche="EL HADDAD Yasser Chebba 99 Rue Hédi Chaker - 5170 - Chebba Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">EL HADDAD Yasser</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Chebba · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">73 643 151</bdi></span>
   <span class="fc-adresse">99 Rue Hédi Chaker - 5170 - Chebba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A030376271000/" data-cherche="EL HELAOUI Med Mondher Mahdia Av.Taïeb Méhiri- Imm.Louhichi -2è Et. - 5150 - Mahdia Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A030376271000/" data-cherche="EL HELAOUI Med Mondher Mahdia Av.Taïeb Méhiri- Imm.Louhichi -2è Et. - 5150 - Mahdia Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">EL HELAOUI Med Mondher</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">73 690 975</bdi></span>
   <span class="fc-adresse">Av.Taïeb Méhiri- Imm.Louhichi -2è Et. - 5150 - Mahdia</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A101083041200/" data-cherche="ENNOURI Yasser Souassi Route El Jem -Rés. Souassi Centre - 5040 - Souassi Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A101083041200/" data-cherche="ENNOURI Yasser Souassi Route El Jem -Rés. Souassi Centre - 5040 - Souassi Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ENNOURI Yasser</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Souassi · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">73 600 113</bdi></span>
   <span class="fc-adresse">Route El Jem -Rés. Souassi Centre - 5040 - Souassi</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A111183280500/" data-cherche="FELLAH Sami Sidi Alouane Zelba Est - 5190 - Sidi Alouane Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="mahdia" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A111183280500/" data-cherche="FELLAH Sami Sidi Alouane Zelba Est - 5190 - Sidi Alouane Mahdia المهدية Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="mahdia" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">FELLAH Sami</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sidi Alouane · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Zelba Est - 5190 - Sidi Alouane</span>
   

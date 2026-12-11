@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,77 +44,80 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://www.justice.gov.tn/index.php?id=368" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Justice — traducteurs assermentés par langue</span><span data-l="ar">وزارة العدل — جدول المترجمين المحلفين حسب الاختصاص</span></a> — <span data-l="fr">la liste officielle des traducteurs assermentés, langue par langue</span><span data-l="ar">الجدول الرسمي للمترجمين المحلفين حسب اللغة</span></li><li><a href="https://www.justice.gov.tn/index.php?id=369" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Justice — traducteurs assermentés par région</span><span data-l="ar">وزارة العدل — جدول المترجمين المحلفين حسب الدوائر</span></a> — <span data-l="fr">la même liste officielle, classée par tribunal</span><span data-l="ar">نفس الجدول الرسمي مرتّبًا حسب المحاكم</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="traducteur.anglais" data-ar="الإنجليزية (6)" data-m="traducteur" data-nfr="Anglais" data-nar="الإنجليزية" data-n="6">Anglais (6)</option><option value="traducteur.francais" data-ar="الفرنسية (1)" data-m="traducteur" data-nfr="Français" data-nar="الفرنسية" data-n="1">Français (1)</option><option value="traducteur.italien" data-ar="الإيطالية (2)" data-m="traducteur" data-nfr="Italien" data-nar="الإيطالية" data-n="2">Italien (2)</option><option value="traducteur.allemand" data-ar="الألمانية (2)" data-m="traducteur" data-nfr="Allemand" data-nar="الألمانية" data-n="2">Allemand (2)</option><option value="traducteur.espagnol" data-ar="الإسبانية (2)" data-m="traducteur" data-nfr="Espagnol" data-nar="الإسبانية" data-n="2">Espagnol (2)</option><option value="traducteur.turc" data-ar="التركية (1)" data-m="traducteur" data-nfr="Turc" data-nar="التركية" data-n="1">Turc (1)</option><option value="traducteur.hebreu" data-ar="العبرية (1)" data-m="traducteur" data-nfr="Hébreu" data-nar="العبرية" data-n="1">Hébreu (1)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-a0141ca9/" data-cherche="أمل الحليوي Ariana 24 شارع منداس فرانس القطب التكنولوجي بالغزالة أريانة الصغرى 2036 Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="ariana" data-m="traducteur">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-a0141ca9/" data-cherche="أمل الحليوي Ariana 24 شارع منداس فرانس القطب التكنولوجي بالغزالة أريانة الصغرى 2036 Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="ariana" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أمل الحليوي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">92 377 656</bdi></span>
   <span class="fc-adresse">24 شارع منداس فرانس القطب التكنولوجي بالغزالة أريانة الصغرى 2036</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-7cea5f52/" data-cherche="أميمة العلوي Ariana 15 شارع فرحات حشاد عمارة أمينة مكتب رقم 1 - 11 أريانة 2080 Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="ariana" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-7cea5f52/" data-cherche="أميمة العلوي Ariana 15 شارع فرحات حشاد عمارة أمينة مكتب رقم 1 - 11 أريانة 2080 Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="ariana" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أميمة العلوي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">94 817 228</bdi></span>
   <span class="fc-adresse">15 شارع فرحات حشاد عمارة أمينة مكتب رقم 1 - 11 أريانة 2080</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-a8cddf48/" data-cherche="أنيس بن عمر Ariana حي الواحات إقامة ديار سكرة 2 أية 3 شقة 2045 331 حي الطيب المهيري Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="ariana" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-a8cddf48/" data-cherche="أنيس بن عمر Ariana حي الواحات إقامة ديار سكرة 2 أية 3 شقة 2045 331 حي الطيب المهيري Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="ariana" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أنيس بن عمر</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 124 368</bdi></span>
   <span class="fc-adresse">حي الواحات إقامة ديار سكرة 2 أية 3 شقة 2045 331 حي الطيب المهيري</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-18c3f4fd/" data-cherche="إيمان التابعي Ariana شارع الهادي نويرة إقامة االفق ب7 طابق الميزان النصر 2037 2 أريانة Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="ariana" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-18c3f4fd/" data-cherche="إيمان التابعي Ariana شارع الهادي نويرة إقامة االفق ب7 طابق الميزان النصر 2037 2 أريانة Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Espagnol الإسبانية" data-g="ariana" data-m="traducteur" data-s="traducteur.espagnol">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">إيمان التابعي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Espagnol</span><span data-l="ar">مترجم · الإسبانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">98 631 845</bdi></span>
   <span class="fc-adresse">شارع الهادي نويرة إقامة االفق ب7 طابق الميزان النصر 2037 2 أريانة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-15ef0b33/" data-cherche="سحنون سعيّد Ariana 3 زنقة بني زهر حي الغزالة أريانة الشمالية Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="ariana" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-15ef0b33/" data-cherche="سحنون سعيّد Ariana 3 زنقة بني زهر حي الغزالة أريانة الشمالية Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="ariana" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">سحنون سعيّد</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">98 371 098</bdi></span>
   <span class="fc-adresse">3 زنقة بني زهر حي الغزالة أريانة الشمالية</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-48ee59d0/" data-cherche="سناء القاضي Ariana شقة عدد LA cinquieme 3نهج ابن ناجي سكرة Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="ariana" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-48ee59d0/" data-cherche="سناء القاضي Ariana شقة عدد LA cinquieme 3نهج ابن ناجي سكرة Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="ariana" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">سناء القاضي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">22 234 296</bdi></span>
   <span class="fc-adresse">شقة عدد LA cinquieme 3نهج ابن ناجي سكرة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-14eccca5/" data-cherche="سندة حباشي Ariana 20 شارع الحبيب شيخ روحه حي الصحافيين 2083 اريانة Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="ariana" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-14eccca5/" data-cherche="سندة حباشي Ariana 20 شارع الحبيب شيخ روحه حي الصحافيين 2083 اريانة Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Espagnol الإسبانية" data-g="ariana" data-m="traducteur" data-s="traducteur.espagnol">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">سندة حباشي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Espagnol</span><span data-l="ar">مترجم · الإسبانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">52 850 437</bdi></span>
   <span class="fc-adresse">20 شارع الحبيب شيخ روحه حي الصحافيين 2083 اريانة</span>
   
@@ -129,12 +132,12 @@
   <span class="fc-adresse">15 شارع فرحات حشاد إقامة أمينة مكتب عدد 11 الطابق الأول اريانة 2080</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-785616bf/" data-cherche="عبد الناصر حفيظ Ariana 12 نهج الجمهورية 2080 أريانة Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="ariana" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-785616bf/" data-cherche="عبد الناصر حفيظ Ariana 12 نهج الجمهورية 2080 أريانة Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="ariana" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">عبد الناصر حفيظ</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">28 714 461</bdi></span>
   <span class="fc-adresse">12 نهج الجمهورية 2080 أريانة</span>
   
@@ -149,32 +152,32 @@
   <span class="fc-adresse">أريانة سنتر الطابق 2 مكتب &quot;أ&quot; 222 شارع 18 جانفي 2080 أريانة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-f50f7b03/" data-cherche="مروان الحاج صالح Ariana إقامة البستان 2036 A6 5 سكرة Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="ariana" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-f50f7b03/" data-cherche="مروان الحاج صالح Ariana إقامة البستان 2036 A6 5 سكرة Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Hébreu العبرية" data-g="ariana" data-m="traducteur" data-s="traducteur.hebreu">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">مروان الحاج صالح</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Hébreu</span><span data-l="ar">مترجم · العبرية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">53 639 888</bdi></span>
   <span class="fc-adresse">إقامة البستان 2036 A6 5 سكرة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-539b252c/" data-cherche="مروة العيادي Ariana مركب &quot;قولف سنتر&quot; المكتب عدد 10 المدرج 'ب' الطابق االول شارع فطومة بورقيبة 2036 سكرة أريانة Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="ariana" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-539b252c/" data-cherche="مروة العيادي Ariana مركب &quot;قولف سنتر&quot; المكتب عدد 10 المدرج 'ب' الطابق االول شارع فطومة بورقيبة 2036 سكرة أريانة Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="ariana" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">مروة العيادي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">22 579 496</bdi></span>
   <span class="fc-adresse">مركب &quot;قولف سنتر&quot; المكتب عدد 10 المدرج 'ب' الطابق االول شارع فطومة بورقيبة 2036 سكرة أريانة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-5014cc6b/" data-cherche="منى الزديني Ariana 15 شارع فرحات حشاد إقامة امينة مكتب 11 الطابق االول أريانة 2080 Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="ariana" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-5014cc6b/" data-cherche="منى الزديني Ariana 15 شارع فرحات حشاد إقامة امينة مكتب 11 الطابق االول أريانة 2080 Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="ariana" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">منى الزديني</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">51 312 077</bdi></span>
   <span class="fc-adresse">15 شارع فرحات حشاد إقامة امينة مكتب 11 الطابق االول أريانة 2080</span>
   
@@ -189,42 +192,42 @@
   <span class="fc-adresse">76 شارع الحبيب بورقيبة أريانة الطابق 2 شقة 2</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-ec6ba120/" data-cherche="ندى بن حسن Ariana 207 مكرر شارع مصطفى محسن برج الوزير سكرة Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="ariana" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-ec6ba120/" data-cherche="ندى بن حسن Ariana 207 مكرر شارع مصطفى محسن برج الوزير سكرة Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="ariana" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ندى بن حسن</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">20 007 948</bdi></span>
   <span class="fc-adresse">207 مكرر شارع مصطفى محسن برج الوزير سكرة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-3a85dac1/" data-cherche="هدى بن ابراهيم Ariana 65 نهج منزل بورقيبة برج البكوش أريانة Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="ariana" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-3a85dac1/" data-cherche="هدى بن ابراهيم Ariana 65 نهج منزل بورقيبة برج البكوش أريانة Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="ariana" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">هدى بن ابراهيم</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">20 436 699</bdi></span>
   <span class="fc-adresse">65 نهج منزل بورقيبة برج البكوش أريانة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-c7db1fce/" data-cherche="هزار العياري Ariana 61 حي الحدائق 2080 أريانة Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="ariana" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-c7db1fce/" data-cherche="هزار العياري Ariana 61 حي الحدائق 2080 أريانة Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Turc التركية" data-g="ariana" data-m="traducteur" data-s="traducteur.turc">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">هزار العياري</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Turc</span><span data-l="ar">مترجم · التركية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">22 936 106</bdi></span>
   <span class="fc-adresse">61 حي الحدائق 2080 أريانة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-c15308d3/" data-cherche="وفاء القاسمي Ariana 06 نهج مدينة البيسان حي النصر 2037 2 أريانة تونس Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="ariana" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-ariana-c15308d3/" data-cherche="وفاء القاسمي Ariana 06 نهج مدينة البيسان حي النصر 2037 2 أريانة تونس Ariana أريانة Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="ariana" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">وفاء القاسمي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">22 685 208</bdi></span>
   <span class="fc-adresse">06 نهج مدينة البيسان حي النصر 2037 2 أريانة تونس</span>
   

@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,10 +44,13 @@
 <main class="wrap">
   
   
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="fruits-secs.hammas" data-ar="حماص وفواكه جافة (4)" data-m="fruits-secs" data-nfr="Hammas et fruits secs" data-nar="حماص وفواكه جافة" data-n="4">Hammas et fruits secs (4)</option></select></div>
 </div>
 <div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/osm-n11149292899/" data-cherche="aattar سيدي حسين نهج الشادلي قلالة Tunis تونس Fruits secs et confiserie (hammas) حمّاص وحلويات fruits secs hammas hamas amandes cacahuètes pistaches graines glibettes حماص فواكه جافة لوز بوفريوة قلوب confiserie bonbons chocolat chocolatier dragées حلويات شكلاطة" data-g="tunis" data-m="fruits-secs">
   <img class="ill-metier" src="../../../assets/metiers/fruits-secs.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
@@ -59,22 +62,22 @@
   <span class="fc-adresse">نهج الشادلي قلالة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n11147135398/" data-cherche="fruits secs سيدي حسين rue yazid ibn abi sofiane Tunis تونس Fruits secs et confiserie (hammas) حمّاص وحلويات fruits secs hammas hamas amandes cacahuètes pistaches graines glibettes حماص فواكه جافة لوز بوفريوة قلوب confiserie bonbons chocolat chocolatier dragées حلويات شكلاطة" data-g="tunis" data-m="fruits-secs">
+<a class="fiche-carte" href="../../../fiche/osm-n11147135398/" data-cherche="fruits secs سيدي حسين rue yazid ibn abi sofiane Tunis تونس Fruits secs et confiserie (hammas) حمّاص وحلويات fruits secs hammas hamas amandes cacahuètes pistaches graines glibettes حماص فواكه جافة لوز بوفريوة قلوب confiserie bonbons chocolat chocolatier dragées حلويات شكلاطة Hammas et fruits secs حماص وفواكه جافة" data-g="tunis" data-m="fruits-secs" data-s="fruits-secs.hammas">
   <img class="ill-metier" src="../../../assets/metiers/fruits-secs.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">fruits secs</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>سيدي حسين · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Fruits secs et confiserie (hammas)</span><span data-l="ar">حمّاص وحلويات</span></span>
+  <span class="fc-metier"><span data-l="fr">Fruits secs et confiserie (hammas) · Hammas et fruits secs</span><span data-l="ar">حمّاص وحلويات · حماص وفواكه جافة</span></span>
   
   <span class="fc-adresse">rue yazid ibn abi sofiane</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n11149292901/" data-cherche="hammas سيدي حسين rue 4853 Tunis تونس Fruits secs et confiserie (hammas) حمّاص وحلويات fruits secs hammas hamas amandes cacahuètes pistaches graines glibettes حماص فواكه جافة لوز بوفريوة قلوب confiserie bonbons chocolat chocolatier dragées حلويات شكلاطة" data-g="tunis" data-m="fruits-secs">
+<a class="fiche-carte" href="../../../fiche/osm-n11149292901/" data-cherche="hammas سيدي حسين rue 4853 Tunis تونس Fruits secs et confiserie (hammas) حمّاص وحلويات fruits secs hammas hamas amandes cacahuètes pistaches graines glibettes حماص فواكه جافة لوز بوفريوة قلوب confiserie bonbons chocolat chocolatier dragées حلويات شكلاطة Hammas et fruits secs حماص وفواكه جافة" data-g="tunis" data-m="fruits-secs" data-s="fruits-secs.hammas">
   <img class="ill-metier" src="../../../assets/metiers/fruits-secs.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">hammas</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>سيدي حسين · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Fruits secs et confiserie (hammas)</span><span data-l="ar">حمّاص وحلويات</span></span>
+  <span class="fc-metier"><span data-l="fr">Fruits secs et confiserie (hammas) · Hammas et fruits secs</span><span data-l="ar">حمّاص وحلويات · حماص وفواكه جافة</span></span>
   
   <span class="fc-adresse">rue 4853</span>
   
@@ -89,22 +92,22 @@
   <span class="fc-adresse">نهج المغرب</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n10779524782/" data-cherche="حماص سيدي حسين شارع الحبيب بورقيبة Tunis تونس Fruits secs et confiserie (hammas) حمّاص وحلويات fruits secs hammas hamas amandes cacahuètes pistaches graines glibettes حماص فواكه جافة لوز بوفريوة قلوب confiserie bonbons chocolat chocolatier dragées حلويات شكلاطة" data-g="tunis" data-m="fruits-secs">
+<a class="fiche-carte" href="../../../fiche/osm-n10779524782/" data-cherche="حماص سيدي حسين شارع الحبيب بورقيبة Tunis تونس Fruits secs et confiserie (hammas) حمّاص وحلويات fruits secs hammas hamas amandes cacahuètes pistaches graines glibettes حماص فواكه جافة لوز بوفريوة قلوب confiserie bonbons chocolat chocolatier dragées حلويات شكلاطة Hammas et fruits secs حماص وفواكه جافة" data-g="tunis" data-m="fruits-secs" data-s="fruits-secs.hammas">
   <img class="ill-metier" src="../../../assets/metiers/fruits-secs.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">حماص</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>سيدي حسين · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Fruits secs et confiserie (hammas)</span><span data-l="ar">حمّاص وحلويات</span></span>
+  <span class="fc-metier"><span data-l="fr">Fruits secs et confiserie (hammas) · Hammas et fruits secs</span><span data-l="ar">حمّاص وحلويات · حماص وفواكه جافة</span></span>
   
   <span class="fc-adresse">شارع الحبيب بورقيبة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/osm-n11146948673/" data-cherche="حماص سيدي حسين rue 4853 Tunis تونس Fruits secs et confiserie (hammas) حمّاص وحلويات fruits secs hammas hamas amandes cacahuètes pistaches graines glibettes حماص فواكه جافة لوز بوفريوة قلوب confiserie bonbons chocolat chocolatier dragées حلويات شكلاطة" data-g="tunis" data-m="fruits-secs">
+<a class="fiche-carte" href="../../../fiche/osm-n11146948673/" data-cherche="حماص سيدي حسين rue 4853 Tunis تونس Fruits secs et confiserie (hammas) حمّاص وحلويات fruits secs hammas hamas amandes cacahuètes pistaches graines glibettes حماص فواكه جافة لوز بوفريوة قلوب confiserie bonbons chocolat chocolatier dragées حلويات شكلاطة Hammas et fruits secs حماص وفواكه جافة" data-g="tunis" data-m="fruits-secs" data-s="fruits-secs.hammas">
   <img class="ill-metier" src="../../../assets/metiers/fruits-secs.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">حماص</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>سيدي حسين · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Fruits secs et confiserie (hammas)</span><span data-l="ar">حمّاص وحلويات</span></span>
+  <span class="fc-metier"><span data-l="fr">Fruits secs et confiserie (hammas) · Hammas et fruits secs</span><span data-l="ar">حمّاص وحلويات · حماص وفواكه جافة</span></span>
   
   <span class="fc-adresse">rue 4853</span>
   

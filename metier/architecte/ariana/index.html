@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,247 +44,250 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://oat.tn/oat24/fr/finduser.html" rel="noopener" target="_blank"><span data-l="fr">OAT — Ordre des architectes de Tunisie</span><span data-l="ar">هيئة المهندسين المعماريين التونسيين</span></a> — <span data-l="fr">trouver un architecte inscrit à l'Ordre</span><span data-l="ar">البحث عن مهندس معماري مرسّم بالهيئة</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="architecte.architecte" data-ar="مهندسون معماريون (203)" data-m="architecte" data-nfr="Architectes (Ordre des architectes)" data-nar="مهندسون معماريون" data-n="203">Architectes (Ordre des architectes) (203)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/architecte/ariana/liste/index.json?v=3804a93699" data-total="203"><a class="fiche-carte" href="../../../fiche/off-oat-A161587071100/" data-cherche="ABDALLAH Mahmoud Amine Ariana 032, Av. Habib Bourguiba A8-3 - 2080 - Ariana Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/architecte/ariana/liste/index.json?v=bc68c662c4" data-total="203"><a class="fiche-carte" href="../../../fiche/off-oat-A161587071100/" data-cherche="ABDALLAH Mahmoud Amine Ariana 032, Av. Habib Bourguiba A8-3 - 2080 - Ariana Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ABDALLAH Mahmoud Amine</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">032, Av. Habib Bourguiba A8-3 - 2080 - Ariana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A201994270500/" data-cherche="ABDELJAOUAD Miriam La Soukra Résidence Elyes Bloc 39 App 379, Dar Fadhal - 2036 - La Soukra Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A201994270500/" data-cherche="ABDELJAOUAD Miriam La Soukra Résidence Elyes Bloc 39 App 379, Dar Fadhal - 2036 - La Soukra Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ABDELJAOUAD Miriam</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>La Soukra · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Résidence Elyes Bloc 39 App 379, Dar Fadhal - 2036 - La Soukra</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A211993180200/" data-cherche="ABID Rahma Ennasr 2 14 Rue de l'academie, Ennasr 2 - 2037 - Ennasr 2 Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A211993180200/" data-cherche="ABID Rahma Ennasr 2 14 Rue de l'academie, Ennasr 2 - 2037 - Ennasr 2 Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ABID Rahma</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ennasr 2 · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">14 Rue de l'academie, Ennasr 2 - 2037 - Ennasr 2</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A040478201200/" data-cherche="ACHOURI Wassim Cité Ennasr 1 5 Rue Tachkend - 2037 - Cité Ennasr 1 Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A040478201200/" data-cherche="ACHOURI Wassim Cité Ennasr 1 5 Rue Tachkend - 2037 - Cité Ennasr 1 Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ACHOURI Wassim</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cité Ennasr 1 · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">70 853 152</bdi></span>
   <span class="fc-adresse">5 Rue Tachkend - 2037 - Cité Ennasr 1</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A171680200700/" data-cherche="ADOUNI Omar Cité Ghazela rue Ezzouhour - 2083 - Cité Ghazela Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A171680200700/" data-cherche="ADOUNI Omar Cité Ghazela rue Ezzouhour - 2083 - Cité Ghazela Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ADOUNI Omar</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cité Ghazela · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">rue Ezzouhour - 2083 - Cité Ghazela</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A979764020300/" data-cherche="AFFES Adnen Ariana 6 Rue des raisins Borj El Baccouche - 2080 - Ariana Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A979764020300/" data-cherche="AFFES Adnen Ariana 6 Rue des raisins Borj El Baccouche - 2080 - Ariana Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AFFES Adnen</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 712 784</bdi></span>
   <span class="fc-adresse">6 Rue des raisins Borj El Baccouche - 2080 - Ariana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A161690080400/" data-cherche="AHSIS Dhouha Borj Baccouche Br 2 Résidence Meriem - 2027 - Borj Baccouche Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A161690080400/" data-cherche="AHSIS Dhouha Borj Baccouche Br 2 Résidence Meriem - 2027 - Borj Baccouche Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AHSIS Dhouha</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Borj Baccouche · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Br 2 Résidence Meriem - 2027 - Borj Baccouche</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A101084060500/" data-cherche="AISSA SID Kaouther Jardins Menzah II Av El Fell Im. de Bur El Ferdaous App A-7 E2 - 2094 - Jardins Menzah II Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A101084060500/" data-cherche="AISSA SID Kaouther Jardins Menzah II Av El Fell Im. de Bur El Ferdaous App A-7 E2 - 2094 - Jardins Menzah II Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AISSA SID Kaouther</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jardins Menzah II · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">70 001 737</bdi></span>
   <span class="fc-adresse">Av El Fell Im. de Bur El Ferdaous App A-7 E2 - 2094 - Jardins Menzah II</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A141489200600/" data-cherche="AKRIMI Tayssir Ennaser 2 4 Oued Sarhane - 2001 - Ennaser 2 Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A141489200600/" data-cherche="AKRIMI Tayssir Ennaser 2 4 Oued Sarhane - 2001 - Ennaser 2 Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AKRIMI Tayssir</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ennaser 2 · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">4 Oued Sarhane - 2001 - Ennaser 2</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A020276291100/" data-cherche="AMMAR Anis Borj Louzir 23 Rue de Londre - 2073 - Borj Louzir Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A020276291100/" data-cherche="AMMAR Anis Borj Louzir 23 Rue de Londre - 2073 - Borj Louzir Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AMMAR Anis</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Borj Louzir · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">70 697 340</bdi></span>
   <span class="fc-adresse">23 Rue de Londre - 2073 - Borj Louzir</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A151486280700/" data-cherche="AMMAR Maha Kalaat Andalous 000. Tahar Sfar - 2022 - Kalaat Andalous Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A151486280700/" data-cherche="AMMAR Maha Kalaat Andalous 000. Tahar Sfar - 2022 - Kalaat Andalous Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AMMAR Maha</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kalaat Andalous · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">000. Tahar Sfar - 2022 - Kalaat Andalous</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A060679040500/" data-cherche="AMRI Slim Nouvelle Ariana Rue Habib Bourguiba Imm. N°32 8ème Etage Bur. n°4 - 2080 - Nouvelle Ariana Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A060679040500/" data-cherche="AMRI Slim Nouvelle Ariana Rue Habib Bourguiba Imm. N°32 8ème Etage Bur. n°4 - 2080 - Nouvelle Ariana Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AMRI Slim</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nouvelle Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Rue Habib Bourguiba Imm. N°32 8ème Etage Bur. n°4 - 2080 - Nouvelle Ariana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A101085260900/" data-cherche="AROUSSE Selyma La Soukra Av de l'UMA, Res Imen I , bloc F, App FRO3 - 2036 - La Soukra Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A101085260900/" data-cherche="AROUSSE Selyma La Soukra Av de l'UMA, Res Imen I , bloc F, App FRO3 - 2036 - La Soukra Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AROUSSE Selyma</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>La Soukra · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">70 721 648</bdi></span>
   <span class="fc-adresse">Av de l'UMA, Res Imen I , bloc F, App FRO3 - 2036 - La Soukra</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A191894170200/" data-cherche="AYADI Elyess Borj Louzir 20 Rue de Bruxelles - 2073 - Borj Louzir Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A191894170200/" data-cherche="AYADI Elyess Borj Louzir 20 Rue de Bruxelles - 2073 - Borj Louzir Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AYADI Elyess</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Borj Louzir · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">20 Rue de Bruxelles - 2073 - Borj Louzir</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A858559130800/" data-cherche="AYARI Abderrahim L'aouina Résidence La Perla C6 - 2045 - L'aouina Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A858559130800/" data-cherche="AYARI Abderrahim L'aouina Résidence La Perla C6 - 2045 - L'aouina Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AYARI Abderrahim</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>L'aouina · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">70 855 935</bdi></span>
   <span class="fc-adresse">Résidence La Perla C6 - 2045 - L'aouina</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A171690250900/" data-cherche="AYDI Bilel Ain Zaghouan Av. Habib Bourguiba Imm. 04 Bureau C - 2045 - Ain Zaghouan Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A171690250900/" data-cherche="AYDI Bilel Ain Zaghouan Av. Habib Bourguiba Imm. 04 Bureau C - 2045 - Ain Zaghouan Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AYDI Bilel</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ain Zaghouan · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Av. Habib Bourguiba Imm. 04 Bureau C - 2045 - Ain Zaghouan</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A949263011100/" data-cherche="AYDI Kilani Ariana 65 Avenue Habib Bourguiba Apt.1 - 2080 - Ariana Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A949263011100/" data-cherche="AYDI Kilani Ariana 65 Avenue Habib Bourguiba Apt.1 - 2080 - Ariana Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AYDI Kilani</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 706 198</bdi></span>
   <span class="fc-adresse">65 Avenue Habib Bourguiba Apt.1 - 2080 - Ariana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A111083080200/" data-cherche="BADRANI Meriem Raoued Avenue Hedi Chaker - 2056 - Raoued Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A111083080200/" data-cherche="BADRANI Meriem Raoued Avenue Hedi Chaker - 2056 - Raoued Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BADRANI Meriem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Raoued · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Avenue Hedi Chaker - 2056 - Raoued</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A161690131200/" data-cherche="BARHOUMI Bilal Jardins Menzah2 Avenue de Jasmins Res El Mahrajene App44 5etage - 2094 - Jardins Menzah2 Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A161690131200/" data-cherche="BARHOUMI Bilal Jardins Menzah2 Avenue de Jasmins Res El Mahrajene App44 5etage - 2094 - Jardins Menzah2 Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BARHOUMI Bilal</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jardins Menzah2 · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">22 144 279</bdi></span>
   <span class="fc-adresse">Avenue de Jasmins Res El Mahrajene App44 5etage - 2094 - Jardins Menzah2</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A191888230700/" data-cherche="BARHOUMI CHOUK Mariem Riadh El Andalous Res Nesrine App C12 1er Etage Bloc C - 2058 - Riadh El Andalous Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A191888230700/" data-cherche="BARHOUMI CHOUK Mariem Riadh El Andalous Res Nesrine App C12 1er Etage Bloc C - 2058 - Riadh El Andalous Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BARHOUMI CHOUK Mariem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Riadh El Andalous · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Res Nesrine App C12 1er Etage Bloc C - 2058 - Riadh El Andalous</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A090984220900/" data-cherche="BARRANI Hassiba Choutrana 009, Lotissement les Pins, Ain Mastoura - 2036 - Choutrana Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A090984220900/" data-cherche="BARRANI Hassiba Choutrana 009, Lotissement les Pins, Ain Mastoura - 2036 - Choutrana Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BARRANI Hassiba</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Choutrana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">70 852 942</bdi></span>
   <span class="fc-adresse">009, Lotissement les Pins, Ain Mastoura - 2036 - Choutrana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A030376230700/" data-cherche="BEDOUI Abdallah Ariana 2 Rue Salem Jerbi - Imm.baccouche -Apt.3 - 2080 - Ariana Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A030376230700/" data-cherche="BEDOUI Abdallah Ariana 2 Rue Salem Jerbi - Imm.baccouche -Apt.3 - 2080 - Ariana Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEDOUI Abdallah</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">70 732 563</bdi></span>
   <span class="fc-adresse">2 Rue Salem Jerbi - Imm.baccouche -Apt.3 - 2080 - Ariana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A080872190600/" data-cherche="BEJAOUI Kaouther El Manar 2 06 bis cite medecins - 2092 - El Manar 2 Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A080872190600/" data-cherche="BEJAOUI Kaouther El Manar 2 06 bis cite medecins - 2092 - El Manar 2 Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEJAOUI Kaouther</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Manar 2 · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">31 552 103</bdi></span>
   <span class="fc-adresse">06 bis cite medecins - 2092 - El Manar 2</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A110782250800/" data-cherche="BELKAID Memia El Menzah 8 A73 , Res El Khalij Bloc B7 - 2037 - El Menzah 8 Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="ariana" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A110782250800/" data-cherche="BELKAID Memia El Menzah 8 A73 , Res El Khalij Bloc B7 - 2037 - El Menzah 8 Ariana أريانة Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="ariana" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BELKAID Memia</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Menzah 8 · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">A73 , Res El Khalij Bloc B7 - 2037 - El Menzah 8</span>
   

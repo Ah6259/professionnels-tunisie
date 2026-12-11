@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,97 +44,100 @@
 <main class="wrap">
   
   
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="cadeaux-artisanat.mode" data-ar="اللباس وأكسسوارات الموضة والعطورات (2)" data-m="cadeaux-artisanat" data-nfr="Mode, accessoires et parfums artisanaux" data-nar="اللباس وأكسسوارات الموضة والعطورات" data-n="2">Mode, accessoires et parfums artisanaux (2)</option><option value="cadeaux-artisanat.decoration" data-ar="التزويق الداخلي والخارجي (2)" data-m="cadeaux-artisanat" data-nfr="Décoration intérieure et extérieure" data-nar="التزويق الداخلي والخارجي" data-n="2">Décoration intérieure et extérieure (2)</option><option value="cadeaux-artisanat.tapis" data-ar="الزربية والمفروشات والنسيج (4)" data-m="cadeaux-artisanat" data-nfr="Tapis, tissage et literie" data-nar="الزربية والمفروشات والنسيج" data-n="4">Tapis, tissage et literie (4)</option><option value="cadeaux-artisanat.matieres" data-ar="المواد الأولية (1)" data-m="cadeaux-artisanat" data-nfr="Matières premières de l'artisanat" data-nar="المواد الأولية" data-n="1">Matières premières de l'artisanat (1)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/off-ona-191/" data-cherche="أكرم بن جمعية Gabès طريق قابس كم 5.5 ززنقة سلامي Gabès قابس Cadeaux et artisanat هدايا وصناعات تقليدية cadeaux artisanat souvenirs poterie tapis cuivre هدايا صناعات تقليدية تذكارات" data-g="gabes" data-m="cadeaux-artisanat">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/off-ona-191/" data-cherche="أكرم بن جمعية Gabès طريق قابس كم 5.5 ززنقة سلامي Gabès قابس Cadeaux et artisanat هدايا وصناعات تقليدية cadeaux artisanat souvenirs poterie tapis cuivre هدايا صناعات تقليدية تذكارات Matières premières de l'artisanat المواد الأولية" data-g="gabes" data-m="cadeaux-artisanat" data-s="cadeaux-artisanat.matieres">
   <img class="ill-metier" src="../../../assets/metiers/cadeaux-artisanat.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أكرم بن جمعية</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gabès · <span data-l="fr">Gabès</span><span data-l="ar">قابس</span></span>
-  <span class="fc-metier"><span data-l="fr">Cadeaux et artisanat</span><span data-l="ar">هدايا وصناعات تقليدية</span></span>
+  <span class="fc-metier"><span data-l="fr">Cadeaux et artisanat · Matières premières de l'artisanat</span><span data-l="ar">هدايا وصناعات تقليدية · المواد الأولية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">28 442 880</bdi></span>
   <span class="fc-adresse">طريق قابس كم 5.5 ززنقة سلامي</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-ona-192/" data-cherche="سماح معاوية Gabès نهج طرابلس وذرف قابس Gabès قابس Cadeaux et artisanat هدايا وصناعات تقليدية cadeaux artisanat souvenirs poterie tapis cuivre هدايا صناعات تقليدية تذكارات" data-g="gabes" data-m="cadeaux-artisanat">
+<a class="fiche-carte" href="../../../fiche/off-ona-192/" data-cherche="سماح معاوية Gabès نهج طرابلس وذرف قابس Gabès قابس Cadeaux et artisanat هدايا وصناعات تقليدية cadeaux artisanat souvenirs poterie tapis cuivre هدايا صناعات تقليدية تذكارات Décoration intérieure et extérieure التزويق الداخلي والخارجي" data-g="gabes" data-m="cadeaux-artisanat" data-s="cadeaux-artisanat.decoration">
   <img class="ill-metier" src="../../../assets/metiers/cadeaux-artisanat.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">سماح معاوية</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gabès · <span data-l="fr">Gabès</span><span data-l="ar">قابس</span></span>
-  <span class="fc-metier"><span data-l="fr">Cadeaux et artisanat</span><span data-l="ar">هدايا وصناعات تقليدية</span></span>
+  <span class="fc-metier"><span data-l="fr">Cadeaux et artisanat · Décoration intérieure et extérieure</span><span data-l="ar">هدايا وصناعات تقليدية · التزويق الداخلي والخارجي</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">53 076 780</bdi></span>
   <span class="fc-adresse">نهج طرابلس وذرف قابس</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-ona-176/" data-cherche="شركة المرقوم Gabès نهج طارق بن زياد عدد 15 - وذرف قابس Gabès قابس Cadeaux et artisanat هدايا وصناعات تقليدية cadeaux artisanat souvenirs poterie tapis cuivre هدايا صناعات تقليدية تذكارات" data-g="gabes" data-m="cadeaux-artisanat">
+<a class="fiche-carte" href="../../../fiche/off-ona-176/" data-cherche="شركة المرقوم Gabès نهج طارق بن زياد عدد 15 - وذرف قابس Gabès قابس Cadeaux et artisanat هدايا وصناعات تقليدية cadeaux artisanat souvenirs poterie tapis cuivre هدايا صناعات تقليدية تذكارات Tapis, tissage et literie الزربية والمفروشات والنسيج" data-g="gabes" data-m="cadeaux-artisanat" data-s="cadeaux-artisanat.tapis">
   <img class="ill-metier" src="../../../assets/metiers/cadeaux-artisanat.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">شركة المرقوم</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gabès · <span data-l="fr">Gabès</span><span data-l="ar">قابس</span></span>
-  <span class="fc-metier"><span data-l="fr">Cadeaux et artisanat</span><span data-l="ar">هدايا وصناعات تقليدية</span></span>
+  <span class="fc-metier"><span data-l="fr">Cadeaux et artisanat · Tapis, tissage et literie</span><span data-l="ar">هدايا وصناعات تقليدية · الزربية والمفروشات والنسيج</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">99 860 809</bdi></span>
   <span class="fc-adresse">نهج طارق بن زياد عدد 15 - وذرف قابس</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-ona-193/" data-cherche="شركة زرابي وذرف Gabès ساحة الاستقلال - وذرف Gabès قابس Cadeaux et artisanat هدايا وصناعات تقليدية cadeaux artisanat souvenirs poterie tapis cuivre هدايا صناعات تقليدية تذكارات" data-g="gabes" data-m="cadeaux-artisanat">
+<a class="fiche-carte" href="../../../fiche/off-ona-193/" data-cherche="شركة زرابي وذرف Gabès ساحة الاستقلال - وذرف Gabès قابس Cadeaux et artisanat هدايا وصناعات تقليدية cadeaux artisanat souvenirs poterie tapis cuivre هدايا صناعات تقليدية تذكارات Tapis, tissage et literie الزربية والمفروشات والنسيج" data-g="gabes" data-m="cadeaux-artisanat" data-s="cadeaux-artisanat.tapis">
   <img class="ill-metier" src="../../../assets/metiers/cadeaux-artisanat.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">شركة زرابي وذرف</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gabès · <span data-l="fr">Gabès</span><span data-l="ar">قابس</span></span>
-  <span class="fc-metier"><span data-l="fr">Cadeaux et artisanat</span><span data-l="ar">هدايا وصناعات تقليدية</span></span>
+  <span class="fc-metier"><span data-l="fr">Cadeaux et artisanat · Tapis, tissage et literie</span><span data-l="ar">هدايا وصناعات تقليدية · الزربية والمفروشات والنسيج</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">26 646 365</bdi></span>
   <span class="fc-adresse">ساحة الاستقلال - وذرف</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-ona-162/" data-cherche="شيراز بن خليفة Gabès ساحة افريقيا قفصة Gabès قابس Cadeaux et artisanat هدايا وصناعات تقليدية cadeaux artisanat souvenirs poterie tapis cuivre هدايا صناعات تقليدية تذكارات" data-g="gabes" data-m="cadeaux-artisanat">
+<a class="fiche-carte" href="../../../fiche/off-ona-162/" data-cherche="شيراز بن خليفة Gabès ساحة افريقيا قفصة Gabès قابس Cadeaux et artisanat هدايا وصناعات تقليدية cadeaux artisanat souvenirs poterie tapis cuivre هدايا صناعات تقليدية تذكارات Tapis, tissage et literie الزربية والمفروشات والنسيج" data-g="gabes" data-m="cadeaux-artisanat" data-s="cadeaux-artisanat.tapis">
   <img class="ill-metier" src="../../../assets/metiers/cadeaux-artisanat.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">شيراز بن خليفة</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gabès · <span data-l="fr">Gabès</span><span data-l="ar">قابس</span></span>
-  <span class="fc-metier"><span data-l="fr">Cadeaux et artisanat</span><span data-l="ar">هدايا وصناعات تقليدية</span></span>
+  <span class="fc-metier"><span data-l="fr">Cadeaux et artisanat · Tapis, tissage et literie</span><span data-l="ar">هدايا وصناعات تقليدية · الزربية والمفروشات والنسيج</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">27 409 060</bdi></span>
   <span class="fc-adresse">ساحة افريقيا قفصة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-ona-172/" data-cherche="ظريفة عبود الشيباني Gabès نهج 9 افريل عدد 52 - قابس Gabès قابس Cadeaux et artisanat هدايا وصناعات تقليدية cadeaux artisanat souvenirs poterie tapis cuivre هدايا صناعات تقليدية تذكارات" data-g="gabes" data-m="cadeaux-artisanat">
+<a class="fiche-carte" href="../../../fiche/off-ona-172/" data-cherche="ظريفة عبود الشيباني Gabès نهج 9 افريل عدد 52 - قابس Gabès قابس Cadeaux et artisanat هدايا وصناعات تقليدية cadeaux artisanat souvenirs poterie tapis cuivre هدايا صناعات تقليدية تذكارات Mode, accessoires et parfums artisanaux اللباس وأكسسوارات الموضة والعطورات" data-g="gabes" data-m="cadeaux-artisanat" data-s="cadeaux-artisanat.mode">
   <img class="ill-metier" src="../../../assets/metiers/cadeaux-artisanat.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ظريفة عبود الشيباني</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gabès · <span data-l="fr">Gabès</span><span data-l="ar">قابس</span></span>
-  <span class="fc-metier"><span data-l="fr">Cadeaux et artisanat</span><span data-l="ar">هدايا وصناعات تقليدية</span></span>
+  <span class="fc-metier"><span data-l="fr">Cadeaux et artisanat · Mode, accessoires et parfums artisanaux</span><span data-l="ar">هدايا وصناعات تقليدية · اللباس وأكسسوارات الموضة والعطورات</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">53 880 250</bdi></span>
   <span class="fc-adresse">نهج 9 افريل عدد 52 - قابس</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-ona-194/" data-cherche="عواطف سعد Gabès زاوية العرب - 2261 دقاش Gabès قابس Cadeaux et artisanat هدايا وصناعات تقليدية cadeaux artisanat souvenirs poterie tapis cuivre هدايا صناعات تقليدية تذكارات" data-g="gabes" data-m="cadeaux-artisanat">
+<a class="fiche-carte" href="../../../fiche/off-ona-194/" data-cherche="عواطف سعد Gabès زاوية العرب - 2261 دقاش Gabès قابس Cadeaux et artisanat هدايا وصناعات تقليدية cadeaux artisanat souvenirs poterie tapis cuivre هدايا صناعات تقليدية تذكارات Décoration intérieure et extérieure التزويق الداخلي والخارجي" data-g="gabes" data-m="cadeaux-artisanat" data-s="cadeaux-artisanat.decoration">
   <img class="ill-metier" src="../../../assets/metiers/cadeaux-artisanat.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">عواطف سعد</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gabès · <span data-l="fr">Gabès</span><span data-l="ar">قابس</span></span>
-  <span class="fc-metier"><span data-l="fr">Cadeaux et artisanat</span><span data-l="ar">هدايا وصناعات تقليدية</span></span>
+  <span class="fc-metier"><span data-l="fr">Cadeaux et artisanat · Décoration intérieure et extérieure</span><span data-l="ar">هدايا وصناعات تقليدية · التزويق الداخلي والخارجي</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">97 670 807</bdi></span>
   <span class="fc-adresse">زاوية العرب - 2261 دقاش</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-ona-165/" data-cherche="هشام يحي Gabès نهج العيادي بالساسي عدد 5 الحامة Gabès قابس Cadeaux et artisanat هدايا وصناعات تقليدية cadeaux artisanat souvenirs poterie tapis cuivre هدايا صناعات تقليدية تذكارات" data-g="gabes" data-m="cadeaux-artisanat">
+<a class="fiche-carte" href="../../../fiche/off-ona-165/" data-cherche="هشام يحي Gabès نهج العيادي بالساسي عدد 5 الحامة Gabès قابس Cadeaux et artisanat هدايا وصناعات تقليدية cadeaux artisanat souvenirs poterie tapis cuivre هدايا صناعات تقليدية تذكارات Mode, accessoires et parfums artisanaux اللباس وأكسسوارات الموضة والعطورات" data-g="gabes" data-m="cadeaux-artisanat" data-s="cadeaux-artisanat.mode">
   <img class="ill-metier" src="../../../assets/metiers/cadeaux-artisanat.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">هشام يحي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gabès · <span data-l="fr">Gabès</span><span data-l="ar">قابس</span></span>
-  <span class="fc-metier"><span data-l="fr">Cadeaux et artisanat</span><span data-l="ar">هدايا وصناعات تقليدية</span></span>
+  <span class="fc-metier"><span data-l="fr">Cadeaux et artisanat · Mode, accessoires et parfums artisanaux</span><span data-l="ar">هدايا وصناعات تقليدية · اللباس وأكسسوارات الموضة والعطورات</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">52 816 172</bdi></span>
   <span class="fc-adresse">نهج العيادي بالساسي عدد 5 الحامة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-ona-169/" data-cherche="يامنة مختار Gabès نهج الجزائر عدد 22 وذرف قابس Gabès قابس Cadeaux et artisanat هدايا وصناعات تقليدية cadeaux artisanat souvenirs poterie tapis cuivre هدايا صناعات تقليدية تذكارات" data-g="gabes" data-m="cadeaux-artisanat">
+<a class="fiche-carte" href="../../../fiche/off-ona-169/" data-cherche="يامنة مختار Gabès نهج الجزائر عدد 22 وذرف قابس Gabès قابس Cadeaux et artisanat هدايا وصناعات تقليدية cadeaux artisanat souvenirs poterie tapis cuivre هدايا صناعات تقليدية تذكارات Tapis, tissage et literie الزربية والمفروشات والنسيج" data-g="gabes" data-m="cadeaux-artisanat" data-s="cadeaux-artisanat.tapis">
   <img class="ill-metier" src="../../../assets/metiers/cadeaux-artisanat.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">يامنة مختار</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gabès · <span data-l="fr">Gabès</span><span data-l="ar">قابس</span></span>
-  <span class="fc-metier"><span data-l="fr">Cadeaux et artisanat</span><span data-l="ar">هدايا وصناعات تقليدية</span></span>
+  <span class="fc-metier"><span data-l="fr">Cadeaux et artisanat · Tapis, tissage et literie</span><span data-l="ar">هدايا وصناعات تقليدية · الزربية والمفروشات والنسيج</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">20 815 610</bdi></span>
   <span class="fc-adresse">نهج الجزائر عدد 22 وذرف قابس</span>
   

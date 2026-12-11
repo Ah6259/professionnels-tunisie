@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,247 +44,250 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://www.justice.gov.tn/index.php?id=368" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Justice — traducteurs assermentés par langue</span><span data-l="ar">وزارة العدل — جدول المترجمين المحلفين حسب الاختصاص</span></a> — <span data-l="fr">la liste officielle des traducteurs assermentés, langue par langue</span><span data-l="ar">الجدول الرسمي للمترجمين المحلفين حسب اللغة</span></li><li><a href="https://www.justice.gov.tn/index.php?id=369" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Justice — traducteurs assermentés par région</span><span data-l="ar">وزارة العدل — جدول المترجمين المحلفين حسب الدوائر</span></a> — <span data-l="fr">la même liste officielle, classée par tribunal</span><span data-l="ar">نفس الجدول الرسمي مرتّبًا حسب المحاكم</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="traducteur.anglais" data-ar="الإنجليزية (11)" data-m="traducteur" data-nfr="Anglais" data-nar="الإنجليزية" data-n="11">Anglais (11)</option><option value="traducteur.francais" data-ar="الفرنسية (3)" data-m="traducteur" data-nfr="Français" data-nar="الفرنسية" data-n="3">Français (3)</option><option value="traducteur.italien" data-ar="الإيطالية (10)" data-m="traducteur" data-nfr="Italien" data-nar="الإيطالية" data-n="10">Italien (10)</option><option value="traducteur.allemand" data-ar="الألمانية (8)" data-m="traducteur" data-nfr="Allemand" data-nar="الألمانية" data-n="8">Allemand (8)</option><option value="traducteur.espagnol" data-ar="الإسبانية (2)" data-m="traducteur" data-nfr="Espagnol" data-nar="الإسبانية" data-n="2">Espagnol (2)</option><option value="traducteur.russe" data-ar="الروسية (1)" data-m="traducteur" data-nfr="Russe" data-nar="الروسية" data-n="1">Russe (1)</option><option value="traducteur.chinois" data-ar="الصينية (1)" data-m="traducteur" data-nfr="Chinois" data-nar="الصينية" data-n="1">Chinois (1)</option><option value="traducteur.signes" data-ar="لغة الإشارات (2)" data-m="traducteur" data-nfr="Langue des signes" data-nar="لغة الإشارات" data-n="2">Langue des signes (2)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/traducteur/nabeul/liste/index.json?v=ae89af8ef9" data-total="41"><a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-49ff794a/" data-cherche="آمنة عمران Nabeul إقامة الجوهرة البيضاء مبنى&quot;ب&quot; الطابق 2 الشقة عدد 5 حي الوفاء المرزقية نابل Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/traducteur/nabeul/liste/index.json?v=96ad256e58" data-total="41"><a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-49ff794a/" data-cherche="آمنة عمران Nabeul إقامة الجوهرة البيضاء مبنى&quot;ب&quot; الطابق 2 الشقة عدد 5 حي الوفاء المرزقية نابل Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Espagnol الإسبانية" data-g="nabeul" data-m="traducteur" data-s="traducteur.espagnol">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">آمنة عمران</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Espagnol</span><span data-l="ar">مترجم · الإسبانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">29 640 355</bdi></span>
   <span class="fc-adresse">إقامة الجوهرة البيضاء مبنى&quot;ب&quot; الطابق 2 الشقة عدد 5 حي الوفاء المرزقية نابل</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-0351c67c/" data-cherche="آية محمد Nabeul شارع البيئة فوق عزيزة قبالة محطة اللواج منزل تميم Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-0351c67c/" data-cherche="آية محمد Nabeul شارع البيئة فوق عزيزة قبالة محطة اللواج منزل تميم Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="nabeul" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">آية محمد</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">54 110 433</bdi></span>
   <span class="fc-adresse">شارع البيئة فوق عزيزة قبالة محطة اللواج منزل تميم</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-5b7a642b/" data-cherche="أحمد بن غربال Nabeul عدد 33 شارع فرنسا الطابق الثالث نابل 8000 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-5b7a642b/" data-cherche="أحمد بن غربال Nabeul عدد 33 شارع فرنسا الطابق الثالث نابل 8000 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="nabeul" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أحمد بن غربال</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">98 616 386</bdi></span>
   <span class="fc-adresse">عدد 33 شارع فرنسا الطابق الثالث نابل 8000</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-4da35c4e/" data-cherche="أحمد محمد العطوشي Nabeul شارع التحرير الحمامات Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-4da35c4e/" data-cherche="أحمد محمد العطوشي Nabeul شارع التحرير الحمامات Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="nabeul" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أحمد محمد العطوشي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">26 101 491</bdi></span>
   <span class="fc-adresse">شارع التحرير الحمامات</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-62a3e350/" data-cherche="أنس كعب Nabeul نهج قاسم الزواري حي الملعب قليبية 8090 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-62a3e350/" data-cherche="أنس كعب Nabeul نهج قاسم الزواري حي الملعب قليبية 8090 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="nabeul" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أنس كعب</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">56 554 320</bdi></span>
   <span class="fc-adresse">نهج قاسم الزواري حي الملعب قليبية 8090</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-b6c27131/" data-cherche="أيمن الحمامي Nabeul شارع الجمهورية دار شعبان الفهري نابل Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-b6c27131/" data-cherche="أيمن الحمامي Nabeul شارع الجمهورية دار شعبان الفهري نابل Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="nabeul" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أيمن الحمامي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">23 929 575</bdi></span>
   <span class="fc-adresse">شارع الجمهورية دار شعبان الفهري نابل</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-1ee1e16a/" data-cherche="إلهام البوشكاطي Nabeul 133 شارع الحبيب بورقيبة نابل 8000 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-1ee1e16a/" data-cherche="إلهام البوشكاطي Nabeul 133 شارع الحبيب بورقيبة نابل 8000 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="nabeul" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">إلهام البوشكاطي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">56 636 515</bdi></span>
   <span class="fc-adresse">133 شارع الحبيب بورقيبة نابل 8000</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-4feb2760/" data-cherche="إيمان الطيب Nabeul شارع التحرير الحنوات الحمامات (بجناب جامع السالم بالمكان ) الطابق 1 نابل Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-4feb2760/" data-cherche="إيمان الطيب Nabeul شارع التحرير الحنوات الحمامات (بجناب جامع السالم بالمكان ) الطابق 1 نابل Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="nabeul" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">إيمان الطيب</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   
   <span class="fc-adresse">شارع التحرير الحنوات الحمامات (بجناب جامع السالم بالمكان ) الطابق 1 نابل</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-00fa499d/" data-cherche="ابتسام السالمي Nabeul نهج غزة جوان دار شعبان الفهري 8011 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-00fa499d/" data-cherche="ابتسام السالمي Nabeul نهج غزة جوان دار شعبان الفهري 8011 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="nabeul" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ابتسام السالمي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">55 469 608</bdi></span>
   <span class="fc-adresse">نهج غزة جوان دار شعبان الفهري 8011</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-b833e868/" data-cherche="ادريس الشوك Nabeul نهج الطاهر بن عاشور دار شعبان 8011 نابل Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-b833e868/" data-cherche="ادريس الشوك Nabeul نهج الطاهر بن عاشور دار شعبان 8011 نابل Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="nabeul" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ادريس الشوك</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">21 086 133</bdi></span>
   <span class="fc-adresse">نهج الطاهر بن عاشور دار شعبان 8011 نابل</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-b2590cca/" data-cherche="المختار ابن عون Nabeul 13 نهج خميس التريكي (عن شارع الحبيب بورقيبة) الحمامات 8050 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-b2590cca/" data-cherche="المختار ابن عون Nabeul 13 نهج خميس التريكي (عن شارع الحبيب بورقيبة) الحمامات 8050 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="nabeul" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">المختار ابن عون</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 260 718</bdi></span>
   <span class="fc-adresse">13 نهج خميس التريكي (عن شارع الحبيب بورقيبة) الحمامات 8050</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-3bf8ec87/" data-cherche="تيسير بنعبيد Nabeul نهج تونس قربة Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-3bf8ec87/" data-cherche="تيسير بنعبيد Nabeul نهج تونس قربة Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Français الفرنسية" data-g="nabeul" data-m="traducteur" data-s="traducteur.francais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">تيسير بنعبيد</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Français</span><span data-l="ar">مترجم · الفرنسية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">51 655 093</bdi></span>
   <span class="fc-adresse">نهج تونس قربة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-17bf6aa2/" data-cherche="جمال الأشهب Nabeul شارع الجبيب بورقيبة الحمامات نابل 8050 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-17bf6aa2/" data-cherche="جمال الأشهب Nabeul شارع الجبيب بورقيبة الحمامات نابل 8050 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="nabeul" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">جمال الأشهب</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">96 992 535</bdi></span>
   <span class="fc-adresse">شارع الجبيب بورقيبة الحمامات نابل 8050</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-d00f6961/" data-cherche="حلمي نصر Nabeul حي البستان نهج الهادي الجويني Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-d00f6961/" data-cherche="حلمي نصر Nabeul حي البستان نهج الهادي الجويني Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Chinois الصينية" data-g="nabeul" data-m="traducteur" data-s="traducteur.chinois">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">حلمي نصر</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Chinois</span><span data-l="ar">مترجم · الصينية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">96 939 947</bdi></span>
   <span class="fc-adresse">حي البستان نهج الهادي الجويني</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-24c3281a/" data-cherche="رؤوف جبنون Nabeul شارع أبو ظبي كلم 3 الحمامات 8050 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-24c3281a/" data-cherche="رؤوف جبنون Nabeul شارع أبو ظبي كلم 3 الحمامات 8050 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="nabeul" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">رؤوف جبنون</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 261 276</bdi></span>
   <span class="fc-adresse">شارع أبو ظبي كلم 3 الحمامات 8050</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-64baadd0/" data-cherche="رامي زروق Nabeul البلد العربي –الحمامات 8050 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-64baadd0/" data-cherche="رامي زروق Nabeul البلد العربي –الحمامات 8050 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="nabeul" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">رامي زروق</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">26 774 599</bdi></span>
   <span class="fc-adresse">البلد العربي –الحمامات 8050</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-bd1ca2f3/" data-cherche="رانية الحجري Nabeul عمارة مسلم الطابق الثالث المكتب عدد 5 قرمبالية 8030 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-bd1ca2f3/" data-cherche="رانية الحجري Nabeul عمارة مسلم الطابق الثالث المكتب عدد 5 قرمبالية 8030 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="nabeul" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">رانية الحجري</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">26 785 974</bdi></span>
   <span class="fc-adresse">عمارة مسلم الطابق الثالث المكتب عدد 5 قرمبالية 8030</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-898dcedc/" data-cherche="رانية جوادي Nabeul عمارة مسلم الطابق الثالث المكتب عدد 5 قرمبالية 8030 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-898dcedc/" data-cherche="رانية جوادي Nabeul عمارة مسلم الطابق الثالث المكتب عدد 5 قرمبالية 8030 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="nabeul" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">رانية جوادي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">50 773 306</bdi></span>
   <span class="fc-adresse">عمارة مسلم الطابق الثالث المكتب عدد 5 قرمبالية 8030</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-90d63632/" data-cherche="ريم الدريدي Nabeul 19 نهج الخنساء بنى عبشون –قربة Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-90d63632/" data-cherche="ريم الدريدي Nabeul 19 نهج الخنساء بنى عبشون –قربة Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="nabeul" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ريم الدريدي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">27 548 656</bdi></span>
   <span class="fc-adresse">19 نهج الخنساء بنى عبشون –قربة</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-442de52b/" data-cherche="ريم بنعلية Nabeul 63 ساجة الشهداء المحفر –نابل Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-442de52b/" data-cherche="ريم بنعلية Nabeul 63 ساجة الشهداء المحفر –نابل Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Espagnol الإسبانية" data-g="nabeul" data-m="traducteur" data-s="traducteur.espagnol">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ريم بنعلية</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Espagnol</span><span data-l="ar">مترجم · الإسبانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 230 410</bdi></span>
   <span class="fc-adresse">63 ساجة الشهداء المحفر –نابل</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-93ad5140/" data-cherche="زياد الشارني Nabeul 02 مارس الحمامات نابل 8000 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-93ad5140/" data-cherche="زياد الشارني Nabeul 02 مارس الحمامات نابل 8000 Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="nabeul" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">زياد الشارني</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">22 407 603</bdi></span>
   <span class="fc-adresse">02 مارس الحمامات نابل 8000</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-eae3fa88/" data-cherche="سارة الماجري Nabeul عمارة حديدان الطابق 4 نهج علي بلهوان نابل Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-eae3fa88/" data-cherche="سارة الماجري Nabeul عمارة حديدان الطابق 4 نهج علي بلهوان نابل Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="nabeul" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">سارة الماجري</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">53 364 605</bdi></span>
   <span class="fc-adresse">عمارة حديدان الطابق 4 نهج علي بلهوان نابل</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-b04ce51f/" data-cherche="سامية القروي Nabeul مكتب عدد 406 الطابق الثالث عمارة السالمة كارفور ماركت نابل Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-b04ce51f/" data-cherche="سامية القروي Nabeul مكتب عدد 406 الطابق الثالث عمارة السالمة كارفور ماركت نابل Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="nabeul" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">سامية القروي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 231 020</bdi></span>
   <span class="fc-adresse">مكتب عدد 406 الطابق الثالث عمارة السالمة كارفور ماركت نابل</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-b0f739bf/" data-cherche="سيف بن حميدة Nabeul شارع الحبيب ثامر نابل سنتر الطابق االول 8000 نابل Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="nabeul" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-nabeul-b0f739bf/" data-cherche="سيف بن حميدة Nabeul شارع الحبيب ثامر نابل سنتر الطابق االول 8000 نابل Nabeul نابل Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="nabeul" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">سيف بن حميدة</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nabeul · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">28 703 870</bdi></span>
   <span class="fc-adresse">شارع الحبيب ثامر نابل سنتر الطابق االول 8000 نابل</span>
   

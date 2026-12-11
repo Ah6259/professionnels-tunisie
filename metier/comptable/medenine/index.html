@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,37 +44,40 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://oect.org.tn/annuaire-des-membres-de-lordre-des-experts-comptables-de-tunisie-a/" rel="noopener" target="_blank"><span data-l="fr">OECT — Ordre des experts-comptables de Tunisie</span><span data-l="ar">هيئة الخبراء المحاسبين بالبلاد التونسية</span></a> — <span data-l="fr">l'annuaire officiel des experts-comptables inscrits</span><span data-l="ar">الدليل الرسمي للخبراء المحاسبين المرسمين</span></li><li><a href="https://www.cct.tn/annuaire/" rel="noopener" target="_blank"><span data-l="fr">CCT — Compagnie des comptables de Tunisie</span><span data-l="ar">مجمع المحاسبين بالبلاد التونسية</span></a> — <span data-l="fr">l'annuaire des comptables membres, par région</span><span data-l="ar">دليل المحاسبين الأعضاء حسب الجهة</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="comptable.expert-comptable" data-ar="خبراء محاسبون (10)" data-m="comptable" data-nfr="Experts-comptables (OECT)" data-nar="خبراء محاسبون" data-n="10">Experts-comptables (OECT) (10)</option><option value="comptable.comptable" data-ar="محاسبون (2)" data-m="comptable" data-nfr="Comptables (Ordre des comptables)" data-nar="محاسبون" data-n="2">Comptables (Ordre des comptables) (2)</option><option value="comptable.audit" data-ar="التدقيق ومراقبة الحسابات (2)" data-m="comptable" data-nfr="Audit et commissariat aux comptes" data-nar="التدقيق ومراقبة الحسابات" data-n="2">Audit et commissariat aux comptes (2)</option><option value="comptable.conseil" data-ar="الاستشارة والتصرف (1)" data-m="comptable" data-nfr="Conseil et gestion d'entreprise" data-nar="الاستشارة والتصرف" data-n="1">Conseil et gestion d'entreprise (1)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/co-off-oect-11448/" data-cherche="Abdennaceur Ben Mabrouk Médenine Parc d'activité économique Zarzis 4170 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="medenine" data-m="comptable">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/co-off-oect-11448/" data-cherche="Abdennaceur Ben Mabrouk Médenine Parc d'activité économique Zarzis 4170 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="medenine" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Abdennaceur Ben Mabrouk</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   
   <span class="fc-adresse">Parc d'activité économique Zarzis 4170</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-2444/" data-cherche="BM AUDIT Médenine Rue des Martyrs BEN GUERDANE 4160 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="medenine" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-2444/" data-cherche="BM AUDIT Médenine Rue des Martyrs BEN GUERDANE 4160 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات" data-g="medenine" data-m="comptable" data-s="comptable.expert-comptable comptable.audit">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BM AUDIT</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">75 710 146</bdi></span>
   <span class="fc-adresse">Rue des Martyrs BEN GUERDANE 4160</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-2662/" data-cherche="BM Expertise Comptable Audit et Conseil Médenine Parc des activités économiques Zarzis Smart Center 2 Zarzis 4170 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="medenine" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-2662/" data-cherche="BM Expertise Comptable Audit et Conseil Médenine Parc des activités économiques Zarzis Smart Center 2 Zarzis 4170 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="medenine" data-m="comptable" data-s="comptable.expert-comptable comptable.audit comptable.conseil">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BM Expertise Comptable Audit et Conseil</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   
   <span class="fc-adresse">Parc des activités économiques Zarzis Smart Center 2 Zarzis 4170</span>
   
@@ -89,92 +92,92 @@
   <span class="fc-adresse">Immeuble Satouri, route du Phare, 4116 Djerba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-11138/" data-cherche="Faten Saidi Médenine Rue 2 mai 1966 Route de Tataouine Immeuble Essid, 3ème étage, Bureau 24 Medenine 4100 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="medenine" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-11138/" data-cherche="Faten Saidi Médenine Rue 2 mai 1966 Route de Tataouine Immeuble Essid, 3ème étage, Bureau 24 Medenine 4100 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="medenine" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Faten Saidi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">75 649 222</bdi></span>
   <span class="fc-adresse">Rue 2 mai 1966 Route de Tataouine Immeuble Essid, 3ème étage, Bureau 24 Medenine 4100</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-web-medenine-oct-jamel-guetat/" data-cherche="Jamel GUETAT Médenine BP N°189 Ben Guerden Mednine 4170 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="medenine" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-web-medenine-oct-jamel-guetat/" data-cherche="Jamel GUETAT Médenine BP N°189 Ben Guerden Mednine 4170 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Comptables (Ordre des comptables) محاسبون" data-g="medenine" data-m="comptable" data-s="comptable.comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Jamel GUETAT</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Comptables (Ordre des comptables)</span><span data-l="ar">محاسب · محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">75 642 951</bdi></span>
   <span class="fc-adresse">BP N°189 Ben Guerden Mednine 4170</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-web-medenine-oect-kamel-cherif/" data-cherche="Kamel CHERIF Médenine Route de l'aéroport Immeuble Chokri Abdeljaoueb Mellita Djerba 4115 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="medenine" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-web-medenine-oect-kamel-cherif/" data-cherche="Kamel CHERIF Médenine Route de l'aéroport Immeuble Chokri Abdeljaoueb Mellita Djerba 4115 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="medenine" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Kamel CHERIF</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">20 102 173</bdi></span>
   <span class="fc-adresse">Route de l'aéroport Immeuble Chokri Abdeljaoueb Mellita Djerba 4115</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1681/" data-cherche="Lazhar Bouaziz Médenine RUE EL KAWTHAR HT SOUK Djerba 4180 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="medenine" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1681/" data-cherche="Lazhar Bouaziz Médenine RUE EL KAWTHAR HT SOUK Djerba 4180 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="medenine" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Lazhar Bouaziz</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">75 652 930</bdi></span>
   <span class="fc-adresse">RUE EL KAWTHAR HT SOUK Djerba 4180</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-web-medenine-oect-moez-ellafi/" data-cherche="Moez ELLAFI Médenine Route Tataouine Medenine Immeuble Filali 2ème Etage Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="medenine" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-web-medenine-oect-moez-ellafi/" data-cherche="Moez ELLAFI Médenine Route Tataouine Medenine Immeuble Filali 2ème Etage Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="medenine" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Moez ELLAFI</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">51 939 283</bdi></span>
   <span class="fc-adresse">Route Tataouine Medenine Immeuble Filali 2ème Etage</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1843/" data-cherche="Mohamed Ali Gantri Médenine 25 AVENUE HABIB BOURGUIBA IMM LASSOUED 2EME ETAGE ZARZIS MEDNINE Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="medenine" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1843/" data-cherche="Mohamed Ali Gantri Médenine 25 AVENUE HABIB BOURGUIBA IMM LASSOUED 2EME ETAGE ZARZIS MEDNINE Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="medenine" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Mohamed Ali Gantri</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">75 681 466</bdi></span>
   <span class="fc-adresse">25 AVENUE HABIB BOURGUIBA IMM LASSOUED 2EME ETAGE ZARZIS MEDNINE</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1847/" data-cherche="Mohamed Chafroud Médenine Appt 267 Cité Riyadh Awled Amor Djerba 4113 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="medenine" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1847/" data-cherche="Mohamed Chafroud Médenine Appt 267 Cité Riyadh Awled Amor Djerba 4113 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="medenine" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Mohamed Chafroud</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">28 705 818</bdi></span>
   <span class="fc-adresse">Appt 267 Cité Riyadh Awled Amor Djerba 4113</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-web-medenine-oct-mohamed-rajah/" data-cherche="Mohamed RAJAH Médenine Route ben garden Km 1.5 MEDNINE 4100 4100 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="medenine" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-web-medenine-oct-mohamed-rajah/" data-cherche="Mohamed RAJAH Médenine Route ben garden Km 1.5 MEDNINE 4100 4100 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Comptables (Ordre des comptables) محاسبون" data-g="medenine" data-m="comptable" data-s="comptable.comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Mohamed RAJAH</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Comptables (Ordre des comptables)</span><span data-l="ar">محاسب · محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">75 645 619</bdi></span>
   <span class="fc-adresse">Route ben garden Km 1.5 MEDNINE 4100 4100</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1537/" data-cherche="Mokhtar Mrad Médenine RTE MARTYRS RESIDENCE CHOUAT Benguerdene 4160 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="medenine" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1537/" data-cherche="Mokhtar Mrad Médenine RTE MARTYRS RESIDENCE CHOUAT Benguerdene 4160 Médenine مدنين Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="medenine" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Mokhtar Mrad</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Médenine · <span data-l="fr">Médenine</span><span data-l="ar">مدنين</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">75 710 146</bdi></span>
   <span class="fc-adresse">RTE MARTYRS RESIDENCE CHOUAT Benguerdene 4160</span>
   

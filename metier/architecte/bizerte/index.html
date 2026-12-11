@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,247 +44,250 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://oat.tn/oat24/fr/finduser.html" rel="noopener" target="_blank"><span data-l="fr">OAT — Ordre des architectes de Tunisie</span><span data-l="ar">هيئة المهندسين المعماريين التونسيين</span></a> — <span data-l="fr">trouver un architecte inscrit à l'Ordre</span><span data-l="ar">البحث عن مهندس معماري مرسّم بالهيئة</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="architecte.architecte" data-ar="مهندسون معماريون (89)" data-m="architecte" data-nfr="Architectes (Ordre des architectes)" data-nar="مهندسون معماريون" data-n="89">Architectes (Ordre des architectes) (89)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/architecte/bizerte/liste/index.json?v=79d9e136d1" data-total="89"><a class="fiche-carte" href="../../../fiche/off-oat-A999966040800/" data-cherche="ACHOUR Mourad Menzel Bourguiba 31 Rue Bassatine - 7050 - Menzel Bourguiba Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/architecte/bizerte/liste/index.json?v=3d6acac247" data-total="89"><a class="fiche-carte" href="../../../fiche/off-oat-A999966040800/" data-cherche="ACHOUR Mourad Menzel Bourguiba 31 Rue Bassatine - 7050 - Menzel Bourguiba Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ACHOUR Mourad</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Menzel Bourguiba · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 461 252</bdi></span>
   <span class="fc-adresse">31 Rue Bassatine - 7050 - Menzel Bourguiba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A080877261000/" data-cherche="AKKARI Hamed Aousja Av. de l'Environnement - 7014 - Aousja Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A080877261000/" data-cherche="AKKARI Hamed Aousja Av. de l'Environnement - 7014 - Aousja Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AKKARI Hamed</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Aousja · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Av. de l'Environnement - 7014 - Aousja</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A939364030600/" data-cherche="ALLOUCHE Hammouda Mateur Imm.Mateur Centre Place de Tunis - 7030 - Mateur Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A939364030600/" data-cherche="ALLOUCHE Hammouda Mateur Imm.Mateur Centre Place de Tunis - 7030 - Mateur Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ALLOUCHE Hammouda</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mateur · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Imm.Mateur Centre Place de Tunis - 7030 - Mateur</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A080881220500/" data-cherche="AMRAOUI Bassem Bizerte Rue Monji Slim Imm 2 Hipo Zaritus 1er Etage - 7000 - Bizerte Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A080881220500/" data-cherche="AMRAOUI Bassem Bizerte Rue Monji Slim Imm 2 Hipo Zaritus 1er Etage - 7000 - Bizerte Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AMRAOUI Bassem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 420 898</bdi></span>
   <span class="fc-adresse">Rue Monji Slim Imm 2 Hipo Zaritus 1er Etage - 7000 - Bizerte</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A121283150700/" data-cherche="ATTIG HAMILA Jihéne Menzel Bourguiba Av de l'Indépendance Imm Youssef Attig - 7050 - Menzel Bourguiba Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A121283150700/" data-cherche="ATTIG HAMILA Jihéne Menzel Bourguiba Av de l'Indépendance Imm Youssef Attig - 7050 - Menzel Bourguiba Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ATTIG HAMILA Jihéne</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Menzel Bourguiba · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Av de l'Indépendance Imm Youssef Attig - 7050 - Menzel Bourguiba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A070779260300/" data-cherche="BARGUELLIL Mejdi Ras Jebal Rue Mosquée Lazhar - 7070 - Ras Jebal Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A070779260300/" data-cherche="BARGUELLIL Mejdi Ras Jebal Rue Mosquée Lazhar - 7070 - Ras Jebal Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BARGUELLIL Mejdi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ras Jebal · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Rue Mosquée Lazhar - 7070 - Ras Jebal</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A111182111000/" data-cherche="BATTI Ibtissem Menzel Jemil 38 Av.Habib Bourguiba - 7080 - Menzel Jemil Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A111182111000/" data-cherche="BATTI Ibtissem Menzel Jemil 38 Av.Habib Bourguiba - 7080 - Menzel Jemil Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BATTI Ibtissem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Menzel Jemil · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 446 715</bdi></span>
   <span class="fc-adresse">38 Av.Habib Bourguiba - 7080 - Menzel Jemil</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A939363250900/" data-cherche="BEJAOUI Férid Menzel Bourguiba Rue Avicenne face cinéma Métropole - 7050 - Menzel Bourguiba Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A939363250900/" data-cherche="BEJAOUI Férid Menzel Bourguiba Rue Avicenne face cinéma Métropole - 7050 - Menzel Bourguiba Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEJAOUI Férid</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Menzel Bourguiba · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 470 198</bdi></span>
   <span class="fc-adresse">Rue Avicenne face cinéma Métropole - 7050 - Menzel Bourguiba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A100984181000/" data-cherche="BEJAOUI Hager Menzel Bourguiba Rue Hassen Gambari - 7050 - Menzel Bourguiba Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A100984181000/" data-cherche="BEJAOUI Hager Menzel Bourguiba Rue Hassen Gambari - 7050 - Menzel Bourguiba Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEJAOUI Hager</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Menzel Bourguiba · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Rue Hassen Gambari - 7050 - Menzel Bourguiba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A111186021100/" data-cherche="BEN ABDALLAH Farah Bizerte 36 Rue Moncef Bey - 7000 - Bizerte Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A111186021100/" data-cherche="BEN ABDALLAH Farah Bizerte 36 Rue Moncef Bey - 7000 - Bizerte Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN ABDALLAH Farah</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 530 217</bdi></span>
   <span class="fc-adresse">36 Rue Moncef Bey - 7000 - Bizerte</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A141489311000/" data-cherche="BEN ABDENNOUR Taher Bizerte 58 S1 Imm. Touring Espagne - 7000 - Bizerte Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A141489311000/" data-cherche="BEN ABDENNOUR Taher Bizerte 58 S1 Imm. Touring Espagne - 7000 - Bizerte Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN ABDENNOUR Taher</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 429 971</bdi></span>
   <span class="fc-adresse">58 S1 Imm. Touring Espagne - 7000 - Bizerte</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A171686231000/" data-cherche="BEN ACHOUR Ahmed Ras Jebel Rue d'Alger - 7070 - Ras Jebel Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A171686231000/" data-cherche="BEN ACHOUR Ahmed Ras Jebel Rue d'Alger - 7070 - Ras Jebel Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN ACHOUR Ahmed</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ras Jebel · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Rue d'Alger - 7070 - Ras Jebel</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A141185160900/" data-cherche="BEN AHMED Mohamed Metline Avenue 20 Mars - 7034 - Metline Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A141185160900/" data-cherche="BEN AHMED Mohamed Metline Avenue 20 Mars - 7034 - Metline Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN AHMED Mohamed</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Metline · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Avenue 20 Mars - 7034 - Metline</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A131284250100/" data-cherche="BEN AZIZA Hosni Ras Jebel Avenue d'Afrique - 7070 - Ras Jebel Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A131284250100/" data-cherche="BEN AZIZA Hosni Ras Jebel Avenue d'Afrique - 7070 - Ras Jebel Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN AZIZA Hosni</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ras Jebel · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 456 322</bdi></span>
   <span class="fc-adresse">Avenue d'Afrique - 7070 - Ras Jebel</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A060679300300/" data-cherche="BEN AZIZA Manel Bizerte 52 Rue de Russie, 1er Etage, APP N°5 - 7000 - Bizerte Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A060679300300/" data-cherche="BEN AZIZA Manel Bizerte 52 Rue de Russie, 1er Etage, APP N°5 - 7000 - Bizerte Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN AZIZA Manel</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">52 Rue de Russie, 1er Etage, APP N°5 - 7000 - Bizerte</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A020274250800/" data-cherche="BEN CHAABANE Badreddine Bizerte Rue du 08 janvier 1938 Galerie des Arts Apt.N°7 - 7000 - Bizerte Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A020274250800/" data-cherche="BEN CHAABANE Badreddine Bizerte Rue du 08 janvier 1938 Galerie des Arts Apt.N°7 - 7000 - Bizerte Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN CHAABANE Badreddine</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Rue du 08 janvier 1938 Galerie des Arts Apt.N°7 - 7000 - Bizerte</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A201994020900/" data-cherche="BEN FRAJ Arij Menzel Abderrahmen 66 Av. Habib Bourguiba - 7035 - Menzel Abderrahmen Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A201994020900/" data-cherche="BEN FRAJ Arij Menzel Abderrahmen 66 Av. Habib Bourguiba - 7035 - Menzel Abderrahmen Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN FRAJ Arij</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Menzel Abderrahmen · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">66 Av. Habib Bourguiba - 7035 - Menzel Abderrahmen</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A171590010101/" data-cherche="BEN GARA Safa Ghar El Melh 36 Avenue Habib Bougatfa - 7033 - Ghar El Melh Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A171590010101/" data-cherche="BEN GARA Safa Ghar El Melh 36 Avenue Habib Bougatfa - 7033 - Ghar El Melh Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN GARA Safa</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ghar El Melh · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">36 Avenue Habib Bougatfa - 7033 - Ghar El Melh</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A161589120600/" data-cherche="BEN KHALFALLAH Halim Bizerte N°1, Imm. les arcades, Avenue Mongi Slim - 7000 - Bizerte Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A161589120600/" data-cherche="BEN KHALFALLAH Halim Bizerte N°1, Imm. les arcades, Avenue Mongi Slim - 7000 - Bizerte Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN KHALFALLAH Halim</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">N°1, Imm. les arcades, Avenue Mongi Slim - 7000 - Bizerte</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A878454300500/" data-cherche="BEN MOHRA Abdelaziz Ras Jebel Rue Ibn Khaldoun - 7070 - Ras Jebel Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A878454300500/" data-cherche="BEN MOHRA Abdelaziz Ras Jebel Rue Ibn Khaldoun - 7070 - Ras Jebel Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN MOHRA Abdelaziz</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ras Jebel · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">Rue Ibn Khaldoun - 7070 - Ras Jebel</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A101083190800/" data-cherche="BEN REJEB Yosra Ras Jebal Av. 9 Avril 1938 - 7070 - Ras Jebal Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A101083190800/" data-cherche="BEN REJEB Yosra Ras Jebal Av. 9 Avril 1938 - 7070 - Ras Jebal Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN REJEB Yosra</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ras Jebal · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 457 459</bdi></span>
   <span class="fc-adresse">Av. 9 Avril 1938 - 7070 - Ras Jebal</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A100984030800/" data-cherche="BEN ROMDHANE SEJIL Fattoum Bizerte 03 Av. Taieb Mhiri App 12 - 7000 - Bizerte Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A100984030800/" data-cherche="BEN ROMDHANE SEJIL Fattoum Bizerte 03 Av. Taieb Mhiri App 12 - 7000 - Bizerte Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN ROMDHANE SEJIL Fattoum</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 436 953</bdi></span>
   <span class="fc-adresse">03 Av. Taieb Mhiri App 12 - 7000 - Bizerte</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A141489220100/" data-cherche="BEN SALEM Farah Menzel Bourguiba 18 rue Taieb Takaya - 7050 - Menzel Bourguiba Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A141489220100/" data-cherche="BEN SALEM Farah Menzel Bourguiba 18 rue Taieb Takaya - 7050 - Menzel Bourguiba Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BEN SALEM Farah</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Menzel Bourguiba · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   
   <span class="fc-adresse">18 rue Taieb Takaya - 7050 - Menzel Bourguiba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-oat-A040475140100/" data-cherche="BOUACHIR Slim Menzel Jemil 09, rue Abdelaziz Thaalbi - 7080 - Menzel Jemil Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء" data-g="bizerte" data-m="architecte">
+<a class="fiche-carte" href="../../../fiche/off-oat-A040475140100/" data-cherche="BOUACHIR Slim Menzel Jemil 09, rue Abdelaziz Thaalbi - 7080 - Menzel Jemil Bizerte بنزرت Architecte مهندس معماري architecte architecture plan permis de bâtir construction maison مهندس معماري هندسة معمارية مثال بناء رخصة بناء Architectes (Ordre des architectes) مهندسون معماريون" data-g="bizerte" data-m="architecte" data-s="architecte.architecte">
   <img class="ill-metier" src="../../../assets/metiers/architecte.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">BOUACHIR Slim</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Menzel Jemil · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Architecte</span><span data-l="ar">مهندس معماري</span></span>
+  <span class="fc-metier"><span data-l="fr">Architecte · Architectes (Ordre des architectes)</span><span data-l="ar">مهندس معماري · مهندسون معماريون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 490 860</bdi></span>
   <span class="fc-adresse">09, rue Abdelaziz Thaalbi - 7080 - Menzel Jemil</span>
   

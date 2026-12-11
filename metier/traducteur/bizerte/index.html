@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,17 +44,20 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://www.justice.gov.tn/index.php?id=368" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Justice — traducteurs assermentés par langue</span><span data-l="ar">وزارة العدل — جدول المترجمين المحلفين حسب الاختصاص</span></a> — <span data-l="fr">la liste officielle des traducteurs assermentés, langue par langue</span><span data-l="ar">الجدول الرسمي للمترجمين المحلفين حسب اللغة</span></li><li><a href="https://www.justice.gov.tn/index.php?id=369" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Justice — traducteurs assermentés par région</span><span data-l="ar">وزارة العدل — جدول المترجمين المحلفين حسب الدوائر</span></a> — <span data-l="fr">la même liste officielle, classée par tribunal</span><span data-l="ar">نفس الجدول الرسمي مرتّبًا حسب المحاكم</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="traducteur.anglais" data-ar="الإنجليزية (11)" data-m="traducteur" data-nfr="Anglais" data-nar="الإنجليزية" data-n="11">Anglais (11)</option><option value="traducteur.italien" data-ar="الإيطالية (3)" data-m="traducteur" data-nfr="Italien" data-nar="الإيطالية" data-n="3">Italien (3)</option><option value="traducteur.allemand" data-ar="الألمانية (2)" data-m="traducteur" data-nfr="Allemand" data-nar="الألمانية" data-n="2">Allemand (2)</option><option value="traducteur.espagnol" data-ar="الإسبانية (1)" data-m="traducteur" data-nfr="Espagnol" data-nar="الإسبانية" data-n="1">Espagnol (1)</option><option value="traducteur.chinois" data-ar="الصينية (3)" data-m="traducteur" data-nfr="Chinois" data-nar="الصينية" data-n="3">Chinois (3)</option><option value="traducteur.signes" data-ar="لغة الإشارات (1)" data-m="traducteur" data-nfr="Langue des signes" data-nar="لغة الإشارات" data-n="1">Langue des signes (1)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-d43187db/" data-cherche="آسية البحري Bizerte نهج محمد صالح الدريدي راس الجبل بنزرت Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-d43187db/" data-cherche="آسية البحري Bizerte نهج محمد صالح الدريدي راس الجبل بنزرت Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="bizerte" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">آسية البحري</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">23 328 852</bdi></span>
   <span class="fc-adresse">نهج محمد صالح الدريدي راس الجبل بنزرت</span>
   
@@ -69,32 +72,32 @@
   <span class="fc-adresse">01 شارع الطيب المهيري بنزرت شقة عدد 07 الطابق الثاني</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-abbb10c4/" data-cherche="أمل المكي Bizerte 55 نهج الجزئر بنزرت Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-abbb10c4/" data-cherche="أمل المكي Bizerte 55 نهج الجزئر بنزرت Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Chinois الصينية" data-g="bizerte" data-m="traducteur" data-s="traducteur.chinois">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أمل المكي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Chinois</span><span data-l="ar">مترجم · الصينية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 432 729</bdi></span>
   <span class="fc-adresse">55 نهج الجزئر بنزرت</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-3346d2e9/" data-cherche="أميمة المحواشي Bizerte شارع البيئة Imm communicaزرزونة بنزرت 7021 Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-3346d2e9/" data-cherche="أميمة المحواشي Bizerte شارع البيئة Imm communicaزرزونة بنزرت 7021 Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Chinois الصينية" data-g="bizerte" data-m="traducteur" data-s="traducteur.chinois">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">أميمة المحواشي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Chinois</span><span data-l="ar">مترجم · الصينية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">25 088 401</bdi></span>
   <span class="fc-adresse">شارع البيئة Imm communicaزرزونة بنزرت 7021</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-15237ad8/" data-cherche="إحسان العرفاوي Bizerte الطابق االول زنقة الطبربي عدد 12 سيدي سالم Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-15237ad8/" data-cherche="إحسان العرفاوي Bizerte الطابق االول زنقة الطبربي عدد 12 سيدي سالم Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="bizerte" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">إحسان العرفاوي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">24 976 478</bdi></span>
   <span class="fc-adresse">الطابق االول زنقة الطبربي عدد 12 سيدي سالم</span>
   
@@ -119,172 +122,172 @@
   <span class="fc-adresse">نهج الشمال عدد 5 بنزرت</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-cb937db3/" data-cherche="خلود البجاوي Bizerte 3 ساحة اتحاد المغرب العربي 7000 بنزرت Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-cb937db3/" data-cherche="خلود البجاوي Bizerte 3 ساحة اتحاد المغرب العربي 7000 بنزرت Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Langue des signes لغة الإشارات" data-g="bizerte" data-m="traducteur" data-s="traducteur.signes">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">خلود البجاوي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Langue des signes</span><span data-l="ar">مترجم · لغة الإشارات</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">99 191 515</bdi></span>
   <span class="fc-adresse">3 ساحة اتحاد المغرب العربي 7000 بنزرت</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-96042186/" data-cherche="رحاب العويديدي Bizerte 41 عمارة القروي نهج الجزائر مكتب 3.6 الطابق3 بنزرت 7000 Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-96042186/" data-cherche="رحاب العويديدي Bizerte 41 عمارة القروي نهج الجزائر مكتب 3.6 الطابق3 بنزرت 7000 Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="bizerte" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">رحاب العويديدي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">54 626 277</bdi></span>
   <span class="fc-adresse">41 عمارة القروي نهج الجزائر مكتب 3.6 الطابق3 بنزرت 7000</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-3a30ce2b/" data-cherche="رمزي الذوادي Bizerte 55 شارع الجزائر بنزرت Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-3a30ce2b/" data-cherche="رمزي الذوادي Bizerte 55 شارع الجزائر بنزرت Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="bizerte" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">رمزي الذوادي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">97 354 338</bdi></span>
   <span class="fc-adresse">55 شارع الجزائر بنزرت</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-9c1329c2/" data-cherche="ريم الثامري Bizerte 72 شارع ابن خلدون عمار بكار الطابق الثالث بنزرت Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-9c1329c2/" data-cherche="ريم الثامري Bizerte 72 شارع ابن خلدون عمار بكار الطابق الثالث بنزرت Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="bizerte" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ريم الثامري</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">29 294 668</bdi></span>
   <span class="fc-adresse">72 شارع ابن خلدون عمار بكار الطابق الثالث بنزرت</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-8df3ec2d/" data-cherche="سعيدة بوجالل Bizerte حي الجالء 2 بنزرت 7000 Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-8df3ec2d/" data-cherche="سعيدة بوجالل Bizerte حي الجالء 2 بنزرت 7000 Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="bizerte" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">سعيدة بوجالل</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">22 997 406</bdi></span>
   <span class="fc-adresse">حي الجالء 2 بنزرت 7000</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-379ef56f/" data-cherche="شيماء الدريدي Bizerte شارع فرحات حشاد قبالة ساحة بوثينة ماطر 7030 بنزرت Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-379ef56f/" data-cherche="شيماء الدريدي Bizerte شارع فرحات حشاد قبالة ساحة بوثينة ماطر 7030 بنزرت Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="bizerte" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">شيماء الدريدي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">50 587 891</bdi></span>
   <span class="fc-adresse">شارع فرحات حشاد قبالة ساحة بوثينة ماطر 7030 بنزرت</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-ec40e138/" data-cherche="شيماء نبيل Bizerte باب ماطر شارع الحبيب بورقيبة عمارة فينزيا الطابق الثالث Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-ec40e138/" data-cherche="شيماء نبيل Bizerte باب ماطر شارع الحبيب بورقيبة عمارة فينزيا الطابق الثالث Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="bizerte" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">شيماء نبيل</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">53 961 503</bdi></span>
   <span class="fc-adresse">باب ماطر شارع الحبيب بورقيبة عمارة فينزيا الطابق الثالث</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-515fa0c1/" data-cherche="علجية الحجام Bizerte بنزرت الحويض اوتيك 7060 Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-515fa0c1/" data-cherche="علجية الحجام Bizerte بنزرت الحويض اوتيك 7060 Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Chinois الصينية" data-g="bizerte" data-m="traducteur" data-s="traducteur.chinois">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">علجية الحجام</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Chinois</span><span data-l="ar">مترجم · الصينية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">28 046 959</bdi></span>
   <span class="fc-adresse">بنزرت الحويض اوتيك 7060</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-ed572a7e/" data-cherche="غادة رويس Bizerte 04 نهج تونس 700 بنزرت بجانب القباضة المالية Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-ed572a7e/" data-cherche="غادة رويس Bizerte 04 نهج تونس 700 بنزرت بجانب القباضة المالية Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="bizerte" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">غادة رويس</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 433 604</bdi></span>
   <span class="fc-adresse">04 نهج تونس 700 بنزرت بجانب القباضة المالية</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-b36b21a0/" data-cherche="مجدي المدلل Bizerte كحل المخابرة 22 نهج هانون بنزرت 7000 Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-b36b21a0/" data-cherche="مجدي المدلل Bizerte كحل المخابرة 22 نهج هانون بنزرت 7000 Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Allemand الألمانية" data-g="bizerte" data-m="traducteur" data-s="traducteur.allemand">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">مجدي المدلل</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Allemand</span><span data-l="ar">مترجم · الألمانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">97 496 986</bdi></span>
   <span class="fc-adresse">كحل المخابرة 22 نهج هانون بنزرت 7000</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-c73a349f/" data-cherche="محمد الشريف الزرعي Bizerte 05 زنقة رابح الحديد بنزرت المدينة 7000 Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-c73a349f/" data-cherche="محمد الشريف الزرعي Bizerte 05 زنقة رابح الحديد بنزرت المدينة 7000 Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="bizerte" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">محمد الشريف الزرعي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">20 161 351</bdi></span>
   <span class="fc-adresse">05 زنقة رابح الحديد بنزرت المدينة 7000</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-916a0add/" data-cherche="محمد ياسين زايدي Bizerte نهج المنجي سليم عدد 25الطابق الأول بنزرت 7000 Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-916a0add/" data-cherche="محمد ياسين زايدي Bizerte نهج المنجي سليم عدد 25الطابق الأول بنزرت 7000 Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="bizerte" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">محمد ياسين زايدي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">24 627 423</bdi></span>
   <span class="fc-adresse">نهج المنجي سليم عدد 25الطابق الأول بنزرت 7000</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-da1cb92e/" data-cherche="مروة الميلياني Bizerte نهج 02 مارس 1934 زاوية نهج إسطنبول Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-da1cb92e/" data-cherche="مروة الميلياني Bizerte نهج 02 مارس 1934 زاوية نهج إسطنبول Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="bizerte" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">مروة الميلياني</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">28 857 177</bdi></span>
   <span class="fc-adresse">نهج 02 مارس 1934 زاوية نهج إسطنبول</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-2c962bdf/" data-cherche="مريم امبارك Bizerte نهج الرياض راس الجبل 7070 بنزرت Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-2c962bdf/" data-cherche="مريم امبارك Bizerte نهج الرياض راس الجبل 7070 بنزرت Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Italien الإيطالية" data-g="bizerte" data-m="traducteur" data-s="traducteur.italien">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">مريم امبارك</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Italien</span><span data-l="ar">مترجم · الإيطالية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">28 685 615</bdi></span>
   <span class="fc-adresse">نهج الرياض راس الجبل 7070 بنزرت</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-ae2768f5/" data-cherche="هبة الصادقي Bizerte 38 نهج لبمنصف باي بنزرت الطابق الثاني Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-ae2768f5/" data-cherche="هبة الصادقي Bizerte 38 نهج لبمنصف باي بنزرت الطابق الثاني Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="bizerte" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">هبة الصادقي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">29 955 468</bdi></span>
   <span class="fc-adresse">38 نهج لبمنصف باي بنزرت الطابق الثاني</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-b24cd10b/" data-cherche="وئام الفطناسي Bizerte 72 شارع إبن خلدون عمارة بكار 7000 بنزرت Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-b24cd10b/" data-cherche="وئام الفطناسي Bizerte 72 شارع إبن خلدون عمارة بكار 7000 بنزرت Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Anglais الإنجليزية" data-g="bizerte" data-m="traducteur" data-s="traducteur.anglais">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">وئام الفطناسي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Anglais</span><span data-l="ar">مترجم · الإنجليزية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">23 783 903</bdi></span>
   <span class="fc-adresse">72 شارع إبن خلدون عمارة بكار 7000 بنزرت</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-c3cdfa1c/" data-cherche="ياسمين الجربي Bizerte 5 نهج الشمال بنزرت 7000 Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف" data-g="bizerte" data-m="traducteur">
+<a class="fiche-carte" href="../../../fiche/an-off-mj-traducteur-bizerte-c3cdfa1c/" data-cherche="ياسمين الجربي Bizerte 5 نهج الشمال بنزرت 7000 Bizerte بنزرت Traducteur مترجم traducteur traduction traducteur assermenté interprète مترجم ترجمة مترجم محلف Espagnol الإسبانية" data-g="bizerte" data-m="traducteur" data-s="traducteur.espagnol">
   <img class="ill-metier" src="../../../assets/metiers/traducteur.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ياسمين الجربي</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bizerte · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Traducteur</span><span data-l="ar">مترجم</span></span>
+  <span class="fc-metier"><span data-l="fr">Traducteur · Espagnol</span><span data-l="ar">مترجم · الإسبانية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">25 726 451</bdi></span>
   <span class="fc-adresse">5 نهج الشمال بنزرت 7000</span>
   

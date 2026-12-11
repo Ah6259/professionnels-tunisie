@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,247 +44,250 @@
 <main class="wrap">
   
   
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="laboratoire.biologie-clinique" data-ar="البيولوجيا السريرية (19)" data-m="laboratoire" data-nfr="Biologie clinique (analyses générales)" data-nar="البيولوجيا السريرية" data-n="19">Biologie clinique (analyses générales) (19)</option><option value="laboratoire.hematologie" data-ar="أمراض الدم (تحاليل) (2)" data-m="laboratoire" data-nfr="Hématologie (sang)" data-nar="أمراض الدم (تحاليل)" data-n="2">Hématologie (sang) (2)</option><option value="laboratoire.biochimie" data-ar="الكيمياء الحيوية (7)" data-m="laboratoire" data-nfr="Biochimie" data-nar="الكيمياء الحيوية" data-n="7">Biochimie (7)</option><option value="laboratoire.microbiologie" data-ar="علم الجراثيم والأحياء الدقيقة (2)" data-m="laboratoire" data-nfr="Bactériologie et microbiologie" data-nar="علم الجراثيم والأحياء الدقيقة" data-n="2">Bactériologie et microbiologie (2)</option><option value="laboratoire.anatomie-pathologique" data-ar="التشريح المرضي (3)" data-m="laboratoire" data-nfr="Anatomie pathologique (biopsies)" data-nar="التشريح المرضي" data-n="3">Anatomie pathologique (biopsies) (3)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/laboratoire/monastir/liste/index.json?v=d13a0c925d" data-total="34"><a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-cc445a3d/" data-cherche="Laboratoire d'analyses Abir Abid Jemmal Centre Medicale Sarraj Rue Hassen Borji 5020 Jemmal Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/laboratoire/monastir/liste/index.json?v=e6cd81df33" data-total="34"><a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-cc445a3d/" data-cherche="Laboratoire d'analyses Abir Abid Jemmal Centre Medicale Sarraj Rue Hassen Borji 5020 Jemmal Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Abir Abid</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jemmal · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Centre Medicale Sarraj Rue Hassen Borji 5020 Jemmal</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-dd7355e7/" data-cherche="Laboratoire d'analyses Ahmed Hamzaoui Ksar Hellal App B 1-2-3 -6 Etage N 3 Imm Mansour Et Mansoura Ksar Hellal 5070 Ksar Hellal Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-dd7355e7/" data-cherche="Laboratoire d'analyses Ahmed Hamzaoui Ksar Hellal App B 1-2-3 -6 Etage N 3 Imm Mansour Et Mansoura Ksar Hellal 5070 Ksar Hellal Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Ahmed Hamzaoui</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ksar Hellal · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">App B 1-2-3 -6 Etage N 3 Imm Mansour Et Mansoura Ksar Hellal 5070 Ksar Hellal</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-f34d6783/" data-cherche="Laboratoire d'analyses Ahmed Hemidet Monastir Av Du Combattant Supreme , Imm Ruspina Medicale , 1Er Etage 5000 Monastir Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-f34d6783/" data-cherche="Laboratoire d'analyses Ahmed Hemidet Monastir Av Du Combattant Supreme , Imm Ruspina Medicale , 1Er Etage 5000 Monastir Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Ahmed Hemidet</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Monastir · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Av Du Combattant Supreme , Imm Ruspina Medicale , 1Er Etage 5000 Monastir</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-4d24fbe7/" data-cherche="Laboratoire d'analyses Amine Bouzir Ksar Hellal Avenue Habib Bourguiba Imm Meriem 5070 Ksar Hellal Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-4d24fbe7/" data-cherche="Laboratoire d'analyses Amine Bouzir Ksar Hellal Avenue Habib Bourguiba Imm Meriem 5070 Ksar Hellal Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Amine Bouzir</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ksar Hellal · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Avenue Habib Bourguiba Imm Meriem 5070 Ksar Hellal</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-468a096b/" data-cherche="Laboratoire d'analyses Asma Bouaouina Benane Ave Habib Bourguiba Immeuble Benane 3Eme Etage 5025 Benane Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-468a096b/" data-cherche="Laboratoire d'analyses Asma Bouaouina Benane Ave Habib Bourguiba Immeuble Benane 3Eme Etage 5025 Benane Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Asma Bouaouina</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Benane · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">Ave Habib Bourguiba Immeuble Benane 3Eme Etage 5025 Benane</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-9ed34d3b/" data-cherche="Laboratoire d'analyses Faouzia Mehdioui Ksar Hellal Laboratoire D'Analyses Medicales Lamine Regaya Av. Habib Bourguiba Imm. Kassab 5070 Ksar Hellal Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-9ed34d3b/" data-cherche="Laboratoire d'analyses Faouzia Mehdioui Ksar Hellal Laboratoire D'Analyses Medicales Lamine Regaya Av. Habib Bourguiba Imm. Kassab 5070 Ksar Hellal Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Faouzia Mehdioui</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ksar Hellal · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Laboratoire D'Analyses Medicales Lamine Regaya Av. Habib Bourguiba Imm. Kassab 5070 Ksar Hellal</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-4d289dde/" data-cherche="Laboratoire d'analyses Faten Hassine Monastir Rue Des Martyrs Imm. Abbes 1 5000 Monastir Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-4d289dde/" data-cherche="Laboratoire d'analyses Faten Hassine Monastir Rue Des Martyrs Imm. Abbes 1 5000 Monastir Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Anatomie pathologique (biopsies) التشريح المرضي" data-g="monastir" data-m="laboratoire" data-s="laboratoire.anatomie-pathologique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Faten Hassine</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Monastir · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Anatomie pathologique (biopsies)</span><span data-l="ar">مخبر تحاليل · التشريح المرضي</span></span>
   
   <span class="fc-adresse">Rue Des Martyrs Imm. Abbes 1 5000 Monastir</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-78fb2a75/" data-cherche="Laboratoire d'analyses Fatma Bouguila Moknine Avenue Farhat Hached Imm Ezzahra 5050 Moknine Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-78fb2a75/" data-cherche="Laboratoire d'analyses Fatma Bouguila Moknine Avenue Farhat Hached Imm Ezzahra 5050 Moknine Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Fatma Bouguila</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Moknine · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">Avenue Farhat Hached Imm Ezzahra 5050 Moknine</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-cbb39542/" data-cherche="Laboratoire d'analyses Fethi Souissi Teboulba Avenue 23 Janvier 5080 Teboulba Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-cbb39542/" data-cherche="Laboratoire d'analyses Fethi Souissi Teboulba Avenue 23 Janvier 5080 Teboulba Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Fethi Souissi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Teboulba · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Avenue 23 Janvier 5080 Teboulba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-f47e97cc/" data-cherche="Laboratoire d'analyses Ibtihel Ghedira Monastir Avenue Du Combattant Supreme Immeuble Bechir 1 Er Etage 5000 Monastir Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-f47e97cc/" data-cherche="Laboratoire d'analyses Ibtihel Ghedira Monastir Avenue Du Combattant Supreme Immeuble Bechir 1 Er Etage 5000 Monastir Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Ibtihel Ghedira</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Monastir · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Avenue Du Combattant Supreme Immeuble Bechir 1 Er Etage 5000 Monastir</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-0c908a64/" data-cherche="Laboratoire d'analyses Ilyes Salim Ghedira Monastir Immeuble Errachid Avenue Du Combattant Supreme 5000 Monastir Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-0c908a64/" data-cherche="Laboratoire d'analyses Ilyes Salim Ghedira Monastir Immeuble Errachid Avenue Du Combattant Supreme 5000 Monastir Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Ilyes Salim Ghedira</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Monastir · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Immeuble Errachid Avenue Du Combattant Supreme 5000 Monastir</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-3c374d3c/" data-cherche="Laboratoire d'analyses Imen Belhaj Taher Monastir Av Combattant Supreme Imm Khalifa 5Eme Etage 5000 Monastir Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-3c374d3c/" data-cherche="Laboratoire d'analyses Imen Belhaj Taher Monastir Av Combattant Supreme Imm Khalifa 5Eme Etage 5000 Monastir Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Imen Belhaj Taher</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Monastir · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Av Combattant Supreme Imm Khalifa 5Eme Etage 5000 Monastir</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-12c7d9ac/" data-cherche="Laboratoire d'analyses Imen Hammouda Jemmal Av De La Republique 5020 Jemmal Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-12c7d9ac/" data-cherche="Laboratoire d'analyses Imen Hammouda Jemmal Av De La Republique 5020 Jemmal Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Imen Hammouda</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jemmal · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Av De La Republique 5020 Jemmal</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-e70b1943/" data-cherche="Laboratoire d'analyses Imen Hizem Monastir Imm Ennajeh Av De La Republique 2Eme Etage 5000 Monastir Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-e70b1943/" data-cherche="Laboratoire d'analyses Imen Hizem Monastir Imm Ennajeh Av De La Republique 2Eme Etage 5000 Monastir Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Imen Hizem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Monastir · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">Imm Ennajeh Av De La Republique 2Eme Etage 5000 Monastir</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-85cc2446/" data-cherche="Laboratoire d'analyses Imen Zaouali Moknine 91 Avenue Habib Bourguiba 5050 Moknine Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-85cc2446/" data-cherche="Laboratoire d'analyses Imen Zaouali Moknine 91 Avenue Habib Bourguiba 5050 Moknine Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Hématologie (sang) أمراض الدم (تحاليل)" data-g="monastir" data-m="laboratoire" data-s="laboratoire.hematologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Imen Zaouali</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Moknine · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Hématologie (sang)</span><span data-l="ar">مخبر تحاليل · أمراض الدم (تحاليل)</span></span>
   
   <span class="fc-adresse">91 Avenue Habib Bourguiba 5050 Moknine</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-bf2582e1/" data-cherche="Laboratoire d'analyses Ines Gaaloul Bekalta Av Elkarama 5090 Bekalta Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-bf2582e1/" data-cherche="Laboratoire d'analyses Ines Gaaloul Bekalta Av Elkarama 5090 Bekalta Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Ines Gaaloul</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bekalta · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Av Elkarama 5090 Bekalta</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-13d1e7a6/" data-cherche="Laboratoire d'analyses Khaoula Grissa Sahline Avenue Habib Thameur 5012 Sahline Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-13d1e7a6/" data-cherche="Laboratoire d'analyses Khaoula Grissa Sahline Avenue Habib Thameur 5012 Sahline Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Khaoula Grissa</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sahline · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Avenue Habib Thameur 5012 Sahline</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-1630d8e6/" data-cherche="Laboratoire d'analyses Kmar Bchir Monastir Cite - 6 N°49 5000 Monastir Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-1630d8e6/" data-cherche="Laboratoire d'analyses Kmar Bchir Monastir Cite - 6 N°49 5000 Monastir Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Kmar Bchir</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Monastir · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">Cite - 6 N°49 5000 Monastir</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-a2664a64/" data-cherche="Laboratoire d'analyses Lamine Regaya Ksar Hellal Imm. Gassab Av Habib Bourguiba 5070 Ksar Hellal Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-a2664a64/" data-cherche="Laboratoire d'analyses Lamine Regaya Ksar Hellal Imm. Gassab Av Habib Bourguiba 5070 Ksar Hellal Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="monastir" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Lamine Regaya</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ksar Hellal · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">Imm. Gassab Av Habib Bourguiba 5070 Ksar Hellal</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-872f4e89/" data-cherche="Laboratoire d'analyses Meriam Ben Tekaya Teboulba 121 Av Habib Bourguiba 5080 Teboulba Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-872f4e89/" data-cherche="Laboratoire d'analyses Meriam Ben Tekaya Teboulba 121 Av Habib Bourguiba 5080 Teboulba Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Meriam Ben Tekaya</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Teboulba · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">121 Av Habib Bourguiba 5080 Teboulba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-ef132468/" data-cherche="Laboratoire d'analyses Mohamed Ali Jelizi Monastir Avenue Des Martyrs .Imm Abbess 2 2Eme Etage24-25 5000 Monastir Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-ef132468/" data-cherche="Laboratoire d'analyses Mohamed Ali Jelizi Monastir Avenue Des Martyrs .Imm Abbess 2 2Eme Etage24-25 5000 Monastir Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Mohamed Ali Jelizi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Monastir · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">Avenue Des Martyrs .Imm Abbess 2 2Eme Etage24-25 5000 Monastir</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-9514b0b2/" data-cherche="Laboratoire d'analyses Moncef Harzallah Monastir 03 Route De Jammel 5000 Monastir Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-9514b0b2/" data-cherche="Laboratoire d'analyses Moncef Harzallah Monastir 03 Route De Jammel 5000 Monastir Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Moncef Harzallah</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Monastir · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">03 Route De Jammel 5000 Monastir</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-6c33120b/" data-cherche="Laboratoire d'analyses Neji Mansour Jemmal 6 Rue Hassen El Borgi 5020 Jemmal Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-6c33120b/" data-cherche="Laboratoire d'analyses Neji Mansour Jemmal 6 Rue Hassen El Borgi 5020 Jemmal Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="monastir" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Neji Mansour</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jemmal · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">6 Rue Hassen El Borgi 5020 Jemmal</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-6a8c44b2/" data-cherche="Laboratoire d'analyses Raja Kallel Sahline Av Habib Bourguiba Imm Jaidane 5012 Sahline Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="monastir" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-monastir-6a8c44b2/" data-cherche="Laboratoire d'analyses Raja Kallel Sahline Av Habib Bourguiba Imm Jaidane 5012 Sahline Monastir المنستير Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="monastir" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Raja Kallel</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sahline · <span data-l="fr">Monastir</span><span data-l="ar">المنستير</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">Av Habib Bourguiba Imm Jaidane 5012 Sahline</span>
   

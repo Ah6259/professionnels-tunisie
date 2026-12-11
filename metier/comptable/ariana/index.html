@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,247 +44,250 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://oect.org.tn/annuaire-des-membres-de-lordre-des-experts-comptables-de-tunisie-a/" rel="noopener" target="_blank"><span data-l="fr">OECT — Ordre des experts-comptables de Tunisie</span><span data-l="ar">هيئة الخبراء المحاسبين بالبلاد التونسية</span></a> — <span data-l="fr">l'annuaire officiel des experts-comptables inscrits</span><span data-l="ar">الدليل الرسمي للخبراء المحاسبين المرسمين</span></li><li><a href="https://www.cct.tn/annuaire/" rel="noopener" target="_blank"><span data-l="fr">CCT — Compagnie des comptables de Tunisie</span><span data-l="ar">مجمع المحاسبين بالبلاد التونسية</span></a> — <span data-l="fr">l'annuaire des comptables membres, par région</span><span data-l="ar">دليل المحاسبين الأعضاء حسب الجهة</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="comptable.expert-comptable" data-ar="خبراء محاسبون (315)" data-m="comptable" data-nfr="Experts-comptables (OECT)" data-nar="خبراء محاسبون" data-n="315">Experts-comptables (OECT) (315)</option><option value="comptable.audit" data-ar="التدقيق ومراقبة الحسابات (45)" data-m="comptable" data-nfr="Audit et commissariat aux comptes" data-nar="التدقيق ومراقبة الحسابات" data-n="45">Audit et commissariat aux comptes (45)</option><option value="comptable.conseil" data-ar="الاستشارة والتصرف (37)" data-m="comptable" data-nfr="Conseil et gestion d'entreprise" data-nar="الاستشارة والتصرف" data-n="37">Conseil et gestion d'entreprise (37)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/comptable/ariana/liste/index.json?v=345e83a2ed" data-total="318"><a class="fiche-carte" href="../../../fiche/co-off-oect-2577/" data-cherche="2A Auditors &amp; Advisors Ariana 15 Rue Bir El Radhouane Ennasr 2 Ariana 2037 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../../metier/comptable/ariana/liste/index.json?v=d43cb61270" data-total="318"><a class="fiche-carte" href="../../../fiche/co-off-oect-2577/" data-cherche="2A Auditors &amp; Advisors Ariana 15 Rue Bir El Radhouane Ennasr 2 Ariana 2037 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable comptable.audit">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">2A Auditors &amp; Advisors</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 811 340</bdi></span>
   <span class="fc-adresse">15 Rue Bir El Radhouane Ennasr 2 Ariana 2037</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-2265/" data-cherche="4A Auditing Advisory Assistance &amp; Accounting Ariana 29 AVENUE DE L'INDEPENDANCE B15 AU 1ER ETAGE DE LA RESIDENCE MERIEM ARIANA 2080 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-2265/" data-cherche="4A Auditing Advisory Assistance &amp; Accounting Ariana 29 AVENUE DE L'INDEPENDANCE B15 AU 1ER ETAGE DE LA RESIDENCE MERIEM ARIANA 2080 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable comptable.audit">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">4A Auditing Advisory Assistance &amp; Accounting</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 711 793</bdi></span>
   <span class="fc-adresse">29 AVENUE DE L'INDEPENDANCE B15 AU 1ER ETAGE DE LA RESIDENCE MERIEM ARIANA 2080</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-2192/" data-cherche="A.G.C Audit Gestion &amp; Conseil Ariana CITE SOLEIL RUE ALI DOUAJI IMM I EL MENZAH 5 ARIANA 2091 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-2192/" data-cherche="A.G.C Audit Gestion &amp; Conseil Ariana CITE SOLEIL RUE ALI DOUAJI IMM I EL MENZAH 5 ARIANA 2091 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable comptable.audit comptable.conseil">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">A.G.C Audit Gestion &amp; Conseil</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 234 203</bdi></span>
   <span class="fc-adresse">CITE SOLEIL RUE ALI DOUAJI IMM I EL MENZAH 5 ARIANA 2091</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-2103/" data-cherche="ABC Audit &amp; Conseil Ariana RUE DES ENTREPRENNEURS, BATIMENTS HERTZ, BLOC A, 1er ETAGE LA CHARGUIA II ARIANA Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-2103/" data-cherche="ABC Audit &amp; Conseil Ariana RUE DES ENTREPRENNEURS, BATIMENTS HERTZ, BLOC A, 1er ETAGE LA CHARGUIA II ARIANA Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable comptable.audit comptable.conseil">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ABC Audit &amp; Conseil</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">70 838 600</bdi></span>
   <span class="fc-adresse">RUE DES ENTREPRENNEURS, BATIMENTS HERTZ, BLOC A, 1er ETAGE LA CHARGUIA II ARIANA</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-2160/" data-cherche="ABC International Audit &amp; Business Consulting international Ariana Rue des Entrepreneurs, Immeuble Hertz, Bloc A, 1 étage Charguia 2 Ariana 2035 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-2160/" data-cherche="ABC International Audit &amp; Business Consulting international Ariana Rue des Entrepreneurs, Immeuble Hertz, Bloc A, 1 étage Charguia 2 Ariana 2035 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable comptable.audit comptable.conseil">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ABC International Audit &amp; Business Consulting international</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">70 838 600</bdi></span>
   <span class="fc-adresse">Rue des Entrepreneurs, Immeuble Hertz, Bloc A, 1 étage Charguia 2 Ariana 2035</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1618/" data-cherche="Abdelaziz Jmal Ariana AV DE L'INDEPENDANCE, IMMEUBLE TUNIS CARTHAGE, BLOC A, 5EME ETAGE, BUR A23 (AU BORD DE LA ROUTE X) ARIANA 2027 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1618/" data-cherche="Abdelaziz Jmal Ariana AV DE L'INDEPENDANCE, IMMEUBLE TUNIS CARTHAGE, BLOC A, 5EME ETAGE, BUR A23 (AU BORD DE LA ROUTE X) ARIANA 2027 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Abdelaziz Jmal</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 710 600</bdi></span>
   <span class="fc-adresse">AV DE L'INDEPENDANCE, IMMEUBLE TUNIS CARTHAGE, BLOC A, 5EME ETAGE, BUR A23 (AU BORD DE LA ROUTE X) ARIANA 2027</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1289/" data-cherche="Abdelkader Jalel Kaouel Ariana 11 RUE BELHASSEN JERAD 2EME ETAGE ARIANA 2080 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1289/" data-cherche="Abdelkader Jalel Kaouel Ariana 11 RUE BELHASSEN JERAD 2EME ETAGE ARIANA 2080 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Abdelkader Jalel Kaouel</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 723 877</bdi></span>
   <span class="fc-adresse">11 RUE BELHASSEN JERAD 2EME ETAGE ARIANA 2080</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-11183/" data-cherche="Abdelwaheb Sassi Ariana 2 RUE SALAH ABDELHAY CITE EL FAOUZ JARDIN D'EL MENZAH 2 ARIANA 2094 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-11183/" data-cherche="Abdelwaheb Sassi Ariana 2 RUE SALAH ABDELHAY CITE EL FAOUZ JARDIN D'EL MENZAH 2 ARIANA 2094 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Abdelwaheb Sassi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">25 307 670</bdi></span>
   <span class="fc-adresse">2 RUE SALAH ABDELHAY CITE EL FAOUZ JARDIN D'EL MENZAH 2 ARIANA 2094</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1849/" data-cherche="Abderrahmen El Meddeb Hamrouni Ariana Résidence Essaraya Bloc B-11 El Menzah 7 Ariana Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1849/" data-cherche="Abderrahmen El Meddeb Hamrouni Ariana Résidence Essaraya Bloc B-11 El Menzah 7 Ariana Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Abderrahmen El Meddeb Hamrouni</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">98 586 684</bdi></span>
   <span class="fc-adresse">Résidence Essaraya Bloc B-11 El Menzah 7 Ariana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1336/" data-cherche="Abderrazek Souei Ariana 35 AVENUE HABIB BOURGUIBA (EX AVENUE DE L'UMA) COMPLEXE FLORENCE I APPT A43 4EME ETAGE LA SOUKRA ARIANA 2036 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1336/" data-cherche="Abderrazek Souei Ariana 35 AVENUE HABIB BOURGUIBA (EX AVENUE DE L'UMA) COMPLEXE FLORENCE I APPT A43 4EME ETAGE LA SOUKRA ARIANA 2036 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Abderrazek Souei</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">70 698 845</bdi></span>
   <span class="fc-adresse">35 AVENUE HABIB BOURGUIBA (EX AVENUE DE L'UMA) COMPLEXE FLORENCE I APPT A43 4EME ETAGE LA SOUKRA ARIANA 2036</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1918/" data-cherche="Abdeslem Ben Hamed Ariana 81 AV HABIB BOURGUIBA MAMIA PALACE B 3.4 ARIANA 2080 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1918/" data-cherche="Abdeslem Ben Hamed Ariana 81 AV HABIB BOURGUIBA MAMIA PALACE B 3.4 ARIANA 2080 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Abdeslem Ben Hamed</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 717 120</bdi></span>
   <span class="fc-adresse">81 AV HABIB BOURGUIBA MAMIA PALACE B 3.4 ARIANA 2080</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1919/" data-cherche="Abou El Ala Ben Nacef Ariana BUREAU K-1-5 RESIDENCE KSOUR RUE DES ROSES ENNASR 2 ARIANA Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1919/" data-cherche="Abou El Ala Ben Nacef Ariana BUREAU K-1-5 RESIDENCE KSOUR RUE DES ROSES ENNASR 2 ARIANA Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Abou El Ala Ben Nacef</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">70 031 166</bdi></span>
   <span class="fc-adresse">BUREAU K-1-5 RESIDENCE KSOUR RUE DES ROSES ENNASR 2 ARIANA</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-2290/" data-cherche="Access Audit Ariana AVENUE D'AFRIQUE LES PYRAMIDES G09 EL MENZAH 5 ARIANA 2091 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-2290/" data-cherche="Access Audit Ariana AVENUE D'AFRIQUE LES PYRAMIDES G09 EL MENZAH 5 ARIANA 2091 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable comptable.audit">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Access Audit</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">70 728 434</bdi></span>
   <span class="fc-adresse">AVENUE D'AFRIQUE LES PYRAMIDES G09 EL MENZAH 5 ARIANA 2091</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-2434/" data-cherche="ACEF EXPERT Ariana 63 RUE MADINET EL MOUSSEL ENNASR 2 ARIANA 2037 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-2434/" data-cherche="ACEF EXPERT Ariana 63 RUE MADINET EL MOUSSEL ENNASR 2 ARIANA 2037 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ACEF EXPERT</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 811 477</bdi></span>
   <span class="fc-adresse">63 RUE MADINET EL MOUSSEL ENNASR 2 ARIANA 2037</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-2011/" data-cherche="ACI Audit &amp; Conseil International Ariana 21 RUE TIJANI BEN HAMMADI HADDAD ENNASR 2 2037 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-2011/" data-cherche="ACI Audit &amp; Conseil International Ariana 21 RUE TIJANI BEN HAMMADI HADDAD ENNASR 2 2037 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون Audit et commissariat aux comptes التدقيق ومراقبة الحسابات Conseil et gestion d'entreprise الاستشارة والتصرف" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable comptable.audit comptable.conseil">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">ACI Audit &amp; Conseil International</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 813 322</bdi></span>
   <span class="fc-adresse">21 RUE TIJANI BEN HAMMADI HADDAD ENNASR 2 2037</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-11295/" data-cherche="Adel Ayadi Ariana RUE BIR ERRADHOUANE ENNASR 2 ARIANA Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-11295/" data-cherche="Adel Ayadi Ariana RUE BIR ERRADHOUANE ENNASR 2 ARIANA Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Adel Ayadi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 811 340</bdi></span>
   <span class="fc-adresse">RUE BIR ERRADHOUANE ENNASR 2 ARIANA</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1337/" data-cherche="Adel Ben Hammed Ariana 4 Rue Ali Ibn Abi Taleb-El Menzah 6 Ariana 2091 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1337/" data-cherche="Adel Ben Hammed Ariana 4 Rue Ali Ibn Abi Taleb-El Menzah 6 Ariana 2091 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Adel Ben Hammed</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 750 255</bdi></span>
   <span class="fc-adresse">4 Rue Ali Ibn Abi Taleb-El Menzah 6 Ariana 2091</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-11432/" data-cherche="Adel Ben Said Ariana Résidence Amen Apt D25 Petite Ariana Ariana Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-11432/" data-cherche="Adel Ben Said Ariana Résidence Amen Apt D25 Petite Ariana Ariana Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Adel Ben Said</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">50 693 409</bdi></span>
   <span class="fc-adresse">Résidence Amen Apt D25 Petite Ariana Ariana</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-11190/" data-cherche="Afef Bouguerra Ariana RESIDENCE LES ROSIERS APPT 84 RUE JALLOUL FARSI ENNASR 1 ARIANA Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-11190/" data-cherche="Afef Bouguerra Ariana RESIDENCE LES ROSIERS APPT 84 RUE JALLOUL FARSI ENNASR 1 ARIANA Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Afef Bouguerra</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">24 946 488</bdi></span>
   <span class="fc-adresse">RESIDENCE LES ROSIERS APPT 84 RUE JALLOUL FARSI ENNASR 1 ARIANA</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-2602/" data-cherche="AGEC Ariana 84 Bis Habib Bourguiba Cabinet 1.4 Centre Médical Ibn Nafis Ariana 2080 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-2602/" data-cherche="AGEC Ariana 84 Bis Habib Bourguiba Cabinet 1.4 Centre Médical Ibn Nafis Ariana 2080 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">AGEC</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">70 038 141</bdi></span>
   <span class="fc-adresse">84 Bis Habib Bourguiba Cabinet 1.4 Centre Médical Ibn Nafis Ariana 2080</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-11410/" data-cherche="Ahmed Feki Ariana 18 Rue Abou Houraira Menzah 5 Ariana 2091 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-11410/" data-cherche="Ahmed Feki Ariana 18 Rue Abou Houraira Menzah 5 Ariana 2091 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Ahmed Feki</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">24 191 094</bdi></span>
   <span class="fc-adresse">18 Rue Abou Houraira Menzah 5 Ariana 2091</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-11412/" data-cherche="Ahmed Grira Ariana Appartement P12 Résidence le Patio Jinene Soukra chotrana 1 Ariana 2036 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-11412/" data-cherche="Ahmed Grira Ariana Appartement P12 Résidence le Patio Jinene Soukra chotrana 1 Ariana 2036 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Ahmed Grira</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">98 343 904</bdi></span>
   <span class="fc-adresse">Appartement P12 Résidence le Patio Jinene Soukra chotrana 1 Ariana 2036</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1736/" data-cherche="Ahmed Tamime Fakhfakh Ariana Résidence les Jardins SORITS Appt E6 Les Jardins d'El Menzah 2 Ariana 2094 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1736/" data-cherche="Ahmed Tamime Fakhfakh Ariana Résidence les Jardins SORITS Appt E6 Les Jardins d'El Menzah 2 Ariana 2094 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Ahmed Tamime Fakhfakh</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">98 381 021</bdi></span>
   <span class="fc-adresse">Résidence les Jardins SORITS Appt E6 Les Jardins d'El Menzah 2 Ariana 2094</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/co-off-oect-1623/" data-cherche="Ahmed Trigui Ariana IMMEUBLE TUNIS CARTHAGE BUREAU A24, 5ème ÉTAGE BLOC A Ariana 2080 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة" data-g="ariana" data-m="comptable">
+<a class="fiche-carte" href="../../../fiche/co-off-oect-1623/" data-cherche="Ahmed Trigui Ariana IMMEUBLE TUNIS CARTHAGE BUREAU A24, 5ème ÉTAGE BLOC A Ariana 2080 Ariana أريانة Comptable محاسب comptable expert-comptable expert comptable cabinet comptabilité bilan déclaration محاسب خبير محاسب مكتب محاسبة Experts-comptables (OECT) خبراء محاسبون" data-g="ariana" data-m="comptable" data-s="comptable.expert-comptable">
   <img class="ill-metier" src="../../../assets/metiers/comptable.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Ahmed Trigui</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ariana · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Comptable</span><span data-l="ar">محاسب</span></span>
+  <span class="fc-metier"><span data-l="fr">Comptable · Experts-comptables (OECT)</span><span data-l="ar">محاسب · خبراء محاسبون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 716 479</bdi></span>
   <span class="fc-adresse">IMMEUBLE TUNIS CARTHAGE BUREAU A24, 5ème ÉTAGE BLOC A Ariana 2080</span>
   

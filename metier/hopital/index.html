@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,12 +44,15 @@
 <main class="wrap">
   
   
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   <label class="champ"><span class="champ-titre"><span data-l="fr">Gouvernorat</span><span data-l="ar">الولاية</span></span><select id="choix-g"><option value="" data-ar="الكل">Tous</option><option value="ariana" data-ar="أريانة">Ariana</option><option value="beja" data-ar="باجة">Béja</option><option value="ben-arous" data-ar="بن عروس">Ben Arous</option><option value="bizerte" data-ar="بنزرت">Bizerte</option><option value="gabes" data-ar="قابس">Gabès</option><option value="gafsa" data-ar="قفصة">Gafsa</option><option value="jendouba" data-ar="جندوبة">Jendouba</option><option value="kairouan" data-ar="القيروان">Kairouan</option><option value="kasserine" data-ar="القصرين">Kasserine</option><option value="kebili" data-ar="قبلي">Kébili</option><option value="le-kef" data-ar="الكاف">Le Kef</option><option value="mahdia" data-ar="المهدية">Mahdia</option><option value="la-manouba" data-ar="منوبة">La Manouba</option><option value="medenine" data-ar="مدنين">Médenine</option><option value="monastir" data-ar="المنستير">Monastir</option><option value="nabeul" data-ar="نابل">Nabeul</option><option value="sfax" data-ar="صفاقس">Sfax</option><option value="sidi-bouzid" data-ar="سيدي بوزيد">Sidi Bouzid</option><option value="siliana" data-ar="سليانة">Siliana</option><option value="sousse" data-ar="سوسة">Sousse</option><option value="tataouine" data-ar="تطاوين">Tataouine</option><option value="tozeur" data-ar="توزر">Tozeur</option><option value="tunis" data-ar="تونس">Tunis</option><option value="zaghouan" data-ar="زغوان">Zaghouan</option></select></label>
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="hopital.chu" data-ar="المستشفيات الجامعية (2)" data-m="hopital" data-nfr="Hôpitaux universitaires (CHU)" data-nar="المستشفيات الجامعية" data-n="2">Hôpitaux universitaires (CHU) (2)</option><option value="hopital.regional" data-ar="المستشفيات الجهوية (17)" data-m="hopital" data-nfr="Hôpitaux régionaux" data-nar="المستشفيات الجهوية" data-n="17">Hôpitaux régionaux (17)</option><option value="hopital.local" data-ar="المستشفيات المحلية (6)" data-m="hopital" data-nfr="Hôpitaux locaux et de circonscription" data-nar="المستشفيات المحلية" data-n="6">Hôpitaux locaux et de circonscription (6)</option><option value="hopital.militaire" data-ar="المستشفيات العسكرية (2)" data-m="hopital" data-nfr="Hôpitaux militaires" data-nar="المستشفيات العسكرية" data-n="2">Hôpitaux militaires (2)</option><option value="hopital.specialise" data-ar="المعاهد والمستشفيات المختصة (3)" data-m="hopital" data-nfr="Instituts et hôpitaux spécialisés" data-nar="المعاهد والمستشفيات المختصة" data-n="3">Instituts et hôpitaux spécialisés (3)</option><option value="hopital.sante-base" data-ar="مراكز الصحة الأساسية (4)" data-m="hopital" data-nfr="Centres de santé de base" data-nar="مراكز الصحة الأساسية" data-n="4">Centres de santé de base (4)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../metier/hopital/liste/index.json?v=95470c9436" data-total="62"><a class="fiche-carte" href="../../fiche/osm-n12290450535/" data-cherche="Cabinet dentaire Dr Lina Attia Tunis 6 Rue Sidi El Bechir Tunis تونس Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي" data-g="tunis" data-m="hopital">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../metier/hopital/liste/index.json?v=bec81513eb" data-total="62"><a class="fiche-carte" href="../../fiche/osm-n12290450535/" data-cherche="Cabinet dentaire Dr Lina Attia Tunis 6 Rue Sidi El Bechir Tunis تونس Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي" data-g="tunis" data-m="hopital">
   <img class="ill-metier" src="../../assets/metiers/hopital.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Cabinet dentaire Dr Lina Attia</span>
   
@@ -69,42 +72,42 @@
   <span class="fc-adresse">شارع زهير بن أبي سلمى</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n9818004439/" data-cherche="Centre de santé de base à Chenini مركز الصحة الأساسية بشنني شنني chenini tataouine Tataouine تطاوين Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي" data-g="tataouine" data-m="hopital">
+<a class="fiche-carte" href="../../fiche/osm-n9818004439/" data-cherche="Centre de santé de base à Chenini مركز الصحة الأساسية بشنني شنني chenini tataouine Tataouine تطاوين Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي Centres de santé de base مراكز الصحة الأساسية" data-g="tataouine" data-m="hopital" data-s="hopital.sante-base">
   <img class="ill-metier" src="../../assets/metiers/hopital.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Centre de santé de base à Chenini <span class="fc-ar" lang="ar">مركز الصحة الأساسية بشنني</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>شنني · <span data-l="fr">Tataouine</span><span data-l="ar">تطاوين</span></span>
-  <span class="fc-metier"><span data-l="fr">Hôpital</span><span data-l="ar">مستشفى</span></span>
+  <span class="fc-metier"><span data-l="fr">Hôpital · Centres de santé de base</span><span data-l="ar">مستشفى · مراكز الصحة الأساسية</span></span>
   
   <span class="fc-adresse">chenini tataouine</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-w1088179619/" data-cherche="Centre de santé de base à Ksar Ouled Dabbeb مركز الصحة الأساسية بقصر أولاد دباب قصر أولاد دباب نهج عمر بن الخطاب Tataouine تطاوين Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي" data-g="tataouine" data-m="hopital">
+<a class="fiche-carte" href="../../fiche/osm-w1088179619/" data-cherche="Centre de santé de base à Ksar Ouled Dabbeb مركز الصحة الأساسية بقصر أولاد دباب قصر أولاد دباب نهج عمر بن الخطاب Tataouine تطاوين Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي Centres de santé de base مراكز الصحة الأساسية" data-g="tataouine" data-m="hopital" data-s="hopital.sante-base">
   <img class="ill-metier" src="../../assets/metiers/hopital.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Centre de santé de base à Ksar Ouled Dabbeb <span class="fc-ar" lang="ar">مركز الصحة الأساسية بقصر أولاد دباب</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>قصر أولاد دباب · <span data-l="fr">Tataouine</span><span data-l="ar">تطاوين</span></span>
-  <span class="fc-metier"><span data-l="fr">Hôpital</span><span data-l="ar">مستشفى</span></span>
+  <span class="fc-metier"><span data-l="fr">Hôpital · Centres de santé de base</span><span data-l="ar">مستشفى · مراكز الصحة الأساسية</span></span>
   
   <span class="fc-adresse">نهج عمر بن الخطاب</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n12883269740/" data-cherche="centre de santé de base cité Nassim مركز الصحة بحي إنسيم أريانة نهج جبران خليل جبران Ariana أريانة Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي" data-g="ariana" data-m="hopital">
+<a class="fiche-carte" href="../../fiche/osm-n12883269740/" data-cherche="centre de santé de base cité Nassim مركز الصحة بحي إنسيم أريانة نهج جبران خليل جبران Ariana أريانة Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي Centres de santé de base مراكز الصحة الأساسية" data-g="ariana" data-m="hopital" data-s="hopital.sante-base">
   <img class="ill-metier" src="../../assets/metiers/hopital.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">centre de santé de base cité Nassim <span class="fc-ar" lang="ar">مركز الصحة بحي إنسيم</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>أريانة · <span data-l="fr">Ariana</span><span data-l="ar">أريانة</span></span>
-  <span class="fc-metier"><span data-l="fr">Hôpital</span><span data-l="ar">مستشفى</span></span>
+  <span class="fc-metier"><span data-l="fr">Hôpital · Centres de santé de base</span><span data-l="ar">مستشفى · مراكز الصحة الأساسية</span></span>
   
   <span class="fc-adresse">نهج جبران خليل جبران</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-w677450500/" data-cherche="Centre de traumatologie et des grands brûlés مركز الإصابات والحروق البليغة Ben Arous Rue du 1er Mai Ben Arous بن عروس Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي" data-g="ben-arous" data-m="hopital">
+<a class="fiche-carte" href="../../fiche/osm-w677450500/" data-cherche="Centre de traumatologie et des grands brûlés مركز الإصابات والحروق البليغة Ben Arous Rue du 1er Mai Ben Arous بن عروس Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي Instituts et hôpitaux spécialisés المعاهد والمستشفيات المختصة" data-g="ben-arous" data-m="hopital" data-s="hopital.specialise">
   <img class="ill-metier" src="../../assets/metiers/hopital.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Centre de traumatologie et des grands brûlés <span class="fc-ar" lang="ar">مركز الإصابات والحروق البليغة</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ben Arous · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Hôpital</span><span data-l="ar">مستشفى</span></span>
+  <span class="fc-metier"><span data-l="fr">Hôpital · Instituts et hôpitaux spécialisés</span><span data-l="ar">مستشفى · المعاهد والمستشفيات المختصة</span></span>
   
   <span class="fc-adresse">Rue du 1er Mai</span>
   
@@ -149,12 +152,12 @@
   <span class="fc-adresse">Centre Ennakhla Rte de Tunis km 6, Sakiet Ezzit</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-w548239098/" data-cherche="Dispensaire مستوصف الزهراء شارع الحبيب بورقيبة Ben Arous بن عروس Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي" data-g="ben-arous" data-m="hopital">
+<a class="fiche-carte" href="../../fiche/osm-w548239098/" data-cherche="Dispensaire مستوصف الزهراء شارع الحبيب بورقيبة Ben Arous بن عروس Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي Centres de santé de base مراكز الصحة الأساسية" data-g="ben-arous" data-m="hopital" data-s="hopital.sante-base">
   <img class="ill-metier" src="../../assets/metiers/hopital.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Dispensaire <span class="fc-ar" lang="ar">مستوصف</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>الزهراء · <span data-l="fr">Ben Arous</span><span data-l="ar">بن عروس</span></span>
-  <span class="fc-metier"><span data-l="fr">Hôpital</span><span data-l="ar">مستشفى</span></span>
+  <span class="fc-metier"><span data-l="fr">Hôpital · Centres de santé de base</span><span data-l="ar">مستشفى · مراكز الصحة الأساسية</span></span>
   
   <span class="fc-adresse">شارع الحبيب بورقيبة</span>
   
@@ -169,12 +172,12 @@
   
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-w207216169/" data-cherche="Hôpital Circonscription Fattouma Limam - Menzel Bouzelfa Rue Mongi Slim Nabeul نابل Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي" data-g="nabeul" data-m="hopital">
+<a class="fiche-carte" href="../../fiche/osm-w207216169/" data-cherche="Hôpital Circonscription Fattouma Limam - Menzel Bouzelfa Rue Mongi Slim Nabeul نابل Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي Hôpitaux locaux et de circonscription المستشفيات المحلية" data-g="nabeul" data-m="hopital" data-s="hopital.local">
   <img class="ill-metier" src="../../assets/metiers/hopital.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Hôpital Circonscription Fattouma Limam - Menzel Bouzelfa</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Hôpital</span><span data-l="ar">مستشفى</span></span>
+  <span class="fc-metier"><span data-l="fr">Hôpital · Hôpitaux locaux et de circonscription</span><span data-l="ar">مستشفى · المستشفيات المحلية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 292 091</bdi></span>
   <span class="fc-adresse">Rue Mongi Slim</span>
   
@@ -189,12 +192,12 @@
   <span class="fc-adresse">1 Rue Avicenne</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n4524682901/" data-cherche="Hôpital de Douz المستشفى المحلي لدوز Route kebili C206 Kébili قبلي Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي" data-g="kebili" data-m="hopital">
+<a class="fiche-carte" href="../../fiche/osm-n4524682901/" data-cherche="Hôpital de Douz المستشفى المحلي لدوز Route kebili C206 Kébili قبلي Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي Hôpitaux locaux et de circonscription المستشفيات المحلية" data-g="kebili" data-m="hopital" data-s="hopital.local">
   <img class="ill-metier" src="../../assets/metiers/hopital.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Hôpital de Douz <span class="fc-ar" lang="ar">المستشفى المحلي لدوز</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Kébili</span><span data-l="ar">قبلي</span></span>
-  <span class="fc-metier"><span data-l="fr">Hôpital</span><span data-l="ar">مستشفى</span></span>
+  <span class="fc-metier"><span data-l="fr">Hôpital · Hôpitaux locaux et de circonscription</span><span data-l="ar">مستشفى · المستشفيات المحلية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">75 470 012</bdi></span>
   <span class="fc-adresse">Route kebili C206</span>
   
@@ -219,12 +222,12 @@
   <span class="fc-adresse">Avenue du 27 Octobre</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-w270173764/" data-cherche="Hôpital de Sened المستشفى المحلي بالسند Sened Route de la Gare Gafsa قفصة Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي" data-g="gafsa" data-m="hopital">
+<a class="fiche-carte" href="../../fiche/osm-w270173764/" data-cherche="Hôpital de Sened المستشفى المحلي بالسند Sened Route de la Gare Gafsa قفصة Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي Hôpitaux locaux et de circonscription المستشفيات المحلية" data-g="gafsa" data-m="hopital" data-s="hopital.local">
   <img class="ill-metier" src="../../assets/metiers/hopital.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Hôpital de Sened <span class="fc-ar" lang="ar">المستشفى المحلي بالسند</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sened · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Hôpital</span><span data-l="ar">مستشفى</span></span>
+  <span class="fc-metier"><span data-l="fr">Hôpital · Hôpitaux locaux et de circonscription</span><span data-l="ar">مستشفى · المستشفيات المحلية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">76 290 044</bdi></span>
   <span class="fc-adresse">Route de la Gare</span>
   
@@ -269,12 +272,12 @@
   <span class="fc-adresse">Rue Ali Ben Ayed</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-w215498157/" data-cherche="Hôpital Hassen Belkhouja de Ras Jebel المستشفى المحلي حسان بلخوجة براس الجبل Ras Jebel Bizerte بنزرت Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي" data-g="bizerte" data-m="hopital">
+<a class="fiche-carte" href="../../fiche/osm-w215498157/" data-cherche="Hôpital Hassen Belkhouja de Ras Jebel المستشفى المحلي حسان بلخوجة براس الجبل Ras Jebel Bizerte بنزرت Hôpital مستشفى hôpital hopital urgences CHU hôpital régional مستشفى استعجالي Hôpitaux locaux et de circonscription المستشفيات المحلية" data-g="bizerte" data-m="hopital" data-s="hopital.local">
   <img class="ill-metier" src="../../assets/metiers/hopital.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Hôpital Hassen Belkhouja de Ras Jebel <span class="fc-ar" lang="ar">المستشفى المحلي حسان بلخوجة براس الجبل</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ras Jebel · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Hôpital</span><span data-l="ar">مستشفى</span></span>
+  <span class="fc-metier"><span data-l="fr">Hôpital · Hôpitaux locaux et de circonscription</span><span data-l="ar">مستشفى · المستشفيات المحلية</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 449 299</bdi></span>
   
   

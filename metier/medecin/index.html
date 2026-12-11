@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,17 +44,20 @@
 <main class="wrap">
   
   <section class="carte voir-aussi"><h2><span data-l="fr">Voir aussi</span><span data-l="ar">انظر أيضًا</span></h2><ul><li><a href="https://ordremedecins.tn/tableau-ordre.html" rel="noopener" target="_blank"><span data-l="fr">CNOM — Conseil national de l'Ordre des médecins de Tunisie</span><span data-l="ar">المجلس الوطني لعمادة الأطباء بتونس</span></a> — <span data-l="fr">le tableau officiel des médecins inscrits, recherche par spécialité et gouvernorat</span><span data-l="ar">الجدول الرسمي للأطباء المرسّمين، بحث حسب الاختصاص والولاية</span></li><li><a href="https://santetunisie.rns.tn/fr/component/specialistes/" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Santé — médecins spécialistes</span><span data-l="ar">وزارة الصحة — دليل الأطباء المختصين</span></a> — <span data-l="fr">l'annuaire officiel des spécialistes, par spécialité et gouvernorat</span><span data-l="ar">الدليل الرسمي للأطباء المختصين حسب الاختصاص والولاية</span></li><li><a href="https://santetunisie.rns.tn/fr/component/annuaire/?view=medecinsgeneralistes" rel="noopener" target="_blank"><span data-l="fr">Ministère de la Santé — médecins généralistes</span><span data-l="ar">وزارة الصحة — دليل أطباء الطب العام</span></a> — <span data-l="fr">l'annuaire officiel des généralistes, par gouvernorat</span><span data-l="ar">الدليل الرسمي لأطباء الطب العام حسب الولاية</span></li></ul></section>
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   <label class="champ"><span class="champ-titre"><span data-l="fr">Gouvernorat</span><span data-l="ar">الولاية</span></span><select id="choix-g"><option value="" data-ar="الكل">Tous</option><option value="ariana" data-ar="أريانة">Ariana</option><option value="beja" data-ar="باجة">Béja</option><option value="ben-arous" data-ar="بن عروس">Ben Arous</option><option value="bizerte" data-ar="بنزرت">Bizerte</option><option value="gabes" data-ar="قابس">Gabès</option><option value="gafsa" data-ar="قفصة">Gafsa</option><option value="jendouba" data-ar="جندوبة">Jendouba</option><option value="kairouan" data-ar="القيروان">Kairouan</option><option value="kasserine" data-ar="القصرين">Kasserine</option><option value="kebili" data-ar="قبلي">Kébili</option><option value="le-kef" data-ar="الكاف">Le Kef</option><option value="mahdia" data-ar="المهدية">Mahdia</option><option value="la-manouba" data-ar="منوبة">La Manouba</option><option value="medenine" data-ar="مدنين">Médenine</option><option value="monastir" data-ar="المنستير">Monastir</option><option value="nabeul" data-ar="نابل">Nabeul</option><option value="sfax" data-ar="صفاقس">Sfax</option><option value="sidi-bouzid" data-ar="سيدي بوزيد">Sidi Bouzid</option><option value="siliana" data-ar="سليانة">Siliana</option><option value="sousse" data-ar="سوسة">Sousse</option><option value="tataouine" data-ar="تطاوين">Tataouine</option><option value="tozeur" data-ar="توزر">Tozeur</option><option value="tunis" data-ar="تونس">Tunis</option><option value="zaghouan" data-ar="زغوان">Zaghouan</option></select></label>
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="medecin.cardiologie" data-ar="أمراض القلب والشرايين (1)" data-m="medecin" data-nfr="Cardiologie" data-nar="أمراض القلب والشرايين" data-n="1" data-gfr="Médecine" data-gar="الطب">Cardiologie (1)</option><option value="medecin.gastro-enterologie" data-ar="أمراض الجهاز الهضمي (2)" data-m="medecin" data-nfr="Gastro-entérologie" data-nar="أمراض الجهاز الهضمي" data-n="2" data-gfr="Médecine" data-gar="الطب">Gastro-entérologie (2)</option><option value="medecin.neurologie" data-ar="أمراض المخ والأعصاب (2)" data-m="medecin" data-nfr="Neurologie" data-nar="أمراض المخ والأعصاب" data-n="2" data-gfr="Médecine" data-gar="الطب">Neurologie (2)</option><option value="medecin.hematologie-clinique" data-ar="أمراض الدم (1)" data-m="medecin" data-nfr="Hématologie clinique" data-nar="أمراض الدم" data-n="1" data-gfr="Médecine" data-gar="الطب">Hématologie clinique (1)</option><option value="medecin.medecine-physique" data-ar="الطب الفيزيائي وإعادة التأهيل (1)" data-m="medecin" data-nfr="Médecine physique et rééducation" data-nar="الطب الفيزيائي وإعادة التأهيل" data-n="1" data-gfr="Médecine" data-gar="الطب">Médecine physique et rééducation (1)</option><option value="medecin.acupuncture-osteopathie" data-ar="الوخز بالإبر وتقويم العظام (2)" data-m="medecin" data-nfr="Acupuncture et ostéopathie" data-nar="الوخز بالإبر وتقويم العظام" data-n="2" data-gfr="Médecine" data-gar="الطب">Acupuncture et ostéopathie (2)</option><option value="medecin.chirurgie-generale" data-ar="الجراحة العامة (1)" data-m="medecin" data-nfr="Chirurgie générale" data-nar="الجراحة العامة" data-n="1" data-gfr="Chirurgie" data-gar="الجراحة">Chirurgie générale (1)</option><option value="medecin.chirurgie-orthopedique" data-ar="جراحة العظام والمفاصل (2)" data-m="medecin" data-nfr="Chirurgie orthopédique et traumatologie" data-nar="جراحة العظام والمفاصل" data-n="2" data-gfr="Chirurgie" data-gar="الجراحة">Chirurgie orthopédique et traumatologie (2)</option><option value="medecin.chirurgie-cardio-vasculaire" data-ar="جراحة القلب والشرايين (2)" data-m="medecin" data-nfr="Chirurgie cardio-vasculaire" data-nar="جراحة القلب والشرايين" data-n="2" data-gfr="Chirurgie" data-gar="الجراحة">Chirurgie cardio-vasculaire (2)</option><option value="medecin.chirurgie-bariatrique" data-ar="جراحة السمنة (1)" data-m="medecin" data-nfr="Chirurgie de l'obésité" data-nar="جراحة السمنة" data-n="1" data-gfr="Chirurgie" data-gar="الجراحة">Chirurgie de l'obésité (1)</option><option value="medecin.urologie" data-ar="جراحة المسالك البولية (1)" data-m="medecin" data-nfr="Urologie" data-nar="جراحة المسالك البولية" data-n="1" data-gfr="Chirurgie" data-gar="الجراحة">Urologie (1)</option><option value="medecin.ophtalmologie" data-ar="طب العيون (1)" data-m="medecin" data-nfr="Ophtalmologie" data-nar="طب العيون" data-n="1" data-gfr="Yeux, oreilles, peau" data-gar="العيون والأذن والجلد">Ophtalmologie (1)</option><option value="medecin.dermatologie" data-ar="الأمراض الجلدية (1)" data-m="medecin" data-nfr="Dermatologie" data-nar="الأمراض الجلدية" data-n="1" data-gfr="Yeux, oreilles, peau" data-gar="العيون والأذن والجلد">Dermatologie (1)</option><option value="medecin.biologie-medicale" data-ar="البيولوجيا الطبية (1)" data-m="medecin" data-nfr="Biologie médicale" data-nar="البيولوجيا الطبية" data-n="1" data-gfr="Examens et imagerie" data-gar="الفحوص والتصوير">Biologie médicale (1)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../metier/medecin/liste/index.json?v=403dbace3d" data-total="41"><a class="fiche-carte" href="../../fiche/osm-n5271973522/" data-cherche="Cabinet D'osteopathe ,Acupuncteure خزانة تقويم العظام والوخز بالابر قربة 19 نهج عقبة بن نافع Nabeul نابل Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام" data-g="nabeul" data-m="medecin">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste" data-reste="../../metier/medecin/liste/index.json?v=f29ad23c02" data-total="41"><a class="fiche-carte" href="../../fiche/osm-n5271973522/" data-cherche="Cabinet D'osteopathe ,Acupuncteure خزانة تقويم العظام والوخز بالابر قربة 19 نهج عقبة بن نافع Nabeul نابل Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام Acupuncture et ostéopathie الوخز بالإبر وتقويم العظام Chirurgie orthopédique et traumatologie جراحة العظام والمفاصل" data-g="nabeul" data-m="medecin" data-s="medecin.acupuncture-osteopathie medecin.chirurgie-orthopedique">
   <img class="ill-metier" src="../../assets/metiers/medecin.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Cabinet D'osteopathe ,Acupuncteure <span class="fc-ar" lang="ar">خزانة تقويم العظام والوخز بالابر</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>قربة · <span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Médecin</span><span data-l="ar">طبيب</span></span>
+  <span class="fc-metier"><span data-l="fr">Médecin · Acupuncture et ostéopathie</span><span data-l="ar">طبيب · الوخز بالإبر وتقويم العظام</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 384 703</bdi></span>
   <span class="fc-adresse">19 نهج عقبة بن نافع</span>
   
@@ -69,12 +72,12 @@
   <span class="fc-adresse">3 Naceur Bey</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n8515569011/" data-cherche="Cabinet Dr Hayet Amdouni, Dermatologie - Vénérologie منزل بورقيبة 71 شارع الاستقلال Bizerte بنزرت Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام" data-g="bizerte" data-m="medecin">
+<a class="fiche-carte" href="../../fiche/osm-n8515569011/" data-cherche="Cabinet Dr Hayet Amdouni, Dermatologie - Vénérologie منزل بورقيبة 71 شارع الاستقلال Bizerte بنزرت Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام Dermatologie الأمراض الجلدية" data-g="bizerte" data-m="medecin" data-s="medecin.dermatologie">
   <img class="ill-metier" src="../../assets/metiers/medecin.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Cabinet Dr Hayet Amdouni, Dermatologie - Vénérologie</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>منزل بورقيبة · <span data-l="fr">Bizerte</span><span data-l="ar">بنزرت</span></span>
-  <span class="fc-metier"><span data-l="fr">Médecin</span><span data-l="ar">طبيب</span></span>
+  <span class="fc-metier"><span data-l="fr">Médecin · Dermatologie</span><span data-l="ar">طبيب · الأمراض الجلدية</span></span>
   
   <span class="fc-adresse">71 شارع الاستقلال</span>
   
@@ -89,12 +92,12 @@
   <span class="fc-adresse">Avenue Hadj Ali Soua</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n9174550889/" data-cherche="Chirurgie Bariatrique (Obésité) Tunisie - Cabinet Dr Mourad Adala Tunis Centre IBN ZOHR - Voie X2 Cité El Khadra - Tunis Tunis تونس Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام" data-g="tunis" data-m="medecin">
+<a class="fiche-carte" href="../../fiche/osm-n9174550889/" data-cherche="Chirurgie Bariatrique (Obésité) Tunisie - Cabinet Dr Mourad Adala Tunis Centre IBN ZOHR - Voie X2 Cité El Khadra - Tunis Tunis تونس Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام Chirurgie de l'obésité جراحة السمنة" data-g="tunis" data-m="medecin" data-s="medecin.chirurgie-bariatrique">
   <img class="ill-metier" src="../../assets/metiers/medecin.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Chirurgie Bariatrique (Obésité) Tunisie - Cabinet Dr Mourad Adala</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tunis · <span data-l="fr">Tunis</span><span data-l="ar">تونس</span></span>
-  <span class="fc-metier"><span data-l="fr">Médecin</span><span data-l="ar">طبيب</span></span>
+  <span class="fc-metier"><span data-l="fr">Médecin · Chirurgie de l'obésité</span><span data-l="ar">طبيب · جراحة السمنة</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">71 169 176</bdi></span>
   <span class="fc-adresse">Centre IBN ZOHR - Voie X2 Cité El Khadra - Tunis</span>
   <span class="fc-web">docteur-adala.com</span>
@@ -149,12 +152,12 @@
   <span class="fc-adresse">47 Rue Ali Belhaouane</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n5810315353/" data-cherche="Dr imed brahmi Gastro-entérologue الدكتور عماد براهمي - امراض الجهاز الهضمي Gafsa Avenue arrousafi Gafsa قفصة Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام" data-g="gafsa" data-m="medecin">
+<a class="fiche-carte" href="../../fiche/osm-n5810315353/" data-cherche="Dr imed brahmi Gastro-entérologue الدكتور عماد براهمي - امراض الجهاز الهضمي Gafsa Avenue arrousafi Gafsa قفصة Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام Gastro-entérologie أمراض الجهاز الهضمي" data-g="gafsa" data-m="medecin" data-s="medecin.gastro-enterologie">
   <img class="ill-metier" src="../../assets/metiers/medecin.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Dr imed brahmi Gastro-entérologue <span class="fc-ar" lang="ar">الدكتور عماد براهمي - امراض الجهاز الهضمي</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gafsa · <span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Médecin</span><span data-l="ar">طبيب</span></span>
+  <span class="fc-metier"><span data-l="fr">Médecin · Gastro-entérologie</span><span data-l="ar">طبيب · أمراض الجهاز الهضمي</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">76 229 400</bdi></span>
   <span class="fc-adresse">Avenue arrousafi</span>
   <span class="fc-web">med.tn</span>
@@ -199,12 +202,12 @@
   <span class="fc-adresse">20 شارع فرحات حشاد</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n5784275653/" data-cherche="Dr souilem chirurgien الدكتور سويلم استشاري جراحة Rue Ibn Sina Gafsa قفصة Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام" data-g="gafsa" data-m="medecin">
+<a class="fiche-carte" href="../../fiche/osm-n5784275653/" data-cherche="Dr souilem chirurgien الدكتور سويلم استشاري جراحة Rue Ibn Sina Gafsa قفصة Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام Chirurgie générale الجراحة العامة" data-g="gafsa" data-m="medecin" data-s="medecin.chirurgie-generale">
   <img class="ill-metier" src="../../assets/metiers/medecin.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Dr souilem chirurgien <span class="fc-ar" lang="ar">الدكتور سويلم استشاري جراحة</span></span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Gafsa</span><span data-l="ar">قفصة</span></span>
-  <span class="fc-metier"><span data-l="fr">Médecin</span><span data-l="ar">طبيب</span></span>
+  <span class="fc-metier"><span data-l="fr">Médecin · Chirurgie générale</span><span data-l="ar">طبيب · الجراحة العامة</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">76 224 412</bdi></span>
   <span class="fc-adresse">Rue Ibn Sina</span>
   
@@ -219,12 +222,12 @@
   <span class="fc-adresse">شارع الحبيب بورقيبة</span>
   
 </a>
-<a class="fiche-carte" href="../../fiche/osm-n4498535296/" data-cherche="Dr wahib el asmi ophtalmo 49 شارع الحبيب بورقيبة Nabeul نابل Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام" data-g="nabeul" data-m="medecin">
+<a class="fiche-carte" href="../../fiche/osm-n4498535296/" data-cherche="Dr wahib el asmi ophtalmo 49 شارع الحبيب بورقيبة Nabeul نابل Médecin طبيب médecin medecin docteur dr cabinet médical généraliste spécialiste consultation toubib tbib doctour طبيب أطباء دكتور عيادة طب طبيب عام Ophtalmologie طب العيون" data-g="nabeul" data-m="medecin" data-s="medecin.ophtalmologie">
   <img class="ill-metier" src="../../assets/metiers/medecin.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Dr wahib el asmi ophtalmo</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-l="fr">Nabeul</span><span data-l="ar">نابل</span></span>
-  <span class="fc-metier"><span data-l="fr">Médecin</span><span data-l="ar">طبيب</span></span>
+  <span class="fc-metier"><span data-l="fr">Médecin · Ophtalmologie</span><span data-l="ar">طبيب · طب العيون</span></span>
   <span class="fc-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">72 232 831</bdi></span>
   <span class="fc-adresse">49 شارع الحبيب بورقيبة</span>
   

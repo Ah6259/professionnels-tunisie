@@ -26,11 +26,11 @@
 <meta name="theme-color" content="#2E6B4E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/style.css?v=f3b6adcba5">
-<link rel="stylesheet" href="../../../assets/couleurs.css?v=f3b6adcba5">
-<script defer src="../../../assets/conf.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/page.js?v=f3b6adcba5"></script>
-<script defer src="../../../assets/annuaire.js?v=f3b6adcba5"></script>
+<link rel="stylesheet" href="../../../assets/style.css?v=7d98281160">
+<link rel="stylesheet" href="../../../assets/couleurs.css?v=7d98281160">
+<script defer src="../../../assets/conf.js?v=7d98281160"></script>
+<script defer src="../../../assets/page.js?v=7d98281160"></script>
+<script defer src="../../../assets/annuaire.js?v=7d98281160"></script>
 
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,177 +44,180 @@
 <main class="wrap">
   
   
-  <div class="filtres" id="filtres">
+  <div class="filtres" id="filtres" data-classement="../../../assets/classement.json?v=7d98281160">
   <label class="champ champ-recherche"><span class="champ-titre"><span data-l="fr">Rechercher</span><span data-l="ar">ابحث</span></span><span class="recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input type="search" id="recherche" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></span></label>
   
-  
+  <div class="champ champ-metier"><span class="champ-titre" id="cc-titre"><span data-l="fr">Spécialité</span><span data-l="ar">الاختصاص</span></span>
+    <button type="button" class="cc-bouton" id="cc-bouton" aria-expanded="false" aria-controls="cc-panneau" aria-labelledby="cc-titre cc-texte"><span id="cc-texte"><span data-l="fr">Toutes</span><span data-l="ar">الكل</span></span></button></div>
+  <div class="cc-panneau" id="cc-panneau" role="region" aria-labelledby="cc-titre" hidden></div>
+  <div class="cc-natifs" hidden><select id="choix-s" aria-label="Spécialité"><option value="" data-ar="الكل">Toutes</option><option value="laboratoire.biologie-clinique" data-ar="البيولوجيا السريرية (12)" data-m="laboratoire" data-nfr="Biologie clinique (analyses générales)" data-nar="البيولوجيا السريرية" data-n="12">Biologie clinique (analyses générales) (12)</option><option value="laboratoire.hematologie" data-ar="أمراض الدم (تحاليل) (1)" data-m="laboratoire" data-nfr="Hématologie (sang)" data-nar="أمراض الدم (تحاليل)" data-n="1">Hématologie (sang) (1)</option><option value="laboratoire.biochimie" data-ar="الكيمياء الحيوية (1)" data-m="laboratoire" data-nfr="Biochimie" data-nar="الكيمياء الحيوية" data-n="1">Biochimie (1)</option><option value="laboratoire.microbiologie" data-ar="علم الجراثيم والأحياء الدقيقة (1)" data-m="laboratoire" data-nfr="Bactériologie et microbiologie" data-nar="علم الجراثيم والأحياء الدقيقة" data-n="1">Bactériologie et microbiologie (1)</option><option value="laboratoire.anatomie-pathologique" data-ar="التشريح المرضي (2)" data-m="laboratoire" data-nfr="Anatomie pathologique (biopsies)" data-nar="التشريح المرضي" data-n="2">Anatomie pathologique (biopsies) (2)</option></select></div>
 </div>
-<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-91e71c7a/" data-cherche="Laboratoire d'analyses Abdelhedi Miled Mahdia Laboratoire Attia App. 187 Avenue Habib Bourguiba 5100 Mahdia Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="mahdia" data-m="laboratoire">
+<div class="compte-ligne"><p class="compte" id="compte" aria-live="polite"></p><label class="par-page"><span data-l="fr">Afficher</span><span data-l="ar">عرض</span> <select id="par-page"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select></label></div><div class="liste protege" id="liste"><a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-91e71c7a/" data-cherche="Laboratoire d'analyses Abdelhedi Miled Mahdia Laboratoire Attia App. 187 Avenue Habib Bourguiba 5100 Mahdia Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="mahdia" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Abdelhedi Miled</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Laboratoire Attia App. 187 Avenue Habib Bourguiba 5100 Mahdia</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-b3b780b9/" data-cherche="Laboratoire d'analyses Bechir Bouaben La Chebba Avenue La Grande Mosquee -Imm. Ben Hassine 5170 La Chebba Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="mahdia" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-b3b780b9/" data-cherche="Laboratoire d'analyses Bechir Bouaben La Chebba Avenue La Grande Mosquee -Imm. Ben Hassine 5170 La Chebba Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="mahdia" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Bechir Bouaben</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>La Chebba · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Avenue La Grande Mosquee -Imm. Ben Hassine 5170 La Chebba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-c47eb3b7/" data-cherche="Laboratoire d'analyses Emna Chahed El Jem Rue Fadhel Ben Achour 5160 El Jem Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="mahdia" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-c47eb3b7/" data-cherche="Laboratoire d'analyses Emna Chahed El Jem Rue Fadhel Ben Achour 5160 El Jem Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="mahdia" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Emna Chahed</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Jem · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Rue Fadhel Ben Achour 5160 El Jem</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-784e3d0d/" data-cherche="Laboratoire d'analyses Hamadi Braham Mahdia Hiboun Residence Errahma Zone Touristique 5111 Mahdia Hiboun Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="mahdia" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-784e3d0d/" data-cherche="Laboratoire d'analyses Hamadi Braham Mahdia Hiboun Residence Errahma Zone Touristique 5111 Mahdia Hiboun Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="mahdia" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Hamadi Braham</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia Hiboun · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Residence Errahma Zone Touristique 5111 Mahdia Hiboun</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-c21ce905/" data-cherche="Laboratoire d'analyses Hana Khemakhem El Jem Av Taieb Mhiri Imm. Julius 2Éme Etage Bureau N°13Et14 5160 El Jem Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="mahdia" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-c21ce905/" data-cherche="Laboratoire d'analyses Hana Khemakhem El Jem Av Taieb Mhiri Imm. Julius 2Éme Etage Bureau N°13Et14 5160 El Jem Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="mahdia" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Hana Khemakhem</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Jem · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Av Taieb Mhiri Imm. Julius 2Éme Etage Bureau N°13Et14 5160 El Jem</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-f09169c2/" data-cherche="Laboratoire d'analyses Houda Touhemi Boumerdes Rue Ibrahim Hadj Mohamed 5110 Boumerdes Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="mahdia" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-f09169c2/" data-cherche="Laboratoire d'analyses Houda Touhemi Boumerdes Rue Ibrahim Hadj Mohamed 5110 Boumerdes Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Bactériologie et microbiologie علم الجراثيم والأحياء الدقيقة" data-g="mahdia" data-m="laboratoire" data-s="laboratoire.microbiologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Houda Touhemi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Boumerdes · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Bactériologie et microbiologie</span><span data-l="ar">مخبر تحاليل · علم الجراثيم والأحياء الدقيقة</span></span>
   
   <span class="fc-adresse">Rue Ibrahim Hadj Mohamed 5110 Boumerdes</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-11cb89ec/" data-cherche="Laboratoire d'analyses Houssem Yousfi Souassi Immeuble Souassi Centre Appt N 16 Rte El Jem 5140 Souassi Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="mahdia" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-11cb89ec/" data-cherche="Laboratoire d'analyses Houssem Yousfi Souassi Immeuble Souassi Centre Appt N 16 Rte El Jem 5140 Souassi Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="mahdia" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Houssem Yousfi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Souassi · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Immeuble Souassi Centre Appt N 16 Rte El Jem 5140 Souassi</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-2b0506f5/" data-cherche="Laboratoire d'analyses Imen Sassi Ksour Essaf Rue Ahmed Tlili 5180 Ksour Essaf Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="mahdia" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-2b0506f5/" data-cherche="Laboratoire d'analyses Imen Sassi Ksour Essaf Rue Ahmed Tlili 5180 Ksour Essaf Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="mahdia" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Imen Sassi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ksour Essaf · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Rue Ahmed Tlili 5180 Ksour Essaf</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-c594ea72/" data-cherche="Laboratoire d'analyses Ines Abdallah Mahdia Complex Medical Ghada Av Taieb Mheri 5100 Mahdia Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="mahdia" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-c594ea72/" data-cherche="Laboratoire d'analyses Ines Abdallah Mahdia Complex Medical Ghada Av Taieb Mheri 5100 Mahdia Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Anatomie pathologique (biopsies) التشريح المرضي" data-g="mahdia" data-m="laboratoire" data-s="laboratoire.anatomie-pathologique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Ines Abdallah</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Anatomie pathologique (biopsies)</span><span data-l="ar">مخبر تحاليل · التشريح المرضي</span></span>
   
   <span class="fc-adresse">Complex Medical Ghada Av Taieb Mheri 5100 Mahdia</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-8c40802c/" data-cherche="Laboratoire d'analyses M Hamed Attia Mahdia Avenue Habib Bourguiba 5100 Mahdia Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="mahdia" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-8c40802c/" data-cherche="Laboratoire d'analyses M Hamed Attia Mahdia Avenue Habib Bourguiba 5100 Mahdia Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="mahdia" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses M Hamed Attia</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Avenue Habib Bourguiba 5100 Mahdia</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-2c0ac385/" data-cherche="Laboratoire d'analyses Marwen Yousfi Souassi 13 Avenue Habib Bourguiba Route Chorbane 5140 Souassi Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="mahdia" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-2c0ac385/" data-cherche="Laboratoire d'analyses Marwen Yousfi Souassi 13 Avenue Habib Bourguiba Route Chorbane 5140 Souassi Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="mahdia" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Marwen Yousfi</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Souassi · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">13 Avenue Habib Bourguiba Route Chorbane 5140 Souassi</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-67b96bed/" data-cherche="Laboratoire d'analyses Mohamed Amine Bouchhima El Jem Rue Fadhel Ben Achou Eljem 5160 El Jem Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="mahdia" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-67b96bed/" data-cherche="Laboratoire d'analyses Mohamed Amine Bouchhima El Jem Rue Fadhel Ben Achou Eljem 5160 El Jem Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="mahdia" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Mohamed Amine Bouchhima</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>El Jem · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Rue Fadhel Ben Achou Eljem 5160 El Jem</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-98440c68/" data-cherche="Laboratoire d'analyses Mohamed Fehmi Mar2Zouk La Chebba Avenue Hedi Chaker Imm Hmidi 5170 La Chebba Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="mahdia" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-98440c68/" data-cherche="Laboratoire d'analyses Mohamed Fehmi Mar2Zouk La Chebba Avenue Hedi Chaker Imm Hmidi 5170 La Chebba Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Hématologie (sang) أمراض الدم (تحاليل)" data-g="mahdia" data-m="laboratoire" data-s="laboratoire.hematologie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Mohamed Fehmi Mar2Zouk</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>La Chebba · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Hématologie (sang)</span><span data-l="ar">مخبر تحاليل · أمراض الدم (تحاليل)</span></span>
   
   <span class="fc-adresse">Avenue Hedi Chaker Imm Hmidi 5170 La Chebba</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-747c67f5/" data-cherche="Laboratoire d'analyses Mohamed Omar Trigui Mahdia Avenue 2 Mars 1934 5100 Mahdia Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="mahdia" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-747c67f5/" data-cherche="Laboratoire d'analyses Mohamed Omar Trigui Mahdia Avenue 2 Mars 1934 5100 Mahdia Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="mahdia" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Mohamed Omar Trigui</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Avenue 2 Mars 1934 5100 Mahdia</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-9a082c4d/" data-cherche="Laboratoire d'analyses Taieb Sakka Mahdia Place Du 1 Mai 5100 Mahdia Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="mahdia" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-9a082c4d/" data-cherche="Laboratoire d'analyses Taieb Sakka Mahdia Place Du 1 Mai 5100 Mahdia Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biologie clinique (analyses générales) البيولوجيا السريرية" data-g="mahdia" data-m="laboratoire" data-s="laboratoire.biologie-clinique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Taieb Sakka</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biologie clinique (analyses générales)</span><span data-l="ar">مخبر تحاليل · البيولوجيا السريرية</span></span>
   
   <span class="fc-adresse">Place Du 1 Mai 5100 Mahdia</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-7d0000e3/" data-cherche="Laboratoire d'analyses Wided Said Ksour Essaf Imm Essalem Rue De Palestine 5180 Ksour Essaf Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="mahdia" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-7d0000e3/" data-cherche="Laboratoire d'analyses Wided Said Ksour Essaf Imm Essalem Rue De Palestine 5180 Ksour Essaf Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Biochimie الكيمياء الحيوية" data-g="mahdia" data-m="laboratoire" data-s="laboratoire.biochimie">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Wided Said</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ksour Essaf · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Biochimie</span><span data-l="ar">مخبر تحاليل · الكيمياء الحيوية</span></span>
   
   <span class="fc-adresse">Imm Essalem Rue De Palestine 5180 Ksour Essaf</span>
   
 </a>
-<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-d16e00ce/" data-cherche="Laboratoire d'analyses Yosra Maaoui Mahdia Hiboun Residence Errahma Zone Touristique 5111 Mahdia Hiboun Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل" data-g="mahdia" data-m="laboratoire">
+<a class="fiche-carte" href="../../../fiche/off-cnam-laboratoire-mahdia-d16e00ce/" data-cherche="Laboratoire d'analyses Yosra Maaoui Mahdia Hiboun Residence Errahma Zone Touristique 5111 Mahdia Hiboun Mahdia المهدية Laboratoire d'analyses مخبر تحاليل laboratoire analyses médicales prise de sang biologie مخبر تحاليل Anatomie pathologique (biopsies) التشريح المرضي" data-g="mahdia" data-m="laboratoire" data-s="laboratoire.anatomie-pathologique">
   <img class="ill-metier" src="../../../assets/metiers/laboratoire.svg" alt="" width="34" height="34" loading="lazy" decoding="async">
   <span class="fc-nom">Laboratoire d'analyses Yosra Maaoui</span>
   
   <span class="fc-lieu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mahdia Hiboun · <span data-l="fr">Mahdia</span><span data-l="ar">المهدية</span></span>
-  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses</span><span data-l="ar">مخبر تحاليل</span></span>
+  <span class="fc-metier"><span data-l="fr">Laboratoire d'analyses · Anatomie pathologique (biopsies)</span><span data-l="ar">مخبر تحاليل · التشريح المرضي</span></span>
   
   <span class="fc-adresse">Residence Errahma Zone Touristique 5111 Mahdia Hiboun</span>
   
