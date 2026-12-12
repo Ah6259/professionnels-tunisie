@@ -578,7 +578,10 @@ else {
       const boite = d.getElementById("lies");
       check("annuaires liés : encadré visible sous les filtres, un lien par annuaire avec son nombre de fiches",
         !!boite && !boite.hidden && LIES.every(l => { const a = boite.querySelector(`a.lie[href="${l.url}"]`); const n = (nbL[l.url] || {}).total;
-          return a && !a.hidden && (!n || a.textContent.replace(/\s/g, "").includes(String(n))); }) && Object.keys(nbL).length === LIES.length);
+          return a && !a.hidden && (!n || a.textContent.replace(/\s/g, "").includes(String(n))); })
+        // 12/12/2026 (tests de Pros rouges à l'ajout d'Entreprises) : un annuaire lié tout neuf n'a pas encore son nombre (écrit par le
+        // robot maj) -> lien affiché SANS nombre, pas d'échec ; seul un nombre pour un annuaire qui n'est plus lié est refusé
+        && Object.keys(nbL).every(u => LIES.some(l => l.url === u)));
       const ch = d.getElementById("recherche");
       for (const l of LIES) {
         const mot = (METIERS_CONF.find(m => m.id === l.metiers[0]) || {}).fr || l.fr.split(/[ ,]/)[0];
