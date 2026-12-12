@@ -77,6 +77,21 @@ jobs:
           git diff --cached --quiet || git commit -m "Formule Pro : ${{ inputs.action }} ${{ inputs.fiche }}${{ inputs.nom }}"
           git pull --rebase -X theirs --autostash
           git push
+      # 12/12/2026 (A.15) : annuaire hébergé chez Cloudflare Pages (Entreprises) : la fiche doit être EN LIGNE avant l'e-mail n° 2
+      - name: Envoi vers Cloudflare Pages (seulement pour un annuaire heberge chez Cloudflare)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_CLE }}
+        run: |
+          projet=$(python3 -c "import json; h=json.load(open('config.json')).get('hebergement') or {}; print(h.get('projet','') if h.get('type')=='cloudflare-pages' else '')")
+          if [ -z "$projet" ]; then echo "Annuaire publié par GitHub Pages : rien à envoyer chez Cloudflare"; exit 0; fi
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "ÉCHEC : secret CLOUDFLARE_CLE absent, fiche pas en ligne"; exit 1; fi
+          export CLOUDFLARE_ACCOUNT_ID=$(python3 -c "import json; print(json.load(open('config.json'))['hebergement']['compte'])")
+          python3 tools/cloudflare_pages.py --preparer _cf
+          for i in 1 2 3; do
+            npx --yes wrangler@3 pages deploy _cf --project-name="$projet" --branch=main --commit-dirty=true && { echo "Publié chez Cloudflare Pages"; exit 0; }
+            echo "Envoi Cloudflare refusé, nouvel essai dans $((i * 30)) s"; sleep $((i * 30))
+          done
+          echo "ÉCHEC : pages non envoyées chez Cloudflare"; exit 1
       - name: Carnet des fiches proposees et e-mail au visiteur
         env:
           PREVENIR: ${{ runner.temp }}/prevenir.json
