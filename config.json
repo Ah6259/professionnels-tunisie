@@ -4240,6 +4240,14 @@
       "fr": "Comptables, experts-comptables et conseillers fiscaux",
       "ar": "المحاسبون والخبراء المحاسبون والمستشارون الجبائيون",
       "cat": "juridique"
+    },
+    {
+      "url": "https://entreprises.clicvia.com/",
+      "depot": "entreprises-tunisie",
+      "metiers": [],
+      "fr": "Grossistes, fournisseurs, industrie",
+      "ar": "تجار الجملة والمزودون والصناعة",
+      "mots": "grossiste fournisseur import export industrie usine btp transport textile société entreprise"
     }
   ],
   "og_photo": "assets/metiers-photos/electricien.webp"
