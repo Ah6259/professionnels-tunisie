@@ -20,13 +20,17 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "20" }
       - run: npm install --no-save --no-package-lock jsdom
+      # 12/12/2026 : le site de l'APII répond-il depuis GitHub ? (un seul appel, information, jamais rouge ; annuaires qui relèvent l'APII)
+      - name: APII joignable depuis GitHub (information)
+        run: |
+          if [ -f tools/source_apii.py ] && grep -q '"id": "\(professionnels\|entreprises\)-tunisie"' config.json; then python3 tools/source_apii.py --joignable; else echo "Pas de relevé APII ici"; fi
       # 11/12/2026 (robot rouge : données INNORPI envoyées sans les pages) : les pages sont refaites ici à partir des données envoyées
       # avant le test (rien n'est publié par ce robot) ; des données envoyées seules ne rendent plus le test rouge
       - name: Pages refaites a partir des donnees
         run: node tools/construire.mjs
       - run: node tools/test_site.mjs
       - name: Listes officielles sans reseau (INNORPI jamais de gerant, etat des listes)
-        run: python3 tools/test_manuels.py && python3 tools/test_innorpi.py && python3 tools/nombres_lies.py --test && python3 tools/test_ordres_etat.py && python3 tools/cloudflare_pages.py --test && python3 tools/cloudflare_pages.py --controle
+        run: python3 tools/test_manuels.py && python3 tools/test_innorpi.py && python3 tools/test_source_apii.py && python3 tools/nombres_lies.py --test && python3 tools/test_ordres_etat.py && python3 tools/cloudflare_pages.py --test && python3 tools/cloudflare_pages.py --controle
       # Visiteur simulé (règle générale du 18/10/2026) : téléphone de 390 px dans Chrome, recherches par nom / gouvernorat / métier,
       # une fiche ouverte (tools/scenarios-visiteur.json, fabriqué par construire.mjs) : signale les problèmes AVANT le visiteur réel.
       - name: Visiteur simule

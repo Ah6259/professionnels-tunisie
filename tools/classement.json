@@ -734,13 +734,18 @@
  ["metallique", "Construction métallique", "الصناعات المعدنية", "m[ée]tal|معدني|حديد|ألمنيوم|المنيوم"],
  ["chimie", "Chimie", "الكيمياء", "chimi|كيميا"],
  ["emballage", "Emballage", "التعليب", "emballage|carton|تعليب|ورق مقوى|كرتون"],
- ["materiaux", "Matériaux de construction", "مواد البناء", "mat[ée]riau|b[ée]ton|بناء|خرسان|آجر|اجر"]
+ ["materiaux", "Matériaux de construction", "مواد البناء", "mat[ée]riau|b[ée]ton|بناء|خرسان|آجر|اجر"],
+ ["electrique", "Électrique et électronique", "الصناعات الكهربائية والإلكترونية", "[ée]lectri|[ée]lectroni|كهربائي|إلكتروني|الكتروني"],
+ ["mecanique", "Mécanique", "الميكانيك", "m[ée]cani|ميكانيك"],
+ ["bois", "Bois", "الخشب", "bois|خشب"],
+ ["papier-imprimerie", "Papier et imprimerie", "الورق والطباعة", "papier|imprim|طباعة|مطبعة"]
 ],
 "textile-habillement": [
  ["confection", "Confection", "الخياطة", "confection|couture|خياطة"],
  ["tissage", "Tissage et filature", "النسيج", "tissage|filature|textile|نسيج|غزل"],
  ["chaussures", "Chaussures", "الأحذية", "chaussure|cuir|أحذية|احذية|جلد"],
- ["broderie", "Broderie", "التطريز", "broderie|تطريز"]
+ ["broderie", "Broderie", "التطريز", "broderie|تطريز"],
+ ["maille", "Maille et bonneterie", "التريكو", "maille|bonneterie|tricot|تريكو"]
 ],
 "maintenance-industrielle": [
  ["machines", "Machines et équipements", "الآلات والمعدات", "machine|[ée]quipement|آلات|الات|معدات"],

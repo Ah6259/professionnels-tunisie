@@ -16,6 +16,9 @@ Sources (choisies par config.json -> id de l'annuaire) :
                              + Office National de l'Artisanat (artisanat.nat.tn, liste des entreprises artisanales, ~520) -> cadeaux-artisanat
                              + CNAM, prestataires conventionnés (catalog.data.gov.tn, licence ouverte, août 2023, sans téléphone) :
                                laboratoires d'analyses (cnam-labos) ; médecins, dentistes, kinés, pharmacies (cnam, ~19 000, actif depuis le 11/12/2026)
+                             + APII (12/12/2026) : seulement les menuiseries (bois -> menuisier, métalliques -> aluminium-vitrerie)
+  entreprises-tunisie      : INNORPI / RNE (registre du commerce 2016) + APII, annuaire des entreprises industrielles (tunisieindustrie.nat.tn,
+                             autorisation écrite de l'APII du 12/12/2026, preuve annuaires/preuves/2026-12-12/) : industrie, textile, meubles
   (Professionnels reçoit aussi les fiches officielles des 4 autres annuaires par tools/importer_annuaires.py.)
 Refusées ou impossibles (10/12/2026) : Ordre des Comptables CCT (cct.tn répond 406 aux robots : on ne force pas),
   Ordre des médecins (site en panne, 503), pharmaciens CNOPT (aucune liste publique), médecins dentistes (annuaire en JavaScript
@@ -52,6 +55,9 @@ RELEVE = AUJOURDHUI.strftime("%d/%m/%Y")
 FORCE = "--force" in sys.argv
 HORS_LIGNE = pathlib.Path(sys.argv[sys.argv.index("--hors-ligne") + 1]) if "--hors-ligne" in sys.argv else None
 JOURS = 28
+# 12/12/2026 : relevé APII en plusieurs nuits (~15 pour Entreprises) : il COMMENCE 14 jours après le dernier relevé réussi pour finir
+# bien avant les 40 jours du rouge (un relevé complet environ toutes les 4 semaines, comme les autres listes).
+JOURS_SOURCE = {"apii": 14}
 RETARD_MAX = 40   # jours sans relevé réussi (ou depuis le 1er essai d'une source jamais relevée) avant le rouge
 # 10/12/2026 (robot maj de Professionnels rouge) : www.oat.tn n'envoie pas le certificat intermédiaire Sectigo (chaîne incomplète). Windows
 # le télécharge seul (le relevé marchait sur le PC), Linux / GitHub NON -> « CERTIFICATE_VERIFY_FAILED », 0 architecte jamais relevé.
@@ -676,9 +682,64 @@ SOURCES = {
     "professionnels-tunisie": {"oat": source_oat, "ona": source_ona,
                                "cnam-labos": lambda: source_cnam({"laboratoire"}),
                                "cnam": lambda: source_cnam({"medecin", "dentiste", "kinesitherapeute", "pharmacie"}),
+                               "apii": lambda: source_apii_site(True),   # avant l'INNORPI : l'APII prime sur les doublons
                                "innorpi": source_innorpi},
-    "entreprises-tunisie": {"innorpi": lambda: source_innorpi(activites=INNORPI_ENTREPRISES, exclure=INNORPI_PROS_SEULS)},
+    "entreprises-tunisie": {"apii": lambda: source_apii_site(False),
+                            "innorpi": lambda: source_innorpi(activites=INNORPI_ENTREPRISES, exclure=INNORPI_PROS_SEULS)},
 }
+# ---------- APII : annuaire officiel des entreprises industrielles (12/12/2026, autorisation écrite de l'APII obtenue par Ahmed) ----------
+# Relevé par tools/source_apii.py (sociétés seulement : jamais Responsable, e-mail, fax, capital, emploi). ~4 500 fiches à 1 requête / 2 s :
+# le robot lit au plus APII_BUDGET minutes par nuit (12 par défaut) et reprend la nuit suivante grâce au cache APII_CACHE (actions/cache) ;
+# un relevé pas fini n'est PAS une panne (anciennes fiches gardées ; rouge seulement après 40 jours sans relevé réussi, comme les autres).
+# Une société dans UN SEUL annuaire : ce qui est clairement travaux / artisans (menuiseries) va dans Professionnels, tout le reste dans
+# Entreprises. Doublon avec l'INNORPI (même nom + même gouvernorat) : UNE fiche, l'APII prime (téléphone, adresse récente) ; le nom arabe
+# du registre est repris s'il manque.
+APII_PROS = {"menuisier": r"charpentes et (de )?menuiseries", "aluminium-vitrerie": r"menuiseries et fermetures metalliques"}
+
+
+def classer_apii_pros(activite):
+    """Métier de Professionnels d'une activité de l'APII (1re activité seulement), sinon None (-> Entreprises)."""
+    premiere = sans_accents(activite or "").lower().split(" - ")[0]
+    return next((m for m, r in APII_PROS.items() if re.search(r, premiere)), None)
+
+
+def source_apii_site(pour_pros):
+    import os
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import source_apii as APII
+    cache = os.path.expanduser(os.environ["APII_CACHE"]) if os.environ.get("APII_CACHE") else None
+    budget = float(os.environ.get("APII_BUDGET", "12")) * 60
+    if os.environ.get("GITHUB_ENV") and not HORS_LIGNE:   # le robot garde le cache (reprise la nuit suivante)
+        with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as e:
+            e.write("APII_CACHE_SAVE=1\n")
+    if pour_pros:
+        filtre = lambda x: bool(classer_apii_pros(x["activite"]))   # noqa: E731 (~100 fiches lues au lieu de 4 500)
+        classer = lambda s, a, p: classer_apii_pros(a)   # noqa: E731
+    else:
+        filtre = lambda x: not classer_apii_pros(x["activite"])   # noqa: E731
+        classer = lambda s, a, p: None if classer_apii_pros(a) else APII.metier_apii(s, a, p)   # noqa: E731
+    vues = []
+    try:
+        fiches = APII.source_apii(cache=cache, filtre=filtre, classer=classer, budget=budget, vues=vues,
+                                  journal=lambda m: print(f"  apii : {m}", flush=True))
+    except APII.EnCours as e:
+        raise ReleveEnCours(str(e))
+    # sociétés de l'APII rangées dans l'AUTRE annuaire : gardées ici (fichier) pour écarter leurs doublons du registre INNORPI, même les
+    # nuits sans relevé APII (une société dans UN SEUL annuaire, l'APII prime)
+    autre = sorted({(cle_nom(v["nom"]), v["gouvernorat"]) for v in vues if not filtre(v)})
+    if fiches:
+        APII_AUTRE.write_text(json.dumps({"releve": RELEVE, "cles": autre}, ensure_ascii=False, separators=(",", ":")) + "\n",
+                              encoding="utf-8", newline="\n")
+    return fiches
+
+
+APII_AUTRE = DONNEES / "apii-autre-annuaire.json"
+
+
+class ReleveEnCours(RuntimeError):
+    """Relevé long pas fini ce soir (APII) : suite au prochain passage, pas une panne."""
+
+
 # Métiers de chaque source : une source dont AUCUN métier n'est encore dans config.json attend (pas relevée, pas rouge).
 METIERS_SOURCE = {"mj-expert": {"expert-judiciaire"}, "mj-liquidateur": {"liquidateur"}, "mj-legiste": {"medecin-legiste"}}
 # Sources prêtes mais EN ATTENTE (10/12/2026) : trop de fiches pour l'accueil actuel du moteur (toute la liste est chargée au 1er geste :
@@ -691,7 +752,7 @@ PREFIXES = {"onat": "off-onat-", "mj-notaire": "off-mj-notaire-", "mj-huissier":
             "oect": "off-oect-", "oat": "off-oat-", "mj-expert": "off-mj-expert-", "mj-liquidateur": "off-mj-liquidateur-",
             "mj-legiste": "off-mj-legiste-", "ona": "off-ona-",
             "cnam-labos": ("off-cnam-laboratoire-",),
-            "cnam": ("off-cnam-medecin-", "off-cnam-dentiste-", "off-cnam-kinesitherapeute-", "off-cnam-pharmacie-"), "innorpi": "off-innorpi-"}
+            "cnam": ("off-cnam-medecin-", "off-cnam-dentiste-", "off-cnam-kinesitherapeute-", "off-cnam-pharmacie-"), "innorpi": "off-innorpi-", "apii": "off-apii-"}
 SEULEMENT = set(sys.argv[sys.argv.index("--seulement") + 1].split(",")) if "--seulement" in sys.argv else None
 
 
@@ -743,11 +804,17 @@ def principal():
         if SEULEMENT is not None and nom not in SEULEMENT:
             continue   # --seulement a,b : les autres sources gardent leurs fiches sans relevé
         dernier = (etat.get(nom) or {}).get("reussi")
-        if not FORCE and dernier and (AUJOURDHUI - datetime.date.fromisoformat(dernier)).days < JOURS:
-            print(f"{nom} : relevé du {dernier}, prochain dans {JOURS - (AUJOURDHUI - datetime.date.fromisoformat(dernier)).days} jour(s)")
+        jours = JOURS_SOURCE.get(nom, JOURS)
+        if not FORCE and dernier and (AUJOURDHUI - datetime.date.fromisoformat(dernier)).days < jours:
+            print(f"{nom} : relevé du {dernier}, prochain dans {jours - (AUJOURDHUI - datetime.date.fromisoformat(dernier)).days} jour(s)")
             continue
         try:
             nouvelles = [f for f in fonction() if f["metier"] in metiers]
+        except ReleveEnCours as e:
+            print(f"{nom} : {e} -> anciennes fiches gardées")
+            etat[nom] = {**(etat.get(nom) or {}), "en_cours": RELEVE, "avance": str(e)[:200]}
+            etat[nom].setdefault("essai_depuis", AUJOURDHUI.isoformat())
+            continue
         except Exception as e:
             print(f"{nom} : PANNE ({e}) -> anciennes fiches gardées")
             etat[nom] = {**(etat.get(nom) or {}), "panne": RELEVE, "erreur": str(e)[:200]}
@@ -760,12 +827,15 @@ def principal():
             etat[nom].setdefault("essai_depuis", AUJOURDHUI.isoformat())
             continue
         anciens_releves = {f["id"]: f.get("releve") for f in officielles[nom]}
+        par_id = {a["id"]: a for a in officielles[nom]}
         for f in nouvelles:   # date de 1re apparition gardée si la fiche n'a pas changé (pas de faux « mis à jour »)
-            ancienne = next((a for a in officielles[nom] if a["id"] == f["id"]), None)
+            ancienne = par_id.get(f["id"])
+            if nom == "apii" and ancienne and ancienne.get("nom_ar") and not f.get("nom_ar"):
+                f["nom_ar"] = ancienne["nom_ar"]   # nom arabe repris du registre INNORPI lors d'une fusion : gardé d'un relevé à l'autre
             if ancienne and {k: v for k, v in ancienne.items() if k != "releve"} == {k: v for k, v in f.items() if k != "releve"}:
                 f["releve"] = anciens_releves[f["id"]]
         officielles[nom] = nouvelles
-        etat[nom] = {"reussi": AUJOURDHUI.isoformat(), "nombre": len(nouvelles)}
+        etat[nom] = {"reussi": AUJOURDHUI.isoformat(), "nombre": len(nouvelles)}   # « en_cours », « panne » effacés
         print(f"{nom} : {len(nouvelles)} fiches lues (avant : {avant})")
     # doublons : contre les fiches existantes (OSM, pages publiques, inscrits, reprises) puis entre listes officielles
     existantes = autres + lire_json(DONNEES / "osm.json", {"fiches": []})["fiches"] + lire_json(DONNEES / "inscrits.json", {"fiches": []})["fiches"] \
@@ -775,9 +845,23 @@ def principal():
            {(f.get("metier"), cle_nom(f.get("nom_ar")), f.get("gouvernorat")) for f in existantes if f.get("nom_ar")}
     r = lire_json(DONNEES / "retraits.json", {})
     retraits = set(r.get("ids", []) if isinstance(r, dict) else r)
-    gardees, ids, doublons = [], set(), 0
+    gardees, ids, doublons, fusions = [], set(), 0, 0
+    apii = {(cle_nom(f["nom"]), f["gouvernorat"]): f for f in officielles.get("apii", [])}
+    autre_annuaire = {tuple(c) for c in lire_json(APII_AUTRE, {}).get("cles", [])} if "apii" in sources else set()
+    laissees = 0
     for nom in sources:
         for f in officielles.get(nom, []):
+            if nom != "apii" and f["id"].startswith("off-innorpi-") and f["metier"] != "grossiste" \
+                    and (cle_nom(f["nom"]), f["gouvernorat"]) in autre_annuaire:
+                laissees += 1   # société de l'APII publiée par l'autre annuaire (grossistes : exception voulue, dans les deux)
+                continue
+            if nom != "apii" and f["id"].startswith("off-innorpi-") and (cle_nom(f["nom"]), f["gouvernorat"]) in apii:
+                a = apii[(cle_nom(f["nom"]), f["gouvernorat"])]   # même société dans l'APII : une seule fiche, l'APII prime
+                cle = cle_nom(f["nom"])
+                if not a.get("nom_ar") and f.get("nom_ar") and (" " in cle or len(cle) >= 6):   # nom trop court (« ELLE ») : pas de nom arabe repris
+                    a["nom_ar"] = f["nom_ar"]
+                fusions += 1
+                continue
             t = telephone(f.get("tel"))
             k = (f["metier"], cle_nom(f["nom"]), f["gouvernorat"])
             if f["id"] in ids or (t and (f["metier"], t) in tels) or k in noms:
@@ -795,6 +879,9 @@ def principal():
             print(f"::warning::{n} : panne depuis le {etat[n]['panne']} ({etat[n].get('erreur', '')[:120]}), anciennes fiches gardées ; "
                   f"rouge seulement après {RETARD_MAX} jours sans relevé réussi")
     joignables = sum(1 for f in gardees if f.get("tel") or f.get("adresse"))
+    if fusions or laissees:
+        print(f"APII / INNORPI : {fusions} sociétés dans les deux listes -> une seule fiche (APII) ; "
+              f"{laissees} laissées à l'autre annuaire (APII)")
     print(f"Listes officielles : {len(gardees)} fiches gardées ({joignables} avec téléphone ou adresse), {doublons} doublons écartés, "
           f"retraits respectés : {len([f for f in gardees if f['id'] in retraits])} (le moteur les cache)")
     if vieilles:   # jamais d'échec en silence : une liste non relevée depuis plus de 40 jours rend le robot rouge

@@ -25,7 +25,7 @@ concurrency:
 jobs:
   maj:
     runs-on: ubuntu-latest
-    timeout-minutes: 60   # 10/12/2026 : relevé OSM jusqu'à 20 min (budget) + listes officielles + pages + tests (18 min avec 8 847 fiches) : 30 min ne suffisaient plus (1er essai coupé), 42 min mesurées
+    timeout-minutes: 75   # 12/12/2026 : + relevé APII (au plus 12 min par nuit) ; 10/12/2026 : relevé OSM jusqu'à 20 min (budget) + listes officielles + pages + tests (18 min avec 8 847 fiches) : 30 min ne suffisaient plus (1er essai coupé), 42 min mesurées
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,6 +38,7 @@ jobs:
           if [ -f tools/test_ordres_etat.py ]; then python tools/test_ordres_etat.py; fi
           if [ -f tools/test_manuels.py ]; then python tools/test_manuels.py; fi   # fiches en morceaux, aucun > 40 Mo (§ 84, 11/12/2026)
           if [ -f tools/test_innorpi.py ]; then python tools/test_innorpi.py; fi   # INNORPI : jamais gérant, champs limités (11/12/2026)
+          if [ -f tools/test_source_apii.py ]; then python tools/test_source_apii.py; fi   # APII : jamais responsable, e-mail, fax (12/12/2026)
       - name: Relevé OpenStreetMap
         id: releve
         run: python tools/releve_osm.py || echo "OSM_ROUGE=1" >> "$GITHUB_ENV"   # rouge à la fin : la panne OSM n'arrête plus le reste (10/12/2026)
@@ -56,12 +57,30 @@ jobs:
       - name: Reprise des fiches de nos autres annuaires (seulement pour l'annuaire qui les regroupe)
         run: |
           if [ -f tools/importer_annuaires.py ]; then python tools/importer_annuaires.py; elif [ -f tools/nombres_lies.py ]; then python tools/nombres_lies.py; fi   # nombres des annuaires liés (11/12/2026)
+      # 12/12/2026 : relevé APII (~4 500 fiches, 1 requête / 2 s) fait en plusieurs nuits : ce qui est lu est gardé dans le cache
+      # du robot (actions/cache, hors du dépôt) et le relevé reprend la nuit suivante ; au plus APII_BUDGET minutes par nuit.
+      - name: Cache du releve APII (reprise d'un releve coupe)
+        if: hashFiles('tools/source_apii.py') != ''
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/apii
+          key: apii-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: apii-
       - name: Listes officielles des Ordres (releve tous les 28 jours, regle 82 du 10/12/2026)
+        env:
+          APII_CACHE: ~/.cache/apii
+          APII_BUDGET: "12"
         run: |
           if [ -f tools/import_ordres.py ]; then
             pip install -q pdfplumber
             python tools/import_ordres.py || echo "ORDRES_ROUGE=1" >> "$GITHUB_ENV"   # rouge à la fin, après l'enregistrement et la publication
           fi
+      - name: Garder le cache du releve APII (meme si une etape est rouge)
+        if: always() && env.APII_CACHE_SAVE == '1'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/apii
+          key: apii-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Enregistrer les données relevées (avant les pages et les tests)
         id: donnees
         run: |
@@ -70,7 +89,8 @@ jobs:
           git add donnees/osm.json
           if [ -f donnees/etat-osm.json ]; then git add donnees/etat-osm.json; fi   # panne passagère notée (02/11/2026)
           if [ -f donnees/importes.json ]; then git add donnees/importes.json; fi
-          if [ -f donnees/annuaires-lies.json ]; then git add donnees/annuaires-lies.json; fi   # nombres des annuaires spécialisés liés (ANN.LIEN-SPECIALISES, 11/12/2026)
+          if [ -f donnees/annuaires-lies.json ]; then git add donnees/annuaires-lies.json; fi
+          if [ -f donnees/apii-autre-annuaire.json ]; then git add donnees/apii-autre-annuaire.json; fi   # sociétés APII de l'autre annuaire (12/12/2026)   # nombres des annuaires spécialisés liés (ANN.LIEN-SPECIALISES, 11/12/2026)
           if [ -f donnees/etat-ordres.json ]; then git add donnees/etat-ordres.json; if [ -d donnees/manuels ]; then git rm -q --cached --ignore-unmatch donnees/manuels.json; git add -A -- donnees/manuels; elif [ -f donnees/manuels.json ]; then git add donnees/manuels.json; fi; fi   # fiches en morceaux (§ 84)   # listes officielles (règle § 82)
           if git diff --cached --quiet; then echo "Données inchangées : rien à enregistrer"; exit 0; fi
           git commit -q -m "Relevé OpenStreetMap enregistré ($(date -u +%d/%m/%Y))"
