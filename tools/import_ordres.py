@@ -621,7 +621,11 @@ def nom_innorpi(t):
     """« STE X <ENSEIGNE> » -> « STE X « ENSEIGNE » » : les chevrons < > du registre ne vont jamais dans une page (titre trop long, 11/12/2026)."""
     t = re.sub(r"<\s*([^<>]*?)\s*>", r"« \1 »", propre(t) or "")
     t = re.sub(r"\s+", " ", t.replace("<", " ").replace(">", " ")).strip()
-    return re.sub(r"^[.\-_,;:*/\s]+", "", t).strip() or None   # « ..ABOU GHAZALA » -> « ABOU GHAZALA » (points de tête du registre)
+    t = re.sub(r"^[.\-_,;:*/\s]+", "", t).strip()   # « ..ABOU GHAZALA » -> « ABOU GHAZALA » (points de tête du registre)
+    m = re.fullmatch(r"(['\"`’])\s*(.+?)\s*\1\s*(.*)", t)   # 12/12/2026 : « ' COG DISTRIBUTION ' S A R L » -> « COG DISTRIBUTION S A R L »
+    if m:
+        t = (m.group(2) + " " + m.group(3)).strip()
+    return re.sub(r"^['\"`’\s]+|['\"`’\s]+$", "", t).strip() or None
 
 
 def classer_innorpi(act, activites, exclure=None):

@@ -58,3 +58,6 @@ for a in ACTS:
 for a in ("بيع التجهيزات الصحية", "التجارة بالجملة للمواد الكهربائية", "بيع المعدات الكهربائية"):
     assert M.classer_innorpi(a, M.INNORPI_ACTIVITES) not in ("electricien", "plombier"), f"vendeur « {a} » : pas un artisan"
 print("test_innorpi : lot 3 (électriciens, plombiers) et aucun doublon Pros / Entreprises")
+assert M.nom_innorpi("' COG DISTRIBUTION ' S A R L") == "COG DISTRIBUTION S A R L", M.nom_innorpi("' COG DISTRIBUTION ' S A R L")
+assert M.nom_innorpi('"ALPHA"') == "ALPHA" and M.nom_innorpi("L'ETOILE DU SUD") == "L'ETOILE DU SUD"
+print("test_innorpi : guillemets de tête retirés des noms (12/12/2026)")
