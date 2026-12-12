@@ -568,6 +568,38 @@ INNORPI_ACTIVITES = {"grossiste": r"بالجملة.*(مياه|ماء|مشروب|
                      "cafe": r"مقهى|مقاهي",
                      "boulangerie": r"مخبزة|مخابز",
                      "agence-immobiliere": r"وكالة عقارية|وساطة عقارية|وكالة للعقارات"}
+# 11/12/2026 (A.10 option B + A.11 solution 1, Ahmed) : 6e annuaire « Annuaire des entreprises Tunisie » (entreprises.clicvia.com) =
+# le RESTE du registre (lot 3). Les métiers déjà publiés par Professionnels (lots 1-2, sauf les grossistes) n'y vont pas ; les grossistes
+# vont dans les deux (dans Entreprises : carte seulement, sans page, tant qu'il n'y a pas de téléphone). L'ordre compte (1er qui correspond).
+INNORPI_PROS_SEULS = {k: v for k, v in INNORPI_ACTIVITES.items() if k != "grossiste"}
+ALIM = r"(غذائي|مياه|ماء|مشروب|غازي|حليب|ألبان|البان|قهوة|سكر|حبوب|خضر|غلال|لحوم|دواجن|أسماك|اسماك|زيت|توابل|عجين)"
+INNORPI_ENTREPRISES = {
+    "grossiste-alimentaire": rf"(بالجملة|الجملة).*{ALIM}|{ALIM}.*(بالجملة|الجملة)",
+    "grossiste": r"بالجملة|الجملة",
+    "import-export": r"توريد|تصدير|تجارة (ال)?دولية|التجارة الدولية|التجارة العالمية|تجارة عالمية|مصدرة كليا",
+    "fournisseur": r"تزويد|توزيع|مزود",
+    "centre-appel": r"مركز نداء|مراكز النداء|مركز اتصال",
+    "promoteur-immobilier": r"بعث العقاري|باعث عقاري|بعث عقاري|الترقية العقارية|ترقية عقارية|باعث عقارى",
+    "entreprise-btp": r"مقاول|أشغال|اشغال|الأشغال|الاشغال",
+    "transport-marchandises": r"نقل (ال)?بضائع|نقل (ال)?سلع|نقل المحروقات|الشحن",
+    "nettoyage": r"تنظيف",
+    "peche": r"الصيد البحري|صيد بحري|منتوجات البحر|منتجات البحر|أسماك|الاسماك|الأسماك",
+    "agriculture": r"فلاحي|فلاحة|الفلاحة|زراع|خضر|غلال|تربية (ال)?(ماشية|دواجن|أبقار|الأبقار)|زيت الزيتون|زياتين|مشاتل",
+    "maintenance-industrielle": r"صيانة صناعية|الصيانة الصناعية|صيانة (ال)?معدات|صيانة (ال)?آلات|صيانة (ال)?الات",
+    "textile-habillement": r"خياطة|الخياطة|صناعة (ال)?ملابس|صنع (ال)?ملابس|النسيج|نسيج|الأحذية|الاحذية|أحذية|احذية",
+    "materiel-medical": r"(ال)?طبية|شبه طبية|شبه الطبية",
+    "cosmetique-parfumerie": r"تجميل|عطور|العطور",
+    "commerce-vetements": r"ملابس|الملابس|ألبسة|البسة",
+    "meubles": r"أثاث|اثاث|الاثاث|الأثاث|مفروشات",
+    "materiaux-quincaillerie": r"حديدية|مواد (ال)?بناء|العقاقير|عقاقير|(ال)?مواد (ال)?صحية|الدهن|دهانات",
+    "travaux-electricite": r"كهرباء|الكهرباء|كهربائية|الكهربائية",
+    "entretien-vehicules": r"صيانة (ال)?سيارات|ميكانيك|إصلاح (ال)?سيارات|اصلاح (ال)?سيارات",
+    "publicite-evenementiel": r"إشهار|اشهار|الإشهار|الاشهار|تظاهرات|السمعي البصري|اتصال وتسويق",
+    "conseil": r"استشار|دراسات|مساعدة فنية|تدقيق",
+    "industrie": r"صناعة|صنع|تصنيع|تحويل",
+    "alimentation-generale": r"(ال)?مواد (ال)?غذائية",
+    "commerce-divers": r"بيع|تجارة|التجارة|شراء",
+}
 INNORPI_CHAMPS = ("N_REGISTRE", "NOM_SOCIETE_FR", "NOM_SOCIETE_AR", "NOM_COMMERCIAL_FR", "NOM_COMMERCIAL_AR", "ADRESSE",
                   "DETAIL_ACTIVITE_AR", "GOUVERNORAT_AR")   # seules colonnes lues
 
@@ -583,10 +615,13 @@ def gouv_innorpi(g, adresse):
 def nom_innorpi(t):
     """« STE X <ENSEIGNE> » -> « STE X « ENSEIGNE » » : les chevrons < > du registre ne vont jamais dans une page (titre trop long, 11/12/2026)."""
     t = re.sub(r"<\s*([^<>]*?)\s*>", r"« \1 »", propre(t) or "")
-    return re.sub(r"\s+", " ", t.replace("<", " ").replace(">", " ")).strip() or None
+    t = re.sub(r"\s+", " ", t.replace("<", " ").replace(">", " ")).strip()
+    return re.sub(r"^[.\-_,;:*/\s]+", "", t).strip() or None   # « ..ABOU GHAZALA » -> « ABOU GHAZALA » (points de tête du registre)
 
 
-def source_innorpi(lire=None):
+def source_innorpi(lire=None, activites=None, exclure=None):
+    """activites : métiers -> expression (INNORPI_ACTIVITES par défaut) ; exclure : expressions dont l'activité est laissée à un autre site."""
+    activites = activites or INNORPI_ACTIVITES
     import csv
     import io
     texte = lire() if lire else lire_url(INNORPI_CSV)
@@ -594,7 +629,9 @@ def source_innorpi(lire=None):
     for x in csv.DictReader(io.StringIO(texte.lstrip("\ufeff"))):
         x = {k: (x.get(k) or "") for k in INNORPI_CHAMPS}
         act = propre(x["DETAIL_ACTIVITE_AR"]) or ""
-        metier = next((m for m, r in INNORPI_ACTIVITES.items() if re.search(r, act)), None)
+        if exclure and any(re.search(r, act) for r in exclure.values()):
+            continue
+        metier = next((m for m, r in activites.items() if re.search(r, act)), None)
         if not metier:
             continue
         reg = re.sub(r"\D", "", x["N_REGISTRE"])
@@ -609,6 +646,7 @@ def source_innorpi(lire=None):
                        "nom": nom_fr or nom_ar, "nom_ar": nom_ar if nom_fr else None, "gouvernorat": g, "ville": GOUV_FR[g],
                        "adresse": adresse, "tel": None, "site": None, "horaires": None, "lat": None, "lon": None,
                        "specialites": [act], "source_url": INNORPI_URL, "releve": RELEVE,
+                       "source_court": {"fr": "registre du commerce (INNORPI / RNE, 2016)", "ar": "السجل التجاري (2016)"},
                        "source_nom": {"fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
                                       "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"}})
     return fiches
@@ -625,6 +663,7 @@ SOURCES = {
                                "cnam-labos": lambda: source_cnam({"laboratoire"}),
                                "cnam": lambda: source_cnam({"medecin", "dentiste", "kinesitherapeute", "pharmacie"}),
                                "innorpi": source_innorpi},
+    "entreprises-tunisie": {"innorpi": lambda: source_innorpi(activites=INNORPI_ENTREPRISES, exclure=INNORPI_PROS_SEULS)},
 }
 # Métiers de chaque source : une source dont AUCUN métier n'est encore dans config.json attend (pas relevée, pas rouge).
 METIERS_SOURCE = {"mj-expert": {"expert-judiciaire"}, "mj-liquidateur": {"liquidateur"}, "mj-legiste": {"medecin-legiste"}}

@@ -696,5 +696,123 @@
 "emploi-coworking": [
  ["emploi", "Agences d'emploi et intérim", "مكاتب التشغيل", "emploi|int[ée]rim|recrut|job|تشغيل"],
  ["coworking", "Coworking et bureaux partagés", "فضاءات العمل المشترك", "cowork|bureau|office|espace|فضاء"]
+],
+"grossiste-alimentaire": [
+ ["eaux-boissons", "Eaux et boissons", "المياه والمشروبات", "\\beaux?\\b|boisson|مياه|ماء|مشروب|غازي"],
+ ["produits-laitiers", "Produits laitiers", "مشتقات الحليب", "lait|fromage|حليب|ألبان|البان|أجبان"],
+ ["cafe-sucre", "Café, sucre et épicerie", "القهوة والسكر والبقالة", "caf[ée]|sucre|قهوة|سكر|توابل"],
+ ["fruits-legumes", "Fruits et légumes", "الخضر والغلال", "l[ée]gume|fruit|خضر|غلال"],
+ ["viandes-volailles", "Viandes et volailles", "اللحوم والدواجن", "viande|volaille|لحوم|دواجن"],
+ ["cereales", "Céréales et pâtes", "الحبوب والعجين", "c[ée]r[ée]ale|p[âa]tes|حبوب|عجين|فارينة|سميد"]
+],
+"fournisseur": [
+ ["distribution", "Distribution", "التوزيع", "distribut|توزيع"],
+ ["approvisionnement", "Approvisionnement", "التزويد", "approvision|تزويد|مزود"],
+ ["fournitures-bureau", "Fournitures de bureau", "لوازم المكاتب", "bureau|papeterie|مكتب|مكتبية|ورق"],
+ ["equipements", "Équipements", "التجهيزات", "[ée]quipement|mat[ée]riel|تجهيز|معدات"]
+],
+"import-export": [
+ ["importation", "Importation", "التوريد", "import|توريد"],
+ ["exportation", "Exportation", "التصدير", "export|تصدير|مصدرة"],
+ ["commerce-international", "Commerce international", "التجارة الدولية", "international|دولية|عالمية"],
+ ["totalement-exportatrice", "Société totalement exportatrice", "شركة مصدرة كليا", "totalement|كلي|كليا"]
+],
+"alimentation-generale": [
+ ["epicerie", "Épicerie", "البقالة", "[ée]picerie|بقالة|عطرية"],
+ ["distribution-alimentaire", "Distribution alimentaire", "توزيع المواد الغذائية", "distribut|توزيع"],
+ ["vente-detail", "Vente au détail", "البيع بالتفصيل", "d[ée]tail|تفصيل"]
+],
+"commerce-divers": [
+ ["vente", "Vente", "البيع", "vente|بيع"],
+ ["achat-vente", "Achat et vente", "الشراء والبيع", "achat|شراء"],
+ ["commerce-electronique", "Commerce électronique", "التجارة الإلكترونية", "[ée]lectronique|en ligne|إلكترونية|الكترونية|عن بعد"],
+ ["representation", "Représentation commerciale", "التمثيل التجاري", "repr[ée]sent|تمثيل|وساطة"]
+],
+"industrie": [
+ ["agroalimentaire", "Agroalimentaire", "الصناعات الغذائية", "aliment|غذائي|تحويل"],
+ ["plastique", "Plastique", "البلاستيك", "plastique|بلاستيك"],
+ ["metallique", "Construction métallique", "الصناعات المعدنية", "m[ée]tal|معدني|حديد|ألمنيوم|المنيوم"],
+ ["chimie", "Chimie", "الكيمياء", "chimi|كيميا"],
+ ["emballage", "Emballage", "التعليب", "emballage|carton|تعليب|ورق مقوى|كرتون"],
+ ["materiaux", "Matériaux de construction", "مواد البناء", "mat[ée]riau|b[ée]ton|بناء|خرسان|آجر|اجر"]
+],
+"textile-habillement": [
+ ["confection", "Confection", "الخياطة", "confection|couture|خياطة"],
+ ["tissage", "Tissage et filature", "النسيج", "tissage|filature|textile|نسيج|غزل"],
+ ["chaussures", "Chaussures", "الأحذية", "chaussure|cuir|أحذية|احذية|جلد"],
+ ["broderie", "Broderie", "التطريز", "broderie|تطريز"]
+],
+"maintenance-industrielle": [
+ ["machines", "Machines et équipements", "الآلات والمعدات", "machine|[ée]quipement|آلات|الات|معدات"],
+ ["froid-climatisation", "Froid et climatisation", "التبريد والتكييف", "froid|climatis|تبريد|تكييف"],
+ ["electromecanique", "Électromécanique", "الكهروميكانيك", "[ée]lectrom[ée]cani|كهروميكانيك"]
+],
+"commerce-vetements": [
+ ["pret-a-porter", "Prêt-à-porter", "الملابس الجاهزة", "pr[êe]t|جاهزة"],
+ ["friperie", "Friperie", "الملابس المستعملة", "fripe|مستعملة|فريب"],
+ ["enfants", "Vêtements pour enfants", "ملابس الأطفال", "enfant|أطفال|اطفال"]
+],
+"entreprise-btp": [
+ ["batiment", "Bâtiment", "البناء", "b[âa]timent|construction|بناء|مباني"],
+ ["travaux-publics", "Travaux publics", "الأشغال العامة", "travaux publics|route|عامة|طرقات"],
+ ["genie-civil", "Génie civil", "الهندسة المدنية", "g[ée]nie civil|هندسة مدنية"],
+ ["second-oeuvre", "Second œuvre et finitions", "أشغال التهيئة", "finition|peinture|carrelage|تهيئة|دهن|جليز|بلاط"],
+ ["hydraulique", "Hydraulique et forage", "المياه والحفر", "hydraul|forage|حفر|مائية|آبار"]
+],
+"promoteur-immobilier": [
+ ["logements", "Logements", "المساكن", "logement|r[ée]sidence|سكن|مساكن"],
+ ["lotissement", "Lotissement", "التقسيم", "lotissement|تقسيم|مقاسم"],
+ ["bureaux-commerces", "Bureaux et commerces", "المكاتب والمحلات", "bureau|commerc|مكاتب|محلات"]
+],
+"materiaux-quincaillerie": [
+ ["materiaux", "Matériaux de construction", "مواد البناء", "mat[ée]riau|بناء"],
+ ["quincaillerie", "Quincaillerie", "العقاقير", "quincaill|عقاقير|حديدية"],
+ ["sanitaire", "Sanitaire", "المواد الصحية", "sanitaire|صحية"],
+ ["peinture", "Peinture", "الدهن", "peinture|دهن|دهانات"]
+],
+"travaux-electricite": [
+ ["installation", "Installation électrique", "التركيب الكهربائي", "installation|تركيب"],
+ ["materiel-electrique", "Matériel électrique", "المعدات الكهربائية", "mat[ée]riel|معدات|لوازم"],
+ ["energie-solaire", "Énergie solaire", "الطاقة الشمسية", "solaire|photovolta|شمسية|متجددة"]
+],
+"nettoyage": [
+ ["locaux", "Nettoyage de locaux", "تنظيف المحلات", "locaux|bureau|محلات|مكاتب|مباني"],
+ ["industriel", "Nettoyage industriel", "التنظيف الصناعي", "industri|صناعي"],
+ ["produits", "Produits de nettoyage", "مواد التنظيف", "produit|مواد"]
+],
+"transport-marchandises": [
+ ["routier", "Transport routier", "النقل البري", "routier|camion|برّي|بري|شاحنات"],
+ ["international", "Transport international", "النقل الدولي", "international|دولي"],
+ ["transit", "Transit et logistique", "العبور واللوجستيك", "transit|logisti|عبور|لوجست|شحن"],
+ ["hydrocarbures", "Hydrocarbures", "المحروقات", "hydrocarbure|carburant|محروقات"]
+],
+"centre-appel": [
+ ["appels-entrants", "Relation client", "خدمة الحرفاء", "client|حرفاء|خدمات"],
+ ["teleprospection", "Téléprospection", "التسويق الهاتفي", "prospect|vente|تسويق|بيع"],
+ ["services-distance", "Services à distance", "الخدمات عن بعد", "distance|بعد|عن بعد"]
+],
+"conseil": [
+ ["gestion", "Conseil en gestion", "الاستشارات في التصرف", "gestion|management|تصرف"],
+ ["etudes", "Études", "الدراسات", "[ée]tude|دراسات"],
+ ["audit", "Audit", "التدقيق", "audit|تدقيق"],
+ ["assistance-technique", "Assistance technique", "المساعدة الفنية", "assistance|فنية"],
+ ["formation", "Formation", "التكوين", "formation|تكوين"]
+],
+"entretien-vehicules": [
+ ["mecanique", "Mécanique", "الميكانيك", "m[ée]cani|ميكانيك"],
+ ["reparation", "Réparation", "الإصلاح", "r[ée]paration|إصلاح|اصلاح"],
+ ["entretien", "Entretien", "الصيانة", "entretien|صيانة"]
+],
+"agriculture": [
+ ["cultures", "Cultures", "الزراعة", "culture|زراع"],
+ ["elevage", "Élevage", "تربية الماشية", "[ée]levage|تربية|ماشية|دواجن|أبقار"],
+ ["huile-olive", "Huile d'olive", "زيت الزيتون", "olive|زيتون|زياتين"],
+ ["pepinieres", "Pépinières", "المشاتل", "p[ée]pini|مشاتل"],
+ ["fruits-legumes", "Fruits et légumes", "الخضر والغلال", "l[ée]gume|fruit|خضر|غلال"]
+],
+"peche": [
+ ["peche", "Pêche", "الصيد البحري", "p[êe]che|صيد"],
+ ["aquaculture", "Aquaculture", "تربية الأحياء المائية", "aquacult|تربية الأسماك|تربية الاسماك|مائية"],
+ ["produits-mer", "Produits de la mer", "منتجات البحر", "produits de la mer|منتوجات البحر|منتجات البحر|أسماك|اسماك"]
 ]
 }}

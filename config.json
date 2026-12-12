@@ -14,8 +14,8 @@
     "ar": "دليل مجاني · بالعربية والفرنسية"
   },
   "titre_accueil": {
-    "fr": "Trouver un professionnel en Tunisie, gratuit",
-    "ar": "ابحث عن مهني في تونس مجانًا"
+    "fr": "Annuaire professionnel Tunisie : artisans, électriciens",
+    "ar": "دليل المهنيين في تونس: حرفيون وكهربائيون"
   },
   "intro": {
     "fr": "Annuaire gratuit des professionnels en Tunisie : artisans (plombier, électricien, menuisier, climatisation…), garages, informatique, avocats, notaires, comptables, auto-écoles et mariage. Adresse, téléphone, WhatsApp et itinéraire, gouvernorat par gouvernorat. Sans inscription.",
@@ -439,7 +439,11 @@
         "licence_url": "https://creativecommons.org/licenses/by/2.0",
         "source": "https://commons.wikimedia.org/w/index.php?curid=160475495"
       },
-      "organisme_aucun": "22/10/2026 : chambre UTICA sans site ; utica.org.tn ne s'affiche pas"
+      "organisme_aucun": "22/10/2026 : chambre UTICA sans site ; utica.org.tn ne s'affiche pas",
+      "soigne": {
+        "fr": "Plombiers en Tunisie : fuite d'eau, sanitaire, chauffe-eau et canalisations. Trouvez un plombier près de chez vous, gouvernorat par gouvernorat, avec son téléphone, son adresse et l'itinéraire.",
+        "ar": "السباكون في تونس: تسرب الماء، الأدوات الصحية، سخان الماء والقنوات. اعثر على سباك قريب منك، ولاية بولاية، مع الهاتف والعنوان والطريق."
+      }
     },
     {
       "id": "electricien",
@@ -464,7 +468,11 @@
         "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
         "source": "https://commons.wikimedia.org/w/index.php?curid=11768173"
       },
-      "organisme_aucun": "22/10/2026 : chambre UTICA sans site ; utica.org.tn ne s'affiche pas"
+      "organisme_aucun": "22/10/2026 : chambre UTICA sans site ; utica.org.tn ne s'affiche pas",
+      "soigne": {
+        "fr": "Électriciens en Tunisie : installation électrique, dépannage, tableau et câblage. Trouvez un électricien près de chez vous, gouvernorat par gouvernorat, avec son téléphone, son adresse et l'itinéraire.",
+        "ar": "الكهربائيون في تونس: تركيب كهربائي، إصلاح الأعطال، اللوحة والأسلاك. اعثر على كهربائي قريب منك، ولاية بولاية، مع الهاتف والعنوان والطريق."
+      }
     },
     {
       "id": "menuisier",
@@ -1907,7 +1915,11 @@
             }
           ]
         }
-      ]
+      ],
+      "soigne": {
+        "fr": "Dentistes en Tunisie : cabinets dentaires, soins, prothèses et orthodontie. Trouvez un dentiste près de chez vous, gouvernorat par gouvernorat, avec son téléphone, son adresse et l'itinéraire.",
+        "ar": "أطباء الأسنان في تونس: عيادات الأسنان، العلاج، التركيبات وتقويم الأسنان. اعثر على طبيب أسنان قريب منك، ولاية بولاية، مع الهاتف والعنوان والطريق."
+      }
     },
     {
       "id": "clinique",
@@ -4203,7 +4215,7 @@
       }
     ]
   },
-  "og_image": "og-image-v1.jpg",
+  "og_image": "og-image-v2.jpg",
   "annuaires_lies": [
     {
       "url": "https://avocats.clicvia.com/",
@@ -4229,5 +4241,6 @@
       "ar": "المحاسبون والخبراء المحاسبون والمستشارون الجبائيون",
       "cat": "juridique"
     }
-  ]
+  ],
+  "og_photo": "assets/metiers-photos/electricien.webp"
 }

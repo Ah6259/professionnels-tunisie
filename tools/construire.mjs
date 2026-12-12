@@ -52,15 +52,20 @@ const toutes = [...(lire("donnees/osm.json", { fiches: [] }).fiches || []), ...(
 const vus = new Set(), gardees = [];
 const nomN = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9؀-ۿ]+/g, " ").trim();
 const distM = (a, b) => Math.hypot((a.lat - b.lat) * 111000, (a.lon - b.lon) * 111000 * Math.cos(a.lat * Math.PI / 180));
+// 11/12/2026 : fiches rangées par nom (avant : chaque fiche comparée à TOUTES les gardées = n² ; 107 000 sociétés d'Entreprises = des heures)
+const parNom = new Map();
 for (const f of toutes) {
   if (vus.has(f.id)) continue;
-  const double = gardees.find(g => nomN(g.nom) === nomN(f.nom) && g.lat && f.lat && distM(g, f) < 300);
+  const n0 = nomN(f.nom);
+  const double = f.lat ? (parNom.get(n0) || []).find(g => g.lat && distM(g, f) < 300) : null;
   if (double) { for (const k of ["tel", "site", "horaires", "adresse", "ville", "nom_ar"]) if (!double[k] && f[k]) double[k] = f[k];
     // § 82.9 : le jumeau garde l'adresse EXACTE si la sienne n'est qu'une ville (sinon aucun des deux n'aurait de page)
     const lieux = x => [x.ville, ...(G[x.gouvernorat] || []).slice(1)];
     if (f.adresse && !adresseExacte(double.adresse, lieux(double)) && adresseExacte(f.adresse, lieux(f))) double.adresse = f.adresse;
     continue; }
   vus.add(f.id); gardees.push(f);
+  if (!parNom.has(n0)) parNom.set(n0, []);
+  parNom.get(n0).push(f);
 }
 /* ---------------- formule Pro (règles d'Ahmed du 06/10/2026) ----------------
    donnees/pros.json : { "pros": [ { "fiche": "<id>", "formule": "pro" | "gratuite", "debut": "AAAA-MM-JJ",
@@ -118,8 +123,10 @@ const PREF_SANS_PAGE = C.fiches_sans_page || [];
 export const sansPage = f => PREF_SANS_PAGE.some(p => String(f.id).startsWith(p)) && !f.tel && !f.whatsapp && !f.pro && !f.verifiee && !ETAT_PROS[f.id];
 // Itinéraire = Google Maps (Ahmed, 09/12/2026 : openstreetmap.org/directions répondait « 429 Too Many Requests »).
 // TOUTE fiche a son bouton : coordonnées si on les a, sinon recherche sur l'adresse (nom, adresse, ville, gouvernorat), même approximative.
+// adresse dans un lien : lettres arabes laissées telles quelles (le navigateur les code ; 2 octets au lieu de 6), seuls les signes spéciaux codés
+const enLien = t => String(t).replace(/[%&#"'<>?+=\s]/g, c => /\s/.test(c) ? "+" : encodeURIComponent(c));
 const itineraire = f => f.lat ? `https://www.google.com/maps/dir/?api=1&destination=${f.lat}%2C${f.lon}`
-  : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([f.nom, f.adresse, f.ville, (G[f.gouvernorat] || [])[1], "Tunisie"].filter(Boolean).join(", "))}`;
+  : `https://www.google.com/maps/search/?api=1&query=${enLien([f.nom, f.adresse, f.ville, (G[f.gouvernorat] || [])[1], "Tunisie"].filter(Boolean).join(", "))}`;
 export const FICHES = gardees.filter(aUnContact)
   .sort((a, b) => (b.pro ? 1 : 0) - (a.pro ? 1 : 0) || a.nom.localeCompare(b.nom, "fr"));
 /* ---------------- 3e niveau : SPÉCIALITÉS (10/12/2026, Ahmed : « des sous-sous-catégories comme pour les médecins », « pour tous les
@@ -258,6 +265,7 @@ function carte(f, racine) {
   const sp = (f.spec || []).map(k => SPEC[k]);
   const cherche = [f.nom, f.nom_ar, f.ville, f.adresse, g[1], g[2], m.fr, m.ar, m.mots, ...sp.flatMap(s => [s.fr, s.ar])].filter(Boolean).join(" ");
   const sp0 = sansPage(f);
+  if (sp0) return carteSansPage(f, racine, g, m, sp, cherche);
   return `<${sp0 ? `div class="fiche-carte sans-page" data-fiche="${f.id}"` : `a class="fiche-carte${f.pro ? " pro" : ""}" href="${racine}fiche/${f.id}/"`} data-cherche="${esc(cherche)}" data-g="${f.gouvernorat}" data-m="${f.metier}"${sp.length ? ` data-s="${esc(f.spec.join(" "))}"` : ""}>
   ${imgMetier(m, racine, 34, true)}
   <span class="fc-nom">${esc(f.nom)}${f.nom_ar ? ` <span class="fc-ar" lang="ar">${esc(f.nom_ar)}</span>` : ""}</span>
@@ -267,9 +275,25 @@ function carte(f, racine) {
   ${f.tel ? `<span class="fc-tel">${svg("tel")}<bdi dir="ltr">${telLisible(f.tel)}</bdi></span>` : ""}
   ${f.adresse ? `<span class="fc-adresse">${esc(f.adresse)}</span>` : ""}
   ${f.site || f.facebook ? `<span class="fc-web">${[f.site ? esc(f.site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "")) : "", f.facebook ? "Facebook" : ""].filter(Boolean).join(" · ")}</span>` : ""}
-  ${sp0 ? `<span class="fc-source">${bi("Source", "المصدر")} : ${biO(f.source_nom || { fr: f.source, ar: f.source })}</span>
-  <span class="fc-actions"><a class="fc-itin" href="${esc(itineraire(f))}" rel="noopener" data-clic="itineraire">${svg("carte")}${bi("Itinéraire", "الطريق")}</a> <a class="fc-ajout" href="${racine}inscription/?fiche=${f.id}&amp;nom=${encodeURIComponent(f.nom)}#pro" data-inscription="fiche">${bi("C'est votre société ? Ajoutez votre téléphone", "شركتك؟ أضف رقم هاتفك")}</a></span>` : ""}
+  ${sp0 ? `<span class="fc-source">${bi("Source", "المصدر")} : ${biO(f.source_court || f.source_nom || { fr: f.source, ar: f.source })}</span>
+  <span class="fc-actions"><a class="fc-itin" href="${esc(itineraire(f))}" rel="noopener" data-clic="itineraire">${bi("Itinéraire", "الطريق")}</a> <a class="fc-ajout" href="${racine}inscription/?fiche=${f.id}&amp;nom=${esc(enLien(f.nom))}#pro" data-inscription="fiche">${bi("C'est votre société ? Ajoutez votre téléphone", "شركتك؟ أضف رقم هاتفك")}</a></span>` : ""}
 </${sp0 ? "div" : "a"}>`;
+}
+
+// 12/12/2026 (§ 84, Entreprises : 107 000 cartes x 4 listes) : carte SANS PAGE en version COURTE, sur une ligne (~1,1 Ko au lieu de 2,4) :
+// pas d'icône SVG en ligne, source en une phrase, lien Itinéraire sur nom + adresse + gouvernorat.
+function carteSansPage(f, racine, g, m, sp, cherche) {
+  const src = f.source_court || f.source_nom || { fr: f.source, ar: f.source };
+  const q = [f.nom, f.adresse, g[1]].filter(Boolean).join(", ");
+  return `<div class="fiche-carte sans-page" data-fiche="${f.id}" data-cherche="${esc(cherche)}" data-g="${f.gouvernorat}" data-m="${f.metier}"${sp.length ? ` data-s="${esc(f.spec.join(" "))}"` : ""}>`
+    + imgMetier(m, racine, 34, true)
+    + `<span class="fc-nom">${esc(f.nom)}${f.nom_ar ? ` <span class="fc-ar" lang="ar">${esc(f.nom_ar)}</span>` : ""}</span>`
+    + `<span class="fc-lieu">${f.ville && f.ville !== g[1] ? esc(f.ville) + " · " : ""}${bi(esc(g[1]), esc(g[2]))}</span>`
+    + (C.metiers.length > 1 || sp.length ? `<span class="fc-metier">${sp.length ? bi(`${esc(m.fr)} · ${esc(sp[0].fr)}`, `${esc(m.ar)} · ${esc(sp[0].ar)}`) : biO({ fr: m.fr, ar: m.ar })}</span>` : "")
+    + (f.adresse ? `<span class="fc-adresse">${esc(f.adresse)}</span>` : "")
+    + `<span class="fc-source">${bi(`Source : ${esc(src.fr)}`, `المصدر: ${esc(src.ar || src.fr)}`)}</span>`
+    + `<span class="fc-actions"><a class="fc-itin" href="https://www.google.com/maps/search/?api=1&amp;query=${esc(enLien(q))}" rel="noopener" data-clic="itineraire">${bi("Itinéraire", "الطريق")}</a> `
+    + `<a class="fc-ajout" href="${racine}inscription/?fiche=${f.id}&amp;nom=${esc(enLien(f.nom))}#pro" data-inscription="fiche">${bi("C'est votre société ? Ajoutez votre téléphone", "شركتك؟ أضف رقم هاتفك")}</a></span></div>`;
 }
 
 // 08/12/2026 (Ahmed : « au lieu de ces boutons, un filtre pour trouver facilement un professionnel dans un gouvernorat, et la recherche
@@ -283,8 +307,8 @@ function filtres(racine, gouvernoratFixe, liste = FICHES) {
   const cats = CATS.map(k => ({ ...k, n: liste.filter(f => k.metiers.includes(f.metier)).length })).filter(k => k.n > 0);
   const champ = (fr, ar, contenu, cls = "") => `<label class="champ${cls}"><span class="champ-titre">${bi(fr, ar)}</span>${contenu}</label>`;
   const opt = (v, fr, ar, extra = "") => `<option value="${esc(v)}" data-ar="${esc(ar)}"${extra}>${esc(fr)}</option>`;
-  // 10/12/2026 (ANN.FILTRE, Ahmed) : CATÉGORIE -> MÉTIER (sous-catégorie), comme les annuaires de référence (Pages Jaunes : secteur ->
-  // rubrique ; Yelp / Google Maps : catégorie -> sous-catégorie). La liste « Métier » est groupée par catégorie (optgroup) ; une catégorie
+  // 10/12/2026 (ANN.FILTRE, Ahmed) : CATÉGORIE -> MÉTIER (sous-catégorie), comme les annuaires de référence (secteur ->
+  // rubrique, ou catégorie -> sous-catégorie). La liste « Métier » est groupée par catégorie (optgroup) ; une catégorie
   // choisie ne garde que SES métiers (annuaire.js reconstruit la liste) ; un métier choisi seul choisit aussi sa catégorie.
   // noms sans nombre (data-nfr / data-nar) et nombre (data-n) : lus par le choix en puces d'annuaire.js
   const noms = (fr, ar, n) => ` data-nfr="${esc(fr)}" data-nar="${esc(ar)}" data-n="${n}"`;
@@ -355,11 +379,11 @@ const AVIS = `<section class="carte avis" id="avis">
 
 /* Carte de la Tunisie : une bulle par gouvernorat (taille selon le nombre de fiches), cliquable ; « actif » = gouvernorat de la page.
    Règle d'Ahmed (05/10/2026) : chaque moteur de recherche par gouvernorat a cette carte. */
-function carteTunisie(racine, comptes, actif = "") {
+function carteTunisie(racine, comptes, actif = "", lien = slug => `${racine}gouvernorat/${slug}/`) {
   const bulles = GOUVERNORATS.map(([slug, fr, ar]) => {
     const [x, y] = TN_POS[slug], n = comptes[slug] || 0;
     const r = n ? Math.round(Math.min(18, 7.5 + 2.2 * Math.sqrt(n)) * 10) / 10 : 5;
-    return `<a href="${racine}gouvernorat/${slug}/" class="tn-b${n ? "" : " vide"}${slug === actif ? " actif" : ""}" data-gouv="${slug}"><title>${L2(esc(fr), esc(ar))} : ${n}</title><circle cx="${x}" cy="${y}" r="${slug === actif ? Math.max(r, 11) : r}"/>${n ? `<text x="${x}" y="${y}">${n}</text>` : ""}</a>`;
+    return `<a href="${lien(slug, n)}" class="tn-b${n ? "" : " vide"}${slug === actif ? " actif" : ""}" data-gouv="${slug}"><title>${L2(esc(fr), esc(ar))} : ${n}</title><circle cx="${x}" cy="${y}" r="${slug === actif ? Math.max(r, 11) : r}"/>${n ? `<text x="${x}" y="${y}">${n}</text>` : ""}</a>`;
   }).join("");
   return `<svg class="carte-tn" viewBox="0 0 232 462" role="img" aria-label="${L2("Carte de la Tunisie par gouvernorat", "خريطة تونس حسب الولاية")}"><path class="tn-terre" d="${TN_CONTOUR}"/><ellipse class="tn-terre" cx="${TN_DJERBA[0]}" cy="${TN_DJERBA[1]}" rx="9" ry="6.5"/>${bulles}</svg>`;
 }
@@ -399,7 +423,7 @@ function listeHtml(liste, racine, dossier) {
       const x = [f.gouvernorat, f.metier, [f.nom, f.nom_ar, f.ville, f.adresse, ...sp.flatMap(k => [SPEC[k].fr, SPEC[k].ar])].filter(Boolean).join(" ")];
       return sp.length ? x.concat(sp.join(" ")) : x; }) });
   fichiersListes[base + "index.json"] = index;
-  for (let k = 0; k * PAQUET < reste.length; k++) fichiersListes[base + `c${k}.json`] = JSON.stringify(reste.slice(k * PAQUET, (k + 1) * PAQUET).map(f => carte(f, racine)));
+  for (let k = 0; k * PAQUET < reste.length; k++) fichiersListes[base + `c${k}.json`] = JSON.stringify(reste.slice(k * PAQUET, (k + 1) * PAQUET).map(f => carte(f, racine).replace(/ data-cherche="[^"]*"/, "")));   // texte cherché déjà dans index.json (11/12/2026 : ~20 % de moins)
   const h = createHash("sha256").update(index).digest("hex").slice(0, 10);
   return `<div class="liste protege" id="liste" data-reste="${racine}${base}index.json?v=${h}" data-total="${liste.length}">${liste.slice(0, PREMIERES).map(f => carte(f, racine)).join("\n")}</div>`;
 }
@@ -481,6 +505,20 @@ for (const [slug, fr, ar] of GOUVERNORATS) {
 const lienRetour = m => m.retour && /^https:\/\/[a-z0-9.-]+\.clicvia\.com\//.test(m.retour.url)
   ? `<a class="lien-retour" href="${esc(m.retour.url)}" data-lien="retour"><span aria-hidden="true">←</span> ${bi(esc(m.retour.fr), esc(m.retour.ar))}</a>` : "";
 
+/* 11/12/2026 (§ 85, A.11 / A.12, Ahmed) : PAGES MÉTIER SOIGNÉES. Un métier du config avec « soigne »: { fr, ar } (les métiers les plus
+   cherchés sur Google : électricien, dentiste, plombier ; grossistes, fournisseurs…) a sur sa page (France entière et chaque gouvernorat) :
+   un court texte d'introduction, la carte de la Tunisie de CE métier (bulle = nombre de fiches, touchée = la page du métier dans le
+   gouvernorat) et ses principales villes (repliées, titre + nombre, § 66 ; touchée = recherche de la ville dans la liste). */
+function metierSoigne(m, slug, liste, compteMG, racine) {
+  const villes = {};
+  for (const f of liste) { const v = String(f.ville || "").trim(); if (v && v.length < 40) villes[v] = (villes[v] || 0) + 1; }
+  const top = Object.entries(villes).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr")).slice(0, 15);
+  return `<section class="carte metier-soigne">
+    <h2>${bi(`Où trouver des ${esc(m.fr_pl.toLowerCase())} ${slug ? "à " + esc(G[slug][1]) : "en Tunisie"}`, `أين تجد ${esc(m.ar_pl)} ${slug ? "في ولاية " + esc(G[slug][2]) : "في تونس"}`)}</h2>
+    <figure class="hero-carte petite">${carteTunisie(racine, compteMG, slug || "", (g, n) => n ? `${racine}metier/${m.id}/${g}/` : `${racine}gouvernorat/${g}/`)}<figcaption>${bi("Touchez un gouvernorat", "اضغط على ولاية")}</figcaption></figure>
+    ${top.length ? `<details class="villes-metier"><summary>${bi("Principales villes", "أهم المدن")} <span class="n">${top.length}</span></summary><ul class="gouvernorats">${top.map(([v, n]) => `<li><a href="?q=${encodeURIComponent(v)}#liste" data-ville="${esc(v)}">${esc(v)}<span class="n">${n}</span></a></li>`).join("")}</ul></details>` : ""}
+  </section>`;
+}
 function pageMetier({ m, slug, liste, compteMG }) {
   const g = slug ? G[slug] : null, racine = slug ? "../../../" : "../../", chemin = `metier/${m.id}/${slug ? slug + "/" : ""}`;
   const lieuFr = g ? `à ${g[1]}` : "en Tunisie", lieuAr = g ? `في ولاية ${g[2]}` : "في تونس";
@@ -492,9 +530,11 @@ function pageMetier({ m, slug, liste, compteMG }) {
   ${fil(racine, g ? `<a href="${racine}metier/${m.id}/">${biO({ fr: m.fr_pl, ar: m.ar_pl })}</a>` : biO({ fr: m.fr_pl, ar: m.ar_pl }), ...(g ? [bi(esc(g[1]), esc(g[2]))] : []))}
   <h1 class="titre-fiche">${imgMetier(m, racine, 48)}<span>${bi(`${esc(m.fr_pl)} ${esc(lieuFr)}`, `${esc(m.ar_pl)} ${esc(lieuAr)}`)}</span></h1>
   <p class="intro">${bi(`${liste.length} fiche(s), triées par nom. Annuaire gratuit.`, `${ISO(liste.length)} بطاقة، مرتبة حسب الاسم. دليل مجاني.`)}</p>
+  ${m.soigne ? `<p class="intro intro-metier">${bi(esc(m.soigne.fr), esc(m.soigne.ar))}</p>` : ""}
 </div></section>
 <main class="wrap">
   ${lienRetour(m)}
+  ${m.soigne ? metierSoigne(m, slug, liste, compteMG, racine) : ""}
   ${blocLiens({ fr: "Voir aussi", ar: "انظر أيضًا" }, m.liens)}
   ${filtres(racine, !!slug, liste)}${notePro(liste)}${listeHtml(liste, racine, chemin)}${navPages}<p class="vide" id="aucun" hidden>${bi("Aucun résultat.", "لا توجد نتيجة.")}</p>
   ${autres.length ? `<section class="carte">
@@ -777,6 +817,7 @@ const CFS = { fr: `Comment fonctionne le site${NB}?`, ar: "كيف يعمل ال�
     [LIES.length > 0, `<strong>Annuaires spécialisés</strong> : ${LIES.map(l => esc(l.fr.toLowerCase())).join(" ; ")} ont leur propre annuaire, plus complet (listes officielles des Ordres) : un encadré sous les filtres y mène avec leur nombre de fiches, et la recherche (« avocat », « comptable ») propose ce lien. Leurs fiches ne sont pas copiées ici, pour qu'il n'y ait jamais deux nombres différents.`, `<strong>الأدلة المختصة</strong>: ${LIES.map(l => esc(l.ar)).join("؛ ")} لها دليلها الخاص الأكثر اكتمالًا (القوائم الرسمية للهيئات): يقود إليه إطار تحت المرشحات مع عدد بطاقاته، ويقترح البحث (« محامي »، « محاسب ») هذا الرابط. لا تُنسخ بطاقاتها هنا حتى لا يظهر عددان مختلفان أبدًا.`],
     [CATS.length > 1 || C.metiers.length > 1 || Object.values(SPECS).some(x => x.length), "<strong>Choix en puces et spécialités</strong> : touchez le champ sous « Gouvernorat » : les catégories (avec leur icône), puis les métiers, puis les spécialités (ex. Santé > Laboratoires > Biochimie ; Banques > BIAT) s'affichent en boutons, chacun avec son nombre de fiches entre parenthèses. Une spécialité n'apparaît que si elle a au moins une fiche ; la petite recherche du panneau reconnaît aussi un mot (« cardiologue ») et dit quand il n'y a pas encore de fiche. Le classement suit les listes officielles (spécialités médicales de la CNAM) et OpenStreetMap ; chaque fiche est rangée seule d'après sa source officielle, ses étiquettes OpenStreetMap et son nom.", "<strong>الاختيار بالأزرار والاختصاصات</strong>: اضغط على الخانة تحت « الولاية »: تظهر الأصناف (مع رمزها)، ثم المهن، ثم الاختصاصات (مثلًا الصحة > المخابر > الكيمياء الحيوية؛ البنوك > البيات) في شكل أزرار، مع عدد البطاقات بين قوسين. لا يظهر اختصاص إلا إذا كانت له بطاقة واحدة على الأقل؛ ويتعرّف البحث الصغير في اللوحة على الكلمة (« طبيب قلب ») ويقول إن لم توجد بطاقة بعد. يتبع الترتيب القوائم الرسمية (اختصاصات الكنام الطبية) وOpenStreetMap؛ وتُرتَّب كل بطاقة وحدها حسب مصدرها الرسمي وعلاماتها في OpenStreetMap واسمها."],
     [true, "<strong>Français ou arabe</strong> : l'accueil, chaque gouvernorat et chaque métier ont une page en français et une page en arabe (adresse commençant par /ar/), chacune entièrement dans sa langue ; le bouton ع / Fr ou le lien « العربية / Français » sous l'en-tête mène à l'autre. Les fiches et l'espace professionnels restent sur une seule page, dans les deux langues.", "<strong>الفرنسية أو العربية</strong>: للصفحة الرئيسية ولكل ولاية ولكل مهنة صفحة بالفرنسية وصفحة بالعربية (عنوانها يبدأ بـ /ar/)، كل واحدة بلغتها كاملة؛ زر ع / Fr أو رابط « العربية / Français » تحت الشريط العلوي ينقلك إلى الأخرى. البطاقات وفضاء المهنيين في صفحة واحدة باللغتين."],
+    [C.metiers.some(m => m.soigne), "<strong>Pages des métiers les plus cherchés</strong> : un court texte, la carte de la Tunisie du métier (touchez un gouvernorat) et ses principales villes (touchez une ville pour la chercher dans la liste).", "<strong>صفحات المهن الأكثر بحثًا</strong>: نص قصير وخريطة تونس للمهنة (اضغط على ولاية) وأهم مدنها (اضغط على مدينة للبحث عنها في القائمة)."],
     [PREF_SANS_PAGE.length > 0, "<strong>Sociétés du registre sans téléphone</strong> : une société reprise d'un registre officiel sans numéro de téléphone a seulement sa carte dans les listes (nom, ville, adresse, source, bouton Itinéraire). Si c'est votre société, touchez « Ajoutez votre téléphone » : dès que le numéro est ajouté, elle a sa propre page.", "<strong>شركات السجل بدون هاتف</strong>: الشركة المأخوذة من سجل رسمي بدون رقم هاتف لها بطاقة في القوائم فقط (الاسم، المدينة، العنوان، المصدر، زر الطريق). إن كانت شركتك، اضغط على « أضف هاتفك »: عند إضافة الرقم تصبح لها صفحتها الخاصة."],
     [true, "<strong>Afficher 10, 20 ou 50</strong> : choisissez combien de fiches voir à la fois, puis passez d'une page à l'autre avec les numéros sous la liste.", "<strong>عرض 10 أو 20 أو 50</strong>: اختر عدد البطاقات المعروضة في كل مرة، ثم انتقل بين الصفحات بالأرقام تحت القائمة."],
     [AVEC_PAGES_METIER, "<strong>Page de chaque métier</strong> : touchez une carte de métier pour voir ce métier dans toute la Tunisie, puis dans chaque gouvernorat.", "<strong>صفحة كل مهنة</strong>: اضغط على بطاقة مهنة لترى هذه المهنة في كامل تونس ثم في كل ولاية."],
@@ -929,7 +970,9 @@ pagesVideo(root, {
    sites) cherche comme un visiteur sur un téléphone de 390 px — par nom, par gouvernorat, par métier —, ouvre une fiche et lit ce qui
    est affiché. Dans un groupe « croissant », un filtre de plus ne peut jamais donner PLUS de résultats (sinon : anomalie). */
 {
-  const uniques = FICHES.filter(f => f.tel && FICHES.filter(x => nomN(x.nom) === nomN(f.nom)).length === 1);
+  const nbNom = new Map();
+  for (const x of FICHES) { const k = nomN(x.nom); nbNom.set(k, (nbNom.get(k) || 0) + 1); }
+  const uniques = FICHES.filter(f => f.tel && nbNom.get(nomN(f.nom)) === 1);
   const f1 = uniques[0] || FICHES.find(f => f.tel);
   const sc = [];
   if (f1) {

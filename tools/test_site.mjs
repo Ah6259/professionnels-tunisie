@@ -73,6 +73,15 @@ const catDe0 = id => ((C.categories || []).find(k => k.metiers.includes(id)) || 
 const parMetierPage = id => existsSync(join(root, `metier/${id}/index.html`));
 
 // -- structure
+// 11/12/2026 (§ 85) : chaque métier « soigne » du config a, sur sa page (et en arabe sur ar/), son texte, SA carte (bulles vers
+// metier/<id>/<gouvernorat>/) et ses principales villes (repliées) ; un texte trop long (> 320 caractères) est refusé
+for (const m of C.metiers.filter(x => x.soigne)) {
+  const ch = `metier/${m.id}/index.html`, h = existsSync(join(root, ch)) ? lire(ch) : "", har = existsSync(join(root, "ar/" + ch)) ? lire("ar/" + ch) : "";
+  const echap = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  check(`page métier soignée (${m.fr_pl}) : texte court, carte du métier, principales villes, en français et en arabe`,
+    m.soigne.fr && m.soigne.ar && m.soigne.fr.length <= 320 && m.soigne.ar.length <= 320 && h.includes(echap(m.soigne.fr)) && har.includes(echap(m.soigne.ar))
+    && new RegExp(`href="[^"]*metier/${m.id}/[a-z-]+/" class="tn-b`).test(h) && /<details class="villes-metier">/.test(h) && /<details class="villes-metier">/.test(har));
+}
 check("accueil, à propos, professionnels et 24 pages de gouvernorat", ["index.html", "a-propos/index.html", "inscription/index.html"].every(p => pages.includes(p)) && pages.filter(p => p.startsWith("gouvernorat/")).length === 24);
 // -- lieux (règle commune § 11.11, 18/10/2026) : la liste des gouvernorats proposée est EXACTEMENT celle de La Poste (24),
 //    dans les deux sens : toutes les officielles présentes ET rien d'autre (aucune exception admise dans les annuaires)
@@ -95,7 +104,7 @@ check("au moins une fiche (le relevé OpenStreetMap a fonctionné)", attendues.l
   check(`aucune fiche vide : chaque fiche publiée a un téléphone, un WhatsApp ou une adresse (règle d'Ahmed)${vides.length ? " — " + vides.slice(0, 3).join(", ") : ""}`, !vides.length);
 }
 check("fiches « web » (page publique de l'établissement) et « officiel » (liste d'une administration) : lien, date de relevé et bonne mention de la source sur la fiche",
-  manuels.every(f => ["web", "officiel"].includes(f.source) && /^https?:\/\//.test(f.source_url || "") && f.releve && (!contact(f) || (existsSync(join(root, "fiche", f.id, "index.html")) &&
+  manuels.every(f => ["web", "officiel"].includes(f.source) && /^https?:\/\//.test(f.source_url || "") && f.releve && (!contact(f) || sansPageVoulu(f) || (existsSync(join(root, "fiche", f.id, "index.html")) &&
     lire(`fiche/${f.id}/index.html`).includes(f.source === "web" ? "sa page publique" : "la liste officielle publiée par")))));
 
 // -- chaque page
@@ -365,7 +374,7 @@ function accueilComplet(L) { return listeComplete(L, "index.html"); }
 // pages « métier » et « métier dans un gouvernorat » (visibilité Google, 08/10/2026)
 if (C.metiers.length > 1) {
   const paires = {};
-  for (const [, g, m] of accueilComplet(lire).matchAll(/class="fiche-carte[^"]*" href="[^"]*" data-cherche="[^"]*" data-g="([^"]+)" data-m="([^"]+)"/g)) paires[m + "/" + g] = (paires[m + "/" + g] || 0) + 1;
+  for (const [, g, m] of accueilComplet(lire).matchAll(/class="fiche-carte[^"]*" (?:href|data-fiche)="[^"]*"(?: data-cherche="[^"]*")? data-g="([^"]+)" data-m="([^"]+)"/g)) paires[m + "/" + g] = (paires[m + "/" + g] || 0) + 1;
   const metiersAvec = [...new Set(Object.keys(paires).map(k => k.split("/")[0]))];
   const pagesMG = pages.filter(p => /^metier\/[^/]+\/[^/]+\/index\.html$/.test(p));
   check(`pages « métier » (${metiersAvec.length}) et « métier dans un gouvernorat » (${Object.keys(paires).length}) : une par combinaison qui a des fiches, jamais de page vide, dans le plan du site`,
@@ -728,7 +737,9 @@ else {
     cpSync(root, tmp, { recursive: true, filter: s => !/[\\/](node_modules|\.git)([\\/]|$)/.test(s.slice(root.length)) });
     // 11/12/2026 (robot tests de Professionnels coupé : la simulation reconstruit le site 8 fois et, avec ~18 000 fiches, une construction
     // dépasse 8 min) : la COPIE garde les 3 fiches testées + 40 autres fiches par gouvernorat. Mêmes vérifications, données réduites.
-    { const garde = new Set(attendues.filter(f => !retraits.includes(f.id)).slice(0, 3).map(f => f.id)), parG = {};
+    // les 3 fiches testées ont une page (une fiche sans page, A.11, ou un doublon fusionné n'en a pas)
+    const choix3 = attendues.filter(f => !retraits.includes(f.id) && !sansPageVoulu(f) && aUnePage(f)).slice(0, 3);
+    { const garde = new Set(choix3.map(f => f.id)), parG = {};
       // fiches manuelles en morceaux : la copie réduite les réécrit en un petit fichier unique (lu de la même façon)
       if (existsSync(join(tmp, "donnees/manuels/index.json"))) { writeFileSync(join(tmp, "donnees/manuels.json"), JSON.stringify(lireManuels(tmp))); rmSync(join(tmp, "donnees/manuels"), { recursive: true, force: true }); }
       for (const nomF of ["osm", "manuels", "inscrits", "importes"]) {
@@ -736,7 +747,7 @@ else {
         const d = JSON.parse(readFileSync(p, "utf8"));
         d.fiches = (d.fiches || []).filter(f => garde.has(f.id) || (parG[f.gouvernorat] = (parG[f.gouvernorat] || 0) + 1) <= 40);
         writeFileSync(p, JSON.stringify(d)); } }
-    const ids = attendues.filter(f => !retraits.includes(f.id)).slice(0, 3).map(f => f.id);
+    const ids = choix3.map(f => f.id);
     const [idEssai, idFini, idVerif] = ids;
     const essaiNom = attendues.find(f => f.id === idEssai).nom;
     writeFileSync(join(tmp, "donnees/pros.json"), JSON.stringify({ pros: [
@@ -862,6 +873,7 @@ else {
     ["contacts du mois sur la fiche (AN.1)", /contacts\.json/.test(lire("tools/construire.mjs")), /Contacts du mois<\/strong>[\s\S]*mois précédent/],
     ["position sur la carte (formulaires professionnels)", /data-position/.test(ins), /Position sur la carte<\/strong>[\s\S]*facultatif/],
     ["encadré « C'est votre établissement ? » (AN.2)", /class="encadre-pro"/.test(fiches), /Encadré « C'est votre établissement/],
+    ["pages des métiers les plus cherchés (§ 85)", C.metiers.some(m => m.soigne), /Pages des métiers les plus cherchés<\/strong>[\s\S]*principales villes/],
     ["fiches de registre sans téléphone sans page (A.11)", (C.fiches_sans_page || []).length > 0, /Sociétés du registre sans téléphone<\/strong>[\s\S]*sa propre page/],
     ["publication automatique après confirmation de l'e-mail (§ 79)", existsSync(join(root, ".github/workflows/fiches-confirmees.yml")), /Confirmer ma fiche/]];
   const manque = FONCTIONS.filter(([, sur, re]) => sur && !re.test(ap)).map(([n]) => n);

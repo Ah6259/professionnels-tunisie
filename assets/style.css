@@ -379,3 +379,8 @@ html[dir="rtl"] .cc-bouton,html[dir="rtl"] .sj-bouton{padding:10px 12px 10px 36p
 .fiche-carte>.fc-actions{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:4px}
 .fc-actions a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;color:var(--p-fonce,var(--p))}
 .fc-actions .fc-ajout{font-weight:600;font-size:14px;color:var(--doux);min-height:44px}
+/* pages métier soignées (§ 85, 11/12/2026) : carte du métier + principales villes */
+.metier-soigne .hero-carte{max-width:230px;margin:6px auto 10px;box-shadow:none;border:1px solid var(--ligne)}
+.metier-soigne .villes-metier summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}
+.metier-soigne .villes-metier ul{list-style:none;padding:0;margin:8px 0 0}
+.intro-metier{max-width:62ch}

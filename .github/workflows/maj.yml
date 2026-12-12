@@ -55,7 +55,7 @@ jobs:
           EOF
       - name: Reprise des fiches de nos autres annuaires (seulement pour l'annuaire qui les regroupe)
         run: |
-          if [ -f tools/importer_annuaires.py ]; then python tools/importer_annuaires.py; fi
+          if [ -f tools/importer_annuaires.py ]; then python tools/importer_annuaires.py; elif [ -f tools/nombres_lies.py ]; then python tools/nombres_lies.py; fi   # nombres des annuaires liés (11/12/2026)
       - name: Listes officielles des Ordres (releve tous les 28 jours, regle 82 du 10/12/2026)
         run: |
           if [ -f tools/import_ordres.py ]; then

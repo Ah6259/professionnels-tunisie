@@ -29,7 +29,7 @@ assert [x["gouvernorat"] for x in f] == ["tunis", "ben-arous", "beja"], [x["gouv
 texte = json.dumps(f, ensure_ascii=False)
 assert not re.search(r"Ali Ben Salah|Sami X|GERANT|gerant|N_REGISTRE|0356232003|DATE_ENREGISTREMENT|FORME_JURIDIQUE", texte), "jamais gérant, n° ni colonnes en trop"
 assert set(f[0]) == {"id", "source", "metier", "nom", "nom_ar", "gouvernorat", "ville", "adresse", "tel", "site", "horaires", "lat", "lon",
-                     "specialites", "source_url", "releve", "source_nom"}, sorted(f[0])
+                     "specialites", "source_url", "releve", "source_nom", "source_court"}, sorted(f[0])
 assert all(x["source_nom"]["fr"].startswith("l'INNORPI / RNE") and "2016" in x["source_nom"]["fr"] for x in f), "source affichée"
 assert f[0]["nom"] == "EAU PLUS" and f[0]["nom_ar"] == "ماء بلس" and f[2]["nom"] == "شركة المديني وابنائه"
 assert all(x["id"].startswith("off-innorpi-") and x["tel"] is None for x in f)
