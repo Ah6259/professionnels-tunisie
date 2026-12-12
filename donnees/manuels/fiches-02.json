@@ -29847,6 +29847,66 @@
    ]
   },
   {
+   "id": "off-apii-a88e8515",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "MAM",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": "Raoued",
+   "adresse": "Z.I. LA CHOTRANA LOT N° 75, 2083 CITE EL GHAZALA",
+   "tel": "98313081",
+   "site": "http://www.mam.com.tn",
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Menuiserie aluminium",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-fbff6c80",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "SMI (MEGRINE)",
+   "nom_ar": null,
+   "gouvernorat": "ben-arous",
+   "ville": "Megrine",
+   "adresse": "1, AVE DES USINES, Z.I. SIDI REZIG, 2033 MEGRINE",
+   "tel": "71432349",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques - Articles en fils métalliques",
+    "Autres menuiseries et fermetures métalliques - Grillages",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
    "id": "off-innorpi-0dac26c7",
    "source": "officiel",
    "metier": "bureau-etudes",
@@ -54039,34 +54099,6 @@
    }
   },
   {
-   "id": "off-innorpi-ff7ab5ab",
-   "source": "officiel",
-   "metier": "patisserie",
-   "nom": "SPIPA",
-   "nom_ar": "سبيبــــــــــــــــــــا",
-   "gouvernorat": "tunis",
-   "ville": "Tunis",
-   "adresse": "نهج 8601 عدد 21 تونس قرطاج 2035 الشرقية تونس",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "صناعة مواد المرطبات والاغذية"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
    "id": "off-innorpi-431a6d65",
    "source": "officiel",
    "metier": "restaurant",
@@ -54138,34 +54170,6 @@
    "lon": null,
    "specialites": [
     "تجارة مواد غذائية بالجملة"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
-   "id": "off-innorpi-14120260",
-   "source": "officiel",
-   "metier": "boulangerie",
-   "nom": "STE ERRAHMA",
-   "nom_ar": "شركة الرحمة",
-   "gouvernorat": "jendouba",
-   "ville": "Jendouba",
-   "adresse": "حي 02 مارس جندوبة",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "مخبزة"
    ],
    "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
    "releve": "12/12/2026",

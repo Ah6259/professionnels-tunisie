@@ -31698,6 +31698,66 @@
    ]
   },
   {
+   "id": "off-apii-3d8a2b31",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "KE",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": "La Soukra",
+   "adresse": "54, AVE MOSQUEE ERRAOUDHA, 2036 LA SOUKRA",
+   "tel": "70680191",
+   "site": "http://www.khrouf..com",
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Menuiserie aluminium - Fenêtres métalliques - Portes métalliques - Menuiserie et fermetures de bâtiment en matières plastiques",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-11fd738a",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "LE PORTAIL (TUNIS)",
+   "nom_ar": null,
+   "gouvernorat": "tunis",
+   "ville": "El Hararia",
+   "adresse": "Z.I. EL AGBA, 2011 DENDEN",
+   "tel": "71890438",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Portes métalliques - Rampes d'escalier",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
    "id": "off-innorpi-980f1792",
    "source": "officiel",
    "metier": "agence-voyage",
@@ -48946,34 +49006,6 @@
    }
   },
   {
-   "id": "off-innorpi-b8e55a53",
-   "source": "officiel",
-   "metier": "pieces-auto",
-   "nom": "STE CENTRAX",
-   "nom_ar": "سنتراكس",
-   "gouvernorat": "sousse",
-   "ville": "Sousse",
-   "adresse": "طريق اكودة القلعة الصغري سوسة",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "تجهيز وتوابع السيارات صناعة زيوت الفرملة و توريد و تصدير و تركيب الطوابق الهوائية و توريد و تصدير لوازم و قطع غيار السيارات /صنع وتركيز الرفوف المعدنية / تهيئة أسرة العربات/ صنع الحاويات المعدنية بجميع انواعها"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
    "id": "off-innorpi-3a3e6665",
    "source": "officiel",
    "metier": "centre-formation",
@@ -50025,34 +50057,6 @@
    "lon": null,
    "specialites": [
     "بيع و شراء الالات الصناعية و الفلاحية و قطع الغيار و مواد حديدية عامة"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
-   "id": "off-innorpi-5dfa92e1",
-   "source": "officiel",
-   "metier": "boulangerie",
-   "nom": "STE ENNAJAH DE BOULANGERIE",
-   "nom_ar": "النجاح",
-   "gouvernorat": "medenine",
-   "ville": "Médenine",
-   "adresse": "شارع الحبيب بورقيبة بن قردان",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "مخبزة"
    ],
    "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
    "releve": "12/12/2026",
@@ -51145,34 +51149,6 @@
    "lon": null,
    "specialites": [
     "شراء وتوريد وبيع بالجملة الخشب ومواد البناء والمواد الحديدية والصحية والكهرائية والتسخين المركزى والمواد المنزلية والالات الصناعية ونقل البضائع للعموم"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
-   "id": "off-innorpi-988422a7",
-   "source": "officiel",
-   "metier": "restaurant",
-   "nom": "STE SODEXO PASS TUNISIE",
-   "nom_ar": "سود كسو باص تونيزيا",
-   "gouvernorat": "tunis",
-   "ville": "Tunis",
-   "adresse": "نهج محمد علي عنابي عدد9 تونس",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "اصدار تذاكر وبطاقات المطاعم والخدمات"
    ],
    "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
    "releve": "12/12/2026",

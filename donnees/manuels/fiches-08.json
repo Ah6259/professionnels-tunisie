@@ -30207,6 +30207,96 @@
    ]
   },
   {
+   "id": "off-apii-8e2c9cb4",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "SECMN",
+   "nom_ar": null,
+   "gouvernorat": "sfax",
+   "ville": "Sfax Sud",
+   "adresse": "RTE DE GREMDA KM 12, 3074 EL AOUABED",
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques - Réservoirs et citernes métalliques - Ouvrages mécano soudé",
+    "Portes métalliques - Autres chaudronneries - Autres réservoirs et citernes métalliques",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-cd0613ba",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "ASTERIA",
+   "nom_ar": null,
+   "gouvernorat": "tunis",
+   "ville": "Cite El Khadra",
+   "adresse": "29, RUE 8603, Z.I. CHARGUIA I, 2035 TUNIS CARTHAGE",
+   "tel": "71808588",
+   "site": "http://www.asteria.com.tn",
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Portes métalliques - Fenêtres métalliques - Tringles en aluminium - Menuiserie aluminium",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-c7e47b84",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "CIESSE MED",
+   "nom_ar": null,
+   "gouvernorat": "zaghouan",
+   "ville": "Bir Mcherga",
+   "adresse": "Z.I., 1111 JEBEL EL OUST",
+   "tel": "72640741",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Menuiserie aluminium",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
    "id": "off-innorpi-fd840770",
    "source": "officiel",
    "metier": "pieces-auto",
@@ -36690,34 +36780,6 @@
    "lon": null,
    "specialites": [
     "مرطبات ومثلجات"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
-   "id": "off-innorpi-fea06899",
-   "source": "officiel",
-   "metier": "pieces-auto",
-   "nom": "STIB TUNISIE",
-   "nom_ar": "ستيب تونس",
-   "gouvernorat": "ben-arous",
-   "ville": "Ben Arous",
-   "adresse": "مقسم عدد110 المنطقة الصناعية المغيرة",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "صناعة قطع غيار ميكانيكية من الالمنيوم"
    ],
    "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
    "releve": "12/12/2026",
@@ -50718,34 +50780,6 @@
    "lon": null,
    "specialites": [
     "خدمات ف الاعلامية"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
-   "id": "off-innorpi-82efb5bd",
-   "source": "officiel",
-   "metier": "informatique",
-   "nom": "UNIPACK",
-   "nom_ar": "أونيباك",
-   "gouvernorat": "sfax",
-   "ville": "Sfax",
-   "adresse": "المنطقة الصناعية الصغار كلم 14 طريق عقارب صفاقس",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "تحويل وصناعة الورق والكردونة وخدمات الاعلامية والتصرف في بنك المعلومات"
    ],
    "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
    "releve": "12/12/2026",

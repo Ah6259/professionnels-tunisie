@@ -31357,6 +31357,306 @@
    ]
   },
   {
+   "id": "off-apii-acff62fc",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "MECHERGUI MECANIQUE",
+   "nom_ar": null,
+   "gouvernorat": "jendouba",
+   "ville": "Jendouba",
+   "adresse": "Z.I. AVE DE L'UME, 8100 JENDOUBA",
+   "tel": "98461820",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques - Mécanique générale",
+    "Pièces mécaniques usinées (alésage, fraisage, tournage...) - Montage, entretien et réparations mécaniques - Portes métalliques - Fenêtres métalliques",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-785a7925",
+   "source": "officiel",
+   "metier": "menuisier",
+   "nom": "EEMAR INDUSTRIES",
+   "nom_ar": null,
+   "gouvernorat": "monastir",
+   "ville": "Sahline",
+   "adresse": "RTE DE MAHDIA, 5012 SAHLINE",
+   "tel": "36422219",
+   "site": "http://www.eemardoors.com",
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Fabrication de charpentes et de menuiseries",
+    "Ouvrages de menuiserie (portes, fenêtres, huisseries, etc.)",
+    "Industries du bois, du liège et de l'ameublement"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-12cfe6ee",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "SDM",
+   "nom_ar": null,
+   "gouvernorat": "monastir",
+   "ville": "Ksibet El Mediouni",
+   "adresse": "AVE HABIB BOURGUIBA, RUE IBN ZIED, 5031 KSIBET EL MEDIOUNI",
+   "tel": "98239919",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques - Visserie boulonnerie chaînes et ressorts",
+    "Boulons, vis, écrous - Autres menuiseries et fermetures métalliques",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-888f0859",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "SKAP",
+   "nom_ar": null,
+   "gouvernorat": "nabeul",
+   "ville": "Kelibia",
+   "adresse": "RTE DE TUNIS, 8090 KELIBIA",
+   "tel": "72295100",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Fenêtres métalliques - Huisseries métalliques",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-0a57cb53",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "ABBES DE MENUISERIE D'ALUMINIUM",
+   "nom_ar": null,
+   "gouvernorat": "sfax",
+   "ville": "Sfax Sud",
+   "adresse": "RTE DE L'AIN KM 6,5, 3000 SFAX",
+   "tel": "74631561",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Portes métalliques - Fenêtres métalliques",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-7161a240",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "EL ASALA DE MENUISERIE",
+   "nom_ar": null,
+   "gouvernorat": "sfax",
+   "ville": "Sfax Sud",
+   "adresse": "RTE DE GREMDA KM 10, 3000 SFAX",
+   "tel": "96821521",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Portes métalliques - Fenêtres métalliques",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-323621a0",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "MAS",
+   "nom_ar": null,
+   "gouvernorat": "sfax",
+   "ville": "Menzel Chaker",
+   "adresse": "Z.I. KM 41, 3020 MENZEL HEDI CHAKER",
+   "tel": "36060101",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Menuiserie aluminium",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-87529797",
+   "source": "officiel",
+   "metier": "menuisier",
+   "nom": "SOGEM (SFAX)",
+   "nom_ar": null,
+   "gouvernorat": "sfax",
+   "ville": "Sakiet Ezzit",
+   "adresse": "RTE DE TUNIS KM 10, 3021 SAKIET EZZIT",
+   "tel": "74861420",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Fabrication de charpentes et de menuiseries",
+    "Ouvrages de menuiserie (portes, fenêtres, huisseries, etc.)",
+    "Industries du bois, du liège et de l'ameublement"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-dca6844c",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "MA CUISINE INDUSTRIE",
+   "nom_ar": null,
+   "gouvernorat": "sousse",
+   "ville": "Ksiba Zaouia Thrayet",
+   "adresse": "RTE THRAYET, 4041 KSIBET SOUSSE",
+   "tel": "28400961",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Menuiserie aluminium",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-236d0087",
+   "source": "officiel",
+   "metier": "menuisier",
+   "nom": "SEQUOIA",
+   "nom_ar": null,
+   "gouvernorat": "zaghouan",
+   "ville": "Zaghouan",
+   "adresse": "BP 104 BIS Z.I., 1100 ZAGHOUAN",
+   "tel": "72682059",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Fabrication de charpentes et de menuiseries",
+    "Ouvrages de menuiserie (portes, fenêtres, huisseries, etc.)",
+    "Industries du bois, du liège et de l'ameublement"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
    "id": "off-innorpi-ed5fa27c",
    "source": "officiel",
    "metier": "electricien",

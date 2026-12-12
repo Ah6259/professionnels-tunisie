@@ -30497,6 +30497,126 @@
    ]
   },
   {
+   "id": "off-apii-4dc77829",
+   "source": "officiel",
+   "metier": "menuisier",
+   "nom": "BEN GHORBAL",
+   "nom_ar": null,
+   "gouvernorat": "ben-arous",
+   "ville": "Hammam Chott",
+   "adresse": "14, RUE JAMEL ABDENNACEUR Z.I, 2084 BORJ CEDRIA",
+   "tel": "98308135",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Fabrication de charpentes et de menuiseries - Objets divers en bois",
+    "Ouvrages de menuiserie (portes, fenêtres, huisseries, etc.) - Ustensiles ménagers en bois - Menuiserie aluminium",
+    "Industries du bois, du liège et de l'ameublement"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-22e6d8ab",
+   "source": "officiel",
+   "metier": "menuisier",
+   "nom": "SOMECOBOIS",
+   "nom_ar": null,
+   "gouvernorat": "medenine",
+   "ville": "Medenine Sud",
+   "adresse": "AVE 25 JUILLET, 4100 MEDENINE",
+   "tel": "98318138",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Fabrication de charpentes et de menuiseries",
+    "Ouvrages de menuiserie (portes, fenêtres, huisseries, etc.) - Autres articles de menuiserie",
+    "Industries du bois, du liège et de l'ameublement"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-c950dc04",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "SAMPA",
+   "nom_ar": null,
+   "gouvernorat": "sousse",
+   "ville": "Akouda",
+   "adresse": "RTE DE TUNIS, Z.I., 4022 AKOUDA",
+   "tel": "98425370",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Menuiserie aluminium",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-9b612fc1",
+   "source": "officiel",
+   "metier": "menuisier",
+   "nom": "MODE GOMRI",
+   "nom_ar": null,
+   "gouvernorat": "tataouine",
+   "ville": "Ghomrassen",
+   "adresse": "RUE DE TUNIS, 3220 GHOMRASSEN",
+   "tel": "75868957",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Fabrication de charpentes et de menuiseries",
+    "Ouvrages de menuiserie (portes, fenêtres, huisseries, etc.)",
+    "Industries du bois, du liège et de l'ameublement"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
    "id": "off-innorpi-5b808439",
    "source": "officiel",
    "metier": "bureau-etudes",
@@ -44385,34 +44505,6 @@
    }
   },
   {
-   "id": "off-innorpi-83dc28da",
-   "source": "officiel",
-   "metier": "pieces-auto",
-   "nom": "TTM",
-   "nom_ar": "الشركة التونسية للايصال الميكانيكي T T M",
-   "gouvernorat": "sfax",
-   "ville": "Sfax",
-   "adresse": "ن الوزارة ون الصادق الغرايرى ع النصر م 1صفاقس",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "بيع قطع الغيار بالجملة"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
    "id": "off-innorpi-eba59c0c",
    "source": "officiel",
    "metier": "pieces-auto",
@@ -47844,34 +47936,6 @@
    "lon": null,
    "specialites": [
     "تجارة قطع غيار الشاحنات"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
-   "id": "off-innorpi-e6b3a5ac",
-   "source": "officiel",
-   "metier": "boulangerie",
-   "nom": "TIBILETTI TUNISIE",
-   "nom_ar": "TIBILETTI TUNISIE",
-   "gouvernorat": "ben-arous",
-   "ville": "Ben Arous",
-   "adresse": "المنطقة الصناعية بنعروس",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "البناءات الميكانيكية لافران المخابز"
    ],
    "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
    "releve": "12/12/2026",
@@ -65189,34 +65253,6 @@
    }
   },
   {
-   "id": "off-innorpi-8644b362",
-   "source": "officiel",
-   "metier": "pieces-auto",
-   "nom": "PLASCOPAR TUNISIE",
-   "nom_ar": "PLASCOPAR TUNISIE",
-   "gouvernorat": "bizerte",
-   "ville": "Bizerte",
-   "adresse": "المنطقة الصناعية أوبتيك بنزرت",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "صنع قطع الغيار البلاستيكية"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
    "id": "off-innorpi-3552edc5",
    "source": "officiel",
    "metier": "centre-formation",
@@ -70369,34 +70405,6 @@
    }
   },
   {
-   "id": "off-innorpi-bdd04abe",
-   "source": "officiel",
-   "metier": "bureau-etudes",
-   "nom": "STE BIS",
-   "nom_ar": "شركة بيس",
-   "gouvernorat": "sousse",
-   "ville": "Sousse",
-   "adresse": "عمارة غنيمة نهج باش حانبة",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "مكتب دراسات تقنية ، استشارات واختبارات"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
    "id": "off-innorpi-86a49727",
    "source": "officiel",
    "metier": "informatique",
@@ -70664,34 +70672,6 @@
    "lon": null,
    "specialites": [
     "صناعة قطع غيار حديدية"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
-   "id": "off-innorpi-fcbc115b",
-   "source": "officiel",
-   "metier": "pieces-auto",
-   "nom": "STE AFAMEC",
-   "nom_ar": "STE AFAMEC",
-   "gouvernorat": "sousse",
-   "ville": "Sousse",
-   "adresse": "نهج طرابلس القلعة الصغرى سوسة4021",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "صناعة قطع غيار ميكانيك"
    ],
    "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
    "releve": "12/12/2026",
@@ -72400,34 +72380,6 @@
    "lon": null,
    "specialites": [
     "خدمات اعلامية"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
-   "id": "off-innorpi-c0e978f0",
-   "source": "officiel",
-   "metier": "patisserie",
-   "nom": "LES LABORATOIRES K&R",
-   "nom_ar": null,
-   "gouvernorat": "sfax",
-   "ville": "Sfax",
-   "adresse": "المنطقة الصناعية منزل شاكر كم42",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "صنع الشكلاطة و البسكويت و الحلويات"
    ],
    "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
    "releve": "12/12/2026",

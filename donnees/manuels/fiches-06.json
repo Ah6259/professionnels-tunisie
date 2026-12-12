@@ -30582,6 +30582,186 @@
    ]
   },
   {
+   "id": "off-apii-ee8abc18",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "GRIFOFLEX",
+   "nom_ar": null,
+   "gouvernorat": "ben-arous",
+   "ville": "Megrine",
+   "adresse": "18, RUE DE LA CHIMIE, Z.I. SIDI REZIG, 2033 MEGRINE",
+   "tel": "71434209",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Grilles déplorables ou enroulables",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-befe497a",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "L'EVOLUTION INDUSTRIELLE",
+   "nom_ar": null,
+   "gouvernorat": "monastir",
+   "ville": "Ksar Hellal",
+   "adresse": "RUE ABDELAZIZ AYED, OUED KACEM, 5070 KSAR HELLAL",
+   "tel": "28807959",
+   "site": "http://www.sei-evo.com",
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Portes métalliques",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-742f0a1e",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "GAM (SOLIMAN)",
+   "nom_ar": null,
+   "gouvernorat": "nabeul",
+   "ville": "Soliman",
+   "adresse": "RTE DE GROMBALIA KM 2, 8020 SOLIMAN",
+   "tel": "72391155",
+   "site": "http://www.gam-tunisie.com",
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Menuiserie aluminium",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-3e7955b8",
+   "source": "officiel",
+   "metier": "menuisier",
+   "nom": "LES ATELIERS DU CAP BON",
+   "nom_ar": null,
+   "gouvernorat": "nabeul",
+   "ville": "Nabeul",
+   "adresse": "Z.I., 8000 NABEUL",
+   "tel": "29340067",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Fabrication de charpentes et de menuiseries",
+    "Ouvrages de menuiserie (portes, fenêtres, huisseries, etc.)",
+    "Industries du bois, du liège et de l'ameublement"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-d8502b7d",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "ARTI-LASER",
+   "nom_ar": null,
+   "gouvernorat": "sfax",
+   "ville": "Sakiet Eddaier",
+   "adresse": "RTE MAHDIA, KM 13, CITE ENNOUR, 3011 SAKIET EDDAIER",
+   "tel": "22184155",
+   "site": "http://www.artilaser.tn",
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Portes métalliques - Fenêtres métalliques - Rayonnages - Présentoirs - Autres meubles de bureau et de magasin",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-2a8ae246",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "CENTRAL",
+   "nom_ar": null,
+   "gouvernorat": "sousse",
+   "ville": "Akouda",
+   "adresse": "RTE DE TUNIS, Z.I., 4022 AKOUDA",
+   "tel": "26416300",
+   "site": "http://www.central.com.tn",
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Menuiserie aluminium",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
    "id": "off-innorpi-d25a0576",
    "source": "officiel",
    "metier": "bureau-etudes",
@@ -32473,34 +32653,6 @@
    "lon": null,
    "specialites": [
     "وكالة أسفار صنف أ"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
-   "id": "off-innorpi-8c04d347",
-   "source": "officiel",
-   "metier": "restaurant",
-   "nom": "AZUR",
-   "nom_ar": "AZUR أزور",
-   "gouvernorat": "tunis",
-   "ville": "Tunis",
-   "adresse": "شارع قرطاج عدد 31 المرسى 2070 تونس",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "مطعم ـ مقهى"
    ],
    "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
    "releve": "12/12/2026",
@@ -37317,34 +37469,6 @@
    "lon": null,
    "specialites": [
     "مطعم ومشرب"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
-   "id": "off-innorpi-13867355",
-   "source": "officiel",
-   "metier": "boulangerie",
-   "nom": "STE BOULANGERIE ZITOUNA",
-   "nom_ar": "شركة مخبزة الزيتونة",
-   "gouvernorat": "ben-arous",
-   "ville": "Ben Arous",
-   "adresse": "03 نهج الجلولي",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "مخبزة"
    ],
    "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
    "releve": "12/12/2026",
@@ -64658,34 +64782,6 @@
    }
   },
   {
-   "id": "off-innorpi-b23f7e9b",
-   "source": "officiel",
-   "metier": "patisserie",
-   "nom": "LES DELICES DE MAMAN",
-   "nom_ar": "حلويات أمي ش ش م م",
-   "gouvernorat": "ariana",
-   "ville": "Ariana",
-   "adresse": "عد2د نهح الوفاق حي التعمير",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "صناعة المرطبات"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
    "id": "off-innorpi-56d2ab0a",
    "source": "officiel",
    "metier": "agence-voyage",
@@ -71813,34 +71909,6 @@
    "lon": null,
    "specialites": [
     "بيع مواد البناء والمواد الحديدية والصحية بالجملة"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
-   "id": "off-innorpi-5b3c9e1e",
-   "source": "officiel",
-   "metier": "pieces-auto",
-   "nom": "\" FCS \"",
-   "nom_ar": "فرست كارسرفيس",
-   "gouvernorat": "tunis",
-   "ville": "Tunis",
-   "adresse": "77 شارع جبل الاطلس و الاوسط جبل الجلود",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "بيع قطع غيار السيارات"
    ],
    "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
    "releve": "12/12/2026",

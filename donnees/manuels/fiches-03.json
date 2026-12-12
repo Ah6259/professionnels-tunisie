@@ -30889,6 +30889,96 @@
    ]
   },
   {
+   "id": "off-apii-7e107de3",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "LE PORTAIL",
+   "nom_ar": null,
+   "gouvernorat": "la-manouba",
+   "ville": "Douar Hicher",
+   "adresse": "Z.I. KSAR SAID, 2086 DOUAR HICHER",
+   "tel": "71546404",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Portes métalliques - Fenêtres métalliques",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-4d416364",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "IMA",
+   "nom_ar": null,
+   "gouvernorat": "sfax",
+   "ville": "Sfax Sud",
+   "adresse": "Z.I OUED CHAABOUNI, 3003 SFAX CITE DE MARTYRS",
+   "tel": "74672310",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Portes métalliques",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-3e1cf3ad",
+   "source": "officiel",
+   "metier": "menuisier",
+   "nom": "LMB",
+   "nom_ar": null,
+   "gouvernorat": "sfax",
+   "ville": "Mahres",
+   "adresse": "RTE DE GABES, 3060 MAHRES",
+   "tel": null,
+   "site": "http://www.lajnef.tn",
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Fabrication de charpentes et de menuiseries",
+    "Bâtiments préfabriqués",
+    "Industries du bois, du liège et de l'ameublement"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
    "id": "off-innorpi-e932c58f",
    "source": "officiel",
    "metier": "bureau-etudes",
@@ -33508,34 +33598,6 @@
    "lon": null,
    "specialites": [
     "بيع معدات لتصفية مياه الشرب و التهوئة بالجملة"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
-   "id": "off-innorpi-c2c88753",
-   "source": "officiel",
-   "metier": "pieces-auto",
-   "nom": "DECOTOOLS",
-   "nom_ar": "ديكو تولز",
-   "gouvernorat": "ben-arous",
-   "ville": "Ben Arous",
-   "adresse": "مقسم 100 المنطقة الصناعية المغيرة 1",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "صناعة قطع غيار السيارات"
    ],
    "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
    "releve": "12/12/2026",
@@ -55292,34 +55354,6 @@
    "lon": null,
    "specialites": [
     "مكتب دراسات"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
-   "id": "off-innorpi-c99bbacd",
-   "source": "officiel",
-   "metier": "patisserie",
-   "nom": "L APPETISSANTE",
-   "nom_ar": "لاباتيسنت",
-   "gouvernorat": "la-manouba",
-   "ville": "La Manouba",
-   "adresse": "طريق ماطر كلم 12",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "صناعة المرطبات"
    ],
    "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
    "releve": "12/12/2026",

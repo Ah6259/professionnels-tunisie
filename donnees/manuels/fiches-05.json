@@ -31955,6 +31955,126 @@
    ]
   },
   {
+   "id": "off-apii-0fecfe79",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "TECHNIFER",
+   "nom_ar": null,
+   "gouvernorat": "ben-arous",
+   "ville": "Rades",
+   "adresse": "9, RUE DE L'INDUSTRIE, Z.I., 2040 RADES",
+   "tel": "71448090",
+   "site": "http://www.technifer.com.tn",
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques - Ouvrages mécano soudé - Ouvrages divers en métaux",
+    "Portes métalliques - Autres menuiseries et fermetures métalliques - Autres chaudronneries - Portes coupe-feu",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-df7ab41a",
+   "source": "officiel",
+   "metier": "menuisier",
+   "nom": "MARKO MOBILI",
+   "nom_ar": null,
+   "gouvernorat": "sfax",
+   "ville": "Sfax Ville",
+   "adresse": "Z.I. POUDRIERE II, RTE SALTANIA KM 2,5, 3000 SFAX",
+   "tel": "25538000",
+   "site": "http://www.markomobili.tn",
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Fabrication de charpentes et de menuiseries - Meubles de Bureau et Magasin - Meubles de cuisine",
+    "Bureaux - Armoires de cuisine - Meubles de salle de bain - Ouvrages de menuiserie (portes, fenêtres, huisseries, etc.)",
+    "Industries du bois, du liège et de l'ameublement"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-b97f63cd",
+   "source": "officiel",
+   "metier": "menuisier",
+   "nom": "NOUSSA DE BOISSERIE GLE",
+   "nom_ar": null,
+   "gouvernorat": "sfax",
+   "ville": "Sfax Sud",
+   "adresse": "RTE DE L'AEROPORT KM 5, Z.I., 3071 OUED CHABOUNI",
+   "tel": "20220555",
+   "site": "http://www.quatro.com",
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Fabrication de charpentes et de menuiseries",
+    "Ouvrages de menuiserie (portes, fenêtres, huisseries, etc.)",
+    "Industries du bois, du liège et de l'ameublement"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-ab7f7b95",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "BECK & HEUN TUNISIE",
+   "nom_ar": null,
+   "gouvernorat": "tunis",
+   "ville": "La Marsa",
+   "adresse": "103, RUE DE L'OR, Z.I., 2070 LA MARSA",
+   "tel": "20574371",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Menuiserie aluminium - Volets roulants",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
    "id": "off-innorpi-57908d7f",
    "source": "officiel",
    "metier": "patisserie",
@@ -75538,34 +75658,6 @@
    "lon": null,
    "specialites": [
     "بيع قطع غيار السيارات بالتفصيل"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
-   "id": "off-innorpi-5c81fda7",
-   "source": "officiel",
-   "metier": "patisserie",
-   "nom": "STE AMANDINE",
-   "nom_ar": "STE AMANDINE",
-   "gouvernorat": "sfax",
-   "ville": "Sfax",
-   "adresse": "طريق قرمدة كلم 3.5",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "صنع الحلويات و المرطبات بجميع أنواعها"
    ],
    "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
    "releve": "12/12/2026",

@@ -31467,6 +31467,96 @@
    ]
   },
   {
+   "id": "off-apii-c8758556",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "SIBOALL",
+   "nom_ar": null,
+   "gouvernorat": "mahdia",
+   "ville": "Ouled Chamekh",
+   "adresse": "CITE ERRIADH, 5120 OULED CHAMAKH",
+   "tel": "73619620",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Portes métalliques - Garde corps - Autres menuiseries et fermetures métalliques",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-a609bb8a",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "AVENIR SERVICES",
+   "nom_ar": null,
+   "gouvernorat": "sfax",
+   "ville": "Sfax Sud",
+   "adresse": "Z.I., 3071 OUED CHABOUNI",
+   "tel": "74681871",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Menuiserie aluminium",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-7b6b2312",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "KMAR ALUMINIUM",
+   "nom_ar": null,
+   "gouvernorat": "sfax",
+   "ville": "Sakiet Ezzit",
+   "adresse": "RTE TENIOUR KM 10, 3041 MARKEZ CHIHYA",
+   "tel": "98122203",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Menuiserie aluminium",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
    "id": "off-innorpi-eda22008",
    "source": "officiel",
    "metier": "informatique",
@@ -55239,34 +55329,6 @@
    }
   },
   {
-   "id": "off-innorpi-0aa51e08",
-   "source": "officiel",
-   "metier": "patisserie",
-   "nom": "STE NICOISE",
-   "nom_ar": "شركة نيسواز",
-   "gouvernorat": "sousse",
-   "ville": "Sousse",
-   "adresse": "شارع جوهرة الساحل خزامة سوسة",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "صناعة وتجارة المرطبات والخبز"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
    "id": "off-innorpi-29c1224e",
    "source": "officiel",
    "metier": "informatique",
@@ -61918,34 +61980,6 @@
    "lon": null,
    "specialites": [
     "بيع صيانة و تكوين في الاعلامية"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
-   "id": "off-innorpi-6af289ea",
-   "source": "officiel",
-   "metier": "patisserie",
-   "nom": "STE LA PATISSIERE",
-   "nom_ar": "شركة لاباتيسيار",
-   "gouvernorat": "tunis",
-   "ville": "Tunis",
-   "adresse": "12 نهج 8608 الطابق الأول شقة11 الشرقية1",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "انتاج تحويل وضع في أكياس جميع مواد المرطبات ومشتقاتها استغلال شراء بيع كراء كل البراءات علامات الصنع والرخص المتعلقة بجميع المواد"
    ],
    "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
    "releve": "12/12/2026",

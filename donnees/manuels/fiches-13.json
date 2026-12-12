@@ -30999,6 +30999,96 @@
    ]
   },
   {
+   "id": "off-apii-a8a2b30f",
+   "source": "officiel",
+   "metier": "menuisier",
+   "nom": "BOUGHARIOU NEJIB",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": "El Mnihla",
+   "adresse": "RTE DE BIZERTE KM7, 2094 M'NIHLA",
+   "tel": "71555611",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Fabrication de charpentes et de menuiseries",
+    "Ouvrages de menuiserie (portes, fenêtres, huisseries, etc.) - Menuiserie aluminium",
+    "Industries du bois, du liège et de l'ameublement"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-418e1915",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "EASY BATIMENT",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": "La Soukra",
+   "adresse": "32, RUE DES METIERS, CHARGUIA II, 2036 LA SOUKRA",
+   "tel": "58309044",
+   "site": "http://www.easybatiment.tn",
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Menuiserie aluminium - Menuiserie et fermetures de bâtiment en matières plastiques",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-f4aa168b",
+   "source": "officiel",
+   "metier": "aluminium-vitrerie",
+   "nom": "SPI (SIDI ABDELHAMID)",
+   "nom_ar": null,
+   "gouvernorat": "sousse",
+   "ville": "Sidi Abdelhamid",
+   "adresse": "Z.I. II,, 4003 SOUSSE SIDI ABDELHAMID",
+   "tel": "73321925",
+   "site": "http://www.spi-tunisie.com",
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Menuiseries et fermetures métalliques",
+    "Menuiserie aluminium",
+    "Industries mécaniques et métallurgiques"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
    "id": "off-innorpi-c4b5a3bd",
    "source": "officiel",
    "metier": "grossiste",
@@ -61295,34 +61385,6 @@
    }
   },
   {
-   "id": "off-innorpi-e227bbad",
-   "source": "officiel",
-   "metier": "pieces-auto",
-   "nom": "STE EL BARAKA",
-   "nom_ar": "شركة البركة",
-   "gouvernorat": "medenine",
-   "ville": "Médenine",
-   "adresse": "طريق قابس",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "بيع قطع الغيار الكهربائية"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
    "id": "off-innorpi-757a4183",
    "source": "officiel",
    "metier": "restaurant",
@@ -63130,34 +63192,6 @@
    "lon": null,
    "specialites": [
     "مكتب دراسات في الإعلامية"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
-   "id": "off-innorpi-624eabd6",
-   "source": "officiel",
-   "metier": "pieces-auto",
-   "nom": "PROMAX",
-   "nom_ar": "بروماكس خ إ",
-   "gouvernorat": "beja",
-   "ville": "Béja",
-   "adresse": "المنطقة الصناعية طريق طبرقة",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "صناعة قطع غيار السيارت"
    ],
    "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
    "releve": "12/12/2026",

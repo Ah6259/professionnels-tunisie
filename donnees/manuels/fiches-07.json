@@ -30961,6 +30961,66 @@
    ]
   },
   {
+   "id": "off-apii-18d35539",
+   "source": "officiel",
+   "metier": "menuisier",
+   "nom": "MGGG",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": "La Soukra",
+   "adresse": "4, RUE DE JELMA DAR FADHAL, 2036 LA SOUKRA",
+   "tel": "98322613",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Fabrication de charpentes et de menuiseries - Meubles N.C.A (Chambres à coucher, salons, meubles pour jardins ...)",
+    "Meubles pour salons - Salles à manger - Chambres à coucher - Ouvrages de menuiserie (portes, fenêtres, huisseries, etc.)",
+    "Industries du bois, du liège et de l'ameublement"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
+   "id": "off-apii-4dea1dae",
+   "source": "officiel",
+   "metier": "menuisier",
+   "nom": "ALUBOIS",
+   "nom_ar": null,
+   "gouvernorat": "la-manouba",
+   "ville": "Manouba",
+   "adresse": "RTE CHINOIS, CITE CHABEB, 2086 DOUAR HICHER",
+   "tel": "36452816",
+   "site": "http://www.alubois.com.tn",
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "specialites": [
+    "Fabrication de charpentes et de menuiseries",
+    "Ouvrages de menuiserie (portes, fenêtres, huisseries, etc.)",
+    "Industries du bois, du liège et de l'ameublement"
+   ],
+   "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
+   "releve": "12/12/2026",
+   "source_court": {
+    "fr": "annuaire des entreprises industrielles (APII)",
+    "ar": "دليل المؤسسات الصناعية (APII)"
+   },
+   "source_nom": {
+    "fr": "l'APII (Agence de Promotion de l'Industrie et de l'Innovation), annuaire des entreprises industrielles",
+    "ar": "وكالة النهوض بالصناعة والتجديد، دليل المؤسسات الصناعية"
+   }
+  },
+  {
    "id": "off-innorpi-2cd23c09",
    "source": "officiel",
    "metier": "restaurant",
@@ -57268,34 +57328,6 @@
    "lon": null,
    "specialites": [
     "بيع أجهزة الاعلامية"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
-   "id": "off-innorpi-5b972145",
-   "source": "officiel",
-   "metier": "patisserie",
-   "nom": "Sté ROSA DECOR",
-   "nom_ar": "Sté ROSA DECOR",
-   "gouvernorat": "monastir",
-   "ville": "Monastir",
-   "adresse": "شارع نبهانة5099 لمطة المنستير",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "صنع مواد مختلفة بالمرطبات"
    ],
    "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
    "releve": "12/12/2026",
