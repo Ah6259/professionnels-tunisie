@@ -976,7 +976,9 @@ pagesVideo(root, {
   const nbNom = new Map();
   for (const x of FICHES) { const k = nomN(x.nom); nbNom.set(k, (nbNom.get(k) || 0) + 1); }
   const uniques = FICHES.filter(f => f.tel && nbNom.get(nomN(f.nom)) === 1);
-  const f1 = uniques[0] || FICHES.find(f => f.tel);
+  // 12/12/2026 : nom assez distinctif pour la recherche (« @ ELLE » = « elle », trouvé aussi dans Bellevue… : 1re carte sans téléphone)
+  const distinctif = f => nomN(f.nom).split(" ").filter(w => w.length >= 4 && !/^\d+$/.test(w)).join("").length >= 8;
+  const f1 = uniques.find(distinctif) || uniques[0] || FICHES.find(f => f.tel);
   const sc = [];
   if (f1) {
     const g = G[f1.gouvernorat], m = M[f1.metier];
