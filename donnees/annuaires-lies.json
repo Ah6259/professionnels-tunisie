@@ -16,5 +16,36 @@
    "conseiller-fiscal": 4
   },
   "total": 1923
+ },
+ "https://entreprises.clicvia.com/": {
+  "maj": "2026-12-12",
+  "metiers": {
+   "agriculture": 6852,
+   "alimentation-generale": 543,
+   "centre-appel": 1248,
+   "commerce-divers": 10239,
+   "commerce-vetements": 1526,
+   "conseil": 7176,
+   "cosmetique-parfumerie": 1151,
+   "entreprise-btp": 7219,
+   "entretien-vehicules": 808,
+   "fournisseur": 1484,
+   "grossiste": 15702,
+   "grossiste-alimentaire": 2684,
+   "import-export": 15776,
+   "industrie": 8964,
+   "maintenance-industrielle": 1672,
+   "materiaux-quincaillerie": 3317,
+   "materiel-medical": 1257,
+   "meubles": 1821,
+   "nettoyage": 2355,
+   "peche": 567,
+   "promoteur-immobilier": 2347,
+   "publicite-evenementiel": 1200,
+   "textile-habillement": 8354,
+   "transport-marchandises": 640,
+   "travaux-electricite": 1628
+  },
+  "total": 106554
  }
 }
