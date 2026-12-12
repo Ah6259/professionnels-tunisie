@@ -17,6 +17,7 @@ assert e2["maj"]["panne_depuis"] is None, "chaque robot a son propre état"
 # 24/11/2026 : panne DU CÔTÉ des serveurs (502 / 504 / délai) = en sommeil 30 jours, sans rouge ; puis rouge
 assert O.de_leur_cote("Overpass trop lent : budget de 20 min dépassé (HTTP Error 502: Bad Gateway)")
 assert O.de_leur_cote("HTTP Error 504: Gateway Time-out") and O.de_leur_cote("The read operation timed out")
+assert O.de_leur_cote("Overpass indisponible après 10 essais : Expecting value: line 1 column 1 (char 0)")   # page vide (12/12/2026)
 assert not O.de_leur_cote("HTTP Error 400: Bad Request") and not O.de_leur_cote("réponse incomplète (contrôle du contenu)")
 e, c, _ = O.decider({}, "candidats", False, "2026-11-22", True)
 e, c, m = O.decider(e, "candidats", False, "2026-11-24", True)
@@ -66,3 +67,7 @@ for _m in _conf["metiers"]:
         raise AssertionError(f"métier {_m['id']} : pas d'expression « noms » alors que l'annuaire n'a que OpenStreetMap (ANN.CROISSANCE, 10/12/2026)")
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 print("OK : règle de panne passagère d'OpenStreetMap (12 vérifications) + serveurs de secours + robot maj complet malgré la panne OSM")
+
+# 12/12/2026 : le relevé des annuaires passe bien « de leur côté » à noter() (sinon rouge après 2 jours pour une panne des serveurs)
+_src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "releve_osm.py"), encoding="utf-8").read()
+assert _src.count("leur_cote=all(de_leur_cote(x) for x in erreurs)") == 2, "releve_osm.py : panne des serveurs Overpass = en sommeil"

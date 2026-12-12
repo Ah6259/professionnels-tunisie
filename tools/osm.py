@@ -66,7 +66,7 @@ def de_leur_cote(erreur):
     """Vrai si l'erreur vient des serveurs Overpass eux-mêmes (surcharge, panne, lenteur) — fonction pure, testée."""
     m = str(erreur).lower()
     return any(x in m for x in ("http error 5", "gateway", "timed out", "budget de", "temporarily unavailable", "connection reset",
-                                "remote end closed"))
+                                "remote end closed", "expecting value"))   # 12/12/2026 : page vide / non JSON d'un serveur surchargé
 
 
 def decider(etat, robot, reussi, aujourdhui, leur_cote=False):

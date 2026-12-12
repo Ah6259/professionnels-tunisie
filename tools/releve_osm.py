@@ -11,7 +11,7 @@ import sys
 import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from osm import requete, reste, noter, panne_en_cours  # noqa: E402
+from osm import requete, reste, noter, panne_en_cours, de_leur_cote  # noqa: E402
 import datetime  # noqa: E402
 import os  # noqa: E402
 
@@ -138,19 +138,23 @@ def main():
         return 0
     sortie_github(False)
     ancien = json.loads(SORTIE.read_text(encoding="utf-8")) if SORTIE.exists() else {"fiches": []}
+    # 12/12/2026 (maj de Professionnels rouge : 502 / 504 / délai / page vide sur les 4 serveurs) : panne DU CÔTÉ des serveurs
+    # Overpass = EN SOMMEIL (osm.decider, 30 jours) comme candidats-metiers ; une autre erreur garde la règle des 2 jours.
+    erreurs = []
     for essai in range(3):
         try:
             fiches = releve()
             break
         except Exception as e:  # serveur saturé : on réessaie un peu plus tard
             print("relevé impossible :", e, flush=True)
-            if reste() < 180:   # budget de temps épuisé (osm.py) : on s'arrête avant que GitHub coupe le robot
+            erreurs.append(str(e))
+            if reste() < 180:   # budget de temps épuisé (osm.py) : lenteur des serveurs, on s'arrête avant que GitHub coupe le robot
                 print("OpenStreetMap trop lent aujourd'hui, ancien fichier gardé (nouvel essai au prochain passage).")
-                return noter(RACINE, "releve", False)
+                return noter(RACINE, "releve", False, leur_cote=all(de_leur_cote(x) for x in erreurs))
             time.sleep(min(120, reste() - 150))
     else:
         print("OpenStreetMap indisponible, ancien fichier gardé.")
-        return noter(RACINE, "releve", False)
+        return noter(RACINE, "releve", False, leur_cote=all(de_leur_cote(x) for x in erreurs))
     avant = len(ancien.get("fiches", []))
     if avant >= 10 and len(fiches) < avant * 0.5:
         print(f"ÉCHEC : {len(fiches)} fiches au lieu de {avant} (chute suspecte), ancien fichier gardé.")
