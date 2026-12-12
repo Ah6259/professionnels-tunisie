@@ -567,7 +567,12 @@ INNORPI_ACTIVITES = {"grossiste": r"بالجملة.*(مياه|ماء|مشروب|
                      "centre-formation": r"تكوين",
                      "cafe": r"مقهى|مقاهي",
                      "boulangerie": r"مخبزة|مخابز",
-                     "agence-immobiliere": r"وكالة عقارية|وساطة عقارية|وكالة للعقارات"}
+                     "agence-immobiliere": r"وكالة عقارية|وساطة عقارية|وكالة للعقارات",
+                     # lot 3 (12/12/2026, « tous les métiers possibles » d'Ahmed ; Pros : 1 électricien, 4 plombiers) : TRAVAUX seulement,
+                     # les vendeurs (بيع / تجارة / بالجملة / توريد) restent dans Entreprises
+                     "electricien": r"^(?!.*(بيع|تجارة|بالجملة|توريد)).*((أشغال|اشغال|تركيب|تمديد|إنجاز|انجاز|أعمال|اعمال)\s+(ال)?كهرباء"
+                                    r"|الكهرباء العامة|كهرباء عامة|كهرباء البناء|الكهرباء المنزلية|تركيبات كهربائية|التركيبات الكهربائية)",
+                     "plombier": r"^(?!.*(بيع|تجارة|بالجملة|توريد)).*(ترصيص|سباكة|القنوات الصحية|(أشغال|اشغال|تركيب)\s+(ال)?(تجهيزات|أدوات|ادوات) (ال)?صحية)"}
 # 11/12/2026 (A.10 option B + A.11 solution 1, Ahmed) : 6e annuaire « Annuaire des entreprises Tunisie » (entreprises.clicvia.com) =
 # le RESTE du registre (lot 3). Les métiers déjà publiés par Professionnels (lots 1-2, sauf les grossistes) n'y vont pas ; les grossistes
 # vont dans les deux (dans Entreprises : carte seulement, sans page, tant qu'il n'y a pas de téléphone). L'ordre compte (1er qui correspond).
@@ -619,6 +624,13 @@ def nom_innorpi(t):
     return re.sub(r"^[.\-_,;:*/\s]+", "", t).strip() or None   # « ..ABOU GHAZALA » -> « ABOU GHAZALA » (points de tête du registre)
 
 
+def classer_innorpi(act, activites, exclure=None):
+    """Métier d'une activité du registre pour un site (None = pas pour ce site). Même règle que source_innorpi (testée)."""
+    if exclure and any(re.search(r, act) for r in exclure.values()):
+        return None
+    return next((m for m, r in activites.items() if re.search(r, act)), None)
+
+
 def source_innorpi(lire=None, activites=None, exclure=None):
     """activites : métiers -> expression (INNORPI_ACTIVITES par défaut) ; exclure : expressions dont l'activité est laissée à un autre site."""
     activites = activites or INNORPI_ACTIVITES
@@ -629,9 +641,7 @@ def source_innorpi(lire=None, activites=None, exclure=None):
     for x in csv.DictReader(io.StringIO(texte.lstrip("\ufeff"))):
         x = {k: (x.get(k) or "") for k in INNORPI_CHAMPS}
         act = propre(x["DETAIL_ACTIVITE_AR"]) or ""
-        if exclure and any(re.search(r, act) for r in exclure.values()):
-            continue
-        metier = next((m for m, r in activites.items() if re.search(r, act)), None)
+        metier = classer_innorpi(act, activites, exclure)
         if not metier:
             continue
         reg = re.sub(r"\D", "", x["N_REGISTRE"])

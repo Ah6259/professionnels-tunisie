@@ -81,6 +81,10 @@ for (const m of C.metiers.filter(x => x.soigne)) {
   check(`page métier soignée (${m.fr_pl}) : texte court, carte du métier, principales villes, en français et en arabe`,
     m.soigne.fr && m.soigne.ar && m.soigne.fr.length <= 320 && m.soigne.ar.length <= 320 && h.includes(echap(m.soigne.fr)) && har.includes(echap(m.soigne.ar))
     && new RegExp(`href="[^"]*metier/${m.id}/[a-z-]+/" class="tn-b`).test(h) && /<details class="villes-metier">/.test(h) && /<details class="villes-metier">/.test(har));
+  // 12/12/2026 (§ 60 / § 66) : sur téléphone la liste est visible dès le 1er écran : section du métier APRÈS la liste, carte repliée
+  check(`page métier soignée (${m.fr_pl}) : liste avant la carte, carte repliée`, [h, har].every(x => {
+    const iL = x.indexOf('id="liste"'), iS = x.indexOf('class="carte metier-soigne"');
+    return iL > 0 && iS > iL && /<details class="carte-metier"><summary>/.test(x) && !/<details class="carte-metier" open/.test(x); }));
 }
 check("accueil, à propos, professionnels et 24 pages de gouvernorat", ["index.html", "a-propos/index.html", "inscription/index.html"].every(p => pages.includes(p)) && pages.filter(p => p.startsWith("gouvernorat/")).length === 24);
 // -- lieux (règle commune § 11.11, 18/10/2026) : la liste des gouvernorats proposée est EXACTEMENT celle de La Poste (24),

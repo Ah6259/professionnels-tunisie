@@ -401,7 +401,7 @@ const arbreMetiers = () => `<div class="arbre-metiers">${CATS.map(k => {
 /* ---------------- pages ---------------- */
 const pages = {};
 const compteG = Object.fromEntries(GOUVERNORATS.map(g => [g[0], FICHES.filter(f => f.gouvernorat === g[0]).length]));
-const metierPl = C.metiers.length === 1 ? C.metiers[0] : { fr_pl: "professionnels", ar_pl: "مهنيين" };
+const metierPl = C.metiers.length === 1 ? C.metiers[0] : (C.ensemble || { fr_pl: "professionnels", ar_pl: "مهنيين" });   // 12/12/2026 : config.ensemble (Entreprises : « entreprises »)
 
 // accueil
 // 19/11/2026 (Ahmed, CV.3 « accueils lourds ») : l'accueil de Professionnels écrivait ses 1 565 fiches (1,8 Mo) : 9 s avant d'être
@@ -508,14 +508,17 @@ const lienRetour = m => m.retour && /^https:\/\/[a-z0-9.-]+\.clicvia\.com\//.tes
 /* 11/12/2026 (§ 85, A.11 / A.12, Ahmed) : PAGES MÉTIER SOIGNÉES. Un métier du config avec « soigne »: { fr, ar } (les métiers les plus
    cherchés sur Google : électricien, dentiste, plombier ; grossistes, fournisseurs…) a sur sa page (France entière et chaque gouvernorat) :
    un court texte d'introduction, la carte de la Tunisie de CE métier (bulle = nombre de fiches, touchée = la page du métier dans le
-   gouvernorat) et ses principales villes (repliées, titre + nombre, § 66 ; touchée = recherche de la ville dans la liste). */
+   gouvernorat) et ses principales villes (repliées, titre + nombre, § 66 ; touchée = recherche de la ville dans la liste).
+   12/12/2026 (§ 60 / § 66, coordinateur) : la carte prenait un écran entier AVANT la liste sur téléphone -> section placée APRÈS la
+   liste, carte repliée (<details class="carte-metier">) ; test qui bloque. */
 function metierSoigne(m, slug, liste, compteMG, racine) {
   const villes = {};
   for (const f of liste) { const v = String(f.ville || "").trim(); if (v && v.length < 40) villes[v] = (villes[v] || 0) + 1; }
   const top = Object.entries(villes).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr")).slice(0, 15);
   return `<section class="carte metier-soigne">
     <h2>${bi(`Où trouver des ${esc(m.fr_pl.toLowerCase())} ${slug ? "à " + esc(G[slug][1]) : "en Tunisie"}`, `أين تجد ${esc(m.ar_pl)} ${slug ? "في ولاية " + esc(G[slug][2]) : "في تونس"}`)}</h2>
-    <figure class="hero-carte petite">${carteTunisie(racine, compteMG, slug || "", (g, n) => n ? `${racine}metier/${m.id}/${g}/` : `${racine}gouvernorat/${g}/`)}<figcaption>${bi("Touchez un gouvernorat", "اضغط على ولاية")}</figcaption></figure>
+    <details class="carte-metier"><summary>${bi("Carte par gouvernorat", "الخريطة حسب الولاية")} <span class="n">${Object.values(compteMG).filter(Boolean).length}</span></summary>
+    <figure class="hero-carte petite">${carteTunisie(racine, compteMG, slug || "", (g, n) => n ? `${racine}metier/${m.id}/${g}/` : `${racine}gouvernorat/${g}/`)}<figcaption>${bi("Touchez un gouvernorat", "اضغط على ولاية")}</figcaption></figure></details>
     ${top.length ? `<details class="villes-metier"><summary>${bi("Principales villes", "أهم المدن")} <span class="n">${top.length}</span></summary><ul class="gouvernorats">${top.map(([v, n]) => `<li><a href="?q=${encodeURIComponent(v)}#liste" data-ville="${esc(v)}">${esc(v)}<span class="n">${n}</span></a></li>`).join("")}</ul></details>` : ""}
   </section>`;
 }
@@ -534,9 +537,9 @@ function pageMetier({ m, slug, liste, compteMG }) {
 </div></section>
 <main class="wrap">
   ${lienRetour(m)}
-  ${m.soigne ? metierSoigne(m, slug, liste, compteMG, racine) : ""}
   ${blocLiens({ fr: "Voir aussi", ar: "انظر أيضًا" }, m.liens)}
   ${filtres(racine, !!slug, liste)}${notePro(liste)}${listeHtml(liste, racine, chemin)}${navPages}<p class="vide" id="aucun" hidden>${bi("Aucun résultat.", "لا توجد نتيجة.")}</p>
+  ${m.soigne ? metierSoigne(m, slug, liste, compteMG, racine) : "" /* 12/12/2026 (§ 60 / § 66) : APRÈS la liste, carte repliée : liste visible dès le 1er écran */}
   ${autres.length ? `<section class="carte">
     <h2>${bi(`${esc(m.fr_pl)} dans les autres gouvernorats`, `${esc(m.ar_pl)} في الولايات الأخرى`)}</h2>
     <div class="gouvernorats">${autres.map(x => `<a href="${racine}metier/${m.id}/${x[0]}/">${bi(esc(x[1]), esc(x[2]))}<span class="n">${compteMG[x[0]]}</span></a>`).join("")}</div>

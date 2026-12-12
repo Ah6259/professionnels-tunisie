@@ -42,3 +42,19 @@ print("test_innorpi : TOUT PASSE")
 assert M.nom_innorpi("STE DE DISTIBUTION PROD HYGIEN <SODIPH>") == "STE DE DISTIBUTION PROD HYGIEN « SODIPH »", M.nom_innorpi("STE <X>")
 assert "<" not in M.nom_innorpi("A < B >") and ">" not in M.nom_innorpi("A < B >") and M.nom_innorpi("  ") is None
 print("test_innorpi : chevrons retirés des noms")
+# 12/12/2026 (lot 3 de Pros + anti-doublon Pros / Entreprises, coordinateur) : une société du registre va dans UN SEUL des deux
+# annuaires ; seule exception voulue : les grossistes (cartes sans page dans Entreprises, fiches dans Pros, décision du 11/12)
+ACTS = ["أشغال كهرباء البناء", "كهرباء البناءات", "اشغال الكهرباء", "سباكة", "اشغال السباكة", "الترصيص الصحي",
+        "بيع التجهيزات الصحية بالجملة", "بيع التجهيزات الصحية", "التجارة بالجملة للمواد الكهربائية", "بيع المعدات الكهربائية",
+        "تجارة المياه المعدنية بالجملة", "مطعم", "وكالة أسفار", "صنع الملابس", "استيراد وتصدير", "مخبزة", "إعلامية"]
+attendu = {"أشغال كهرباء البناء": "electricien", "كهرباء البناءات": "electricien", "اشغال الكهرباء": "electricien",
+           "سباكة": "plombier", "اشغال السباكة": "plombier", "الترصيص الصحي": "plombier"}
+for a in ACTS:
+    p = M.classer_innorpi(a, M.INNORPI_ACTIVITES)
+    e = M.classer_innorpi(a, M.INNORPI_ENTREPRISES, M.INNORPI_PROS_SEULS)
+    if a in attendu:
+        assert p == attendu[a] and e is None, f"{a} : Pros {p} / Entreprises {e} (travaux = Pros seulement)"
+    assert not (p and e) or p == "grossiste", f"doublon Pros ({p}) et Entreprises ({e}) pour « {a} »"
+for a in ("بيع التجهيزات الصحية", "التجارة بالجملة للمواد الكهربائية", "بيع المعدات الكهربائية"):
+    assert M.classer_innorpi(a, M.INNORPI_ACTIVITES) not in ("electricien", "plombier"), f"vendeur « {a} » : pas un artisan"
+print("test_innorpi : lot 3 (électriciens, plombiers) et aucun doublon Pros / Entreprises")

@@ -95,6 +95,7 @@ jobs:
         run: |
           npm install --no-save --no-package-lock jsdom
           node tools/test_site.mjs
+          python3 tools/cloudflare_pages.py --controle   # annuaire chez Cloudflare Pages : <= 18 000 fichiers, aucun > 25 Mo (sinon rien à faire)
       - name: Visiteur simule (téléphone de 390 px, recherches et fiche comme un visiteur)
         if: steps.chg.outputs.change == 'oui'
         run: python3 tools/visiteur_simule.py
@@ -108,6 +109,23 @@ jobs:
             echo "Envoi refusé ou réseau en panne, nouvel essai dans $((i * 10)) s"; sleep $((i * 10))
           done
           echo "ÉCHEC : pages non publiées"; exit 1
+      # 12/12/2026 (A.16 d'Ahmed) : annuaire trop grand pour GitHub Pages (Entreprises) -> publié chez Cloudflare Pages
+      # (config.json "hebergement"), seulement les fichiers publics (jamais donnees/, tools/ : cloudflare_pages.py), après les tests.
+      - name: Envoi vers Cloudflare Pages (seulement pour un annuaire heberge chez Cloudflare)
+        if: steps.chg.outputs.change == 'oui' && hashFiles('tools/cloudflare_pages.py') != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_CLE }}
+        run: |
+          projet=$(python3 -c "import json; h=json.load(open('config.json')).get('hebergement') or {}; print(h.get('projet','') if h.get('type')=='cloudflare-pages' else '')")
+          if [ -z "$projet" ]; then echo "Annuaire publié par GitHub Pages : rien à envoyer chez Cloudflare"; exit 0; fi
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::warning::Secret CLOUDFLARE_CLE absent de ce dépôt : pages NON envoyées chez Cloudflare (question A.17 ; option b : variable ENTREPRISES_CF_PRIVE du robot annuaires de projets-ahmed)"; exit 0; fi
+          export CLOUDFLARE_ACCOUNT_ID=$(python3 -c "import json; print(json.load(open('config.json'))['hebergement']['compte'])")
+          python3 tools/cloudflare_pages.py --preparer _cf
+          for i in 1 2 3; do
+            npx --yes wrangler@3 pages deploy _cf --project-name="$projet" --branch=main --commit-dirty=true && { echo "Publié chez Cloudflare Pages"; exit 0; }
+            echo "Envoi Cloudflare refusé, nouvel essai dans $((i * 30)) s"; sleep $((i * 30))
+          done
+          echo "ÉCHEC : pages non envoyées chez Cloudflare"; exit 1
       - name: Listes officielles en retard (rouge si une liste n'a pas ete relevee depuis plus de 40 jours)
         if: always()
         run: |
