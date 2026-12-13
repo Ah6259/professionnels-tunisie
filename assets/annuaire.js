@@ -51,6 +51,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }).catch(() => { delete paquets[k]; });
     return paquets[k];
   };
+  const accueilVide = liste.dataset.accueil === "1", depart0 = document.getElementById("depart"), vedettes0 = document.getElementById("vedettes");
+  let toutVoir = false;
+  const voirTout = document.getElementById("voir-tout");
+  if (voirTout) voirTout.addEventListener("click", () => { toutVoir = true; page = 1; filtrer(); });   // la liste prend la place du bouton : pas de saut de page
   const champ = document.getElementById("recherche"), choixG = document.getElementById("choix-g"), compte = document.getElementById("compte");
   const choixCat = document.getElementById("choix-cat"), choixM = document.getElementById("choix-m");
   const choixPar = document.getElementById("par-page"), nav = document.getElementById("pages");
@@ -129,6 +133,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     let n = trouves.length;
     const filtre = !!(g || metier || cat || spec || mots.length);
+    // A.18 (12/12/2026, Ahmed : « la page d'accueil ne doit pas être chargée ») : accueil sans filtre = aucune fiche montrée ni chargée,
+    // seulement l'invitation à chercher, le vrai total et les fiches Pro ; « Voir toutes les fiches » (toutVoir) montre la liste.
+    const repos = accueilVide && !filtre && !toutVoir;
+    liste.hidden = repos;
+    if (depart0) depart0.hidden = !repos;
+    if (vedettes0) vedettes0.hidden = !repos;
+    if (repos) {
+      n = total || cartes.length; liste.dataset.n = String(n); dessinerPages(1);
+      if (choixPar) { const l = choixPar.closest(".par-page"); if (l) l.hidden = true; }
+      const vide0 = document.getElementById("aucun"); if (vide0) vide0.hidden = true;
+      if (choixG) document.querySelectorAll(".carte-tn .tn-b[data-gouv]").forEach(b => b.classList.remove("actif"));
+      document.querySelectorAll("a.metier[data-m]").forEach(x => { x.hidden = false; });
+      document.querySelectorAll("details.groupe-cat[data-cat]").forEach(x => { x.hidden = false; });
+      const bl = document.getElementById("lies"); if (bl) { bl.querySelectorAll("a.lie").forEach(a => { a.hidden = false; a.classList.remove("lie-trouve"); }); bl.hidden = !bl.querySelector("a.lie"); }
+      if (compte) compte.textContent = T(`${n} fiche${n > 1 ? "s" : ""}`, `${n} بطاقة`);
+      dernierN = n; majChoix(); return;
+    }
     if (!charge && filtre) charger();                            // le résultat complet arrive dès que la liste est là
     if (!charge && !filtre) n = total;                           // accueil sans filtre : le vrai nombre de fiches
     // pages : seulement les fiches de la page choisie ; page au-delà de ce qui est chargé = chargement du reste

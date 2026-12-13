@@ -366,6 +366,10 @@ check("plan du site : toutes les pages", pages.every(p => sm.includes(C.url + p.
       && v.ar.includes('<base href="/gouvernorat/tunis/">') && v.ar.includes('<a href="/gouvernorat/tunis/" hreflang="fr"');
   })());
 }
+// 12/12/2026 (Ahmed) : aucun nom de fiche ne commence par un signe recopié des registres (« !(STFOTANA », « ''STE BOULANGERIE »)
+check("noms propres : aucun nom de fiche ne commence ni ne finit par un signe (! ' \" ( @ …)", (() => { const h = accueilComplet(lire);
+  const noms = [...h.matchAll(/<span class="fc-nom">([^<]*)/g)].map(m => m[1].trim());
+  return noms.length > 0 && noms.every(n => /^[\p{L}\p{N}]/u.test(n) && !/[!'"(@*\-,;:]$|&quot;$|&#39;$/u.test(n)); })());
 // liste complète d'une page = la page + toutes les cartes des paquets chargés à la demande (liste légère, ANN.LISTE-LEGERE du 10/12/2026 :
 // <page>/liste/index.json + c<k>.json ; accueil : assets/liste/)
 function listeComplete(L, p) {
@@ -460,19 +464,28 @@ else {
   // nombre de fiches trouvées (liste légère : les cartes hors de la page affichée ne sont pas toutes chargées) ; tic = attendre les paquets
   const visibles = () => +d.getElementById("liste").dataset.n, tic = () => new Promise(r => setTimeout(r, 30));
   // 19/11/2026 (accueil léger, CV.3) : au départ seulement les premières fiches, mais le VRAI total affiché ; « Voir les N fiches » charge le reste
+  // A.18 (12/12/2026, Ahmed : « la page d'accueil ne doit pas être chargée ») : avant tout geste, aucune fiche montrée ni chargée ;
+  // invitation à chercher + vrai total ; « Voir toutes les fiches » montre la liste
+  { const l = d.getElementById("liste"), dep = d.getElementById("depart"); await tic();
+    check("A.18 accueil sans liste : aucune carte dans la page ni chargée avant un geste, invitation à chercher, vrai total",
+      l.hidden && l.dataset.accueil === "1" && !!dep && !dep.hidden && (nbListe <= 24 || !(lire("index.html").match(/class="fiche-carte/g) || []).length && !d.querySelector("#liste .fiche-carte"))
+      && d.getElementById("compte").textContent.startsWith(String(nbListe)) && visibles() === nbListe && d.getElementById("pages").hidden);
+    d.getElementById("voir-tout").dispatchEvent(new w.Event("click", { bubbles: true })); await new Promise(r => setTimeout(r, 50));
+    check("A.18 : « Voir toutes les fiches » montre la liste et cache l'invitation", !l.hidden && dep.hidden && d.querySelectorAll("#liste .fiche-carte:not([hidden]):not(.hors-page)").length > 0);
+  }
   { const reste = d.getElementById("liste").dataset.reste;
     if (nbListe > 24) {
       const ix = JSON.parse(lire("assets/liste/index.json"));
-      check("liste légère : 24 fiches au plus dans la page, un petit index (assets/liste/index.json) et des paquets de cartes, vrai total affiché",
-        !!reste && d.querySelectorAll(".fiche-carte").length <= 24 && d.getElementById("compte").textContent.startsWith(String(nbListe)) && !!d.querySelector('#pages button[data-page="2"]')
-        && ix.total === nbListe && ix.f.length === nbListe - 24 && !existsSync(join(root, "assets/liste-accueil.json")));
+      check("liste légère : aucune carte dans l'accueil (A.18), un petit index (assets/liste/index.json) et des paquets de cartes, vrai total affiché",
+        !!reste && (lire("index.html").match(/class="fiche-carte/g) || []).length === 0 && d.getElementById("compte").textContent.startsWith(String(nbListe)) && !!d.querySelector('#pages button[data-page="2"]')
+        && ix.total === nbListe && ix.f.length === nbListe && !existsSync(join(root, "assets/liste-accueil.json")));
       d.querySelector('#pages button[data-page="2"]').dispatchEvent(new w.Event("click", { bubbles: true }));
       await new Promise(r => setTimeout(r, 50));
     } else check("petit annuaire : toutes les fiches dans l'accueil, pas de fichier à charger", !reste && !existsSync(join(root, "assets/liste")));
   }
   check("accueil : toutes les fiches trouvées (après la page 2 si la liste est longue)", visibles() === nbListe);
   // 08/12/2026 (Ahmed : « afficher les fiches par 10, 20 ou 50 comme le veut le visiteur ») : seulement la page choisie est montrée
-  { const montrees = () => [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden && !c.classList.contains("hors-page"));
+  { const montrees = () => [...d.querySelectorAll("#liste .fiche-carte")].filter(c => !c.hidden && !c.classList.contains("hors-page"));
     const par = d.getElementById("par-page"), nav = d.getElementById("pages");
     for (const n of [10, 50, 20]) {
       par.value = String(n); par.dispatchEvent(new w.Event("change")); await tic();
@@ -500,7 +513,7 @@ else {
     if (o) {
       const k = o.value, dans = new Set(C.categories.find(x => x.id === k).metiers);
       sel.value = k; sel.dispatchEvent(new w.Event("change")); await tic();
-      const nCat = visibles(), vis = [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden);
+      const nCat = visibles(), vis = [...d.querySelectorAll("#liste .fiche-carte")].filter(c => !c.hidden);
       const metiersVis = [...d.querySelectorAll("a.metier[data-m]")].filter(a => !a.hidden);
       check("accueil : la liste « Catégorie » ne garde que les métiers et les fiches de cette catégorie", vis.length > 0 && vis.every(c => dans.has(c.dataset.m)) && metiersVis.length > 0 && metiersVis.every(a => dans.has(a.dataset.m)));
       // 10/12/2026 (ANN.FILTRE) : la liste « Métier » ne propose plus que les métiers de la catégorie choisie
@@ -508,7 +521,7 @@ else {
       check("filtre catégorie -> métier : la catégorie choisie ne laisse que SES métiers dans la liste « Métier »", !!sm && opts.length > 0 && opts.every(x => dans.has(x.value)));
       if (opts.length) {
         sm.value = opts[0].value; sm.dispatchEvent(new w.Event("change")); await tic();
-        const v2 = [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden);
+        const v2 = [...d.querySelectorAll("#liste .fiche-carte")].filter(c => !c.hidden);
         check("filtre catégorie -> métier : le métier choisi ne garde que ses fiches", v2.length > 0 && visibles() <= nCat && v2.every(c => c.dataset.m === opts[0].value));
         sm.value = ""; sm.dispatchEvent(new w.Event("change"));
       }
@@ -539,7 +552,7 @@ else {
         pc[0].dispatchEvent(new w.Event("click", { bubbles: true })); await tic();
         const dans = new Set(C.categories.find(x => x.id === pc[0].dataset.v).metiers);
         check("puces : toucher une catégorie la choisit (liste cachée + fiches) et montre SES métiers en puces", sc.value === pc[0].dataset.v
-          && puces().filter(b => b.dataset.niv === "m" && b.dataset.v).every(b => dans.has(b.dataset.v)) && [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden).every(c => dans.has(c.dataset.m)));
+          && puces().filter(b => b.dataset.niv === "m" && b.dataset.v).every(b => dans.has(b.dataset.v)) && [...d.querySelectorAll("#liste .fiche-carte")].filter(c => !c.hidden).every(c => dans.has(c.dataset.m)));
       }
       // spécialité : un métier qui en a -> ses spécialités en puces -> le filtre ne garde que ses fiches
       if (ss && [...ss.options].some(o => o.value)) {
@@ -550,7 +563,7 @@ else {
         const bs = puces().find(b => b.dataset.niv === "s" && b.dataset.v === o.value);
         check("puces : le métier choisi montre ses spécialités (3e niveau)", !!bs);
         if (bs) { bs.dispatchEvent(new w.Event("click", { bubbles: true })); await tic(); await tic();
-          const vis = [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden && !c.classList.contains("hors-page"));
+          const vis = [...d.querySelectorAll("#liste .fiche-carte")].filter(c => !c.hidden && !c.classList.contains("hors-page"));
           check("puces : la spécialité choisie ne garde que ses fiches, ferme le panneau et s'écrit sur le bouton", ss.value === o.value && visibles() === +o.dataset.n
             && vis.length > 0 && vis.every(c => (c.dataset.s || "").split(" ").includes(o.value)) && pan.hidden && bt.textContent.includes(o.dataset.nfr)); }
       }
@@ -574,7 +587,7 @@ else {
       const imp = existsSync(join(root, "donnees/importes.json")) ? JSON.parse(lire("donnees/importes.json")).fiches : [];
       check("annuaires liés : aucune fiche, page ou puce de leurs métiers ici (ni copie dans importes.json)",
         !pages.some(p => [...setL].some(m => p.startsWith(`metier/${m}/`))) && !ix.f.some(x => setL.has(x[1])) && !imp.some(f => setL.has(f.metier))
-        && ![...d.querySelectorAll(".fiche-carte")].some(c => setL.has(c.dataset.m)) && ![...d.querySelectorAll("#choix-m option")].some(o => setL.has(o.value)));
+        && ![...d.querySelectorAll("#liste .fiche-carte")].some(c => setL.has(c.dataset.m)) && ![...d.querySelectorAll("#choix-m option")].some(o => setL.has(o.value)));
       const boite = d.getElementById("lies");
       check("annuaires liés : encadré visible sous les filtres, un lien par annuaire avec son nombre de fiches",
         !!boite && !boite.hidden && LIES.every(l => { const a = boite.querySelector(`a.lie[href="${l.url}"]`); const n = (nbL[l.url] || {}).total;
@@ -608,7 +621,7 @@ else {
       sg.value = ""; sg.dispatchEvent(new w.Event("change")); await tic(); } }
   const g = attendues[0].gouvernorat;
   d.getElementById("choix-g").value = g; d.getElementById("choix-g").dispatchEvent(new w.Event("change")); await tic();
-  check("accueil : le filtre par gouvernorat ne garde que ce gouvernorat", visibles() > 0 && [...d.querySelectorAll(".fiche-carte")].filter(c => !c.hidden).every(c => c.dataset.g === g));
+  check("accueil : le filtre par gouvernorat ne garde que ce gouvernorat", visibles() > 0 && [...d.querySelectorAll("#liste .fiche-carte")].filter(c => !c.hidden).every(c => c.dataset.g === g));
   check("accueil : la carte suit le filtre (le gouvernorat choisi, et lui seul, est entouré sur la carte — règle § 11.11)", (() => { const a = [...d.querySelectorAll(".carte-tn .tn-b.actif")]; return a.length === 1 && a[0].dataset.gouv === g; })());
   { const ch = d.getElementById("recherche"), sel = d.getElementById("choix-g"); sel.value = ""; sel.dispatchEvent(new w.Event("change"));
     const nb = t => { ch.value = t; ch.dispatchEvent(new w.Event("input")); return visibles(); };
@@ -853,6 +866,7 @@ else {
   const autres = pages.filter(p => p.startsWith("metier/") || p.startsWith("gouvernorat/")).map(lire).join("\n");
   const FONCTIONS = [
     ["inscription professionnelle confirmée par e-mail (08/12/2026)", /id="choix-pro"/.test(ins), /inscription d'un professionnel \(formule gratuite ou Pro\)/],
+    ["accueil léger sans liste (A.18, 12/12/2026)", /id="voir-tout"/.test(acc), /Accueil léger<\/strong>[\s\S]*Voir toutes les fiches/],
     ["recherche (aussi « au son »)", /id="recherche"/.test(acc), /Recherche<\/strong>[\s\S]*Jerba = Djerba/],
     ["filtre par gouvernorat", /id="choix-g"/.test(acc), /Filtre par gouvernorat/],
     ["carte de la Tunisie", /class="carte-tn"/.test(acc), /Carte de la Tunisie/],

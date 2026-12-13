@@ -384,3 +384,8 @@ html[dir="rtl"] .cc-bouton,html[dir="rtl"] .sj-bouton{padding:10px 12px 10px 36p
 .metier-soigne .villes-metier summary,.metier-soigne .carte-metier summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}
 .metier-soigne .villes-metier ul{list-style:none;padding:0;margin:8px 0 0}
 .intro-metier{max-width:62ch}
+/* A.18 (12/12/2026) : accueil sans liste ; invitation à chercher + « Voir toutes les fiches » ; fiches Pro en vedette */
+.depart{background:#fff;border:1px dashed var(--ligne);border-radius:12px;padding:16px;text-align:center;margin:4px 0 14px}
+.depart p{margin:0 0 12px;color:var(--doux)}
+.depart[hidden],.vedettes[hidden],#liste[hidden]{display:none}
+#voir-tout{min-height:44px}

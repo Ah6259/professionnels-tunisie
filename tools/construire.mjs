@@ -48,6 +48,10 @@ const M = Object.fromEntries(C.metiers.map(m => [m.id, m]));
 const retraits = new Set(lire("donnees/retraits.json", { ids: [] }).ids || []);
 const toutes = [...(lire("donnees/osm.json", { fiches: [] }).fiches || []), ...(lireManuels(root).fiches || []), ...(lire("donnees/inscrits.json", { fiches: [] }).fiches || []), ...(lire("donnees/importes.json", { fiches: [] }).fiches || [])]
   .filter(f => f && f.id && f.nom && G[f.gouvernorat] && M[f.metier] && !retraits.has(f.id));
+// 12/12/2026 (Ahmed, capture de l'accueil de Pros : « !(STFOTANA DI TRIVI », « ''STE BOULANGERIE ») : signes recopiés des registres
+// au début ou à la fin d'un nom (! ' " ( @ * - . , ; :) retirés à l'affichage ; l'identifiant de la fiche ne change pas. Test qui bloque.
+export const nomPropre = t => String(t || "").replace(/^[^\p{L}\p{N}]+/u, "").replace(/[\s!'"«»(@*\-,;:_\/\\]+$/u, "").trim();
+for (const f of toutes) { const n = nomPropre(f.nom); if (n) f.nom = n; if (f.nom_ar) f.nom_ar = nomPropre(f.nom_ar) || undefined; }
 // doublons : même identifiant, ou même nom (sans accents ni casse) à moins de 300 m (point et bâtiment du même lieu dans OSM)
 const vus = new Set(), gardees = [];
 const nomN = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9؀-ۿ]+/g, " ").trim();
@@ -412,9 +416,12 @@ const metierPl = C.metiers.length === 1 ? C.metiers[0] : (C.ensemble || { fr_pl:
 // liste (gouvernorat, métier, métier dans un gouvernorat). Fichiers : assets/liste/ (accueil) ou <page>/liste/ : index.json + c<k>.json.
 const PREMIERES = 24, PAQUET = 50;
 const fichiersListes = {};          // chemin depuis la racine -> contenu, écrits APRÈS l'effacement des anciennes pages
-function listeHtml(liste, racine, dossier) {
-  if (liste.length <= PREMIERES) return `<div class="liste protege" id="liste">${liste.map(f => carte(f, racine)).join("\n")}</div>`;
-  const reste = liste.slice(PREMIERES), base = dossier ? dossier + "liste/" : "assets/liste/";
+// 12/12/2026 (A.18 = a d'Ahmed : « la page d'accueil ne doit pas être chargée ») : accueil = AUCUNE carte dans la page (vide=true) ;
+// toutes les fiches dans l'index, chargé seulement au 1er geste (recherche, gouvernorat, métier, « Voir toutes les fiches »).
+function listeHtml(liste, racine, dossier, vide = false) {
+  const n0 = vide ? 0 : PREMIERES, attr = vide ? ' data-accueil="1"' : "";
+  if (liste.length <= PREMIERES) return `<div class="liste protege" id="liste"${attr}>${liste.map(f => carte(f, racine)).join("\n")}</div>`;
+  const reste = liste.slice(n0), base = dossier ? dossier + "liste/" : "assets/liste/";
   const index = JSON.stringify({ total: liste.length, paquet: PAQUET,
     g: Object.fromEntries([...new Set(reste.map(f => f.gouvernorat))].map(x => [x, [G[x][1], G[x][2]].join(" ")])),
     m: Object.fromEntries([...new Set(reste.map(f => f.metier))].map(x => [x, [M[x].fr, M[x].ar, M[x].mots].filter(Boolean).join(" ")])),
@@ -425,7 +432,15 @@ function listeHtml(liste, racine, dossier) {
   fichiersListes[base + "index.json"] = index;
   for (let k = 0; k * PAQUET < reste.length; k++) fichiersListes[base + `c${k}.json`] = JSON.stringify(reste.slice(k * PAQUET, (k + 1) * PAQUET).map(f => carte(f, racine).replace(/ data-cherche="[^"]*"/, "")));   // texte cherché déjà dans index.json (11/12/2026 : ~20 % de moins)
   const h = createHash("sha256").update(index).digest("hex").slice(0, 10);
-  return `<div class="liste protege" id="liste" data-reste="${racine}${base}index.json?v=${h}" data-total="${liste.length}">${liste.slice(0, PREMIERES).map(f => carte(f, racine)).join("\n")}</div>`;
+  return `<div class="liste protege" id="liste" data-reste="${racine}${base}index.json?v=${h}" data-total="${liste.length}"${attr}>${liste.slice(0, n0).map(f => carte(f, racine)).join("\n")}</div>`;
+}
+// A.18 (12/12/2026) : à la place de la liste, une invitation à chercher + « Voir toutes les fiches » ; les fiches Pro (jusqu'à 6)
+// restent visibles (bloc #vedettes, hors de #liste). annuaire.js cache les deux dès qu'un filtre est choisi.
+function accueilDepart() {
+  const pros = FICHES.filter(f => f.pro).slice(0, 6);
+  return `<div class="depart" id="depart"><p>${bi(`Cherchez un nom, ou choisissez un gouvernorat ou un métier pour voir les fiches.`, `ابحث عن اسم، أو اختر ولاية أو مهنة لعرض البطاقات.`)}</p>`
+    + `<button type="button" class="btn" id="voir-tout">${bi(`Voir toutes les fiches (${FICHES.length})`, `عرض كل البطاقات (${ISO(FICHES.length)})`)}</button></div>`
+    + (pros.length ? `<section class="vedettes" id="vedettes"><h2 class="titre-section">${bi("Fiches Pro", "بطاقات Pro")}</h2><div class="liste">${pros.map(f => carte(f, "").replace('class="fiche-carte', 'class="vedette fiche-carte')).join("\n")}</div></section>` : "");
 }
 {
   const ld = [{ "@context": "https://schema.org", "@type": "WebSite", name: C.nom.fr, url: URL_SITE, inLanguage: ["fr", "ar"] }];
@@ -445,8 +460,9 @@ function listeHtml(liste, racine, dossier) {
 <main class="wrap">
   ${filtres("", false, FICHES)}
   ${encadreLies()}
+  ${accueilDepart()}
   ${notePro(FICHES)}
-  ${listeHtml(FICHES, "", "")}
+  ${listeHtml(FICHES, "", "", true)}
   ${navPages}
   <p class="vide" id="aucun" hidden>${bi("Aucun résultat. Essayez un autre mot ou un autre gouvernorat.", "لا توجد نتيجة. جرّب كلمة أو ولاية أخرى.")}</p>
   ${C.metiers.length > 1 ? `<h2 class="titre-section">${bi("Tous les métiers", "كل المهن")}</h2>${CATS.length > 1 ? arbreMetiers() : `<div class="metiers">${C.metiers.filter(m => FICHES.some(f => f.metier === m.id)).map(carteMetier).join("")}</div>`}` : ""}
@@ -819,6 +835,7 @@ const CFS = { fr: `Comment fonctionne le site${NB}?`, ar: "كيف يعمل ال�
     [CATS.length > 1, "<strong>Catégories et métiers</strong> : comme dans les grands annuaires, on choisit d'abord une catégorie (Alimentation, Maison et travaux, Voiture…), puis la liste « Métier ou commerce » ne propose plus que les métiers de cette catégorie (ex. Alimentation : épicerie, boulangerie, boucherie, fruits secs…). On peut aussi choisir directement un métier : sa catégorie se choisit seule. En bas de l'accueil, « Tous les métiers » range chaque métier dans sa catégorie (parties repliées : touchez une catégorie pour l'ouvrir).", "<strong>الأصناف والمهن</strong>: كما في الأدلة الكبرى، تختار أولًا صنفًا (التغذية، المنزل والأشغال، السيارة…)، ثم لا تعرض قائمة « المهنة أو المحل » إلا مهن هذا الصنف (مثلًا التغذية: العطّارة، المخابز، الجزّارون، الحمّاصة…). يمكنك أيضًا اختيار مهنة مباشرة فيُختار صنفها وحده. وفي أسفل الصفحة الرئيسية، « كل المهن » ترتّب كل مهنة في صنفها (أجزاء مطويّة: اضغط على صنف لفتحه)."],
     [LIES.length > 0, `<strong>Annuaires spécialisés</strong> : ${LIES.map(l => esc(l.fr.toLowerCase())).join(" ; ")} ont leur propre annuaire, plus complet (listes officielles des Ordres) : un encadré sous les filtres y mène avec leur nombre de fiches, et la recherche (« avocat », « comptable ») propose ce lien. Leurs fiches ne sont pas copiées ici, pour qu'il n'y ait jamais deux nombres différents.`, `<strong>الأدلة المختصة</strong>: ${LIES.map(l => esc(l.ar)).join("؛ ")} لها دليلها الخاص الأكثر اكتمالًا (القوائم الرسمية للهيئات): يقود إليه إطار تحت المرشحات مع عدد بطاقاته، ويقترح البحث (« محامي »، « محاسب ») هذا الرابط. لا تُنسخ بطاقاتها هنا حتى لا يظهر عددان مختلفان أبدًا.`],
     [CATS.length > 1 || C.metiers.length > 1 || Object.values(SPECS).some(x => x.length), "<strong>Choix en puces et spécialités</strong> : touchez le champ sous « Gouvernorat » : les catégories (avec leur icône), puis les métiers, puis les spécialités (ex. Santé > Laboratoires > Biochimie ; Banques > BIAT) s'affichent en boutons, chacun avec son nombre de fiches entre parenthèses. Une spécialité n'apparaît que si elle a au moins une fiche ; la petite recherche du panneau reconnaît aussi un mot (« cardiologue ») et dit quand il n'y a pas encore de fiche. Le classement suit les listes officielles (spécialités médicales de la CNAM) et OpenStreetMap ; chaque fiche est rangée seule d'après sa source officielle, ses étiquettes OpenStreetMap et son nom.", "<strong>الاختيار بالأزرار والاختصاصات</strong>: اضغط على الخانة تحت « الولاية »: تظهر الأصناف (مع رمزها)، ثم المهن، ثم الاختصاصات (مثلًا الصحة > المخابر > الكيمياء الحيوية؛ البنوك > البيات) في شكل أزرار، مع عدد البطاقات بين قوسين. لا يظهر اختصاص إلا إذا كانت له بطاقة واحدة على الأقل؛ ويتعرّف البحث الصغير في اللوحة على الكلمة (« طبيب قلب ») ويقول إن لم توجد بطاقة بعد. يتبع الترتيب القوائم الرسمية (اختصاصات الكنام الطبية) وOpenStreetMap؛ وتُرتَّب كل بطاقة وحدها حسب مصدرها الرسمي وعلاماتها في OpenStreetMap واسمها."],
+    [true, "<strong>Accueil léger</strong> : l'accueil ne charge aucune fiche ; on cherche un nom, ou on choisit un gouvernorat ou un métier, et seules les fiches utiles arrivent. Le bouton « Voir toutes les fiches » montre toute la liste, page par page. Les fiches Pro restent visibles sur l'accueil.", "<strong>صفحة رئيسية خفيفة</strong>: لا تحمّل الصفحة الرئيسية أي بطاقة؛ تبحث عن اسم أو تختار ولاية أو مهنة، فتصل البطاقات المفيدة فقط. زر « عرض كل البطاقات » يعرض القائمة كاملة صفحة بصفحة. بطاقات Pro تبقى ظاهرة في الصفحة الرئيسية."],
     [true, "<strong>Français ou arabe</strong> : l'accueil, chaque gouvernorat et chaque métier ont une page en français et une page en arabe (adresse commençant par /ar/), chacune entièrement dans sa langue ; le bouton ع / Fr ou le lien « العربية / Français » sous l'en-tête mène à l'autre. Les fiches et l'espace professionnels restent sur une seule page, dans les deux langues.", "<strong>الفرنسية أو العربية</strong>: للصفحة الرئيسية ولكل ولاية ولكل مهنة صفحة بالفرنسية وصفحة بالعربية (عنوانها يبدأ بـ /ar/)، كل واحدة بلغتها كاملة؛ زر ع / Fr أو رابط « العربية / Français » تحت الشريط العلوي ينقلك إلى الأخرى. البطاقات وفضاء المهنيين في صفحة واحدة باللغتين."],
     [C.metiers.some(m => m.soigne), "<strong>Pages des métiers les plus cherchés</strong> : un court texte, la carte de la Tunisie du métier (touchez un gouvernorat) et ses principales villes (touchez une ville pour la chercher dans la liste).", "<strong>صفحات المهن الأكثر بحثًا</strong>: نص قصير وخريطة تونس للمهنة (اضغط على ولاية) وأهم مدنها (اضغط على مدينة للبحث عنها في القائمة)."],
     [PREF_SANS_PAGE.length > 0, "<strong>Sociétés du registre sans téléphone</strong> : une société reprise d'un registre officiel sans numéro de téléphone a seulement sa carte dans les listes (nom, ville, adresse, source, bouton Itinéraire). Si c'est votre société, touchez « Ajoutez votre téléphone » : dès que le numéro est ajouté, elle a sa propre page.", "<strong>شركات السجل بدون هاتف</strong>: الشركة المأخوذة من سجل رسمي بدون رقم هاتف لها بطاقة في القوائم فقط (الاسم، المدينة، العنوان، المصدر، زر الطريق). إن كانت شركتك، اضغط على « أضف هاتفك »: عند إضافة الرقم تصبح لها صفحتها الخاصة."],
