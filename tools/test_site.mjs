@@ -324,7 +324,7 @@ check("plan du site : toutes les pages", pages.every(p => sm.includes(C.url + p.
    compris ; vrai <a hreflang> sans script ; content-language ; titres <= 60 (70 en arabe) sans « … », descriptions <= 155 ; plan xhtml:link ;
    la page arabe réutilise les index et paquets de cartes de la page française (aucune copie). */
 {
-  const DBL = pages.filter(p => p === "index.html" || /^(gouvernorat|metier)\//.test(p));
+  const DBL = pages.filter(p => p === "index.html" || p === "chiffres/index.html" || /^(gouvernorat|metier)\//.test(p));
   const AR = /[\u0600-\u06ff]/, LAT = /[A-Za-zÀ-ÿ]{3,}/g, MARQUES = /^(Pro|WhatsApp|Clicvia|OpenStreetMap|Facebook|Google|[A-Z]{2,6})$/;   // sigles (OBD, CNAM, BIAT) admis
   const caches = h => [...h.matchAll(/<title>([^<]*)<\/title>|<meta (?:name|property)="(?:description|og:title|og:description|og:site_name|apple-mobile-web-app-title)" content="([^"]*)"|\s(?:aria-label|alt|title|placeholder)="([^"]*)"|<optgroup label="([^"]*)"/g)].map(m => m[1] || m[2] || m[3] || m[4] || "");
   const titreDe = h => ((h.match(/<title>([^<]*)<\/title>/) || [])[1] || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
@@ -365,6 +365,21 @@ check("plan du site : toutes les pages", pages.every(p => sm.includes(C.url + p.
       && v.ar.includes("<title>مرحبا</title>") && !/>A </.test(v.ar) && v.ar.includes('href="/ar/metier/x/"') && v.ar.includes('href="/fiche/y/"') && v.ar.includes('href="/ar/gouvernorat/tunis/#z"')
       && v.ar.includes('<base href="/gouvernorat/tunis/">') && v.ar.includes('<a href="/gouvernorat/tunis/" hreflang="fr"');
   })());
+}
+// A.19 idée 4 (13/12/2026) : page « Chiffres du marché » : total = nombre de fiches, chaque nombre mène à une page qui existe,
+// aucun téléphone ni lien tel:, version arabe ar/chiffres/, lien depuis l'accueil
+{ const h = lire("chiffres/index.html"), liensC = [...h.matchAll(/<a href="\.\.\/((?:metier|gouvernorat)\/[^"]+)">/g)].map(x => x[1]);
+  check("chiffres du marché : page FR + AR, liée depuis l'accueil, nombres -> pages qui existent, aucun contact", existsSync(join(root, "ar/chiffres/index.html")) && lire("index.html").includes('href="chiffres/"')
+    && liensC.length > 0 && liensC.every(l => existsSync(join(root, l, "index.html"))) && !/tel:|wa\.me|fc-tel/.test(h)); }
+// A.19 idée 5 (13/12/2026) : config.fournisseurs -> chaque métier listé existe ici, chaque cible a son nom FR + AR et mène à
+// entreprises.clicvia.com (métier ou ?s=métier.spécialité) ; le bloc est sur la page du métier ; jamais vers Prix des Eaux
+if (C.fournisseurs) { const F = C.fournisseurs, ids = new Set(C.metiers.map(m => m.id));
+  const ks = Object.keys(F.metiers || {}), cibles = [...new Set(Object.values(F.metiers || {}).flat())];
+  check("fournisseurs (A.19 idée 5) : métiers connus, cibles nommées FR + AR, liens vers entreprises.clicvia.com seulement",
+    /^https:\/\/entreprises\.clicvia\.com\/$/.test(F.url) && ks.length > 0 && ks.every(k => ids.has(k)) && cibles.every(t => /^[a-z-]+(\.[a-z-]+)?$/.test(t) && (F.noms[t] || []).length === 2 && F.noms[t].every(Boolean)));
+  const k0 = ks.find(k => existsSync(join(root, `metier/${k}/index.html`)));
+  check("fournisseurs : bloc « Trouvez vos fournisseurs » sur la page du métier, liens comptés, rien vers Prix des Eaux", !!k0 && (() => { const h = lire(`metier/${k0}/index.html`);
+    return h.includes('class="carte fournisseurs"') && (h.match(/data-lien="fournisseurs-/g) || []).length === F.metiers[k0].length && !/prix-eau/.test(h.split('class="carte fournisseurs"')[1].split("</section>")[0]); })());
 }
 // 12/12/2026 (Ahmed) : aucun nom de fiche ne commence par un signe recopié des registres (« !(STFOTANA », « ''STE BOULANGERIE »)
 check("noms propres : aucun nom de fiche ne commence ni ne finit par un signe (! ' \" ( @ …)", (() => { const h = accueilComplet(lire);
@@ -866,6 +881,8 @@ else {
   const autres = pages.filter(p => p.startsWith("metier/") || p.startsWith("gouvernorat/")).map(lire).join("\n");
   const FONCTIONS = [
     ["inscription professionnelle confirmée par e-mail (08/12/2026)", /id="choix-pro"/.test(ins), /inscription d'un professionnel \(formule gratuite ou Pro\)/],
+    ["chiffres du marché (A.19 idée 4, 13/12/2026)", existsSync(join(root, "chiffres/index.html")), /Chiffres du marché<\/strong>[\s\S]*par métier et par gouvernorat/],
+    ["trouver vos fournisseurs (A.19 idée 5, 13/12/2026)", /class="carte fournisseurs"/.test(autres), /Trouver vos fournisseurs<\/strong>[\s\S]*entreprises\.clicvia\.com/],
     ["accueil léger sans liste (A.18, 12/12/2026)", /id="voir-tout"/.test(acc), /Accueil léger<\/strong>[\s\S]*Voir toutes les fiches/],
     ["recherche (aussi « au son »)", /id="recherche"/.test(acc), /Recherche<\/strong>[\s\S]*Jerba = Djerba/],
     ["filtre par gouvernorat", /id="choix-g"/.test(acc), /Filtre par gouvernorat/],

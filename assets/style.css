@@ -389,3 +389,11 @@ html[dir="rtl"] .cc-bouton,html[dir="rtl"] .sj-bouton{padding:10px 12px 10px 36p
 .depart p{margin:0 0 12px;color:var(--doux)}
 .depart[hidden],.vedettes[hidden],#liste[hidden]{display:none}
 #voir-tout{min-height:44px}
+/* A.19 idée 5 (13/12/2026) : « Trouvez vos fournisseurs » (lien vers l'annuaire des entreprises) */
+.fournisseurs .doux{color:var(--doux);margin:4px 0 10px;font-size:14px}
+.fournisseurs .gouvernorats a{min-height:44px}
+/* A.19 idée 4 (13/12/2026) : page « Chiffres du marché » (parties repliées § 66) */
+.chiffre-metier{background:#fff;border:1px solid var(--ligne);border-radius:12px;margin:8px 0;padding:0 12px}
+.chiffre-metier>summary,.chiffres-cat>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700}
+.chiffre-metier>summary .n,.chiffres-cat>summary .n{margin-inline-start:auto;font-weight:800;color:var(--p)}
+.chiffre-metier .gouvernorats{padding-bottom:12px}

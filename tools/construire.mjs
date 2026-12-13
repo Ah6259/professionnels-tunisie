@@ -451,7 +451,7 @@ function accueilDepart() {
   <h1>${biO(C.titre_accueil)}</h1>
   <p class="intro">${biO(C.intro)}</p>
   <p class="chiffre">${bi(`${FICHES.length} ${esc(metierPl.fr_pl.toLowerCase())} dans ${Object.values(compteG).filter(Boolean).length} gouvernorats`, `${ISO(FICHES.length)} ${esc(metierPl.ar_pl)} في ${ISO(Object.values(compteG).filter(Boolean).length)} ولاية`)}</p>
-  <p class="lien-comment"><a href="a-propos/">${bi("Comment fonctionne le site\u00a0?", "كيف يعمل الموقع؟")}</a></p>
+  <p class="lien-comment"><a href="a-propos/">${bi("Comment fonctionne le site\u00a0?", "كيف يعمل الموقع؟")}</a> · <a href="chiffres/">${bi("Chiffres du marché", "أرقام السوق")}</a></p>
   <p class="appel-pro"><a class="btn btn-pro" href="inscription/#offres" data-inscription="accueil-haut">${bi("Professionnel ? Inscription Pro : 1er mois gratuit", "مهني؟ تسجيل Pro: الشهر الأول مجاني")}</a></p>
   ${lienVedette("")}
   </div>
@@ -538,6 +538,19 @@ function metierSoigne(m, slug, liste, compteMG, racine) {
     ${top.length ? `<details class="villes-metier"><summary>${bi("Principales villes", "أهم المدن")} <span class="n">${top.length}</span></summary><ul class="gouvernorats">${top.map(([v, n]) => `<li><a href="?q=${encodeURIComponent(v)}#liste" data-ville="${esc(v)}">${esc(v)}<span class="n">${n}</span></a></li>`).join("")}</ul></details>` : ""}
   </section>`;
 }
+// A.19 idée 5 (12-13/12/2026, Ahmed : relier les commerçants de Pros et les grossistes d'Entreprises) : config.fournisseurs =
+// { url, noms: { cible: [fr, ar] }, metiers: { métier: [cible…] } } ; cible = métier (« grossiste-alimentaire ») ou métier.spécialité
+// (« industrie.emballage ») de l'annuaire Entreprises. Bloc « Vous êtes boulanger ? Vos fournisseurs » sur la page du métier et sur
+// chaque fiche de ce métier ; liens comptés « lien-site/fournisseurs-<cible> » (cercle économique § 67). Gratuit, rien de personnel.
+const FOURN = C.fournisseurs || null;
+function blocFournisseurs(m, endroit) {
+  const cibles = FOURN && (FOURN.metiers || {})[m.id];
+  if (!cibles || !cibles.length) return "";
+  const lien = t => t.includes(".") ? `${FOURN.url}?s=${encodeURIComponent(t)}` : `${FOURN.url}metier/${t}/`;
+  return `<section class="carte fournisseurs" data-endroit="${endroit}"><h2>${bi(`Vous êtes dans ce métier ? Trouvez vos fournisseurs`, `تعمل في هذه المهنة؟ اعثر على مزوّديك`)}</h2>
+  <p class="doux">${bi(`Grossistes, fabricants et importateurs de toute la Tunisie, sur notre annuaire des entreprises (gratuit).`, `تجّار الجملة والمصنّعون والمورّدون في كامل تونس، في دليل الشركات (مجاني).`)}</p>
+  <div class="gouvernorats">${cibles.filter(t => (FOURN.noms || {})[t]).map(t => `<a href="${esc(lien(t))}" rel="noopener" data-lien="fournisseurs-${esc(t)}">${bi(esc(FOURN.noms[t][0]), esc(FOURN.noms[t][1]))}</a>`).join("")}</div></section>`;
+}
 function pageMetier({ m, slug, liste, compteMG }) {
   const g = slug ? G[slug] : null, racine = slug ? "../../../" : "../../", chemin = `metier/${m.id}/${slug ? slug + "/" : ""}`;
   const lieuFr = g ? `à ${g[1]}` : "en Tunisie", lieuAr = g ? `في ولاية ${g[2]}` : "في تونس";
@@ -561,6 +574,7 @@ function pageMetier({ m, slug, liste, compteMG }) {
     <div class="gouvernorats">${autres.map(x => `<a href="${racine}metier/${m.id}/${x[0]}/">${bi(esc(x[1]), esc(x[2]))}<span class="n">${compteMG[x[0]]}</span></a>`).join("")}</div>
   </section>` : ""}
   ${(m.listes || []).map(x => blocLiens(x.titre, x.liens)).join("")}
+  ${blocFournisseurs(m, "metier")}
   ${blocPro(racine, "metier")}
   ${liensAmis()}
 </main>
@@ -572,6 +586,37 @@ if (AVEC_PAGES_METIER) for (const m of C.metiers) {
   const compteMG = Object.fromEntries(GOUVERNORATS.map(x => [x[0], toutes.filter(f => f.gouvernorat === x[0]).length]));
   pages[`metier/${m.id}/`] = pageMetier({ m, slug: null, liste: toutes, compteMG });
   for (const [slug] of GOUVERNORATS) if (compteMG[slug]) pages[`metier/${m.id}/${slug}/`] = pageMetier({ m, slug, liste: toutes.filter(f => f.gouvernorat === slug), compteMG });
+}
+
+// A.19 idée 4 (13/12/2026, Ahmed) : CHIFFRES DU MARCHÉ, gratuits, sans aucun contact : nombre de fiches par métier et par gouvernorat
+// (chaque nombre mène à la page « métier dans ce gouvernorat »). Page double (une adresse par langue, § 73) ; parties repliées (§ 66).
+{
+  const fmt = n => n.toLocaleString("fr-FR").replace(/\u202f/g, "\u00a0");
+  const blocM = m => { const l = parMetier(m.id); if (!l.length) return "";
+    const cg = GOUVERNORATS.map(g => [g, l.filter(f => f.gouvernorat === g[0]).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+    return `<details class="chiffre-metier"><summary>${bi(esc(m.fr_pl || m.fr), esc(m.ar_pl || m.ar))} <span class="n">${fmt(l.length)}</span></summary>
+    <div class="gouvernorats">${cg.map(([g, n]) => `<a href="../${AVEC_PAGES_METIER ? `metier/${m.id}/${g[0]}/` : `gouvernorat/${g[0]}/`}">${bi(esc(g[1]), esc(g[2]))}<span class="n">${fmt(n)}</span></a>`).join("")}</div></details>`; };
+  const groupes = CATS.length > 1 ? CATS.map(c => { const ms = c.metiers.map(id => M[id]).filter(m => m && parMetier(m.id).length);
+      if (!ms.length) return ""; const n = ms.reduce((t, m) => t + parMetier(m.id).length, 0);
+      return `<details class="groupe-cat chiffres-cat"><summary>${bi(esc(c.fr), esc(c.ar || c.fr))} <span class="n">${fmt(n)}</span></summary>${ms.sort((a, b) => parMetier(b.id).length - parMetier(a.id).length).map(blocM).join("")}</details>`; }).join("")
+    : C.metiers.map(blocM).join("");
+  const nG = Object.values(compteG).filter(Boolean).length;
+  pages["chiffres/"] = tete({ titre: `Chiffres du marché : ${metierPl.fr_pl} par gouvernorat | ${C.nom.fr}`,
+    desc: `Combien de ${metierPl.fr_pl.toLowerCase()} dans chaque gouvernorat de Tunisie : ${FICHES.length} fiches comptées par métier et par gouvernorat. Gratuit.`, chemin: "chiffres/", racine: "../",
+    ar: { titre: `أرقام السوق: ${metierPl.ar_pl} حسب الولاية | ${C.nom.ar}`, desc: `كم عدد ${metierPl.ar_pl} في كل ولاية تونسية: ${FICHES.length} بطاقة حسب المهنة والولاية. مجاني.` } }) + `
+<section class="hero"><div class="wrap">
+  ${fil("../", bi("Chiffres du marché", "أرقام السوق"))}
+  <h1>${bi("Chiffres du marché", "أرقام السوق")}</h1>
+  <p class="intro">${bi(`${fmt(FICHES.length)} ${esc(metierPl.fr_pl.toLowerCase())} dans ${nG} gouvernorats, comptés par métier et par gouvernorat. Touchez un métier pour voir où ils sont ; chaque nombre mène à la liste.`, `${ISO(FICHES.length)} ${esc(metierPl.ar_pl)} في ${ISO(nG)} ولاية، حسب المهنة والولاية. اضغط على مهنة لترى أين توجد؛ كل رقم يقودك إلى القائمة.`)}</p>
+</div></section>
+<main class="wrap">
+  <section class="carte"><h2>${bi("Par gouvernorat", "حسب الولاية")}</h2>
+    <div class="gouvernorats">${GOUVERNORATS.filter(g => compteG[g[0]]).sort((a, b) => compteG[b[0]] - compteG[a[0]]).map(g => `<a href="../gouvernorat/${g[0]}/">${bi(esc(g[1]), esc(g[2]))}<span class="n">${fmt(compteG[g[0]])}</span></a>`).join("")}</div></section>
+  <h2 class="titre-section">${bi("Par métier", "حسب المهنة")}</h2>
+  ${groupes}
+  <p class="note-pro">${bi(`Nombres tirés des fiches publiées sur ce site (OpenStreetMap, listes officielles, inscriptions), mis à jour à chaque publication. Ils comptent les établissements connus, pas tous les établissements du pays.`, `أرقام مأخوذة من البطاقات المنشورة في هذا الموقع (OpenStreetMap، القوائم الرسمية، التسجيلات)، تُحدَّث مع كل نشر. هي تعدّ المؤسسات المعروفة، لا كل مؤسسات البلاد.`)}</p>
+</main>
+` + pied;
 }
 
 /* AN.1 (25/11/2026, Ahmed) : CONTACTS DU MOIS. donnees/contacts.json = { mois: "AAAA-MM", lu_le, fiches: { <id>: n } }, écrit le 1er du
@@ -640,6 +685,7 @@ for (const f of FICHES) {
       <a href="../../inscription/?fiche=${f.id}&amp;action=corriger" data-inscription="fiche-corriger">${svg("crayon")}${bi("C'est votre établissement ? Compléter ou corriger", "هذه مؤسستك؟ أكمل البطاقة أو صحّحها")}</a>
     </div>
   </section>
+  ${blocFournisseurs(m, "fiche")}
   ${liensAmis()}
 </main>
 ` + pied;
@@ -835,6 +881,8 @@ const CFS = { fr: `Comment fonctionne le site${NB}?`, ar: "كيف يعمل ال�
     [CATS.length > 1, "<strong>Catégories et métiers</strong> : comme dans les grands annuaires, on choisit d'abord une catégorie (Alimentation, Maison et travaux, Voiture…), puis la liste « Métier ou commerce » ne propose plus que les métiers de cette catégorie (ex. Alimentation : épicerie, boulangerie, boucherie, fruits secs…). On peut aussi choisir directement un métier : sa catégorie se choisit seule. En bas de l'accueil, « Tous les métiers » range chaque métier dans sa catégorie (parties repliées : touchez une catégorie pour l'ouvrir).", "<strong>الأصناف والمهن</strong>: كما في الأدلة الكبرى، تختار أولًا صنفًا (التغذية، المنزل والأشغال، السيارة…)، ثم لا تعرض قائمة « المهنة أو المحل » إلا مهن هذا الصنف (مثلًا التغذية: العطّارة، المخابز، الجزّارون، الحمّاصة…). يمكنك أيضًا اختيار مهنة مباشرة فيُختار صنفها وحده. وفي أسفل الصفحة الرئيسية، « كل المهن » ترتّب كل مهنة في صنفها (أجزاء مطويّة: اضغط على صنف لفتحه)."],
     [LIES.length > 0, `<strong>Annuaires spécialisés</strong> : ${LIES.map(l => esc(l.fr.toLowerCase())).join(" ; ")} ont leur propre annuaire, plus complet (listes officielles des Ordres) : un encadré sous les filtres y mène avec leur nombre de fiches, et la recherche (« avocat », « comptable ») propose ce lien. Leurs fiches ne sont pas copiées ici, pour qu'il n'y ait jamais deux nombres différents.`, `<strong>الأدلة المختصة</strong>: ${LIES.map(l => esc(l.ar)).join("؛ ")} لها دليلها الخاص الأكثر اكتمالًا (القوائم الرسمية للهيئات): يقود إليه إطار تحت المرشحات مع عدد بطاقاته، ويقترح البحث (« محامي »، « محاسب ») هذا الرابط. لا تُنسخ بطاقاتها هنا حتى لا يظهر عددان مختلفان أبدًا.`],
     [CATS.length > 1 || C.metiers.length > 1 || Object.values(SPECS).some(x => x.length), "<strong>Choix en puces et spécialités</strong> : touchez le champ sous « Gouvernorat » : les catégories (avec leur icône), puis les métiers, puis les spécialités (ex. Santé > Laboratoires > Biochimie ; Banques > BIAT) s'affichent en boutons, chacun avec son nombre de fiches entre parenthèses. Une spécialité n'apparaît que si elle a au moins une fiche ; la petite recherche du panneau reconnaît aussi un mot (« cardiologue ») et dit quand il n'y a pas encore de fiche. Le classement suit les listes officielles (spécialités médicales de la CNAM) et OpenStreetMap ; chaque fiche est rangée seule d'après sa source officielle, ses étiquettes OpenStreetMap et son nom.", "<strong>الاختيار بالأزرار والاختصاصات</strong>: اضغط على الخانة تحت « الولاية »: تظهر الأصناف (مع رمزها)، ثم المهن، ثم الاختصاصات (مثلًا الصحة > المخابر > الكيمياء الحيوية؛ البنوك > البيات) في شكل أزرار، مع عدد البطاقات بين قوسين. لا يظهر اختصاص إلا إذا كانت له بطاقة واحدة على الأقل؛ ويتعرّف البحث الصغير في اللوحة على الكلمة (« طبيب قلب ») ويقول إن لم توجد بطاقة بعد. يتبع الترتيب القوائم الرسمية (اختصاصات الكنام الطبية) وOpenStreetMap؛ وتُرتَّب كل بطاقة وحدها حسب مصدرها الرسمي وعلاماتها في OpenStreetMap واسمها."],
+    [true, "<strong>Chiffres du marché</strong> : la page « Chiffres du marché » (lien sous le titre de l'accueil) compte les fiches par métier et par gouvernorat ; chaque nombre mène à la liste. Gratuit, aucun contact n'y est donné.", "<strong>أرقام السوق</strong>: صفحة « أرقام السوق » (رابط تحت عنوان الصفحة الرئيسية) تعدّ البطاقات حسب المهنة والولاية؛ كل رقم يقود إلى القائمة. مجانية، ولا تُعطى فيها أي معلومات اتصال."],
+    [!!FOURN, "<strong>Trouver vos fournisseurs</strong> : sur la page d'un métier de commerce ou d'artisan (boulangerie, épicerie, restaurant, plombier…) et sur ses fiches, un bloc mène aux grossistes, fabricants et importateurs utiles à ce métier sur notre annuaire des entreprises (entreprises.clicvia.com). Gratuit.", "<strong>اعثر على مزوّديك</strong>: في صفحة مهنة تجارية أو حرفية (مخبزة، عطّار، مطعم، سبّاك…) وفي بطاقاتها، قسم يقودك إلى تجّار الجملة والمصنّعين والمورّدين المفيدين لهذه المهنة في دليل الشركات (entreprises.clicvia.com). مجاني."],
     [true, "<strong>Accueil léger</strong> : l'accueil ne charge aucune fiche ; on cherche un nom, ou on choisit un gouvernorat ou un métier, et seules les fiches utiles arrivent. Le bouton « Voir toutes les fiches » montre toute la liste, page par page. Les fiches Pro restent visibles sur l'accueil.", "<strong>صفحة رئيسية خفيفة</strong>: لا تحمّل الصفحة الرئيسية أي بطاقة؛ تبحث عن اسم أو تختار ولاية أو مهنة، فتصل البطاقات المفيدة فقط. زر « عرض كل البطاقات » يعرض القائمة كاملة صفحة بصفحة. بطاقات Pro تبقى ظاهرة في الصفحة الرئيسية."],
     [true, "<strong>Français ou arabe</strong> : l'accueil, chaque gouvernorat et chaque métier ont une page en français et une page en arabe (adresse commençant par /ar/), chacune entièrement dans sa langue ; le bouton ع / Fr ou le lien « العربية / Français » sous l'en-tête mène à l'autre. Les fiches et l'espace professionnels restent sur une seule page, dans les deux langues.", "<strong>الفرنسية أو العربية</strong>: للصفحة الرئيسية ولكل ولاية ولكل مهنة صفحة بالفرنسية وصفحة بالعربية (عنوانها يبدأ بـ /ar/)، كل واحدة بلغتها كاملة؛ زر ع / Fr أو رابط « العربية / Français » تحت الشريط العلوي ينقلك إلى الأخرى. البطاقات وفضاء المهنيين في صفحة واحدة باللغتين."],
     [C.metiers.some(m => m.soigne), "<strong>Pages des métiers les plus cherchés</strong> : un court texte, la carte de la Tunisie du métier (touchez un gouvernorat) et ses principales villes (touchez une ville pour la chercher dans la liste).", "<strong>صفحات المهن الأكثر بحثًا</strong>: نص قصير وخريطة تونس للمهنة (اضغط على ولاية) وأهم مدنها (اضغط على مدينة للبحث عنها في القائمة)."],
@@ -910,7 +958,7 @@ if (OUVERT) pages["conditions/"] = tete({ titre: `Conditions pour les profession
 for (const dossier of ["fiche", "gouvernorat", "metier", "conditions", "ar"]) if (existsSync(join(root, dossier))) rmSync(join(root, dossier), { recursive: true, force: true });
 // UNE ADRESSE PAR LANGUE (A.9, 11/12/2026, § 73 / § 73.6) : accueil, gouvernorats, métiers et métiers × gouvernorat en deux pages
 // (français à l'adresse habituelle, arabe sous ar/) ; fiches, inscription, À propos : une page bilingue (bouton ع). tools/langues.mjs
-export const DOUBLES = new Set(Object.keys(pages).filter(c => c === "" || /^(gouvernorat|metier)\//.test(c)));
+export const DOUBLES = new Set(Object.keys(pages).filter(c => c === "" || c === "chiffres/" || /^(gouvernorat|metier)\//.test(c)));
 const ecrire = (chemin, html) => { const d = join(root, chemin); mkdirSync(d, { recursive: true }); writeFileSync(join(d, "index.html"), html, "utf8"); };
 for (const [chemin, html] of Object.entries(pages)) {
   if (DOUBLES.has(chemin)) {
