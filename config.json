@@ -4250,5 +4250,388 @@
       "mots": "grossiste fournisseur import export industrie usine btp transport textile société entreprise"
     }
   ],
-  "og_photo": "assets/metiers-photos/electricien.webp"
+  "og_photo": "assets/metiers-photos/electricien.webp",
+  "fournisseurs": {
+    "_note": "13/12/2026 A.19 idée 5 (Ahmed) : métier de Pros -> fournisseurs sur l'annuaire Entreprises (métier ou métier.spécialité)",
+    "url": "https://entreprises.clicvia.com/",
+    "noms": {
+      "grossiste-alimentaire": [
+        "Grossistes alimentaires",
+        "تجار الجملة للمواد الغذائية"
+      ],
+      "grossiste": [
+        "Grossistes",
+        "تجار الجملة"
+      ],
+      "industrie.agroalimentaire": [
+        "Industries · Agroalimentaire",
+        "المؤسسات الصناعية · الصناعات الغذائية"
+      ],
+      "industrie.emballage": [
+        "Industries · Emballage",
+        "المؤسسات الصناعية · التعليب"
+      ],
+      "import-export.importation": [
+        "Import-export · Importation",
+        "شركات التوريد والتصدير · التوريد"
+      ],
+      "maintenance-industrielle.machines": [
+        "Maintenance industrielle · Machines et équipements",
+        "الصيانة الصناعية · الآلات والمعدات"
+      ],
+      "agriculture.elevage": [
+        "Agriculture · Élevage",
+        "الفلاحة · تربية الماشية"
+      ],
+      "peche.produits-mer": [
+        "Pêche et produits de la mer · Produits de la mer",
+        "الصيد البحري ومنتجات البحر · منتجات البحر"
+      ],
+      "peche": [
+        "Pêche et produits de la mer",
+        "الصيد البحري ومنتجات البحر"
+      ],
+      "grossiste-alimentaire.fruits-legumes": [
+        "Grossistes alimentaires · Fruits et légumes",
+        "تجار الجملة للمواد الغذائية · الخضر والغلال"
+      ],
+      "agriculture.fruits-legumes": [
+        "Agriculture · Fruits et légumes",
+        "الفلاحة · الخضر والغلال"
+      ],
+      "grossiste-alimentaire.eaux-boissons": [
+        "Grossistes alimentaires · Eaux et boissons",
+        "تجار الجملة للمواد الغذائية · المياه والمشروبات"
+      ],
+      "nettoyage.produits": [
+        "Sociétés de nettoyage · Produits de nettoyage",
+        "شركات التنظيف · مواد التنظيف"
+      ],
+      "meubles": [
+        "Meubles",
+        "الأثاث"
+      ],
+      "textile-habillement.tissage": [
+        "Textile et habillement · Tissage et filature",
+        "النسيج والملابس · النسيج"
+      ],
+      "publicite-evenementiel.evenementiel": [
+        "Publicité et événementiel · Événementiel",
+        "الإشهار والتظاهرات · تنظيم التظاهرات"
+      ],
+      "textile-habillement.confection": [
+        "Textile et habillement · Confection",
+        "النسيج والملابس · الخياطة"
+      ],
+      "grossiste.textile": [
+        "Grossistes · Grossistes textile",
+        "تجار الجملة · تجارة الجملة للملابس"
+      ],
+      "textile-habillement.chaussures": [
+        "Textile et habillement · Chaussures",
+        "النسيج والملابس · الأحذية"
+      ],
+      "industrie.plastique": [
+        "Industries · Plastique",
+        "المؤسسات الصناعية · البلاستيك"
+      ],
+      "industrie.papier-imprimerie": [
+        "Industries · Papier et imprimerie",
+        "المؤسسات الصناعية · الورق والطباعة"
+      ],
+      "fournisseur.distribution": [
+        "Fournisseurs · Distribution",
+        "المزودون · التوزيع"
+      ],
+      "materiaux-quincaillerie": [
+        "Matériaux et quincaillerie",
+        "مواد البناء والعقاقير"
+      ],
+      "grossiste.materiaux": [
+        "Grossistes · Grossistes matériaux et quincaillerie",
+        "تجار الجملة · تجارة الجملة لمواد البناء"
+      ],
+      "industrie.metallique": [
+        "Industries · Construction métallique",
+        "المؤسسات الصناعية · الصناعات المعدنية"
+      ],
+      "materiaux-quincaillerie.sanitaire": [
+        "Matériaux et quincaillerie · Sanitaire",
+        "مواد البناء والعقاقير · المواد الصحية"
+      ],
+      "materiaux-quincaillerie.materiaux": [
+        "Matériaux et quincaillerie · Matériaux de construction",
+        "مواد البناء والعقاقير · مواد البناء"
+      ],
+      "industrie.materiaux": [
+        "Industries · Matériaux de construction",
+        "المؤسسات الصناعية · مواد البناء"
+      ],
+      "materiaux-quincaillerie.peinture": [
+        "Matériaux et quincaillerie · Peinture",
+        "مواد البناء والعقاقير · الدهن"
+      ],
+      "industrie.chimie": [
+        "Industries · Chimie",
+        "المؤسسات الصناعية · الكيمياء"
+      ],
+      "travaux-electricite.materiel-electrique": [
+        "Entreprises d'électricité · Matériel électrique",
+        "شركات الكهرباء · المعدات الكهربائية"
+      ],
+      "industrie.electrique": [
+        "Industries · Électrique et électronique",
+        "المؤسسات الصناعية · الصناعات الكهربائية والإلكترونية"
+      ],
+      "industrie.bois": [
+        "Industries · Bois",
+        "المؤسسات الصناعية · الخشب"
+      ],
+      "materiaux-quincaillerie.quincaillerie": [
+        "Matériaux et quincaillerie · Quincaillerie",
+        "مواد البناء والعقاقير · العقاقير"
+      ],
+      "cosmetique-parfumerie.cosmetiques": [
+        "Cosmétique et parfumerie · Cosmétiques et maquillage",
+        "مواد التجميل والعطور · مستحضرات التجميل"
+      ],
+      "cosmetique-parfumerie": [
+        "Cosmétique et parfumerie",
+        "مواد التجميل والعطور"
+      ],
+      "cosmetique-parfumerie.parfums": [
+        "Cosmétique et parfumerie · Parfumeries",
+        "مواد التجميل والعطور · العطورات"
+      ],
+      "materiel-medical": [
+        "Matériel médical",
+        "المعدات الطبية"
+      ]
+    },
+    "metiers": {
+      "epicerie": [
+        "grossiste-alimentaire",
+        "grossiste",
+        "industrie.agroalimentaire",
+        "industrie.emballage"
+      ],
+      "supermarche": [
+        "grossiste-alimentaire",
+        "grossiste",
+        "industrie.agroalimentaire",
+        "import-export.importation"
+      ],
+      "boulangerie": [
+        "grossiste-alimentaire",
+        "industrie.agroalimentaire",
+        "industrie.emballage",
+        "maintenance-industrielle.machines"
+      ],
+      "patisserie": [
+        "grossiste-alimentaire",
+        "industrie.agroalimentaire",
+        "industrie.emballage",
+        "maintenance-industrielle.machines"
+      ],
+      "boucherie": [
+        "agriculture.elevage",
+        "grossiste-alimentaire",
+        "industrie.emballage"
+      ],
+      "poissonnerie": [
+        "peche.produits-mer",
+        "peche",
+        "industrie.emballage"
+      ],
+      "primeur": [
+        "grossiste-alimentaire.fruits-legumes",
+        "agriculture.fruits-legumes",
+        "industrie.emballage"
+      ],
+      "fruits-secs": [
+        "grossiste-alimentaire",
+        "industrie.agroalimentaire",
+        "industrie.emballage"
+      ],
+      "epices": [
+        "grossiste-alimentaire",
+        "industrie.agroalimentaire",
+        "industrie.emballage"
+      ],
+      "restaurant": [
+        "grossiste-alimentaire",
+        "grossiste-alimentaire.eaux-boissons",
+        "nettoyage.produits",
+        "industrie.emballage"
+      ],
+      "cafe": [
+        "grossiste-alimentaire",
+        "grossiste-alimentaire.eaux-boissons",
+        "nettoyage.produits",
+        "industrie.emballage"
+      ],
+      "fast-food": [
+        "grossiste-alimentaire",
+        "grossiste-alimentaire.eaux-boissons",
+        "industrie.emballage"
+      ],
+      "hotel": [
+        "grossiste-alimentaire",
+        "nettoyage.produits",
+        "meubles",
+        "textile-habillement.tissage"
+      ],
+      "traiteur": [
+        "grossiste-alimentaire",
+        "grossiste-alimentaire.eaux-boissons",
+        "industrie.emballage"
+      ],
+      "salle-des-fetes": [
+        "grossiste-alimentaire.eaux-boissons",
+        "publicite-evenementiel.evenementiel",
+        "meubles"
+      ],
+      "vetements": [
+        "textile-habillement.confection",
+        "grossiste.textile",
+        "import-export.importation"
+      ],
+      "chaussures": [
+        "textile-habillement.chaussures",
+        "import-export.importation"
+      ],
+      "couturier": [
+        "textile-habillement.tissage",
+        "grossiste.textile"
+      ],
+      "bazar": [
+        "grossiste",
+        "import-export.importation",
+        "industrie.plastique"
+      ],
+      "jouets": [
+        "grossiste",
+        "import-export.importation"
+      ],
+      "cadeaux-artisanat": [
+        "grossiste",
+        "import-export.importation"
+      ],
+      "librairie-papeterie": [
+        "industrie.papier-imprimerie",
+        "fournisseur.distribution"
+      ],
+      "imprimerie-photocopie": [
+        "industrie.papier-imprimerie",
+        "fournisseur.distribution"
+      ],
+      "quincaillerie": [
+        "materiaux-quincaillerie",
+        "grossiste.materiaux",
+        "industrie.metallique"
+      ],
+      "plombier": [
+        "materiaux-quincaillerie.sanitaire",
+        "grossiste.materiaux"
+      ],
+      "macon-carreleur": [
+        "materiaux-quincaillerie.materiaux",
+        "grossiste.materiaux",
+        "industrie.materiaux"
+      ],
+      "peintre": [
+        "materiaux-quincaillerie.peinture",
+        "industrie.chimie"
+      ],
+      "electricien": [
+        "travaux-electricite.materiel-electrique",
+        "industrie.electrique"
+      ],
+      "climatisation": [
+        "travaux-electricite.materiel-electrique",
+        "import-export.importation"
+      ],
+      "electromenager": [
+        "travaux-electricite.materiel-electrique",
+        "import-export.importation"
+      ],
+      "menuisier": [
+        "industrie.bois",
+        "materiaux-quincaillerie.quincaillerie"
+      ],
+      "aluminium-vitrerie": [
+        "industrie.metallique",
+        "materiaux-quincaillerie"
+      ],
+      "meubles": [
+        "meubles",
+        "industrie.bois"
+      ],
+      "decoration": [
+        "meubles",
+        "textile-habillement.tissage",
+        "import-export.importation"
+      ],
+      "coiffure-beaute": [
+        "cosmetique-parfumerie.cosmetiques",
+        "cosmetique-parfumerie"
+      ],
+      "cosmetique-parfumerie": [
+        "cosmetique-parfumerie.cosmetiques",
+        "cosmetique-parfumerie.parfums"
+      ],
+      "pharmacie": [
+        "materiel-medical",
+        "cosmetique-parfumerie.cosmetiques"
+      ],
+      "materiel-medical": [
+        "materiel-medical",
+        "import-export.importation"
+      ],
+      "clinique": [
+        "materiel-medical",
+        "nettoyage.produits"
+      ],
+      "dentiste": [
+        "materiel-medical"
+      ],
+      "laboratoire": [
+        "materiel-medical"
+      ],
+      "opticien": [
+        "materiel-medical",
+        "import-export.importation"
+      ],
+      "pressing": [
+        "nettoyage.produits"
+      ],
+      "pieces-auto": [
+        "import-export.importation",
+        "grossiste"
+      ],
+      "pneus": [
+        "import-export.importation"
+      ],
+      "accessoires-auto": [
+        "import-export.importation",
+        "grossiste"
+      ],
+      "mecanicien": [
+        "import-export.importation",
+        "maintenance-industrielle.machines"
+      ],
+      "informatique": [
+        "import-export.importation",
+        "fournisseur.distribution"
+      ],
+      "reparation-telephone": [
+        "import-export.importation",
+        "grossiste"
+      ],
+      "electronique": [
+        "import-export.importation",
+        "industrie.electrique"
+      ]
+    }
+  }
 }
