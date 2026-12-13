@@ -1,10 +1,10 @@
 {
-"maj": "2026-12-12",
+"maj": "2026-12-13",
 "source": "© les contributeurs d'OpenStreetMap (ODbL)",
 "candidats": [
 {
 "osm": "amenity=cafe",
-"lieux": 3151,
+"lieux": 3152,
 "joignables": 71,
 "publiables": 298,
 "deja": true,
@@ -579,6 +579,15 @@
 "pas_un_metier": false
 },
 {
+"osm": "shop=houseware",
+"lieux": 32,
+"joignables": 4,
+"publiables": 7,
+"deja": true,
+"sante": false,
+"pas_un_metier": false
+},
+{
 "osm": "shop=wholesale",
 "lieux": 31,
 "joignables": 1,
@@ -628,15 +637,6 @@
 "lieux": 9,
 "joignables": 0,
 "publiables": 7,
-"deja": true,
-"sante": false,
-"pas_un_metier": false
-},
-{
-"osm": "shop=houseware",
-"lieux": 31,
-"joignables": 3,
-"publiables": 6,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
