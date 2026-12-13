@@ -50,8 +50,9 @@ const toutes = [...(lire("donnees/osm.json", { fiches: [] }).fiches || []), ...(
   .filter(f => f && f.id && f.nom && G[f.gouvernorat] && M[f.metier] && !retraits.has(f.id));
 // 12/12/2026 (Ahmed, capture de l'accueil de Pros : « !(STFOTANA DI TRIVI », « ''STE BOULANGERIE ») : signes recopiés des registres
 // au début ou à la fin d'un nom (! ' " ( @ * - . , ; :) retirés à l'affichage ; l'identifiant de la fiche ne change pas. Test qui bloque.
-export const nomPropre = t => String(t || "").replace(/^[^\p{L}\p{N}]+/u, "").replace(/[\s!'"«»(@*\-,;:_\/\\]+$/u, "").trim();
-for (const f of toutes) { const n = nomPropre(f.nom); if (n) f.nom = n; if (f.nom_ar) f.nom_ar = nomPropre(f.nom_ar) || undefined; }
+export const nomPropre = t => String(t || "").replace(/^[^\p{L}\p{N}]+/u, "").replace(/[\s!'"«»(@*\-,;:_&\/\\]+$/u, "").trim();
+// nom SANS lettre ni chiffre (« #### » du registre) = pas de vrai nom : fiche écartée (13/12/2026, 2 sociétés d'Entreprises)
+for (const f of toutes) { f.nom = nomPropre(f.nom); if (f.nom_ar) f.nom_ar = nomPropre(f.nom_ar) || undefined; }
 // doublons : même identifiant, ou même nom (sans accents ni casse) à moins de 300 m (point et bâtiment du même lieu dans OSM)
 const vus = new Set(), gardees = [];
 const nomN = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9؀-ۿ]+/g, " ").trim();
@@ -59,7 +60,7 @@ const distM = (a, b) => Math.hypot((a.lat - b.lat) * 111000, (a.lon - b.lon) * 1
 // 11/12/2026 : fiches rangées par nom (avant : chaque fiche comparée à TOUTES les gardées = n² ; 107 000 sociétés d'Entreprises = des heures)
 const parNom = new Map();
 for (const f of toutes) {
-  if (vus.has(f.id)) continue;
+  if (vus.has(f.id) || !f.nom) continue;
   const n0 = nomN(f.nom);
   const double = f.lat ? (parNom.get(n0) || []).find(g => g.lat && distM(g, f) < 300) : null;
   if (double) { for (const k of ["tel", "site", "horaires", "adresse", "ville", "nom_ar"]) if (!double[k] && f[k]) double[k] = f[k];
