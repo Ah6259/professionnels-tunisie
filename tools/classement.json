@@ -642,6 +642,11 @@
  ["sante", "Santé et paramédical", "الصحة وشبه الطبي", "sant[ée]|param[ée]dical|aide-soignant|صحة"],
  ["conduite-engins", "Engins et transport", "الآلات الثقيلة والنقل", "engin|cariste|transport|آلات"]
 ],
+"ecole-musique": [
+ ["conservatoire", "Conservatoires et instituts de musique", "المعاهد الموسيقية", "conservatoire|institut de musique|معهد موسيق|المعهد"],
+ ["instruments", "Cours d'instruments (piano, guitare, oud, violon)", "دروس الآلات الموسيقية", "piano|guitar|\\boud\\b|violon|violin|بيانو|قيتار|عود|كمان"],
+ ["chant", "Chant", "الغناء", "\\bchant|vocal|singing|غناء"]
+],
 "cours-langues": [
  ["anglais", "Anglais", "الإنجليزية", "anglais|english|british|انجليزية|إنجليزية"],
  ["francais", "Français", "الفرنسية", "fran[çc]ais|french|alliance|فرنسية"],
