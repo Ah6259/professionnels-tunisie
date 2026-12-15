@@ -24,15 +24,24 @@
   window.T = (fr, ar) => html.lang === "ar" ? ar : fr;
   const t = o => T(o.fr, o.ar);
 
+  // sélecteur de langue commun clicvia-ds (§ 91, 15/12/2026) : Fr | ع ; la langue de la page est marquée, l'AUTRE (class="langue") change
+  // de langue (vraie adresse de l'autre page si elle existe, sinon ?lang=) ; au téléphone, seule l'autre langue reste visible (44 px)
+  function langues() {
+    const lien = (l, court, long) => { const a = autre(l), ici = html.lang === l;
+      return `<a ${ici ? 'aria-current="true"' : 'class="langue"'} ${ici ? "" : `href="${esc(a ? a.href : "?lang=" + l)}" `}hreflang="${l}" lang="${l}" title="${long}">${court}</a>`; };
+    return `<nav class="ds-langues" aria-label="${T("Langue", "اللغة")}">${lien("fr", "Fr", "Français")}${lien("ar", "ع", "العربية")}</nav>`;
+  }
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   function cadre() {
     const e = document.getElementById("entete");
     if (e) e.innerHTML = `<div class="wrap">
       <a class="logo" href="${accueil}"><img src="${racine}assets/logo.svg" alt="" width="34" height="34">
         <span>${t(C.nom)}<small>${t(C.sous_titre)}</small></span></a>
       <div class="entete-boutons"><button class="partager" type="button" aria-label="${T("Partager cette page", "شارك هذه الصفحة")}" title="${T("Partager", "شارك")}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><a class="entete-pro" href="${racine}inscription/#offres" data-inscription="entete">${T("Inscription Pro", "تسجيل Pro")}</a>
-      <button class="langue" type="button" aria-label="${T("Lire en arabe", "Lire en français")}" title="${T("العربية", "Français")}">${T("ع", "Fr")}</button></div></div>`;
+      ${langues()}</div></div>`;
     const p = document.getElementById("pied");
-    if (p) p.innerHTML = `<div class="wrap">
+    if (p) p.innerHTML = `<div class="ds-pied-in">
+      <a class="ds-signature" href="${T("https://clicvia.com/", "https://clicvia.com/ar/")}" rel="noopener">Clicvia</a>
       <nav><a href="${accueil}">${T("Accueil", "الرئيسية")}</a><a href="${racine}inscription/" data-inscription="pied">${T("Professionnels", "المهنيون")}</a>
         <a href="${racine}a-propos/">${T("Comment fonctionne le site\u00a0?", "كيف يعمل الموقع؟")}</a><a href="${accueil}#avis">${T("Votre avis", "رأيك")}</a>
         ${C.liens.slice(0, 1).map(l => `<a href="${l.url}">${t(l)}</a>`).join("")}<a href="https://clicvia.com/" rel="noopener" target="_blank">${T("Tous nos services", "كل خدماتنا")}</a>
@@ -41,7 +50,7 @@
       <p>${T("Fiches : © les contributeurs d'OpenStreetMap (licence ODbL) et demandes des professionnels. Site gratuit et non officiel : appelez avant de vous déplacer.",
              "البطاقات: © المساهمون في OpenStreetMap (رخصة ODbL) وطلبات المهنيين. موقع مجاني وغير رسمي: اتصل قبل التنقل.")}</p>
       <p>© 2026 ${t(C.nom)} — ${T("tous droits réservés.", "جميع الحقوق محفوظة.")}</p></div>`;
-    document.querySelectorAll(".langue").forEach(b => b.addEventListener("click", () => { const l = html.lang === "ar" ? "fr" : "ar"; if (!(fixe && versLangue(l))) appliquer(l); }));
+    document.querySelectorAll(".langue").forEach(b => b.addEventListener("click", e => { if (e && e.preventDefault) e.preventDefault(); const l = html.lang === "ar" ? "fr" : "ar"; if (!(fixe && versLangue(l))) appliquer(l); }));
     // bouton Partager (demande d'Ahmed) : un LIEN vers la page vidéo du site (+ l'adresse du site dans le texte) ;
     // sur l'espace professionnels : la page « video-pro/ » (voir window.partagerLien plus bas)
     document.querySelectorAll(".partager").forEach(b => b.addEventListener("click", () => {

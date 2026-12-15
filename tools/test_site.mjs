@@ -288,6 +288,21 @@ check("arabe : le champ anti-robot des formulaires garde 1 px de large (sinon la
 { const css = lire("assets/style.css").replace(/\/\*[\s\S]*?\*\//g, "");
   check("DESIGN.1 : liens du pied de page à 44 px à toucher (ils faisaient 22 px)", /footer nav a\{[^}]*min-height:44px[^}]*display:inline-flex/.test(css));
   check("DESIGN.1 : liens « Voir aussi » d'au moins 24 px à toucher", /\.voir-aussi li a\{[^}]*display:inline-block[^}]*min-height:(2[4-9]|[3-9]\d)px/.test(css)); }
+// clicvia-ds (§ 91, lot 1 du 15/12/2026) + mode sombre (§ 65) : design system commun chargé AVANT style.css, police hébergée dans le site
+// (plus de Google Fonts : page + CSP), <html class="ds">, couleur d'identité --p + version sombre, pied signé Clicvia, sélecteur de langue commun
+{ const acc = lire("index.html"), ar = existsSync(join(root, "ar/index.html")) ? lire("ar/index.html") : acc, css = lire("assets/style.css").replace(/\/\*[\s\S]*?\*\//g, ""),
+    coul = lire("assets/couleurs.css"), pjs = lire("assets/page.js");
+  check("clicvia-ds (§ 91) : module chargé avant style.css, <html class=\"ds\">, police hébergée (aucun Google Fonts, CSP font-src 'self')",
+    /<link rel="stylesheet" href="[^"]*assets\/clicvia-ds\/clicvia-ds\.css\?v=\w+">\n<link rel="stylesheet" href="[^"]*assets\/style\.css/.test(acc) && /<html [^>]*class="ds"/.test(acc)
+    && ![acc, ar].some(h => /fonts\.(googleapis|gstatic)\.com/.test(h)) && /font-src 'self'/.test(acc)
+    && ["clicvia-ds.css", "fonts/figtree-latin.woff2", "fonts/noto-kufi-arabic.woff2"].every(f => existsSync(join(root, "assets/clicvia-ds", f))));
+  check("clicvia-ds (§ 91) : la page arabe précharge Noto Kufi Arabic, la page française Figtree", /figtree-latin\.woff2" as="font"/.test(acc) && (ar === acc || /noto-kufi-arabic\.woff2" as="font"/.test(ar)));
+  check("mode sombre (§ 65) : couleurs.css a une version sombre de --p (claire) et un texte foncé sur bouton ; meta color-scheme",
+    /--p:#[0-9A-Fa-f]{6}/.test(coul) && /prefers-color-scheme:dark\)\{:root\{--p:#[0-9A-F]{6}[^}]*--sur-p:#0A111A/.test(coul) && /<meta name="color-scheme" content="light dark">/.test(acc));
+  check("mode sombre (§ 65) : plus aucune surface blanche fixe dans style.css (jetons --carte / --ds-*), polices du module",
+    !/background:#fff\b/i.test(css.replace(/@media \(prefers-color-scheme:dark\)\{[\s\S]*?\n\}/g, "")) && !/"Noto Kufi Arabic"|Figtree,/.test(css));
+  check("clicvia-ds (§ 91) : pied signé Clicvia (.ds-pied / .ds-signature) et sélecteur de langue commun (.ds-langues)",
+    /class="ds-signature"/.test(pjs) && /class="ds-langues"/.test(pjs) && /<footer id="pied" class="ds-pied">/.test(acc)); }
 check("un élément caché (attribut hidden) reste toujours caché, même avec un style d'affichage", /\[hidden\]\{display:none!important\}/.test(lire("assets/style.css")));
 // 08/12/2026 (Ahmed : « au lieu de ces boutons, un filtre ; la recherche en haut ») : UNE barre de filtres titrée en haut de la liste,
 // plus aucune rangée de boutons de métier ou de catégorie ; chaque choix de la liste « Métier » / « Catégorie » a au moins une fiche.
@@ -919,7 +934,7 @@ else {
     manque.length === 0);
   check("page « Comment fonctionne le site ? » : titre h1 (FR + AR), lien sur l'accueil et dans le pied de page de toutes les pages",
     /<h1><span data-l="fr">Comment fonctionne le site\u00a0\?<\/span><span data-l="ar">كيف يعمل الموقع؟<\/span><\/h1>/.test(ap)
-    && /class="lien-comment"><a href="a-propos\/">/.test(acc) && /a-propos\/">\$\{T\("Comment fonctionne le site/.test(pjs) && /<footer id="pied">/.test(acc) && /<footer id="pied">/.test(ap)); }
+    && /class="lien-comment"><a href="a-propos\/">/.test(acc) && /a-propos\/">\$\{T\("Comment fonctionne le site/.test(pjs) && /<footer id="pied"[ >]/.test(acc) && /<footer id="pied"[ >]/.test(ap)); }
 
 // 03/12/2026 (Ahmed : « oui ajoute-le ») : « Placer ma boutique sur la carte » sous l'adresse des formulaires professionnels.
 // Bouton FR + AR, Leaflet (copie locale, BSD) jamais dans les pages (chargé au clic seulement), lat / lng envoyés SEULEMENT si choisis.

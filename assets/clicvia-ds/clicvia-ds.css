@@ -1,0 +1,124 @@
+/* clicvia-ds — design system COMMUN de clicvia.com et de tous ses sites (règle § 91, 15/12/2026). Version 2026-12-15a.
+   NE PAS MODIFIER DANS UN SITE : copie faite par « outils communs/design-system/synchroniser.py » (projets-ahmed) ; on l'améliore là-bas.
+   Le système unifie la FORME (police, tailles, espaces, arrondis, ombres, boutons, cartes, champs, en-tête, pied, langues) ;
+   chaque site garde SA couleur d'identité : il définit --p (et si besoin --p-fonce, --p-clair, --sur-p) dans SON style.css.
+   Propriétés logiques (inline-start/end) : l'arabe (RTL) se met en place seul. Clair ET sombre (§ 65), contraste AA, focus visible,
+   cibles ≥ 44 px, « réduire les animations » respecté. Aucun réseau : polices hébergées dans le site (fonts/). */
+@font-face{font-family:Figtree;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/figtree-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Figtree;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/figtree-latin-ext.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Noto Kufi Arabic";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/noto-kufi-arabic.woff2) format("woff2");
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+
+:root{
+  /* couleur d'identité du site (définie par le site ; valeur de secours = bleu Clicvia) */
+  --ds-p:var(--p,#1F5FA8);--ds-p-fonce:var(--p-fonce,#174A84);--ds-p-clair:var(--p-clair,#E4EDF8);--ds-sur-p:var(--sur-p,#fff);
+  /* marque Clicvia (commune) */
+  --ds-marine:#0B1726;--ds-or:#F2B33D;--ds-or-texte:#8A5D06;
+  /* neutres */
+  --ds-fond:#F5F6F8;--ds-surface:#fff;--ds-surface-2:#EDF0F4;--ds-encre:#0D1B2A;--ds-doux:#526072;--ds-ligne:#E2E6EC;--ds-ligne-forte:#C9D1DC;
+  /* états (texte ≥ 4,5 sur blanc) */
+  --ds-ok:#157538;--ds-ok-clair:#E1F4E7;--ds-erreur:#B42318;--ds-erreur-clair:#FCE5E2;--ds-attention:#9A4A06;--ds-attention-clair:#FDEFD9;--ds-info:#1D5FA8;--ds-info-clair:#E3EDF9;
+  --ds-focus:#1F5FA8;
+  /* typographie : une police, une échelle (rapport ~1,2) */
+  --ds-police:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ds-police-ar:"Noto Kufi Arabic",Figtree,system-ui,sans-serif;
+  --ds-t-xs:.75rem;--ds-t-sm:.875rem;--ds-t-base:1rem;--ds-t-md:1.125rem;--ds-t-lg:1.375rem;--ds-t-xl:1.75rem;--ds-t-2xl:clamp(1.75rem,1.2rem + 2.4vw,2.6rem);
+  --ds-interligne:1.55;--ds-interligne-titre:1.15;
+  /* espaces : base 4 / 8 */
+  --ds-1:4px;--ds-2:8px;--ds-3:12px;--ds-4:16px;--ds-5:20px;--ds-6:24px;--ds-8:32px;--ds-10:40px;--ds-12:48px;--ds-16:64px;
+  /* arrondis, ombres, largeurs */
+  --ds-r-sm:10px;--ds-r:14px;--ds-r-lg:18px;--ds-r-rond:999px;
+  --ds-ombre-1:0 1px 2px rgba(13,27,42,.05),0 2px 8px -2px rgba(13,27,42,.08);
+  --ds-ombre-2:0 1px 2px rgba(13,27,42,.04),0 14px 34px -14px rgba(13,27,42,.22);
+  --ds-large:1120px;--ds-moyen:980px;--ds-lecture:72ch;--ds-cible:44px;
+  --ds-duree:.18s;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ds-p:var(--p-sombre,var(--p,#8DB8F2));--ds-p-fonce:var(--p-fonce-sombre,var(--p-fonce,#B5D0F5));--ds-p-clair:var(--p-clair-sombre,#16283D);--ds-sur-p:var(--sur-p-sombre,var(--sur-p,#0A111A));
+  --ds-fond:#0A111A;--ds-surface:#111A25;--ds-surface-2:#182333;--ds-encre:#E8EDF3;--ds-doux:#A3AFBE;--ds-ligne:#1E2A39;--ds-ligne-forte:#2E3D50;
+  --ds-or-texte:#F2B33D;--ds-ok:#5CCB84;--ds-ok-clair:#163525;--ds-erreur:#F07C6E;--ds-erreur-clair:#3D1C19;--ds-attention:#F0A64B;--ds-attention-clair:#3A2A14;
+  --ds-info:#7DB3F0;--ds-info-clair:#16283D;--ds-focus:#8DB8F2;
+  --ds-ombre-1:0 1px 2px rgba(0,0,0,.3);--ds-ombre-2:0 1px 2px rgba(0,0,0,.3),0 16px 36px -16px rgba(0,0,0,.7)}}
+
+/* .ds-teinte : une partie de page qui prend une AUTRE couleur d'identité (style="--p:#…") ; nuances calculées seules */
+.ds-teinte{--ds-p:var(--p);--ds-p-fonce:color-mix(in srgb,var(--p) 78%,#000);--ds-p-clair:color-mix(in srgb,var(--p) 13%,#fff);--ds-sur-p:#fff}
+@media (prefers-color-scheme:dark){.ds-teinte{--ds-p:color-mix(in srgb,var(--p) 55%,#fff);--ds-p-fonce:color-mix(in srgb,var(--p) 40%,#fff);--ds-p-clair:color-mix(in srgb,var(--p) 30%,#111A25);--ds-sur-p:#0A111A}}
+
+/* base commune (douce : ne touche ni les couleurs du site ni sa mise en page) */
+.ds,.ds body{font-family:var(--ds-police);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html.ds[dir="rtl"] body,html.ds:lang(ar) body,.ds [lang="ar"]{font-family:var(--ds-police-ar)}
+.ds :focus-visible{outline:3px solid var(--ds-focus);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){.ds *,.ds *::before,.ds *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.ds-cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ds-ic{width:1.25em;height:1.25em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+[dir="rtl"] .ds-ic--sens{transform:scaleX(-1)}
+
+/* boutons : principal (couleur du site), secondaire (contour), lien */
+.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--ds-2);min-height:var(--ds-cible);padding:10px 18px;border:1px solid transparent;border-radius:var(--ds-r);
+  background:var(--ds-p);color:var(--ds-sur-p);font:700 var(--ds-t-base)/1.2 inherit;text-decoration:none;cursor:pointer;transition:background var(--ds-duree),border-color var(--ds-duree),transform var(--ds-duree)}
+.ds-btn:hover{background:var(--ds-p-fonce)}
+.ds-btn:active{transform:translateY(1px)}
+.ds-btn--2{background:var(--ds-surface);color:var(--ds-encre);border-color:var(--ds-ligne-forte)}
+.ds-btn--2:hover{background:var(--ds-surface-2);border-color:var(--ds-p)}
+.ds-btn--lien{background:none;color:var(--ds-p);padding-inline:var(--ds-2);text-decoration:underline;text-underline-offset:3px}
+.ds-btn--lien:hover{background:var(--ds-p-clair)}
+.ds-btn--large{width:100%}
+.ds-btn[disabled],.ds-btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+
+/* carte */
+.ds-carte{background:var(--ds-surface);border:1px solid var(--ds-ligne);border-radius:var(--ds-r-lg);padding:var(--ds-4);box-shadow:var(--ds-ombre-1);min-width:0}
+a.ds-carte{display:block;color:inherit;text-decoration:none;transition:border-color var(--ds-duree),box-shadow var(--ds-duree)}
+a.ds-carte:hover{border-color:var(--ds-p);box-shadow:var(--ds-ombre-2)}
+
+/* champs */
+.ds-champ{display:grid;gap:var(--ds-1)}
+.ds-champ>label,.ds-etiquette{font-weight:600;font-size:var(--ds-t-sm);color:var(--ds-encre)}
+.ds-entree{width:100%;min-height:var(--ds-cible);padding:10px 14px;border:1px solid var(--ds-ligne-forte);border-radius:var(--ds-r-sm);background:var(--ds-surface);color:var(--ds-encre);font:inherit;font-size:16px}
+.ds-entree:focus{border-color:var(--ds-p);outline:none;box-shadow:0 0 0 3px var(--ds-p-clair)}
+.ds-entree[aria-invalid="true"]{border-color:var(--ds-erreur)}
+.ds-aide{font-size:var(--ds-t-sm);color:var(--ds-doux)}
+.ds-aide--erreur{color:var(--ds-erreur);font-weight:600}
+
+/* badge / pastille */
+.ds-badge{display:inline-flex;align-items:center;gap:var(--ds-1);padding:3px 10px;border-radius:var(--ds-r-rond);font-size:var(--ds-t-xs);font-weight:700;line-height:1.4;background:var(--ds-p-clair);color:var(--ds-p-fonce);white-space:nowrap}
+.ds-badge--ok{background:var(--ds-ok-clair);color:var(--ds-ok)}.ds-badge--erreur{background:var(--ds-erreur-clair);color:var(--ds-erreur)}
+.ds-badge--attention{background:var(--ds-attention-clair);color:var(--ds-attention)}.ds-badge--neutre{background:var(--ds-surface-2);color:var(--ds-doux)}
+
+/* en-tête commun : logo à gauche (à droite en arabe), langues + actions à l'autre bout, collant */
+.ds-entete{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ds-surface) 92%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px);border-block-end:1px solid var(--ds-ligne);padding-top:env(safe-area-inset-top,0px)}
+.ds-entete-in{max-width:var(--ds-moyen);margin-inline:auto;padding:var(--ds-2) var(--ds-4);display:flex;align-items:center;justify-content:space-between;gap:var(--ds-3);min-height:60px}
+.ds-logo{display:inline-flex;align-items:center;gap:var(--ds-3);color:inherit;text-decoration:none;min-width:0;min-height:var(--ds-cible)}
+.ds-logo img,.ds-logo svg{width:36px;height:36px;border-radius:var(--ds-r-sm);flex:none}
+
+/* sélecteur de langue (pilule) */
+.ds-langues{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--ds-ligne);border-radius:var(--ds-r-rond);background:var(--ds-surface)}
+.ds-langues a{display:inline-flex;align-items:center;justify-content:center;min-width:var(--ds-cible);min-height:36px;padding:0 12px;border-radius:var(--ds-r-rond);color:var(--ds-doux);font-weight:600;font-size:var(--ds-t-sm);text-decoration:none}
+.ds-langues a:hover{color:var(--ds-encre);background:var(--ds-surface-2)}
+.ds-langues a[aria-current="true"],.ds-langues a[aria-current="page"]{background:var(--ds-p);color:var(--ds-sur-p)}
+.ds-langues a[lang="ar"]{font-family:var(--ds-police-ar)}
+
+/* fil d'Ariane */
+.ds-ariane{font-size:var(--ds-t-sm);color:var(--ds-doux)}
+.ds-ariane ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--ds-1) var(--ds-2)}
+.ds-ariane li+li::before{content:"›";margin-inline-end:var(--ds-2);color:var(--ds-ligne-forte)}
+[dir="rtl"] .ds-ariane li+li::before{content:"‹"}
+.ds-ariane a{color:var(--ds-doux);display:inline-flex;align-items:center;min-height:32px}
+.ds-ariane a:hover{color:var(--ds-p)}
+
+/* message vide / erreur / information */
+.ds-message{display:grid;justify-items:center;text-align:center;gap:var(--ds-2);padding:var(--ds-8) var(--ds-4);border:1px dashed var(--ds-ligne-forte);border-radius:var(--ds-r-lg);color:var(--ds-doux)}
+.ds-message .ds-ic{width:32px;height:32px;color:var(--ds-p)}
+.ds-message strong{color:var(--ds-encre);font-size:var(--ds-t-md)}
+.ds-message--erreur{border-style:solid;border-color:var(--ds-erreur);background:var(--ds-erreur-clair);color:var(--ds-encre)}
+.ds-message--erreur .ds-ic{color:var(--ds-erreur)}
+
+/* pied de page commun : signature Clicvia identique sur tous les sites */
+.ds-pied{margin-block-start:var(--ds-10);border-block-start:1px solid var(--ds-ligne);background:var(--ds-surface);color:var(--ds-doux);font-size:var(--ds-t-sm)}
+.ds-pied-in{max-width:var(--ds-moyen);margin-inline:auto;padding:var(--ds-6) var(--ds-4) calc(var(--ds-6) + env(safe-area-inset-bottom,0px));display:grid;gap:var(--ds-3)}
+.ds-pied nav{display:flex;flex-wrap:wrap;gap:0 var(--ds-4)}
+.ds-pied a{color:var(--ds-doux);display:inline-flex;align-items:center;min-height:var(--ds-cible);text-decoration:none}
+.ds-pied a:hover{color:var(--ds-p);text-decoration:underline}
+.ds-signature{display:flex;align-items:center;gap:var(--ds-2);color:var(--ds-encre);font-weight:700;text-decoration:none}
+.ds-signature::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--ds-or);box-shadow:-5px -5px 0 -1px var(--ds-ligne-forte),5px 5px 0 -1px var(--ds-ligne-forte);margin-inline:6px 8px}

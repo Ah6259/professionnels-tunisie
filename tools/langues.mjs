@@ -74,6 +74,8 @@ export function versions(html, chemin, { urlSite, base, doubles }) {
   }).replace(/url\(([^)'"]+)\)/g, (_, u) => `url(${absolu(u, urlFr)})`);
   // ajoutés APRÈS la réécriture (ils visent exprès la page française)
   ar = ar.replace("<!--LANGUES-HEAD-->", tete.replace("%L", "ar")).replace("<!--LANGUES-LIEN-->", lien("ar"))
-    .replace(/<meta charset="utf-8">/, `<meta charset="utf-8">\n<base href="${base}${chemin}">`);
+    .replace(/<meta charset="utf-8">/, `<meta charset="utf-8">\n<base href="${base}${chemin}">`)
+    // clicvia-ds (§ 91) : la page arabe précharge SA police (Noto Kufi Arabic)
+    .replace(/fonts\/figtree-latin\.woff2" as="font"/, 'fonts/noto-kufi-arabic.woff2" as="font"');
   return { fr, ar };
 }

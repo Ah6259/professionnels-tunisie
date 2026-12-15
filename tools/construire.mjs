@@ -165,9 +165,9 @@ const ISO = t => "⁦" + t + "⁩";
 const NB = "\u00a0";                                          // espace insécable (nombre + unité, « ? »)
 const telLisible = t => t ? t.replace(/(\d{2})(\d{3})(\d{3})/, "$1 $2 $3") : "";
 const mobile = t => !!t && /^[2459]/.test(t);                   // portables tunisiens : 2x, 4x, 5x, 9x
-const V = createHash("sha256").update(["assets/style.css", "assets/page.js", "assets/annuaire.js", "assets/avis.js", "tools/classement.json"]
+const V = createHash("sha256").update(["assets/clicvia-ds/clicvia-ds.css", "assets/style.css", "assets/page.js", "assets/annuaire.js", "assets/avis.js", "tools/classement.json"]
   .map(f => existsSync(join(root, f)) ? readFileSync(join(root, f), "utf8") : "").join("") + JSON.stringify(C)).digest("hex").slice(0, 10);
-const CSP = `default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: ${C.goatcounter} https://tile.openstreetmap.org; connect-src 'self' ${C.goatcounter} https://formspree.io https://api-email.clicvia.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; upgrade-insecure-requests`;
+const CSP = `default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' data: ${C.goatcounter} https://tile.openstreetmap.org; connect-src 'self' ${C.goatcounter} https://formspree.io https://api-email.clicvia.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; upgrade-insecure-requests`;
 const ICO = {
   tel: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
   wa: '<path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1-1.5 2 1-.5 1.5c-3 0-7-4-7-7l1.5-.5 1 2z"/>',
@@ -210,7 +210,7 @@ function tete({ titre, desc, chemin, racine, jsonld = [], ar = null }) {
   titre = ar ? L2(titreSeo(titre), titreSeo(ar.titre, 70)) : titreSeo(titre);
   desc = ar ? L2(descSeo(desc), descSeo(ar.desc)) : descSeo(desc);
   return `<!doctype html>
-<html translate="no" lang="fr" dir="ltr" data-racine="${racine}" data-base="${BASE}">
+<html translate="no" lang="fr" dir="ltr" data-racine="${racine}" data-base="${BASE}" class="ds">
 <head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
@@ -235,9 +235,11 @@ ${C.og_image ? `<meta property="og:image" content="${URL_SITE}assets/${C.og_imag
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="${ar ? L2(esc(C.court.fr), esc(C.court.ar || C.court.fr)) : esc(C.court.fr)}">
-<meta name="theme-color" content="${C.couleur}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="${C.couleur}" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0A111A" media="(prefers-color-scheme: dark)">
+<!-- clicvia-ds (§ 91, 15/12/2026) : design system commun de tous les sites Clicvia, police hébergée dans le site (plus de Google Fonts) -->
+<link rel="preload" href="${racine}assets/clicvia-ds/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${racine}assets/clicvia-ds/clicvia-ds.css?v=${V}">
 <link rel="stylesheet" href="${racine}assets/style.css?v=${V}">
 <link rel="stylesheet" href="${racine}assets/couleurs.css?v=${V}">
 <script defer src="${racine}assets/conf.js?v=${V}"></script>
@@ -252,7 +254,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 }
 // 17/11/2026 (20 points d'Ahmed, règle commune § 58) : liens Confidentialité / Conditions d'utilisation (pages communes de clicvia.com) déjà
 // dans le HTML (lus par Google et par le contrôle en ligne sans JavaScript) ; page.js remplace ensuite ce pied par le pied complet.
-const pied = `<footer id="pied"><div class="wrap"><nav><a href="https://clicvia.com/confidentialite/">${bi("Confidentialité", "الخصوصية")}</a> <a href="https://clicvia.com/conditions/">${bi("Conditions d'utilisation", "شروط الاستعمال")}</a></nav></div></footer>\n</body>\n</html>\n`;
+const pied = `<footer id="pied" class="ds-pied"><div class="ds-pied-in"><a class="ds-signature" href="https://clicvia.com/" rel="noopener">Clicvia</a><nav><a href="https://clicvia.com/confidentialite/">${bi("Confidentialité", "الخصوصية")}</a> <a href="https://clicvia.com/conditions/">${bi("Conditions d'utilisation", "شروط الاستعمال")}</a></nav></div></footer>\n</body>\n</html>\n`;
 const parMetier = id => FICHES.filter(f => f.metier === id);
 const AVEC_PAGES_METIER = C.metiers.length > 1;
 const sameAs = f => [...new Set([f.site, f.source === "web" ? f.source_url : null].filter(u => u && /^https:\/\//.test(u)))];
@@ -986,8 +988,13 @@ writeFileSync(join(root, "404.html"), readFileSync(join(root, "tools", "404-mode
 writeFileSync(join(root, "assets", "conf.js"), `/* FABRIQUÉ par tools/construire.mjs à partir de config.json — ne pas modifier */
 window.CONF = ${JSON.stringify({ id: C.id, url: C.url, nom: C.nom, sous_titre: C.sous_titre, base: BASE, liens: C.liens || [], gouvernorats: GOUVERNORATS })};
 `, "utf8");
+// clicvia-ds (§ 91) + mode sombre (§ 65, 15/12/2026) : --p = couleur d'identité du site ; --bandeau = la même, gardée foncée pour le
+// bandeau (texte blanc) ; en sombre, --p devient une version CLAIRE de la couleur (liens et boutons lisibles sur fond foncé, texte foncé sur bouton)
+const melange = (h, avec, part) => { const a = h.replace("#", "").match(/../g).map(x => parseInt(x, 16)), b = avec.replace("#", "").match(/../g).map(x => parseInt(x, 16));
+  return "#" + a.map((x, i) => Math.round(x * (1 - part) + b[i] * part).toString(16).padStart(2, "0")).join("").toUpperCase(); };
 writeFileSync(join(root, "assets", "couleurs.css"), `/* FABRIQUÉ par tools/construire.mjs à partir de config.json */
-:root{--p:${C.couleur};--p-fonce:${C.couleur_fonce};--p-clair:${C.couleur_claire}}
+:root{--p:${C.couleur};--p-fonce:${C.couleur_fonce};--p-clair:${C.couleur_claire};--sur-p:#fff;--bandeau:${C.couleur};--bandeau-fonce:${C.couleur_fonce}}
+@media (prefers-color-scheme:dark){:root{--p:${melange(C.couleur, "#FFFFFF", .55)};--p-fonce:${melange(C.couleur, "#FFFFFF", .7)};--p-clair:${melange(C.couleur, "#111A25", .72)};--sur-p:#0A111A;--bandeau:${melange(C.couleur, "#0A111A", .25)};--bandeau-fonce:${melange(C.couleur_fonce || C.couleur, "#0A111A", .45)}}}
 `, "utf8");
 writeFileSync(join(root, "manifest.webmanifest"), JSON.stringify({ id: BASE, name: C.nom.fr, short_name: C.court.fr, description: C.description,
   start_url: "./", scope: "./", display: "standalone", lang: "fr", dir: "auto", theme_color: C.couleur, background_color: "#F4F7FA",
