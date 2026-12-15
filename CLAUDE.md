@@ -38,6 +38,10 @@ Répondre à Ahmed **en français**, simplement. Règles communes : `../../regle
   publie. Écoles privées, formation, cours de langues et de soutien permis depuis le 10/12/2026 (« écoles oui » d'Ahmed), comme la santé depuis le 22/10/2026 ; les écoles PUBLIQUES restent exclues (pas un commerce).
   Depuis le 22/10/2026, elle cherche aussi l'ORGANISME de la profession (lien `"organisme": true` ou `"organisme_aucun"`, voir le
   CLAUDE.md du moteur).
+  **15/12/2026 : un fichier COMMUN (`tools/classement.json`, `assets/`, `tools/*`) ne se change JAMAIS dans ce dépôt** : il vient du moteur
+  (`annuaires/moteur/` du dépôt projets-ahmed) et le robot `annuaires.yml` refuse d'écraser un changement fait ici (robot rouge le 15/12,
+  « ecole-musique »). Métier qui demande une entrée dans classement.json : l'écrire dans `annuaires/moteur/tools/classement.json` de
+  projets-ahmed si la session y a accès ; sinon le noter dans le journal de nuit (« classement.json du moteur : ajouter … ») et prendre un autre métier.
   **09/12/2026 (ANN.CROISSANCE, plainte d'Ahmed : rien d'ajouté depuis le 29/10)** : la liste `donnees/candidats-metiers.json` n'a plus
   aucun candidat à 10 fiches joignables ou plus, sauf supermarché (34) et vêtements (16), refusés chaque nuit comme « pas des métiers
   qu'on appelle » alors que boulangerie, boucherie, pâtisserie, électronique sont déjà là. RÈGLE : un commerce de proximité qu'on
