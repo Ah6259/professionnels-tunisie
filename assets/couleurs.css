@@ -1,2 +1,3 @@
 /* FABRIQUÉ par tools/construire.mjs à partir de config.json */
-:root{--p:#2E6B4E;--p-fonce:#1E4A36;--p-clair:#E5F1EA}
+:root{--p:#2E6B4E;--p-fonce:#1E4A36;--p-clair:#E5F1EA;--sur-p:#fff;--bandeau:#2E6B4E;--bandeau-fonce:#1E4A36}
+@media (prefers-color-scheme:dark){:root{--p:#A1BCAF;--p-fonce:#C0D3CA;--p-clair:#193130;--sur-p:#0A111A;--bandeau:#255541;--bandeau-fonce:#153029}}
