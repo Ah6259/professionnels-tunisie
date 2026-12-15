@@ -305,7 +305,7 @@ def source_oect():
         fiches.append({"id": f"off-oect-{re.sub(r'[^0-9A-Za-z]', '', str(x.get('Matricule') or x.get('ID')))}", "source": "officiel",
                        "metier": "comptable", "nom": nom, "nom_ar": None, "gouvernorat": g, "ville": GOUV_FR[g],
                        "adresse": propre(x.get("Adresse")), "tel": telephone(x.get("Tel")), "site": None, "horaires": None, "lat": None,
-                       "lon": None, "source_url": "https://www.oect.org.tn/recherche-annuaire-des-membres-de-lordre-des-experts-comptables-de-tunisie/",
+                       "lon": None, "source_url": "https://www.oect.org.tn/fr/annuaire",
                        "releve": RELEVE, "source_nom": {"fr": "l'Ordre des Experts Comptables de Tunisie", "ar": "هيئة الخبراء المحاسبين بالبلاد التونسية"}})
     return fiches
 
