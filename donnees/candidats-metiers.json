@@ -1,30 +1,30 @@
 {
-"maj": "2026-12-13",
+"maj": "2026-12-15",
 "source": "© les contributeurs d'OpenStreetMap (ODbL)",
 "candidats": [
 {
 "osm": "amenity=cafe",
-"lieux": 3152,
+"lieux": 3169,
 "joignables": 71,
-"publiables": 298,
+"publiables": 308,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
 },
 {
 "osm": "amenity=restaurant",
-"lieux": 1596,
-"joignables": 164,
-"publiables": 248,
+"lieux": 1621,
+"joignables": 165,
+"publiables": 259,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
 },
 {
 "osm": "amenity=pharmacy",
-"lieux": 798,
-"joignables": 175,
-"publiables": 224,
+"lieux": 803,
+"joignables": 180,
+"publiables": 229,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
@@ -40,18 +40,18 @@
 },
 {
 "osm": "healthcare=pharmacy",
-"lieux": 543,
-"joignables": 150,
-"publiables": 178,
+"lieux": 548,
+"joignables": 155,
+"publiables": 183,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
 },
 {
 "osm": "shop=convenience",
-"lieux": 985,
-"joignables": 7,
-"publiables": 139,
+"lieux": 1000,
+"joignables": 12,
+"publiables": 147,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
@@ -67,9 +67,18 @@
 },
 {
 "osm": "shop=clothes",
-"lieux": 753,
+"lieux": 758,
 "joignables": 16,
-"publiables": 96,
+"publiables": 97,
+"deja": true,
+"sante": false,
+"pas_un_metier": false
+},
+{
+"osm": "shop=supermarket",
+"lieux": 644,
+"joignables": 40,
+"publiables": 79,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
@@ -84,9 +93,9 @@
 "pas_un_metier": true
 },
 {
-"osm": "shop=supermarket",
-"lieux": 635,
-"joignables": 35,
+"osm": "amenity=fast_food",
+"lieux": 700,
+"joignables": 30,
 "publiables": 74,
 "deja": true,
 "sante": false,
@@ -102,17 +111,8 @@
 "pas_un_metier": true
 },
 {
-"osm": "amenity=fast_food",
-"lieux": 695,
-"joignables": 28,
-"publiables": 71,
-"deja": true,
-"sante": false,
-"pas_un_metier": false
-},
-{
 "osm": "amenity=clinic",
-"lieux": 169,
+"lieux": 171,
 "joignables": 44,
 "publiables": 61,
 "deja": true,
@@ -121,9 +121,9 @@
 },
 {
 "osm": "amenity=fuel",
-"lieux": 801,
-"joignables": 35,
-"publiables": 58,
+"lieux": 803,
+"joignables": 37,
+"publiables": 60,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
@@ -139,7 +139,7 @@
 },
 {
 "osm": "shop=hairdresser",
-"lieux": 471,
+"lieux": 472,
 "joignables": 11,
 "publiables": 48,
 "deja": true,
@@ -175,9 +175,9 @@
 },
 {
 "osm": "shop=computer",
-"lieux": 101,
+"lieux": 102,
 "joignables": 24,
-"publiables": 36,
+"publiables": 37,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
@@ -202,7 +202,7 @@
 },
 {
 "osm": "healthcare=clinic",
-"lieux": 103,
+"lieux": 105,
 "joignables": 17,
 "publiables": 31,
 "deja": true,
@@ -1632,6 +1632,15 @@
 "pas_un_metier": true
 },
 {
+"osm": "shop=camera",
+"lieux": 2,
+"joignables": 1,
+"publiables": 1,
+"deja": false,
+"sante": false,
+"pas_un_metier": false
+},
+{
 "osm": "craft=beekeeper",
 "lieux": 1,
 "joignables": 0,
@@ -2443,15 +2452,6 @@
 },
 {
 "osm": "shop=boat",
-"lieux": 1,
-"joignables": 0,
-"publiables": 0,
-"deja": false,
-"sante": false,
-"pas_un_metier": false
-},
-{
-"osm": "shop=camera",
 "lieux": 1,
 "joignables": 0,
 "publiables": 0,
