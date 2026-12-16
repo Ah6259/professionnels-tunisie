@@ -748,6 +748,9 @@ METIERS_SOURCE = {"mj-expert": {"expert-judiciaire"}, "mj-liquidateur": {"liquid
 # 10/12/2026 : ONAT ACTIVÉ (liste légère du moteur en place : petit index + paquets de 50 cartes pour la page affichée).
 # 11/12/2026 : CNAM ACTIVÉE dans Professionnels (« CNAM oui dans Pros », Ahmed ; ANN.CNAM) : spécialité officielle gardée -> 3e niveau.
 EN_ATTENTE = {}
+# 16/12/2026 (Ahmed : « n'écris pas, et garde la liste en attendant ») : liste FIGÉE = fiches gardées telles quelles, plus relevée, jamais rouge.
+# (EN_ATTENTE ne convient pas : ses fiches off- seraient retirées.) Retirer la ligne pour reprendre le relevé (ex. autorisation écrite).
+FIGEES = {"oect": "nouveau site de l'OECT : collecte automatisée interdite (CGU) et /livewire/ fermé aux robots ; liste du 10/12/2026 gardée"}
 PREFIXES = {"onat": "off-onat-", "mj-notaire": "off-mj-notaire-", "mj-huissier": "off-mj-huissier-", "mj-traducteur": "off-mj-traducteur-",
             "oect": "off-oect-", "oat": "off-oat-", "mj-expert": "off-mj-expert-", "mj-liquidateur": "off-mj-liquidateur-",
             "mj-legiste": "off-mj-legiste-", "ona": "off-ona-",
@@ -800,6 +803,9 @@ def principal():
         if METIERS_SOURCE.get(nom) and not (METIERS_SOURCE[nom] & metiers):
             print(f"{nom} : en attente du métier {', '.join(sorted(METIERS_SOURCE[nom]))} dans config.json (ANN.METIERS)")
             attente_metier.add(nom)
+            continue
+        if nom in FIGEES:
+            print(f"{nom} : liste figée, fiches gardées ({FIGEES[nom]})")
             continue
         if SEULEMENT is not None and nom not in SEULEMENT:
             continue   # --seulement a,b : les autres sources gardent leurs fiches sans relevé
@@ -873,7 +879,7 @@ def principal():
     manuels["fiches"] = autres + gardees
     MORCEAUX.ecrire(DONNEES, manuels)
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
-    vieilles = [n for n in sources if n not in attente_metier and (SEULEMENT is None or n in SEULEMENT) and en_retard(etat.get(n), AUJOURDHUI)]
+    vieilles = [n for n in sources if n not in attente_metier and n not in FIGEES and (SEULEMENT is None or n in SEULEMENT) and en_retard(etat.get(n), AUJOURDHUI)]
     for n in sources:   # panne en cours mais pas encore un vrai retard : dit dans le journal, sans rouge
         if n not in vieilles and (etat.get(n) or {}).get("panne"):
             print(f"::warning::{n} : panne depuis le {etat[n]['panne']} ({etat[n].get('erreur', '')[:120]}), anciennes fiches gardées ; "

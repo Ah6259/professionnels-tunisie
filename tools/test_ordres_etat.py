@@ -54,6 +54,15 @@ M.principal()
 e = json.loads((tmp / "donnees" / "etat-ordres.json").read_text(encoding="utf-8"))["x"]
 assert e == {"reussi": "2027-01-25", "nombre": 1}, f"réussite : panne effacée ({e})"
 
+# 2 bis) 16/12/2026 (OECT) : liste FIGÉE = jamais relevée, fiches gardées, jamais rouge même après 40 jours
+M.SOURCES = {"essai": {"x": en_panne}}
+M.FIGEES = {"x": "essai"}
+M.AUJOURDHUI = datetime.date(2027, 6, 1)   # 127 jours sans relevé
+M.principal()   # sortirait (SystemExit 1) si la liste figée était comptée comme un retard
+import manuels as MX  # noqa: E402
+assert any(f["id"] == "off-x-1" for f in MX.lire(tmp / "donnees")["fiches"]), "liste figée : la fiche off-x-1 doit être gardée"
+M.FIGEES = {}
+
 # 3) certificat intermédiaire de www.oat.tn joint et chargé
 pems = list((OUTILS / "certificats").glob("*.crt"))
 assert pems, "tools/certificats/*.crt absent : le relevé de www.oat.tn échouerait sur GitHub"
