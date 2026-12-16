@@ -3875,6 +3875,42 @@
         "licence_url": "https://creativecommons.org/licenses/by/2.0",
         "source": "https://commons.wikimedia.org/w/index.php?curid=112411194"
       }
+    },
+    {
+      "id": "ecole-musique",
+      "osm": [
+        "amenity=music_school"
+      ],
+      "fr": "École de musique",
+      "fr_pl": "Écoles et conservatoires de musique",
+      "ar": "مدرسة موسيقى",
+      "ar_pl": "مدارس ومعاهد الموسيقى",
+      "mots": "école de musique conservatoire piano guitare oud violon chant solfège cours de musique مدرسة موسيقى معهد موسيقى بيانو عود قيتار كمان غناء",
+      "liens": [
+        {
+          "url": "https://www.culture.gov.tn/",
+          "fr": "Ministère des Affaires culturelles",
+          "ar": "وزارة الشؤون الثقافية",
+          "note": {
+            "fr": "le ministère qui encadre l'enseignement de la musique et les conservatoires",
+            "ar": "الوزارة التي تشرف على تعليم الموسيقى والمعاهد الموسيقية"
+          },
+          "organisme": true
+        }
+      ],
+      "photo": {
+        "fichier": "assets/metiers-photos/ecole-musique.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Salle de classe de musique avec instruments",
+          "ar": "قاعة درس موسيقى بآلات موسيقية"
+        },
+        "auteur": "Leo-setä",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=107178583"
+      }
     }
   ],
   "categories": [
@@ -4064,7 +4100,8 @@
         "ecole-privee",
         "centre-formation",
         "cours-langues",
-        "cours-soutien"
+        "cours-soutien",
+        "ecole-musique"
       ]
     },
     {
