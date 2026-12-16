@@ -58,13 +58,11 @@ const vus = new Set(), gardees = [];
 const nomN = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9؀-ۿ]+/g, " ").trim();
 const distM = (a, b) => Math.hypot((a.lat - b.lat) * 111000, (a.lon - b.lon) * 111000 * Math.cos(a.lat * Math.PI / 180));
 // 11/12/2026 : fiches rangées par nom (avant : chaque fiche comparée à TOUTES les gardées = n² ; 107 000 sociétés d'Entreprises = des heures)
-// 16/12/2026 (ANN.AUTOECOLES) : aussi doublon = MÊME téléphone à moins de 300 m (OSM : « مدرسى / مدرسة تعليم السياقة صابر حناشي », un point
-// avec une faute de frappe dans le nom, même numéro, 3 m d'écart)
-const parNom = new Map(), parTel = new Map();
+const parNom = new Map();
 for (const f of toutes) {
   if (vus.has(f.id) || !f.nom) continue;
   const n0 = nomN(f.nom);
-  const double = f.lat ? ((parNom.get(n0) || []).find(g => g.lat && distM(g, f) < 300) || (f.tel ? (parTel.get(f.tel) || []).find(g => g.lat && distM(g, f) < 300) : null)) : null;
+  const double = f.lat ? (parNom.get(n0) || []).find(g => g.lat && distM(g, f) < 300) : null;
   if (double) { for (const k of ["tel", "site", "horaires", "adresse", "ville", "nom_ar"]) if (!double[k] && f[k]) double[k] = f[k];
     // § 82.9 : le jumeau garde l'adresse EXACTE si la sienne n'est qu'une ville (sinon aucun des deux n'aurait de page)
     const lieux = x => [x.ville, ...(G[x.gouvernorat] || []).slice(1)];
@@ -73,7 +71,6 @@ for (const f of toutes) {
   vus.add(f.id); gardees.push(f);
   if (!parNom.has(n0)) parNom.set(n0, []);
   parNom.get(n0).push(f);
-  if (f.tel && f.lat) { if (!parTel.has(f.tel)) parTel.set(f.tel, []); parTel.get(f.tel).push(f); }
 }
 /* ---------------- formule Pro (règles d'Ahmed du 06/10/2026) ----------------
    donnees/pros.json : { "pros": [ { "fiche": "<id>", "formule": "pro" | "gratuite", "debut": "AAAA-MM-JJ",
