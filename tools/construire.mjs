@@ -667,7 +667,7 @@ if (AVEC_POS.length) {
 <section class="hero"><div class="wrap">
   ${fil("../", bi("Carte", "الخريطة"))}
   <h1>${bi(`Carte des ${esc(metierPl.fr_pl.toLowerCase())}`, `خريطة ${esc(metierPl.ar_pl)}`)}</h1>
-  <p class="intro">${bi(`<strong>${fmt(AVEC_POS.length)}</strong> fiches sur ${fmt(FICHES.length)} ont une position exacte et sont sur la carte.${sans ? ` Les ${fmt(sans)} autres n'ont pas encore de position : elles restent dans les listes par gouvernorat (jamais placées au hasard).` : ""}`,
+  <p class="intro">${bi(`<strong>${fmt(AVEC_POS.length)}</strong> ${AVEC_POS.length > 1 ? "fiches" : "fiche"} sur ${fmt(FICHES.length)} ${AVEC_POS.length > 1 ? "ont une position exacte et sont" : "a une position exacte et est"} sur la carte.${sans ? ` ${sans > 1 ? `Les ${fmt(sans)} autres n'ont` : "L'autre n'a"} pas encore de position : elles restent dans les listes par gouvernorat (jamais placées au hasard).` : ""}`,
     `<strong>${ISO(AVEC_POS.length)}</strong> بطاقة من ${ISO(FICHES.length)} لها موقع دقيق وتظهر على الخريطة.${sans ? ` البطاقات الأخرى (${ISO(sans)}) ليس لها موقع بعد: تبقى في القوائم حسب الولاية (لا نضعها أبدًا بالتخمين).` : ""}`)}</p>
 </div></section>
 <main class="wrap">

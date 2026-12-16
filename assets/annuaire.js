@@ -717,7 +717,7 @@ document.addEventListener("click", e => {
       if (!carte) return;
       const g = selG ? selG.value : "", m = selM ? selM.value : "";
       const gi = g ? D.g.findIndex(x => x[0] === g) : -1, mi = m && D.mid ? D.mid.indexOf(m) : -1;
-      const L = window.L, coul = getComputedStyle(bloc).getPropertyValue("--p").trim() || "#2B3990";
+      const L = window.L, cs = getComputedStyle(bloc), coul = cs.getPropertyValue("--bandeau").trim() || cs.getPropertyValue("--p").trim() || "#2B3990";   // fond OSM toujours clair : couleur foncée du site, aussi en mode sombre (§ 65)
       calque.clearLayers();
       const vus = D.p.filter(p => (gi < 0 || p[3] === gi) && (mi < 0 || p[2] === mi));
       for (const p of vus) L.circleMarker([p[0], p[1]], { renderer: rendu, radius: 7, color: "#fff", weight: 2, fillColor: coul, fillOpacity: .9 }).bindPopup(() => bulle(p)).addTo(calque);
