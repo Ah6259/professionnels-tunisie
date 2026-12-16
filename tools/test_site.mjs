@@ -9,7 +9,7 @@ import { createRequire } from "module";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const lire = f => readFileSync(join(root, f), "utf8");
-const { versions: versionsTest } = await import("./langues.mjs");
+const { versions: versionsTest, lienLangue } = await import("./langues.mjs");
 let ko = 0, ok = 0;
 const check = (nom, cond) => { if (cond) { ok++; } else { ko++; console.log("ÉCHEC " + nom); } };
 const C = JSON.parse(lire("config.json"));
@@ -317,7 +317,7 @@ if (C.metiers.length > 1 && !(C.categories || []).length) check("filtres : page 
   pages.filter(p => /^gouvernorat\/[^/]+\/index\.html$/.test(p)).every(p => { const h = listeComplete(lire, p), ms = new Set([...h.matchAll(/class="fiche-carte[^"]*"[^>]*data-m="([^"]+)"/g)].map(m => m[1]));
     return ms.size < 2 || h.includes('id="choix-m"'); }) && !/>Par métier</.test(lire("index.html")));
 check("lien vedette vers notre site partenaire EN HAUT (bandeau de l'accueil et des gouvernorats), avec son logo", (C.liens || []).filter(l => l.vedette).every(l => { const a = lire("index.html"), g = lire("gouvernorat/tunis/index.html"); return a.indexOf('class="lien-vedette"') > 0 && a.indexOf('class="lien-vedette"') < a.indexOf("</section>") && g.includes('class="lien-vedette"') && (!l.logo || (existsSync(join(root, l.logo)) && a.includes(l.logo))); }));
-check("liens vers nos autres sites : encadré « Gratuit aussi sur nos sites » sur l'accueil, clic compté", !C.liens || !C.liens.length || (/Gratuit aussi sur nos sites/.test(lire("index.html")) && C.liens.every(l => lire("index.html").includes(`href="${l.url}" data-lien=`))));
+check("liens vers nos autres sites : encadré « Gratuit aussi sur nos sites » sur l'accueil, clic compté", !C.liens || !C.liens.length || (/Gratuit aussi sur nos sites/.test(lire("index.html")) && C.liens.every(l => lire("index.html").includes(`href="${lienLangue(l.url, "fr")}" data-lien=`) && lire("ar/index.html").includes(`href="${lienLangue(l.url, "ar")}" data-lien=`))));   // § 73 : adresse de la langue de la page
 check("arabe : aucun élément placé loin hors de l'écran (sinon la page arabe s'affiche blanche sur téléphone)", !/(left|right)\s*:\s*-\d{3,}px/.test(lire("assets/style.css")));
 check("doublons : pas deux fiches au même nom à moins de 300 m", (() => {
   const L = fichesPages.map(p => { const m = lire(p).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/); try { return JSON.parse(m[1]); } catch { return null; } }).filter(x => x && x.geo);
@@ -380,6 +380,32 @@ check("plan du site : toutes les pages", pages.every(p => sm.includes(C.url + p.
       && v.ar.includes("<title>مرحبا</title>") && !/>A </.test(v.ar) && v.ar.includes('href="/ar/metier/x/"') && v.ar.includes('href="/fiche/y/"') && v.ar.includes('href="/ar/gouvernorat/tunis/#z"')
       && v.ar.includes('<base href="/gouvernorat/tunis/">') && v.ar.includes('<a href="/gouvernorat/tunis/" hreflang="fr"');
   })());
+}
+// § 73 (16/12/2026, robot liens-sites) : un lien vers un AUTRE de nos sites = même langue que la page (Documents : français sous /fr/,
+// arabe à la racine ; les autres : arabe sous /ar/) ; § 90 : jamais un data-lien vide (clic « lien-site/ » sans nom)
+{
+  const ICI = new URL(C.url).host, mal = [], vides = [];
+  for (const p of [...pages, ...pagesAr]) {
+    const h = lire(p), l = (h.match(/<html[^>]*\blang="(fr|ar)"/) || [])[1] || "fr";
+    for (const m of h.matchAll(/<a\b[^>]*?\shref="(https:\/\/[^"]+)"/g)) if (lienLangue(m[1], l, ICI) !== m[1]) mal.push(`${p} -> ${m[1]}`);
+    if (/\sdata-lien=""/.test(h)) vides.push(p);
+  }
+  check(`§ 73 : liens vers nos autres sites dans la langue de la page (${mal.length} : ${mal.slice(0, 3).join(" ; ")})`, !mal.length);
+  check(`§ 90 : aucun data-lien vide (${vides.slice(0, 3).join(", ")})`, !vides.length);
+  { const ins0 = lire("inscription/index.html"), m = [...((ins0.match(/<p class="note liens-pros">([\s\S]*?)<\/p>/) || [])[1] || "").matchAll(/<a href="([^"]+)" data-href-ar="([^"]+)"[^>]*data-lien="([^"]*)"/g)];
+    check("page Professionnels : ligne « Gratuit aussi pour votre activité » (4 liens, adresse FR dans href, arabe dans data-href-ar, clics nommés <annuaire>-<site>…)",
+      m.length === 4 && m.every(x => lienLangue(x[1], "fr") === x[1] && lienLangue(x[2], "ar") === x[2] && x[1] !== x[2] && /^[a-z-]+-(documents|comptes|outils)(-[a-z0-9-]+)?$/.test(x[3]))
+      && /a\[data-href-ar\]/.test(lire("assets/page.js"))); }
+  check("§ 73 : lienLangue (Documents /fr/, autres /ar/, annuaires : pages doubles seulement, même site et adresse inconnue inchangés)",
+    lienLangue("https://documents.clicvia.com/divorce/", "fr") === "https://documents.clicvia.com/fr/divorce/"
+    && lienLangue("https://documents.clicvia.com/fr/divorce/", "ar") === "https://documents.clicvia.com/divorce/"
+    && lienLangue("https://clicvia.com/conditions/", "ar") === "https://clicvia.com/ar/conditions/"
+    && lienLangue("https://code.clicvia.com/ar/examen/", "fr") === "https://code.clicvia.com/examen/"
+    && lienLangue("https://avocats.clicvia.com/", "ar") === "https://avocats.clicvia.com/ar/"
+    && lienLangue("https://avocats.clicvia.com/fiche/x/", "ar") === "https://avocats.clicvia.com/fiche/x/"
+    && lienLangue("https://visa.clicvia.com/", "ar") === "https://visa.clicvia.com/"
+    && lienLangue("https://clicvia.com/", "ar", "clicvia.com") === "https://clicvia.com/"
+    && lienLangue("https://www.osm.org/", "ar") === "https://www.osm.org/");
 }
 // A.19 idée 4 (13/12/2026) : page « Chiffres du marché » : total = nombre de fiches, chaque nombre mène à une page qui existe,
 // aucun téléphone ni lien tel:, version arabe ar/chiffres/, lien depuis l'accueil
@@ -918,6 +944,7 @@ else {
     ["bouton Partager", /class="partager"/.test(pjs), /Partager<\/strong>/],
     ["vidéo de présentation", existsSync(join(root, "video/index.html")), /Vidéo de présentation/],
     ["Votre avis", /id="avis"/.test(acc), /Votre avis<\/strong>/],
+    ["services utiles aux pros sur la page Professionnels (16/12/2026)", /class="note liens-pros"/.test(ins), /Gratuit aussi pour votre activité<\/strong>/],
     ["liens vers nos autres sites", /liens-amis|lien-vedette|lien-retour/.test(acc + autres), /Nos autres sites gratuits/],
     ["installation sur le téléphone", existsSync(join(root, "manifest.webmanifest")) && existsSync(join(root, "sw.js")), /écran d'accueil/],
     ["mise à jour automatique (robot du 1er du mois)", existsSync(join(root, ".github/workflows/maj.yml")), /chaque mois \(le 1er\)/],

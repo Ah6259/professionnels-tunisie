@@ -34,6 +34,32 @@ export function uneLangue(html, l) {
   return out + html.slice(i);
 }
 
+// § 73 (16/12/2026, robot liens-sites : 80 liens d'annuaires dans la mauvaise langue) : un lien vers un AUTRE de nos sites mène à la
+// version de la MÊME LANGUE que la page. Documents : arabe à la racine, français sous /fr/ ; les autres : français à la racine, arabe
+// sous /ar/ ; annuaires : seuls l'accueil, les gouvernorats, les métiers et les chiffres ont une page arabe. Site absent = laissé tel quel.
+const AR_SOUS_AR = new Set(["clicvia.com", "www.clicvia.com", "immobilier.clicvia.com", "prix-eau.clicvia.com", "hygiene.clicvia.com",
+  "concours.clicvia.com", "appels-offres.clicvia.com", "tendances.clicvia.com", "code.clicvia.com", "outils.clicvia.com",
+  "voiture.clicvia.com", "comptes.clicvia.com", "eau.clicvia.com"]);
+const ANNUAIRES = new Set(["pros.clicvia.com", "auto-ecoles.clicvia.com", "avocats.clicvia.com", "comptables.clicvia.com",
+  "mariage.clicvia.com", "entreprises.clicvia.com"]);
+const FR_SOUS_FR = new Set(["documents.clicvia.com"]);
+export function lienLangue(url, l, ici = "") {
+  let u;
+  try { u = new URL(url); } catch (e) { return url; }
+  if (u.protocol !== "https:" || u.host === ici || u.search) return url;
+  const p = u.pathname, a = p.startsWith("/ar/") || p === "/ar", f = p.startsWith("/fr/") || p === "/fr";
+  if (FR_SOUS_FR.has(u.host)) {
+    if (l === "fr" && !f) u.pathname = "/fr" + (a ? p.slice(3) : p);
+    else if (l === "ar" && f) u.pathname = p.slice(3) || "/";
+  } else if (AR_SOUS_AR.has(u.host) || (ANNUAIRES.has(u.host) && /^\/(?:ar\/)?(?:(?:gouvernorat|metier|chiffres)\/.*)?$/.test(p))) {
+    if (l === "ar" && !a) u.pathname = "/ar" + p;
+    else if (l === "fr" && a) u.pathname = p.slice(3) || "/";
+  } else return url;
+  return u.href;
+}
+// toutes les adresses absolues href="https://…clicvia.com/…" d'une page -> même langue que la page
+export const liensMemeLangue = (html, l, ici) => html.replace(/(<a\b[^>]*?\shref=")(https:\/\/[^"]+)"/g, (t, a, u) => `${a}${lienLangue(u, l, ici)}"`);
+
 // chemin relatif -> chemin absolu du site (résolu depuis la page française)
 function absolu(u, pageUrl) {
   if (!u || /^(?:[a-z][a-z0-9+.-]*:|#|\/\/|\/|data:|\?)/i.test(u)) return u;
@@ -50,10 +76,11 @@ export function versions(html, chemin, { urlSite, base, doubles }) {
   const lien = l => l === "fr"
     ? `<p class="autre-langue wrap"><a href="${base}ar/${chemin}" hreflang="ar" lang="ar" dir="rtl">العربية</a></p>`
     : `<p class="autre-langue wrap"><a href="${base}${chemin}" hreflang="fr" lang="fr" dir="ltr">Français</a></p>`;
-  const fr = resoudre(uneLangue(html, "fr"), "fr")
+  const ici = new URL(urlSite).host;
+  const fr = liensMemeLangue(resoudre(uneLangue(html, "fr"), "fr"), "fr", ici)
     .replace("<!--LANGUES-HEAD-->", tete.replace("%L", "fr")).replace("<!--LANGUES-LIEN-->", lien("fr"))
     .replace('<html translate="no" lang="fr" dir="ltr"', `<html translate="no" lang="fr" dir="ltr" data-fixe="fr" data-accueil="${base}"`);
-  let ar = resoudre(uneLangue(html, "ar"), "ar")
+  let ar = liensMemeLangue(resoudre(uneLangue(html, "ar"), "ar"), "ar", ici)
     .replace('<html translate="no" lang="fr" dir="ltr"', `<html translate="no" lang="ar" dir="rtl" data-fixe="ar" data-accueil="${base}ar/"`)
     .replace(/<meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="ar_AR">/, '<meta property="og:locale" content="ar_AR"><meta property="og:locale:alternate" content="fr_FR">')
     .replace(`<link rel="canonical" href="${urlFr}">`, `<link rel="canonical" href="${urlAr}">`)

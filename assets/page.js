@@ -44,7 +44,7 @@
       <a class="ds-signature" href="${T("https://clicvia.com/", "https://clicvia.com/ar/")}" rel="noopener">Clicvia</a>
       <nav><a href="${accueil}">${T("Accueil", "الرئيسية")}</a><a href="${racine}inscription/" data-inscription="pied">${T("Professionnels", "المهنيون")}</a>
         <a href="${racine}a-propos/">${T("Comment fonctionne le site\u00a0?", "كيف يعمل الموقع؟")}</a><a href="${accueil}#avis">${T("Votre avis", "رأيك")}</a>
-        ${C.liens.slice(0, 1).map(l => `<a href="${l.url}">${t(l)}</a>`).join("")}<a href="https://clicvia.com/" rel="noopener" target="_blank">${T("Tous nos services", "كل خدماتنا")}</a>
+        ${C.liens.slice(0, 1).map(l => `<a href="${T(l.url, l.url_ar || l.url)}">${t(l)}</a>`).join("")}<a href="${T("https://clicvia.com/", "https://clicvia.com/ar/")}" rel="noopener" target="_blank">${T("Tous nos services", "كل خدماتنا")}</a>
         <a href="${T("https://clicvia.com/confidentialite/", "https://clicvia.com/ar/confidentialite/")}">${T("Confidentialité", "الخصوصية")}</a><a href="${T("https://clicvia.com/conditions/", "https://clicvia.com/ar/conditions/")}">${T("Conditions d'utilisation", "شروط الاستعمال")}</a>
         </nav>
       <p>${T("Fiches : © les contributeurs d'OpenStreetMap (licence ODbL) et demandes des professionnels. Site gratuit et non officiel : appelez avant de vous déplacer.",
@@ -65,6 +65,8 @@
     html.lang = l; html.dir = l === "ar" ? "rtl" : "ltr";
     try { localStorage.setItem("langue", l); } catch (e) {}
     cadre();
+    // liens vers nos autres sites sur une page bilingue (16/12/2026, § 73) : adresse de la langue choisie
+    document.querySelectorAll("a[data-href-ar]").forEach(a => { if (!a.dataset.hrefFr) a.dataset.hrefFr = a.getAttribute("href"); a.setAttribute("href", l === "ar" ? a.dataset.hrefAr : a.dataset.hrefFr); });
     document.dispatchEvent(new Event("langue"));
   }
   document.addEventListener("DOMContentLoaded", () => appliquer(langue));

@@ -11,7 +11,7 @@ import { dirname, join } from "path";
 import { createHash } from "crypto";
 import { TN_CONTOUR, TN_DJERBA, TN_POS } from "./carte_tunisie.mjs";
 import { pagesVideo } from "./page_video.mjs";
-import { L2, resoudre, versions } from "./langues.mjs";
+import { L2, resoudre, versions, lienLangue, liensMemeLangue } from "./langues.mjs";
 import { lireManuels } from "./manuels.mjs";   // fiches manuelles en morceaux (§ 84, 11/12/2026)
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -366,8 +366,22 @@ const blocPro = (racine, endroit) => `<section class="carte pro-appel">
 
 // liens vers nos autres sites gratuits (dans les deux sens : demande d'Ahmed), bien visibles, clics comptés anonymement
 // lien VEDETTE (demande d'Ahmed) : en haut, dans le bandeau, avec le logo du site lié, pour qu'on le voie tout de suite
-const lienVedette = racine => (C.liens || []).filter(l => l.vedette).map(l => `<a class="lien-vedette" href="${esc(l.url)}" data-lien="${esc(new URL(l.url).pathname.replace(/^\/|\/$/g, ""))}">${l.logo ? `<img src="${racine}${esc(l.logo)}" alt="" width="36" height="36">` : ""}<span><strong>${biO(l)}</strong>${l.desc_fr ? `<small>${biO({ fr: l.desc_fr, ar: l.desc_ar || l.desc_fr })}</small>` : ""}</span><span class="lv-fleche" aria-hidden="true">→</span></a>`).join("");
-const liensAmis = () => C.liens && C.liens.length ? `<section class="carte liens-amis"><h2>${bi("Gratuit aussi sur nos sites", "مجانًا أيضًا على مواقعنا")}</h2>${C.liens.map(l => `<a href="${esc(l.url)}" data-lien="${esc(new URL(l.url).pathname.replace(/^\/|\/$/g, ""))}"><strong>${biO(l)} →</strong>${l.desc_fr ? `<small>${biO({ fr: l.desc_fr, ar: l.desc_ar || l.desc_fr })}</small>` : ""}</a>`).join("")}</section>` : "";
+// nom du clic « lien-site/<nom> » (§ 90) : chemin de l'adresse ; adresse d'accueil (chemin vide) -> « <annuaire>-<site> »
+// (16/12/2026 : 16 des 32 clics « lien-site/ » arrivaient SANS nom : liens vers https://documents.clicvia.com/ etc.)
+const nomLien = url => { const u = new URL(url), p = u.pathname.replace(/^\/|\/$/g, "");
+  return p || `${C.id.replace(/-tunisie$/, "")}-${u.host.split(".")[0]}`; };
+// idée du robot liens-sites (16/12/2026, « fais tes idées » d'Ahmed) : page Professionnels = une ligne discrète vers nos services utiles
+// aux pros. Page bilingue (lang="fr") : adresse française dans href (lue sans script, § 73), adresse arabe dans data-href-ar (page.js
+// l'échange quand le visiteur passe en arabe). Clics « lien-site/<annuaire>-<site>-<page> » (§ 90, annuaire.js).
+const LIENS_PROS = [["documents", "https://documents.clicvia.com/fr/contrat-de-travail/", "https://documents.clicvia.com/contrat-de-travail/", "Contrat de travail", "عقد شغل"],
+  ["documents", "https://documents.clicvia.com/fr/attestation-de-travail/", "https://documents.clicvia.com/attestation-de-travail/", "Attestation de travail", "شهادة عمل"],
+  ["comptes", "https://comptes.clicvia.com/", "https://comptes.clicvia.com/ar/", "Recettes et dépenses (Mes comptes)", "المداخيل والمصاريف (حساباتي)"],
+  ["outils", "https://outils.clicvia.com/retenue-source/", "https://outils.clicvia.com/ar/retenue-source/", "Retenue à la source", "الخصم من المورد"]];
+const liensPros = () => `<p class="note liens-pros">${bi("Gratuit aussi pour votre activité :", "مجانًا أيضًا لنشاطك:")} ${LIENS_PROS.map(([s, fr, ar, tfr, tar]) => {
+  const nom = `${C.id.replace(/-tunisie$/, "")}-${s}${new URL(fr).pathname.replace(/^\/(fr\/)?|\/$/g, "").replace(/^(.)/, "-$1")}`;
+  return `<a href="${fr}" data-href-ar="${ar}" rel="noopener" data-lien="${nom}">${bi(tfr, tar)}</a>`; }).join(" · ")}</p>`;
+const lienVedette = racine => (C.liens || []).filter(l => l.vedette).map(l => `<a class="lien-vedette" href="${esc(l.url)}" data-lien="${esc(nomLien(l.url))}">${l.logo ? `<img src="${racine}${esc(l.logo)}" alt="" width="36" height="36">` : ""}<span><strong>${biO(l)}</strong>${l.desc_fr ? `<small>${biO({ fr: l.desc_fr, ar: l.desc_ar || l.desc_fr })}</small>` : ""}</span><span class="lv-fleche" aria-hidden="true">→</span></a>`).join("");
+const liensAmis = () => C.liens && C.liens.length ? `<section class="carte liens-amis"><h2>${bi("Gratuit aussi sur nos sites", "مجانًا أيضًا على مواقعنا")}</h2>${C.liens.map(l => `<a href="${esc(l.url)}" data-lien="${esc(nomLien(l.url))}"><strong>${biO(l)} →</strong>${l.desc_fr ? `<small>${biO({ fr: l.desc_fr, ar: l.desc_ar || l.desc_fr })}</small>` : ""}</a>`).join("")}</section>` : "";
 
 const AVIS = `<section class="carte avis" id="avis">
   <h2>${bi("Votre avis", "رأيك يهمّنا")}</h2>
@@ -867,6 +881,7 @@ pages["inscription/"] = tete({ titre: `Professionnels : fiche gratuite et formul
       ${OUVERT ? `<a class="btn btn-pro" href="#pro" data-formule="pro">${bi("Passer à la formule Pro : 1er mois gratuit", "المرور إلى صيغة Pro: الشهر الأول مجاني")}</a>` : `<p class="petit">${bi("Inscriptions Pro : ouverture prochaine, nous vous préviendrons.", "تسجيل Pro: يُفتح قريبًا وسنعلمك.")}</p>`}
     </div>
   </section>
+  ${liensPros()}
 </main>
 ` + pied;
 
@@ -904,6 +919,7 @@ const CFS = { fr: `Comment fonctionne le site${NB}?`, ar: "كيف يعمل ال�
     [true, "<strong>Partager</strong> : le bouton de partage en haut envoie le lien du site (avec sa vidéo de présentation) par WhatsApp ou une autre application.", "<strong>المشاركة</strong>: زر المشاركة في الأعلى يرسل رابط الموقع (مع الفيديو التقديمي) عبر واتساب أو تطبيق آخر."],
     [true, "<strong>Vidéo de présentation</strong> : une courte vidéo qui montre le site (lien en bas de l'accueil).", "<strong>الفيديو التقديمي</strong>: فيديو قصير يعرّف بالموقع (رابط في أسفل الصفحة الرئيسية)."],
     [true, "<strong>Votre avis</strong> : un formulaire en bas de l'accueil pour nous écrire ; votre e-mail sert seulement à vous répondre.", "<strong>رأيك</strong>: استمارة في أسفل الصفحة الرئيسية لمراسلتنا؛ بريدك يُستعمل فقط للرد عليك."],
+    [true, "<strong>Gratuit aussi pour votre activité</strong> : sur la page Professionnels, des liens vers nos modèles de contrat et d'attestation de travail, Mes comptes (recettes et dépenses) et le calcul de la retenue à la source.", "<strong>مجانًا أيضًا لنشاطك</strong>: في صفحة المهنيين، روابط نحو نماذج عقد وشهادة العمل، حساباتي (المداخيل والمصاريف) وحساب الخصم من المورد."],
     [(C.liens || []).length > 0 || C.metiers.some(m => m.retour), "<strong>Nos autres sites gratuits</strong> : des liens vers nos autres services (documents, outils…), sur l'accueil et les pages.", "<strong>مواقعنا المجانية الأخرى</strong>: روابط نحو خدماتنا الأخرى في الصفحة الرئيسية والصفحات."],
     [true, "<strong>Installer sur le téléphone</strong> : le site peut être ajouté à l'écran d'accueil du téléphone, comme une application.", "<strong>التثبيت على الهاتف</strong>: يمكن إضافة الموقع إلى الشاشة الرئيسية للهاتف مثل تطبيق."],
   ].filter(x => x[0]);
@@ -967,7 +983,7 @@ for (const [chemin, html] of Object.entries(pages)) {
   if (DOUBLES.has(chemin)) {
     const v = versions(html, chemin, { urlSite: URL_SITE, base: BASE, doubles: DOUBLES });
     ecrire(chemin, v.fr); ecrire("ar/" + chemin, v.ar);
-  } else ecrire(chemin, resoudre(html, "deux").replace("<!--LANGUES-HEAD-->", '<meta http-equiv="content-language" content="fr">').replace("<!--LANGUES-LIEN-->\n", ""));
+  } else ecrire(chemin, liensMemeLangue(resoudre(html, "deux"), "fr", new URL(URL_SITE).host).replace("<!--LANGUES-HEAD-->", '<meta http-equiv="content-language" content="fr">').replace("<!--LANGUES-LIEN-->\n", ""));
 }
 // listes légères (ANN.LISTE-LEGERE, 10/12/2026) : l'ancien gros fichier et l'ancien dossier de l'accueil sont effacés, puis réécrits
 for (const vieux of ["assets/liste-accueil.json", "assets/liste"]) if (existsSync(join(root, vieux))) rmSync(join(root, vieux), { recursive: true, force: true });
@@ -986,7 +1002,7 @@ writeFileSync(join(root, "404.html"), readFileSync(join(root, "tools", "404-mode
   if (hote !== "ah6259.github.io") writeFileSync(join(root, "CNAME"), hote + "\n", "utf8"); }
 // conf.js (lu par page.js : pas de script dans les pages, la CSP l'interdit)
 writeFileSync(join(root, "assets", "conf.js"), `/* FABRIQUÉ par tools/construire.mjs à partir de config.json — ne pas modifier */
-window.CONF = ${JSON.stringify({ id: C.id, url: C.url, nom: C.nom, sous_titre: C.sous_titre, base: BASE, liens: C.liens || [], gouvernorats: GOUVERNORATS })};
+window.CONF = ${JSON.stringify({ id: C.id, url: C.url, nom: C.nom, sous_titre: C.sous_titre, base: BASE, liens: (C.liens || []).map(l => ({ ...l, url_ar: lienLangue(l.url, "ar") })), gouvernorats: GOUVERNORATS })};
 `, "utf8");
 // clicvia-ds (§ 91) + mode sombre (§ 65, 15/12/2026) : --p = couleur d'identité du site ; --bandeau = la même, gardée foncée pour le
 // bandeau (texte blanc) ; en sombre, --p devient une version CLAIRE de la couleur (liens et boutons lisibles sur fond foncé, texte foncé sur bouton)
