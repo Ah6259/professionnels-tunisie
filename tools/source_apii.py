@@ -278,7 +278,7 @@ def source_apii(lire=None, cache=None, gouvernorats=None, metiers=None, journal=
         fiches.append({"id": f"off-apii-{court_hash(ident)}", "source": "officiel", "metier": metier,
                        "nom": nom, "nom_ar": None, "gouvernorat": g, "ville": deleg.title() if deleg else GOUV_FR[g],
                        "adresse": adresse_lisible(f.get("adresse")), "tel": telephone(f.get("tel") or x["tel"]),
-                       "site": f.get("url"), "horaires": None, "lat": None, "lon": None,
+                       "site": site_existant(f.get("url")) if net else f.get("url"), "horaires": None, "lat": None, "lon": None,
                        "specialites": specialites, "source_url": APII_URL, "releve": RELEVE,
                        "source_court": SOURCE_COURT, "source_nom": SOURCE_NOM})
     if net:
@@ -286,6 +286,27 @@ def source_apii(lire=None, cache=None, gouvernorats=None, metiers=None, journal=
         if getattr(net, "sautees", 0) > max(20, len(entreprises) // 20):
             raise RuntimeError(f"trop de fiches sautées ({net.sautees}) : site de l'APII en panne ?")
     return fiches
+
+
+_DNS = {}
+
+
+def site_existant(url):
+    """16/12/2026 (contrôle complet § 63, cliquer_tout.mjs : « www.2a2m.tn » introuvable) : le site d'une entreprise n'est gardé que si son
+    nom de domaine existe encore (une recherche DNS par domaine, gardée en mémoire) ; sinon pas de lien mort sur la fiche."""
+    if not url:
+        return url
+    import socket
+    hote = urllib.parse.urlparse(url if "://" in url else "http://" + url).hostname
+    if not hote:
+        return None
+    if hote not in _DNS:
+        try:
+            socket.getaddrinfo(hote, 80)
+            _DNS[hote] = True
+        except (socket.gaierror, UnicodeError, OSError):
+            _DNS[hote] = False
+    return url if _DNS[hote] else None
 
 
 def joignable():
