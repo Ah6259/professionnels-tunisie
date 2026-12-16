@@ -58,11 +58,13 @@ const vus = new Set(), gardees = [];
 const nomN = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9؀-ۿ]+/g, " ").trim();
 const distM = (a, b) => Math.hypot((a.lat - b.lat) * 111000, (a.lon - b.lon) * 111000 * Math.cos(a.lat * Math.PI / 180));
 // 11/12/2026 : fiches rangées par nom (avant : chaque fiche comparée à TOUTES les gardées = n² ; 107 000 sociétés d'Entreprises = des heures)
-const parNom = new Map();
+// 16/12/2026 (ANN.AUTOECOLES) : aussi doublon = MÊME téléphone à moins de 300 m (OSM : « مدرسى / مدرسة تعليم السياقة صابر حناشي », un point
+// avec une faute de frappe dans le nom, même numéro, 3 m d'écart)
+const parNom = new Map(), parTel = new Map();
 for (const f of toutes) {
   if (vus.has(f.id) || !f.nom) continue;
   const n0 = nomN(f.nom);
-  const double = f.lat ? (parNom.get(n0) || []).find(g => g.lat && distM(g, f) < 300) : null;
+  const double = f.lat ? ((parNom.get(n0) || []).find(g => g.lat && distM(g, f) < 300) || (f.tel ? (parTel.get(f.tel) || []).find(g => g.lat && distM(g, f) < 300) : null)) : null;
   if (double) { for (const k of ["tel", "site", "horaires", "adresse", "ville", "nom_ar"]) if (!double[k] && f[k]) double[k] = f[k];
     // § 82.9 : le jumeau garde l'adresse EXACTE si la sienne n'est qu'une ville (sinon aucun des deux n'aurait de page)
     const lieux = x => [x.ville, ...(G[x.gouvernorat] || []).slice(1)];
@@ -71,6 +73,7 @@ for (const f of toutes) {
   vus.add(f.id); gardees.push(f);
   if (!parNom.has(n0)) parNom.set(n0, []);
   parNom.get(n0).push(f);
+  if (f.tel && f.lat) { if (!parTel.has(f.tel)) parTel.set(f.tel, []); parTel.get(f.tel).push(f); }
 }
 /* ---------------- formule Pro (règles d'Ahmed du 06/10/2026) ----------------
    donnees/pros.json : { "pros": [ { "fiche": "<id>", "formule": "pro" | "gratuite", "debut": "AAAA-MM-JJ",
@@ -423,6 +426,12 @@ const arbreMetiers = () => `<div class="arbre-metiers">${CATS.map(k => {
 const pages = {};
 const compteG = Object.fromEntries(GOUVERNORATS.map(g => [g[0], FICHES.filter(f => f.gouvernorat === g[0]).length]));
 const metierPl = C.metiers.length === 1 ? C.metiers[0] : (C.ensemble || { fr_pl: "professionnels", ar_pl: "مهنيين" });   // 12/12/2026 : config.ensemble (Entreprises : « entreprises »)
+// ANN.CARTE (16/12/2026, Ahmed : « une carte avec l'emplacement de chaque professionnel ») : seules les fiches avec une VRAIE position
+// (OpenStreetMap, position choisie par l'établissement) en Tunisie vont sur la carte ; jamais de position devinée (ni centre de ville ni
+// centre de gouvernorat). Les autres restent dans les listes ; la page carte/ dit combien ont une position.
+export const posOk = f => Number.isFinite(f.lat) && Number.isFinite(f.lon) && f.lat > 30.1 && f.lat < 37.6 && f.lon > 7.4 && f.lon < 11.7;
+export const AVEC_POS = FICHES.filter(posOk);
+const posG = Object.fromEntries(GOUVERNORATS.map(g => [g[0], AVEC_POS.filter(f => f.gouvernorat === g[0]).length]));
 
 // accueil
 // 19/11/2026 (Ahmed, CV.3 « accueils lourds ») : l'accueil de Professionnels écrivait ses 1 565 fiches (1,8 Mo) : 9 s avant d'être
@@ -468,7 +477,7 @@ function accueilDepart() {
   <h1>${biO(C.titre_accueil)}</h1>
   <p class="intro">${biO(C.intro)}</p>
   <p class="chiffre">${bi(`${FICHES.length} ${esc(metierPl.fr_pl.toLowerCase())} dans ${Object.values(compteG).filter(Boolean).length} gouvernorats`, `${ISO(FICHES.length)} ${esc(metierPl.ar_pl)} في ${ISO(Object.values(compteG).filter(Boolean).length)} ولاية`)}</p>
-  <p class="lien-comment"><a href="a-propos/">${bi("Comment fonctionne le site\u00a0?", "كيف يعمل الموقع؟")}</a> · <a href="chiffres/">${bi("Chiffres du marché", "أرقام السوق")}</a></p>
+  <p class="lien-comment"><a href="a-propos/">${bi("Comment fonctionne le site\u00a0?", "كيف يعمل الموقع؟")}</a> · <a href="chiffres/">${bi("Chiffres du marché", "أرقام السوق")}</a>${AVEC_POS.length ? ` · <a href="carte/" data-bouton="carte-accueil">${bi("Carte", "الخريطة")}</a>` : ""}</p>
   <p class="appel-pro"><a class="btn btn-pro" href="inscription/#offres" data-inscription="accueil-haut">${bi("Professionnel ? Inscription Pro : 1er mois gratuit", "مهني؟ تسجيل Pro: الشهر الأول مجاني")}</a></p>
   ${lienVedette("")}
   </div>
@@ -510,6 +519,7 @@ for (const [slug, fr, ar] of GOUVERNORATS) {
   ${lienVedette("../../")}
   </div>
   <figure class="hero-carte petite">${carteTunisie("../../", compteG, slug)}<figcaption>${bi("Autres gouvernorats : touchez la carte", "ولايات أخرى: اضغط على الخريطة")}</figcaption></figure>
+  ${posG[slug] ? `<p class="lien-comment"><a href="../../carte/#${slug}" data-bouton="carte-gouvernorat">${bi(`Voir sur la carte (${posG[slug]})`, `عرض على الخريطة (${ISO(posG[slug])})`)}</a></p>` : ""}
 </div></section>
 <main class="wrap">
   ${liste.length ? filtres("../../", true, liste) + notePro(liste) + `${listeHtml(liste, "../../", `gouvernorat/${slug}/`)}${navPages}<p class="vide" id="aucun" hidden>${bi("Aucun résultat.", "لا توجد نتيجة.")}</p>`
@@ -636,6 +646,45 @@ if (AVEC_PAGES_METIER) for (const m of C.metiers) {
 ` + pied;
 }
 
+/* ANN.CARTE (16/12/2026, accord d'Ahmed) : CARTE des établissements, page double carte/ + ar/carte/ (§ 73). Modèle repris de la carte
+   de Points d'eau (Leaflet chargé seulement au besoin, marqueurs ronds dessinés sur un canevas, fond OpenStreetMap, filtres qui
+   redessinent) avec la copie LOCALE de Leaflet du moteur (assets/leaflet/, déjà utilisée par « Placer ma boutique »). La page ne charge
+   NI Leaflet NI les positions : tout arrive au 1er geste du visiteur (bouton, toucher, défilement, touche) : § 60 / § 89.
+   Positions : carte/points.json = { m: [[fr, ar]], g: [[slug, fr, ar]], p: [[lat, lon, métier, gouvernorat, nom, nom arabe, id, page 1/0]] }. */
+if (AVEC_POS.length) {
+  const fmt = n => n.toLocaleString("fr-FR").replace(/ /g, " ");
+  const mIdx = C.metiers.filter(m => AVEC_POS.some(f => f.metier === m.id)), gIdx = GOUVERNORATS.filter(g => posG[g[0]]);
+  const mi = Object.fromEntries(mIdx.map((m, i) => [m.id, i])), gi = Object.fromEntries(gIdx.map((g, i) => [g[0], i]));
+  const R5 = x => Math.round(x * 1e5) / 1e5;
+  const pts = JSON.stringify({ m: mIdx.map(m => [m.fr, m.ar]), g: gIdx.map(g => [g[0], g[1], g[2]]),
+    p: AVEC_POS.map(f => [R5(f.lat), R5(f.lon), mi[f.metier], gi[f.gouvernorat], f.nom, f.nom_ar || "", f.id, sansPage(f) ? 0 : 1]) });
+  fichiersListes["carte/points.json"] = pts;
+  const hp = createHash("sha256").update(pts).digest("hex").slice(0, 10), sans = FICHES.length - AVEC_POS.length;
+  const nM = m => AVEC_POS.filter(f => f.metier === m.id).length;
+  pages["carte/"] = tete({ titre: `Carte des ${metierPl.fr_pl.toLowerCase()} en Tunisie | ${C.court.fr}`,
+    desc: `Carte gratuite des ${metierPl.fr_pl.toLowerCase()} en Tunisie : ${AVEC_POS.length} établissements placés à leur adresse exacte, avec itinéraire. Fond OpenStreetMap.`, chemin: "carte/", racine: "../",
+    ar: { titre: `خريطة ${metierPl.ar_pl} في تونس | ${C.court.ar || C.court.fr}`, desc: `خريطة مجانية لـ${metierPl.ar_pl} في تونس: ${AVEC_POS.length} مؤسسة في مكانها الدقيق مع الطريق إليها. خلفية OpenStreetMap.` } }) + `
+<section class="hero"><div class="wrap">
+  ${fil("../", bi("Carte", "الخريطة"))}
+  <h1>${bi(`Carte des ${esc(metierPl.fr_pl.toLowerCase())}`, `خريطة ${esc(metierPl.ar_pl)}`)}</h1>
+  <p class="intro">${bi(`<strong>${fmt(AVEC_POS.length)}</strong> fiches sur ${fmt(FICHES.length)} ont une position exacte et sont sur la carte.${sans ? ` Les ${fmt(sans)} autres n'ont pas encore de position : elles restent dans les listes par gouvernorat (jamais placées au hasard).` : ""}`,
+    `<strong>${ISO(AVEC_POS.length)}</strong> بطاقة من ${ISO(FICHES.length)} لها موقع دقيق وتظهر على الخريطة.${sans ? ` البطاقات الأخرى (${ISO(sans)}) ليس لها موقع بعد: تبقى في القوائم حسب الولاية (لا نضعها أبدًا بالتخمين).` : ""}`)}</p>
+</div></section>
+<main class="wrap">
+  <section class="carte carte-annuaire" id="carte-annuaire" data-points="${BASE}carte/points.json?v=${hp}" data-n="${AVEC_POS.length}">
+    <div class="ca-filtres">
+      <label class="ca-choix"><span>${bi("Gouvernorat", "الولاية")}</span><select id="ca-g"><option value="">${bi(`Toute la Tunisie (${AVEC_POS.length})`, `كل تونس (${ISO(AVEC_POS.length)})`)}</option>${gIdx.map(g => `<option value="${g[0]}">${bi(`${esc(g[1])} (${posG[g[0]]})`, `${esc(g[2])} (${ISO(posG[g[0]])})`)}</option>`).join("")}</select></label>
+      ${mIdx.length > 1 ? `<label class="ca-choix"><span>${bi("Métier", "المهنة")}</span><select id="ca-m"><option value="">${bi("Tous les métiers", "كل المهن")}</option>${mIdx.map(m => `<option value="${m.id}">${bi(`${esc(m.fr_pl || m.fr)} (${nM(m)})`, `${esc(m.ar_pl || m.ar)} (${ISO(nM(m))})`)}</option>`).join("")}</select></label>` : ""}
+    </div>
+    <div class="ca-zone" id="ca-zone" dir="ltr"><button type="button" class="ca-ouvrir" id="ca-ouvrir"><svg class="ca-tn" viewBox="0 0 232 462" aria-hidden="true" focusable="false"><path class="tn-terre" d="${TN_CONTOUR}"/><ellipse class="tn-terre" cx="${TN_DJERBA[0]}" cy="${TN_DJERBA[1]}" rx="9" ry="6.5"/>${gIdx.map(g => `<circle class="ca-pt" cx="${TN_POS[g[0]][0]}" cy="${TN_POS[g[0]][1]}" r="${Math.min(16, 4 + Math.sqrt(posG[g[0]]) * 1.6).toFixed(1)}"/>`).join("")}</svg><span class="btn">${bi(`Afficher la carte (${AVEC_POS.length})`, `اعرض الخريطة (${ISO(AVEC_POS.length)})`)}</span></button></div>
+    <p class="ca-statut" id="ca-statut" role="status" aria-live="polite"></p>
+    <p class="petit">${bi("Touchez un point pour voir le nom, la fiche et l'itinéraire. Fond de carte et positions : © contributeurs OpenStreetMap (ODbL), ou position choisie par l'établissement lui-même.", "اضغط على نقطة لترى الاسم والبطاقة والطريق. خلفية الخريطة والمواقع: © مساهمو OpenStreetMap (ODbL)، أو موقع اختارته المؤسسة نفسها.")}</p>
+  </section>
+  <p class="lien-comment"><a href="../chiffres/">${bi("Chiffres du marché par gouvernorat", "أرقام السوق حسب الولاية")}</a></p>
+</main>
+` + pied;
+}
+
 /* AN.1 (25/11/2026, Ahmed) : CONTACTS DU MOIS. donnees/contacts.json = { mois: "AAAA-MM", lu_le, fiches: { <id>: n } }, écrit le 1er du
    mois par le robot « annuaires » du dépôt projets-ahmed (annuaires/contacts_goatcounter.py : clics Appeler / WhatsApp / Itinéraire
    du mois précédent, lus dans GoatCounter). Affiché SEULEMENT si le fichier est celui du mois précédent (jamais plus vieux) et n >= 1 :
@@ -721,7 +770,7 @@ const listePaiements = () => {
   const ap = PRO.autres_paiements || [], num = esc(((PRO.autres_paiements || [])[0] || {}).detail || "");
   const ios = ap.filter(p => p.iphone).map(p => `<a class="appli" href="${esc(p.iphone)}" target="_blank" rel="noopener noreferrer">${esc(p.nom)}</a>`).join(" · ");
   return `<ol class="paie-etapes">
-        <li>${bi("Ouvrez l'application :", "افتح التطبيق:")} <span class="applis">${ap.map(p => p.android ? `<a class="appli-btn" href="${esc(p.android)}" target="_blank" rel="noopener noreferrer">${["D17", "IZI"].includes(p.nom) ? `<img src="../assets/paiement/${p.nom.toLowerCase()}.png" alt="${esc(p.nom)}" width="44" height="44">` : esc(p.nom)}</a>` : `<span class="appli-btn">${esc(p.nom)}</span>`).join("")}</span>${ios ? `<br><span class="petit">${bi("Sur iPhone :", "على آيفون:")} ${ios}</span>` : ""}</li>
+        <li>${bi("Ouvrez l'application pour le paiement :", "افتح التطبيق للدفع:")} <span class="applis">${ap.map(p => p.android ? `<a class="appli-btn" href="${esc(p.android)}" target="_blank" rel="noopener noreferrer">${["D17", "IZI"].includes(p.nom) ? `<img src="../assets/paiement/${p.nom.toLowerCase()}.png" alt="${esc(p.nom)}" width="44" height="44">` : esc(p.nom)}</a>` : `<span class="appli-btn">${esc(p.nom)}</span>`).join("")}</span>${ios ? `<br><span class="petit">${bi("Sur iPhone :", "على آيفون:")} ${ios}</span>` : ""}</li>
         <li>${bi("Dans D17 : « Transfert d’argent » puis « Transfert rapide ». Dans IZI : « Transfert ». Tapez le numéro", "في D17: « تحويل الأموال » ثم « التحويل السريع ». في IZI: « تحويل ». أدخل الرقم")} <strong><bdi dir="ltr">${num}</bdi></strong>.<br>${bi("Montant :", "المبلغ:")} <strong>${prixTexte()}</strong><details class="aide-transfert"><summary title="Voir comment faire" aria-label="Voir comment faire">?</summary><div class="aide-images"><figure><img src="../assets/paiement/transfert-d17.svg" alt="Exemple D17 : Transfert rapide, numéro 24 321 390, montant, Envoyer" width="240" height="300" loading="lazy"><figcaption>D17</figcaption></figure><figure><img src="../assets/paiement/transfert-izi.svg" alt="Exemple IZI : Transfert, montant, numéro 24 321 390, Suivant" width="240" height="300" loading="lazy"><figcaption>IZI</figcaption></figure></div></details></li>
         <li>${bi("Motif :", "سبب الدفع:")} <strong>${bi("le nom de votre établissement", "اسم مؤسستك")}</strong>. ${bi("Puis envoyez la capture du paiement par WhatsApp (bouton vert).", "ثم أرسل لقطة الدفع عبر واتساب (الزر الأخضر).")}</li>
       </ol>
@@ -974,10 +1023,10 @@ if (OUVERT) pages["conditions/"] = tete({ titre: `Conditions pour les profession
 
 /* ---------------- écriture ---------------- */
 // on efface les anciennes pages de fiches (une fiche retirée ne doit plus exister)
-for (const dossier of ["fiche", "gouvernorat", "metier", "conditions", "ar"]) if (existsSync(join(root, dossier))) rmSync(join(root, dossier), { recursive: true, force: true });
+for (const dossier of ["fiche", "gouvernorat", "metier", "conditions", "ar", "carte"]) if (existsSync(join(root, dossier))) rmSync(join(root, dossier), { recursive: true, force: true });
 // UNE ADRESSE PAR LANGUE (A.9, 11/12/2026, § 73 / § 73.6) : accueil, gouvernorats, métiers et métiers × gouvernorat en deux pages
 // (français à l'adresse habituelle, arabe sous ar/) ; fiches, inscription, À propos : une page bilingue (bouton ع). tools/langues.mjs
-export const DOUBLES = new Set(Object.keys(pages).filter(c => c === "" || c === "chiffres/" || /^(gouvernorat|metier)\//.test(c)));
+export const DOUBLES = new Set(Object.keys(pages).filter(c => c === "" || c === "chiffres/" || c === "carte/" || /^(gouvernorat|metier)\//.test(c)));
 const ecrire = (chemin, html) => { const d = join(root, chemin); mkdirSync(d, { recursive: true }); writeFileSync(join(d, "index.html"), html, "utf8"); };
 for (const [chemin, html] of Object.entries(pages)) {
   if (DOUBLES.has(chemin)) {

@@ -339,7 +339,7 @@ check("plan du site : toutes les pages", pages.every(p => sm.includes(C.url + p.
    compris ; vrai <a hreflang> sans script ; content-language ; titres <= 60 (70 en arabe) sans « … », descriptions <= 155 ; plan xhtml:link ;
    la page arabe réutilise les index et paquets de cartes de la page française (aucune copie). */
 {
-  const DBL = pages.filter(p => p === "index.html" || p === "chiffres/index.html" || /^(gouvernorat|metier)\//.test(p));
+  const DBL = pages.filter(p => p === "index.html" || p === "chiffres/index.html" || p === "carte/index.html" || /^(gouvernorat|metier)\//.test(p));
   const AR = /[\u0600-\u06ff]/, LAT = /[A-Za-zÀ-ÿ]{3,}/g, MARQUES = /^(Pro|WhatsApp|Clicvia|OpenStreetMap|Facebook|Google|[A-Z]{2,6})$/;   // sigles (OBD, CNAM, BIAT) admis
   const caches = h => [...h.matchAll(/<title>([^<]*)<\/title>|<meta (?:name|property)="(?:description|og:title|og:description|og:site_name|apple-mobile-web-app-title)" content="([^"]*)"|\s(?:aria-label|alt|title|placeholder)="([^"]*)"|<optgroup label="([^"]*)"/g)].map(m => m[1] || m[2] || m[3] || m[4] || "");
   const titreDe = h => ((h.match(/<title>([^<]*)<\/title>/) || [])[1] || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
@@ -412,6 +412,31 @@ check("plan du site : toutes les pages", pages.every(p => sm.includes(C.url + p.
 { const h = lire("chiffres/index.html"), liensC = [...h.matchAll(/<a href="\.\.\/((?:metier|gouvernorat)\/[^"]+)">/g)].map(x => x[1]);
   check("chiffres du marché : page FR + AR, liée depuis l'accueil, nombres -> pages qui existent, aucun contact", existsSync(join(root, "ar/chiffres/index.html")) && lire("index.html").includes('href="chiffres/"')
     && liensC.length > 0 && liensC.every(l => existsSync(join(root, l, "index.html"))) && !/tel:|wa\.me|fc-tel/.test(h)); }
+// ANN.CARTE (16/12/2026) : carte des établissements. Les fiches avec une VRAIE position en Tunisie (et seulement elles) sont dans
+// carte/points.json ; aucune position inventée ; page FR + AR ; ni Leaflet ni positions dans la page (chargés au 1er geste, § 60 / § 89) ;
+// compte affiché = compte du fichier ; liens « Voir sur la carte » des gouvernorats seulement s'ils ont des positions.
+{ const toutes0 = [...osm, ...manuels], avecPos = toutes0.filter(f => Number.isFinite(f.lat) && Number.isFinite(f.lon)).map(f => f.id);
+  if (!existsSync(join(root, "carte/index.html"))) check("carte : page absente alors que des fiches ont une position", !avecPos.length);
+  else {
+    const h = lire("carte/index.html"), ha = lire("ar/carte/index.html"), P = JSON.parse(lire("carte/points.json"));
+    const ids = new Set(P.p.map(p => p[6])), connues = new Map(toutes0.map(f => [f.id, f]));
+    const exact = P.p.every(p => { const f = connues.get(p[6]); return !f || (Math.abs(f.lat - p[0]) < 1e-4 && Math.abs(f.lon - p[1]) < 1e-4); });
+    const n = +(h.match(/data-n="(\d+)"/) || [])[1];
+    check(`carte : ${P.p.length} positions = compte affiché, toutes en Tunisie, exactes (fiche source), aucune fiche sans position, aucune en double`,
+      P.p.length === n && n > 0 && ids.size === P.p.length && exact && P.p.every(p => p[0] > 30.1 && p[0] < 37.6 && p[1] > 7.4 && p[1] < 11.7 && P.m[p[2]] && P.g[p[3]] && p[4])
+      && P.p.every(p => { const f = connues.get(p[6]); return !f || (Number.isFinite(f.lat) && Number.isFinite(f.lon)); }));
+    // ni moins : toute page de fiche avec des coordonnées (JSON-LD GeoCoordinates) en Tunisie est sur la carte
+    const oubliees = readdirSync(join(root, "fiche")).filter(id => { const x = lire(`fiche/${id}/index.html`), m = x.match(/"latitude":([\d.-]+),"longitude":([\d.-]+)/);
+      return m && +m[1] > 30.1 && +m[1] < 37.6 && +m[2] > 7.4 && +m[2] < 11.7 && !ids.has(id); });
+    check(`carte : toute fiche publiée avec une position est sur la carte (${oubliees.slice(0, 3).join(", ")})`, !oubliees.length);
+    check("carte : ni Leaflet ni positions dans la page (chargés au 1er geste), FR + AR, liée depuis l'accueil, attribution OpenStreetMap",
+      !/leaflet|tile\.openstreetmap/i.test(h.replace(/<p class="petit">[\s\S]*?<\/p>/, "").replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, "")) && !/points\.json"/.test(h) && /data-points="[^"]*carte\/points\.json\?v=\w+"/.test(h)
+      && /lang="ar"/.test(ha) && lire("index.html").includes('href="carte/"') && /OpenStreetMap/.test(h) && /OpenStreetMap/.test(ha));
+    const gs = readdirSync(join(root, "gouvernorat")), mauvais = gs.filter(g => { const x = lire(`gouvernorat/${g}/index.html`), lien = x.includes(`carte/#${g}"`);
+      return lien !== P.p.some(p => P.g[p[3]][0] === g); });
+    check(`carte : lien « Voir sur la carte » sur un gouvernorat seulement s'il a des positions (${mauvais.slice(0, 3).join(", ")})`, !mauvais.length);
+  }
+}
 // A.19 idée 5 (13/12/2026) : config.fournisseurs -> chaque métier listé existe ici, chaque cible a son nom FR + AR et mène à
 // entreprises.clicvia.com (métier ou ?s=métier.spécialité) ; le bloc est sur la page du métier ; jamais vers Prix des Eaux
 if (C.fournisseurs) { const F = C.fournisseurs, ids = new Set(C.metiers.map(m => m.id));
@@ -516,6 +541,32 @@ else {
     return { w, d: w.document, envois };
   };
   let { w, d } = await ouvrir("index.html");
+  // ANN.CARTE (16/12/2026) : rien chargé avant un geste ; bouton -> carte avec un rond par position ; filtre gouvernorat ; nom échappé ;
+  // clics nommés (§ 90) bouton/<annuaire>-carte-ouvrir et clic-itineraire@<annuaire>/<fiche>
+  if (existsSync(join(root, "carte/index.html"))) {
+    const o = await ouvrir("carte/index.html"), lus = [], P = JSON.parse(lire("carte/points.json"));
+    const f0 = o.w.fetch; o.w.fetch = async u => { lus.push(String(u)); return f0(u); };
+    const ronds = [], faux = { _c: null,
+      map: () => { const m = { setView: () => m, fitBounds: () => m, attributionControl: { setPrefix: () => {} }, on: () => m }; return m; },
+      tileLayer: () => ({ addTo: () => {} }), canvas: () => ({}),
+      layerGroup: () => ({ addTo() { return this; }, clearLayers: () => { ronds.length = 0; } }),
+      circleMarker: (ll, opt) => { const r = { ll, opt, bindPopup(fn) { r.fn = fn; return r; }, addTo() { ronds.push(r); return r; } }; return r; } };
+    await new Promise(r => setTimeout(r, 30));
+    const avant = lus.length + (o.d.querySelector('script[src*="leaflet"]') ? 1 : 0) + (o.d.getElementById("ca-statut").textContent ? 1 : 0) + (o.d.getElementById("ca-ouvrir") ? 0 : 1);
+    o.w.L = faux;
+    o.d.getElementById("ca-ouvrir").dispatchEvent(new o.w.Event("click", { bubbles: true }));
+    await Promise.race([o.w.CARTE_ANNUAIRE.demarrer(), new Promise(r => setTimeout(r, 2000))]); await new Promise(r => setTimeout(r, 20));
+    check(`carte (navigateur) : rien chargé avant le 1er geste, puis un rond par position (${ronds.length} / ${P.p.length})`, avant === 0 && lus.some(u => u.includes("carte/points.json")) && ronds.length === P.p.length);
+    const sel = o.d.getElementById("ca-g"), g1 = P.g[P.p[0][3]][0];
+    sel.value = g1; sel.dispatchEvent(new o.w.Event("change", { bubbles: true }));
+    check("carte (navigateur) : le filtre gouvernorat ne garde que ses positions", ronds.length === P.p.filter(p => P.g[p[3]][0] === g1).length && ronds.length > 0);
+    const r0 = ronds[0] || { fn: () => o.d.createElement("div"), ll: [0, 0] }, b = r0.fn(), it = b.querySelector('a[data-clic="itineraire"]') || o.d.createElement("a");
+    check("carte (navigateur) : bulle = nom en texte (jamais du HTML), lien fiche, itinéraire vers la position exacte", !b.querySelector("script,img") && (b.querySelector("strong") || {}).textContent > ""
+      && it.href.includes(`destination=${r0.ll[0]}%2C${r0.ll[1]}`) && (!b.querySelector('a[data-bouton="carte-fiche"]') || /\/fiche\/[\w-]+\/$/.test(b.querySelector('a[data-bouton="carte-fiche"]').href)));
+    o.d.body.appendChild(b); it.addEventListener("click", e => e.preventDefault()); it.dispatchEvent(new o.w.Event("click", { bubbles: true }));
+    check("carte (navigateur) : clics nommés § 90 (bouton/<annuaire>-carte-ouvrir, clic-itineraire@<annuaire>/<fiche>)",
+      o.envois.includes(`bouton/${C.id}-carte-ouvrir`) && o.envois.some(e => e.startsWith(`clic-itineraire@${C.id}/`)));
+  }
   check("accueil : en-tête et pied fabriqués (nom du site, crédit OpenStreetMap)", d.getElementById("entete").textContent.includes(C.nom.fr) && /OpenStreetMap/.test(d.getElementById("pied").textContent));
   // nombre de fiches trouvées (liste légère : les cartes hors de la page affichée ne sont pas toutes chargées) ; tic = attendre les paquets
   const visibles = () => +d.getElementById("liste").dataset.n, tic = () => new Promise(r => setTimeout(r, 30));

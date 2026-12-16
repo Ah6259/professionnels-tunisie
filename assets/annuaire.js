@@ -544,7 +544,7 @@ document.addEventListener("submit", async e => {
     if (window.L && window.L.map) return Promise.resolve(window.L);
     if (!chargement) chargement = new Promise((ok, ko) => {
       const s0 = document.querySelector('script[src*="annuaire.js"]'), m = s0 && /[?&]v=([\w-]+)/.exec(s0.getAttribute("src") || "");
-      const v = m ? "?v=" + m[1] : "", base = (document.documentElement.dataset.racine || "") + "assets/leaflet/";
+      const v = m ? "?v=" + m[1] : "", base = (document.documentElement.dataset.base || document.documentElement.dataset.racine || "") + "assets/leaflet/";   // 16/12/2026 : adresse absolue (les pages ar/ gardent la racine de la page française)
       const l = document.createElement("link"); l.rel = "stylesheet"; l.href = base + "leaflet.css" + v; document.head.appendChild(l);
       const s = document.createElement("script"); s.src = base + "leaflet.js" + v;
       s.addEventListener("load", () => ok(window.L));
@@ -678,3 +678,77 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   joli(document.getElementById("choix-g")); joli(document.getElementById("par-page"));
 });
+
+/* --- § 90 (16/12/2026) : boutons de navigation sans vente (data-bouton) : « bouton/<annuaire>-<nom> » (lien Carte de l'accueil, d'un gouvernorat…) */
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("[data-bouton]");
+  if (a) compter(`bouton/${(window.CONF || {}).id || "annuaire"}-${a.dataset.bouton}`, `Bouton ${a.dataset.bouton}`);
+});
+
+/* --- ANN.CARTE (16/12/2026, accord d'Ahmed) : carte des établissements (page carte/). Modèle de la carte de Points d'eau : Leaflet chargé
+   seulement au besoin, ronds dessinés sur un canevas (rapide même avec des milliers de points), fond OpenStreetMap avec attribution,
+   filtres qui redessinent. Rien n'est chargé avant le 1er geste du visiteur (bouton, toucher, défilement, touche) : § 60 / § 89.
+   Seules les fiches avec une vraie position sont dans carte/points.json (jamais de position devinée). */
+(function () {
+  const go = () => {
+    const bloc = document.getElementById("carte-annuaire");
+    if (!bloc) return;
+    const zone = document.getElementById("ca-zone"), statut = document.getElementById("ca-statut"), ouvrir = document.getElementById("ca-ouvrir");
+    const selG = document.getElementById("ca-g"), selM = document.getElementById("ca-m"), C = window.CONF || {};
+    { const h0 = decodeURIComponent((location.hash || "").slice(1)); if (selG && h0 && [...selG.options].some(o => o.value === h0)) selG.value = h0; }   // lien « Voir sur la carte » d'un gouvernorat
+    const dire = (fr, ar, err) => { statut.textContent = T(fr, ar); statut.classList.toggle("err", !!err); };
+    let D = null, carte = null, calque = null, rendu = null, encours = null;
+    const GESTES = ["pointerdown", "touchstart", "keydown", "wheel", "scroll"];
+    const auGeste = () => demarrer();
+    const finGestes = () => GESTES.forEach(g => window.removeEventListener(g, auGeste, { passive: true }));
+    function bulle(p) {
+      const d = document.createElement("div"); d.className = "ca-bulle"; d.dataset.fiche = p[6];
+      const n = document.createElement("strong"); n.textContent = p[4]; d.appendChild(n);
+      if (p[5]) { const a = document.createElement("span"); a.lang = "ar"; a.dir = "rtl"; a.textContent = p[5]; d.appendChild(a); }
+      const m = D.m[p[2]], g = D.g[p[3]], s = document.createElement("small");
+      s.textContent = (D.m.length > 1 ? T(m[0], m[1]) + " · " : "") + T(g[1], g[2]); d.appendChild(s);
+      const l = document.createElement("span"); l.className = "ca-liens"; d.appendChild(l);
+      if (p[7]) { const a = document.createElement("a"); a.href = (C.base || "/") + "fiche/" + p[6] + "/"; a.dataset.bouton = "carte-fiche"; a.textContent = T("Voir la fiche", "عرض البطاقة"); l.appendChild(a); }
+      const it = document.createElement("a"); it.href = `https://www.google.com/maps/dir/?api=1&destination=${p[0]}%2C${p[1]}`; it.rel = "noopener"; it.target = "_blank";
+      it.dataset.clic = "itineraire"; it.textContent = T("Itinéraire", "الطريق"); l.appendChild(it);
+      return d;
+    }
+    function dessiner(cadrer) {
+      if (!carte) return;
+      const g = selG ? selG.value : "", m = selM ? selM.value : "";
+      const gi = g ? D.g.findIndex(x => x[0] === g) : -1, mi = m && D.mid ? D.mid.indexOf(m) : -1;
+      const L = window.L, coul = getComputedStyle(bloc).getPropertyValue("--p").trim() || "#2B3990";
+      calque.clearLayers();
+      const vus = D.p.filter(p => (gi < 0 || p[3] === gi) && (mi < 0 || p[2] === mi));
+      for (const p of vus) L.circleMarker([p[0], p[1]], { renderer: rendu, radius: 7, color: "#fff", weight: 2, fillColor: coul, fillOpacity: .9 }).bindPopup(() => bulle(p)).addTo(calque);
+      if (cadrer && vus.length) carte.fitBounds(vus.map(p => [p[0], p[1]]), { padding: [24, 24], maxZoom: 14 });
+      dire(vus.length === 1 ? "1 établissement sur la carte." : `${vus.length} établissements sur la carte.`, `${vus.length} مؤسسة على الخريطة.`);
+      bloc.dataset.vus = String(vus.length);
+    }
+    function demarrer(clic) {
+      if (clic) compter(`bouton/${C.id || "annuaire"}-carte-ouvrir`, "Bouton carte-ouvrir");
+      if (encours) return encours;
+      finGestes();
+      dire("Chargement de la carte…", "جارٍ تحميل الخريطة…");
+      encours = Promise.all([window.chargerLeaflet(), fetch(bloc.dataset.points).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })]).then(([L, d]) => {
+        D = d; D.mid = null;
+        if (selM) D.mid = [...selM.options].map(o => o.value).filter(Boolean);   // ordre des métiers = ordre de points.json (construire.mjs)
+        zone.innerHTML = "";
+        carte = L.map(zone, { scrollWheelZoom: false, maxZoom: 18 }).setView([34.0, 9.6], 6);
+        carte.attributionControl.setPrefix('<a href="https://leafletjs.com" rel="noopener">Leaflet</a>');
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19,
+          attribution: '© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>' }).addTo(carte);
+        rendu = L.canvas({ padding: .3 }); calque = L.layerGroup().addTo(carte);
+        const h = decodeURIComponent((location.hash || "").slice(1));
+        if (selG && h && [...selG.options].some(o => o.value === h)) selG.value = h;
+        dessiner(!!(selG && selG.value) || D.p.length > 0);
+      }).catch(() => { encours = null; dire("La carte n'a pas pu s'ouvrir (connexion ?). Touchez « Afficher la carte » pour réessayer.", "تعذّر فتح الخريطة (الاتصال؟). اضغط على « اعرض الخريطة » لإعادة المحاولة.", true); });
+      return encours;
+    }
+    if (ouvrir) ouvrir.addEventListener("click", () => demarrer(true));
+    [selG, selM].forEach(s => s && s.addEventListener("change", () => { if (carte) dessiner(true); else demarrer(); }));
+    GESTES.forEach(g => window.addEventListener(g, auGeste, { passive: true }));
+    window.CARTE_ANNUAIRE = { demarrer, dessiner };   // pour les tests
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();

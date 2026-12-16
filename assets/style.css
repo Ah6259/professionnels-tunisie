@@ -421,3 +421,24 @@ h1,h2,h3{letter-spacing:-.015em}
   img.photo-metier,.hero-photo img{filter:brightness(.92)}
 }
 @media (max-width:420px){.partager{width:36px;height:36px}}
+/* ANN.CARTE (16/12/2026) : carte des établissements (page carte/). Leaflet et positions chargés au 1er geste ; la zone garde sa hauteur
+   avant et après (pas de saut de page) ; couches Leaflet isolées (règle commune du 18/10/2026, Points d'eau). Sombre et clair lisibles (§ 65). */
+.ca-filtres{display:flex;flex-wrap:wrap;gap:10px 14px;margin-bottom:12px}
+.ca-choix{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;color:var(--texte);flex:1 1 180px}
+.ca-choix select{min-height:44px;font:inherit;font-weight:600;padding:8px 10px;border:1px solid var(--ligne-forte);border-radius:10px;background:var(--carte);color:var(--texte)}
+.ca-zone{height:min(62vh,520px);min-height:320px;width:100%;border:1px solid var(--ligne);border-radius:14px;overflow:hidden;background:var(--carte-2);position:relative}
+.ca-zone .leaflet-container,.ca-zone.leaflet-container{isolation:isolate;z-index:0}
+.ca-ouvrir{all:unset;box-sizing:border-box;cursor:pointer;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+.ca-ouvrir:focus-visible{outline:3px solid var(--p);outline-offset:-3px}
+.ca-tn{height:62%;max-height:300px;width:auto}
+.ca-tn .ca-pt{fill:var(--p);fill-opacity:.85;stroke:var(--carte);stroke-width:1.5}
+.ca-statut{font-weight:700;color:var(--texte);margin:10px 0 4px;min-height:1.4em}
+.ca-statut.err{color:var(--ds-erreur)}
+.ca-zone .leaflet-control-attribution{font-size:11px;color:#333;background:rgba(255,255,255,.88)}
+.ca-zone .leaflet-control-attribution a{color:#0B57A4}
+.ca-bulle{font-size:14px;line-height:1.4;color:#1B2430;min-width:170px}
+.ca-bulle strong{display:block;font-size:15px}
+.ca-bulle small{display:block;color:#4A5563;margin:2px 0 6px}
+.ca-bulle .ca-liens{display:flex;flex-wrap:wrap;gap:6px 12px}
+.ca-bulle .ca-liens a{color:#0B57A4;font-weight:700;min-height:32px;display:inline-flex;align-items:center}
+.lien-comment a[data-bouton]{white-space:nowrap}
