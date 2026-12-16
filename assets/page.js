@@ -28,7 +28,7 @@
   // de langue (vraie adresse de l'autre page si elle existe, sinon ?lang=) ; au téléphone, seule l'autre langue reste visible (44 px)
   function langues() {
     const lien = (l, court, long) => { const a = autre(l), ici = html.lang === l;
-      return `<a ${ici ? 'aria-current="true"' : 'class="langue"'} ${ici ? "" : `href="${esc(a ? a.href : "?lang=" + l)}" `}hreflang="${l}" lang="${l}" title="${long}">${court}</a>`; };
+      return `<a ${ici ? 'aria-current="true"' : 'class="langue"'} href="${esc(ici ? location.pathname + location.search : (a ? a.href : "?lang=" + l))}" hreflang="${l}" lang="${l}" title="${long}">${court}</a>`; };
     return `<nav class="ds-langues" aria-label="${T("Langue", "اللغة")}">${lien("fr", "Fr", "Français")}${lien("ar", "ع", "العربية")}</nav>`;
   }
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
