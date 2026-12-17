@@ -6171,24 +6171,6 @@
    "annuaire": "mariage-tunisie"
   },
   {
-   "id": "ma-osm-n14498723214",
-   "source": "osm",
-   "metier": "patisserie",
-   "nom": "Dusty Sugar",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": "العوينة",
-   "adresse": "Rue du Parfum",
-   "tel": "50191318",
-   "site": null,
-   "horaires": null,
-   "lat": 36.857333,
-   "lon": 10.255417,
-   "osm": "https://www.openstreetmap.org/node/14498723214",
-   "etiq": "shop=pastry",
-   "annuaire": "mariage-tunisie"
-  },
-  {
    "id": "ma-osm-n4609455882",
    "source": "osm",
    "metier": "photographe",

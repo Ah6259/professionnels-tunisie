@@ -23,7 +23,7 @@
    "agriculture": 6824,
    "alimentation-generale": 540,
    "centre-appel": 1248,
-   "commerce-divers": 10226,
+   "commerce-divers": 10227,
    "commerce-vetements": 1510,
    "conseil": 7173,
    "cosmetique-parfumerie": 1145,
@@ -46,6 +46,6 @@
    "transport-marchandises": 639,
    "travaux-electricite": 1602
   },
-  "total": 110093
+  "total": 110094
  }
 }
