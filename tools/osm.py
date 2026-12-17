@@ -8,9 +8,14 @@ import urllib.request
 
 SERVEURS = ["https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
             "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"]   # un serveur en panne est simplement sauté
+# 17/12/2026 (relevé en panne depuis le 10/12) : essai du PC : overpass-api.de « at capacity » (502 ; il écrit aussi que l'usage
+# automatique n'est pas prévu), kumi et private.coffee renvoient une page d'erreur (base absente), mail.ru répond parfois (504 sinon),
+# overpass.openstreetmap.fr refuse (403) tout agent qui se dit « robot » (vérifié : même requête acceptée sans ce mot) : c'est un refus
+# voulu des robots, respecté (pas dans la liste, jamais contourné). Le serveur qui a répondu en dernier est essayé EN PREMIER (BON),
+# puis les autres chacun leur tour (fini « le principal un essai sur deux »).
 # 19/11/2026 (robot candidats-metiers rouge depuis le 17/11) : overpass.openstreetmap.fr répond toujours 403 à nos robots (retiré) ; les
 # autres serveurs secondaires étaient surchargés (504) alors que overpass-api.de répondait encore (lent) : le serveur PRINCIPAL est
-# réessayé un essai sur deux (essais 1, 3, 5…), les secondaires entre deux.
+# réessayé un essai sur deux (essais 1, 3, 5…), les secondaires entre deux. (Remplacé le 17/12/2026 : voir BON ci-dessous.)
 AGENT = "annuaires-tunisie/1.0 (sites gratuits pour la Tunisie ; robot de nuit)"
 
 
@@ -25,28 +30,40 @@ def reste():
     return BUDGET - (time.monotonic() - DEBUT)
 
 
-def requete(q, essais=10, verifier=None):
-    derniere = None
+BON = 0   # index du dernier serveur qui a répondu (essayé en premier)
+
+
+def serveur(i):
+    """Serveur de l'essai i (0, 1, 2…) : le dernier qui a répondu, puis les autres chacun leur tour."""
+    return SERVEURS[(BON + i) % len(SERVEURS)]
+
+
+def requete(q, essais=10, verifier=None, pause_max=60, delai=180):
+    global BON
+    erreurs = {}
     for i in range(essais):
         if reste() < 30:
-            raise RuntimeError(f"Overpass trop lent : budget de {int(BUDGET // 60)} min dépassé ({derniere})")
-        url = SERVEURS[0] if i % 2 == 0 else SERVEURS[1 + (i // 2) % (len(SERVEURS) - 1)]
+            raise RuntimeError(f"Overpass trop lent : budget de {int(BUDGET // 60)} min dépassé ({'; '.join(erreurs.values())})")
+        url = serveur(i)
         try:
             req = urllib.request.Request(url, data=urllib.parse.urlencode({"data": q}).encode(),
                                          headers={"User-Agent": AGENT, "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=min(180, max(10, reste()))) as r:
+            with urllib.request.urlopen(req, timeout=min(delai, max(10, reste()))) as r:
                 d = json.loads(r.read().decode("utf-8"))
             remarque = str(d.get("remark", ""))
             if "error" in remarque.lower() or "timed out" in remarque.lower():   # réponse tronquée par le serveur
                 raise RuntimeError("réponse incomplète : " + remarque[:120])
             if verifier and not verifier(d):
                 raise RuntimeError("réponse incomplète (contrôle du contenu)")
+            BON = SERVEURS.index(url)
             return d
         except Exception as e:  # 429 / 504 / coupure : on attend puis on change de serveur
-            derniere = e
+            erreurs[url.split('/')[2]] = f"{url.split('/')[2]} : {str(e)[:100]}"
             print(f"  essai {i + 1} ({url.split('/')[2]}) : {str(e)[:120]}", flush=True)
-            time.sleep(max(0, min(60, 8 * (i + 1), reste() - 30)))
-    raise RuntimeError(f"Overpass indisponible après {essais} essais : {derniere}")
+            if i + 1 < essais:
+                time.sleep(max(0, min(pause_max, 8 * (i + 1), reste() - 30)))
+    # toutes les erreurs (une par serveur) : de_leur_cote() reconnaît une panne des serveurs même si l'un d'eux a refusé (403)
+    raise RuntimeError(f"Overpass indisponible après {essais} essais : {'; '.join(erreurs.values())}")
 
 
 # ---------------------------------------------------------------------------------------------------------------------------
@@ -91,8 +108,9 @@ def decider(etat, robot, reussi, aujourdhui, leur_cote=False):
                      f"(rouge seulement après {PANNE_MAX_JOURS} jours)")
 
 
-def noter(racine, robot, reussi, leur_cote=False):
-    """Met à jour donnees/etat-osm.json et renvoie le code de sortie du robot (0 = vert)."""
+def noter(racine, robot, reussi, leur_cote=False, morceaux=None):
+    """Met à jour donnees/etat-osm.json et renvoie le code de sortie du robot (0 = vert).
+    morceaux = morceaux du relevé en échec (17/12/2026) : notés, réessayés EN PREMIER au passage suivant (morceaux_en_echec)."""
     import datetime as _dt
     chemin = os.path.join(racine, "donnees", "etat-osm.json")
     try:
@@ -101,6 +119,8 @@ def noter(racine, robot, reussi, leur_cote=False):
     except (OSError, ValueError):
         etat = {}
     etat, code, message = decider(etat, robot, reussi, _dt.date.today().isoformat(), leur_cote)
+    if morceaux is not None:
+        etat[robot]["morceaux_en_echec"] = sorted(morceaux) or None
     os.makedirs(os.path.dirname(chemin), exist_ok=True)
     with open(chemin, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(etat, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
@@ -115,3 +135,12 @@ def panne_en_cours(racine, robot):
             return bool(json.load(f).get(robot, {}).get("panne_depuis"))
     except (OSError, ValueError):
         return False
+
+
+def morceaux_en_echec(racine, robot):
+    """Morceaux du relevé en échec au dernier passage (à réessayer en premier)."""
+    try:
+        with open(os.path.join(racine, "donnees", "etat-osm.json"), encoding="utf-8") as f:
+            return list(json.load(f).get(robot, {}).get("morceaux_en_echec") or [])
+    except (OSError, ValueError):
+        return []

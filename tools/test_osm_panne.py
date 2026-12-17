@@ -28,7 +28,12 @@ e, c, m = O.decider({"candidats": {"panne_depuis": "2026-11-22"}}, "candidats", 
 assert c == 1, "autre erreur (de notre côté) : toujours rouge après 2 jours"
 
 # 10/12/2026 : serveurs de secours (le PC d'Ahmed est banni d'overpass-api.de) : au moins 3 serveurs, TOUS essayés en 10 essais
-essayes = {O.SERVEURS[0] if i % 2 == 0 else O.SERVEURS[1 + (i // 2) % (len(O.SERVEURS) - 1)] for i in range(10)}
+# 17/12/2026 : le dernier serveur qui a répondu d'abord, puis les autres : chacun essayé en len(SERVEURS) essais, d'où qu'on parte
+for _bon in range(len(O.SERVEURS)):
+    O.BON = _bon
+    assert {O.serveur(i) for i in range(len(O.SERVEURS))} == set(O.SERVEURS), "un serveur Overpass n'est jamais essayé"
+O.BON = 0
+essayes = {O.serveur(i) for i in range(10)}
 assert len(O.SERVEURS) >= 3 and essayes == set(O.SERVEURS), f"serveurs Overpass de secours non essayés : {set(O.SERVEURS) - essayes}"
 assert any("kumi" in s or "private.coffee" in s for s in O.SERVEURS), "serveur de secours overpass.kumi.systems / private.coffee absent"
 
@@ -71,3 +76,56 @@ print("OK : règle de panne passagère d'OpenStreetMap (12 vérifications) + ser
 # 12/12/2026 : le relevé des annuaires passe bien « de leur côté » à noter() (sinon rouge après 2 jours pour une panne des serveurs)
 _src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "releve_osm.py"), encoding="utf-8").read()
 assert _src.count("leur_cote=all(de_leur_cote(x) for x in erreurs)") == 2, "releve_osm.py : panne des serveurs Overpass = en sommeil"
+
+
+# 17/12/2026 (relevé en panne depuis le 10/12 : la grosse requête « toute la Tunisie » refusée, une petite passait) : relevé en
+# MORCEAUX, un par gouvernorat. Tests qui bloquent : (1) découpage complet = les 24 gouvernorats, toute la Tunisie, chacun avec sa
+# requête légère ; (2) un morceau en échec : ses anciennes fiches gardées à part, les morceaux réussis enregistrés, l'échec noté et
+# réessayé EN PREMIER au passage suivant.
+import releve_osm as R  # noqa: E402
+TUNISIE = {"TN-11", "TN-12", "TN-13", "TN-14", "TN-21", "TN-22", "TN-23", "TN-31", "TN-32", "TN-33", "TN-34", "TN-41", "TN-42",
+           "TN-43", "TN-51", "TN-52", "TN-53", "TN-61", "TN-71", "TN-72", "TN-73", "TN-81", "TN-82", "TN-83"}
+assert set(R.morceaux()) == TUNISIE and len(R.morceaux()) == 24, f"découpage incomplet : manque {TUNISIE - set(R.morceaux())}"
+for _iso in R.morceaux():
+    _q = R.requete_morceau(_iso)
+    assert f'area["ISO3166-2"="{_iso}"]' in _q and "(area.g)" in _q and "[timeout:" in _q and "out center tags" in _q, f"requête {_iso}"
+    assert all(x[3] in _q for x in R.filtres()), f"morceau {_iso} : un métier / une étiquette manque dans la requête"
+_L = R.filtres()
+_m, _k, _v, _ = _L[0]
+_tag = {"name": "Essai " + _m} if _v.startswith("~") else {_k: _v, "name": "Essai " + _m}
+
+
+def _rep(iso, n):
+    return {"elements": [{"type": "area", "id": 1, "tags": {"ISO3166-2": iso}}] +
+            [{"type": "node", "id": int(iso[3:]) * 100 + j, "lat": 36.0, "lon": 10.0, "tags": dict(_tag)} for j in range(n)]}
+
+
+_vus = []
+
+
+def _faux(iso, q):
+    _vus.append(iso)
+    if iso == "TN-11":
+        raise RuntimeError("HTTP Error 504: Gateway Time-out")
+    return _rep(iso, 2)
+
+
+_ok, _ko = R.releve(interroger=_faux, pause=0)
+assert set(_ok) == TUNISIE - {"TN-11"} and set(_ko) == {"TN-11"}, "morceaux réussis / en échec mal comptés"
+assert _vus.count("TN-11") == 2, "un morceau en échec doit être réessayé une 2e fois à la fin du passage"
+_anciennes = [{"id": "osm-n1", "gouvernorat": "tunis", "nom": "Ancienne Tunis"}, {"id": "osm-n2", "gouvernorat": "sfax", "nom": "Ancienne Sfax"}]
+_f = R.fusionner(_anciennes, _ok)
+assert any(f["id"] == "osm-n1" for f in _f), "morceau en échec (Tunis) : ses anciennes fiches doivent être gardées"
+assert not any(f["id"] == "osm-n2" for f in _f), "morceau réussi (Sfax) : l'ancienne liste doit être remplacée par le relevé"
+assert len(_f) == 1 + 2 * 23 and len({f["id"] for f in _f}) == len(_f), "fusion : fiches perdues ou en double"
+assert all(f["gouvernorat"] == R.PAR_ISO[f"TN-{f['id'][5:7]}"][1] for f in _f if f["id"] != "osm-n1"), "fiche rangée dans le mauvais gouvernorat"
+_vus.clear()
+R.releve(en_premier=["TN-11"], interroger=_faux, pause=0)
+assert _vus[0] == "TN-11", "le morceau en échec au passage précédent doit être réessayé EN PREMIER"
+import tempfile  # noqa: E402
+with tempfile.TemporaryDirectory() as _d:
+    O.noter(_d, "releve", False, leur_cote=True, morceaux={"TN-11": "504"})
+    assert O.morceaux_en_echec(_d, "releve") == ["TN-11"], "morceau en échec non noté dans etat-osm.json"
+    O.noter(_d, "releve", True, morceaux=[])
+    assert O.morceaux_en_echec(_d, "releve") == [], "relevé complet : liste des morceaux en échec non vidée"
+print("OK : relevé OSM en 24 morceaux (toute la Tunisie), morceau en échec gardé à part et réessayé en premier")
