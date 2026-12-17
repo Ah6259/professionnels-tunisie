@@ -15,7 +15,8 @@
    "horaires": null,
    "lat": 36.89948,
    "lon": 10.12249,
-   "osm": "https://www.openstreetmap.org/node/2390119980"
+   "osm": "https://www.openstreetmap.org/node/2390119980",
+   "etiq": "brand=5àsec shop=dry_cleaning"
   },
   {
    "id": "osm-n3967226701",
@@ -31,7 +32,8 @@
    "horaires": null,
    "lat": 36.834176,
    "lon": 10.108648,
-   "osm": "https://www.openstreetmap.org/node/3967226701"
+   "osm": "https://www.openstreetmap.org/node/3967226701",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n6498956070",
@@ -47,7 +49,8 @@
    "horaires": null,
    "lat": 36.869406,
    "lon": 10.227896,
-   "osm": "https://www.openstreetmap.org/node/6498956070"
+   "osm": "https://www.openstreetmap.org/node/6498956070",
+   "etiq": "brand=ASB Bank"
   },
   {
    "id": "osm-n8944629289",
@@ -63,7 +66,8 @@
    "horaires": null,
    "lat": 36.85972,
    "lon": 10.190176,
-   "osm": "https://www.openstreetmap.org/node/8944629289"
+   "osm": "https://www.openstreetmap.org/node/8944629289",
+   "etiq": "shop=furniture"
   },
   {
    "id": "osm-n5018077521",
@@ -79,7 +83,8 @@
    "horaires": null,
    "lat": 36.903953,
    "lon": 10.187057,
-   "osm": "https://www.openstreetmap.org/node/5018077521"
+   "osm": "https://www.openstreetmap.org/node/5018077521",
+   "etiq": "craft=shoemaker"
   },
   {
    "id": "osm-n8941964321",
@@ -95,7 +100,8 @@
    "horaires": null,
    "lat": 36.858956,
    "lon": 10.191031,
-   "osm": "https://www.openstreetmap.org/node/8941964321"
+   "osm": "https://www.openstreetmap.org/node/8941964321",
+   "etiq": "shop=optician"
   },
   {
    "id": "osm-n6498956063",
@@ -143,7 +149,8 @@
    "horaires": null,
    "lat": 36.850487,
    "lon": 10.207171,
-   "osm": "https://www.openstreetmap.org/way/674269136"
+   "osm": "https://www.openstreetmap.org/way/674269136",
+   "etiq": "shop=car"
   },
   {
    "id": "osm-n6575428109",
@@ -175,7 +182,8 @@
    "horaires": null,
    "lat": 36.906862,
    "lon": 10.109765,
-   "osm": "https://www.openstreetmap.org/node/9382632734"
+   "osm": "https://www.openstreetmap.org/node/9382632734",
+   "etiq": "brand=Agil operator=الشركة الوطنية لتوزيع البترول"
   },
   {
    "id": "osm-w152926841",
@@ -191,7 +199,8 @@
    "horaires": "Mo-Su,PH 08:00+",
    "lat": 36.85922,
    "lon": 10.165969,
-   "osm": "https://www.openstreetmap.org/way/152926841"
+   "osm": "https://www.openstreetmap.org/way/152926841",
+   "etiq": "brand=عجيل"
   },
   {
    "id": "osm-n3867332790",
@@ -207,7 +216,8 @@
    "horaires": null,
    "lat": 36.840024,
    "lon": 10.102902,
-   "osm": "https://www.openstreetmap.org/node/3867332790"
+   "osm": "https://www.openstreetmap.org/node/3867332790",
+   "etiq": "shop=chemist"
   },
   {
    "id": "osm-n3839546821",
@@ -223,7 +233,8 @@
    "horaires": null,
    "lat": 36.835583,
    "lon": 10.106192,
-   "osm": "https://www.openstreetmap.org/node/3839546821"
+   "osm": "https://www.openstreetmap.org/node/3839546821",
+   "etiq": "shop=hairdresser"
   },
   {
    "id": "osm-n3881888860",
@@ -239,7 +250,8 @@
    "horaires": null,
    "lat": 36.837041,
    "lon": 10.098508,
-   "osm": "https://www.openstreetmap.org/node/3881888860"
+   "osm": "https://www.openstreetmap.org/node/3881888860",
+   "etiq": "shop=hardware"
   },
   {
    "id": "osm-n3873120968",
@@ -255,7 +267,8 @@
    "horaires": null,
    "lat": 36.83967,
    "lon": 10.103271,
-   "osm": "https://www.openstreetmap.org/node/3873120968"
+   "osm": "https://www.openstreetmap.org/node/3873120968",
+   "etiq": "shop=shoes"
   },
   {
    "id": "osm-n1887107431",
@@ -287,7 +300,8 @@
    "horaires": null,
    "lat": 36.899251,
    "lon": 10.122163,
-   "osm": "https://www.openstreetmap.org/node/2390119547"
+   "osm": "https://www.openstreetmap.org/node/2390119547",
+   "etiq": "brand=Aldo shop=shoes"
   },
   {
    "id": "osm-n5128661722",
@@ -303,7 +317,8 @@
    "horaires": null,
    "lat": 36.855677,
    "lon": 10.142494,
-   "osm": "https://www.openstreetmap.org/node/5128661722"
+   "osm": "https://www.openstreetmap.org/node/5128661722",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n14170446391",
@@ -319,7 +334,8 @@
    "horaires": null,
    "lat": 36.856136,
    "lon": 10.142261,
-   "osm": "https://www.openstreetmap.org/node/14170446391"
+   "osm": "https://www.openstreetmap.org/node/14170446391",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-w389414499",
@@ -335,7 +351,8 @@
    "horaires": null,
    "lat": 36.836981,
    "lon": 10.114268,
-   "osm": "https://www.openstreetmap.org/way/389414499"
+   "osm": "https://www.openstreetmap.org/way/389414499",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n3860826451",
@@ -351,7 +368,8 @@
    "horaires": null,
    "lat": 36.838267,
    "lon": 10.100842,
-   "osm": "https://www.openstreetmap.org/node/3860826451"
+   "osm": "https://www.openstreetmap.org/node/3860826451",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-n2686875188",
@@ -367,7 +385,8 @@
    "horaires": null,
    "lat": 37.05879,
    "lon": 10.109951,
-   "osm": "https://www.openstreetmap.org/node/2686875188"
+   "osm": "https://www.openstreetmap.org/node/2686875188",
+   "etiq": "operator=بنك الأمان"
   },
   {
    "id": "osm-n6498956072",
@@ -383,7 +402,8 @@
    "horaires": null,
    "lat": 36.865509,
    "lon": 10.2198,
-   "osm": "https://www.openstreetmap.org/node/6498956072"
+   "osm": "https://www.openstreetmap.org/node/6498956072",
+   "etiq": "brand=AMEN operator=بنك الأمان"
   },
   {
    "id": "osm-w677649404",
@@ -399,7 +419,8 @@
    "horaires": null,
    "lat": 36.855262,
    "lon": 10.208747,
-   "osm": "https://www.openstreetmap.org/way/677649404"
+   "osm": "https://www.openstreetmap.org/way/677649404",
+   "etiq": "brand=بنك الأمان operator=بنك الأمان"
   },
   {
    "id": "osm-n1455877943",
@@ -415,7 +436,8 @@
    "horaires": null,
    "lat": 36.850008,
    "lon": 10.176003,
-   "osm": "https://www.openstreetmap.org/node/1455877943"
+   "osm": "https://www.openstreetmap.org/node/1455877943",
+   "etiq": "operator=بنك الأمان"
   },
   {
    "id": "osm-n8944356379",
@@ -479,7 +501,8 @@
    "horaires": null,
    "lat": 36.85588,
    "lon": 10.159849,
-   "osm": "https://www.openstreetmap.org/node/1900267002"
+   "osm": "https://www.openstreetmap.org/node/1900267002",
+   "etiq": "cuisine=coffee_shop"
   },
   {
    "id": "osm-n1887107450",
@@ -495,7 +518,8 @@
    "horaires": null,
    "lat": 36.856917,
    "lon": 10.16083,
-   "osm": "https://www.openstreetmap.org/node/1887107450"
+   "osm": "https://www.openstreetmap.org/node/1887107450",
+   "etiq": "cuisine=coffee_shop"
   },
   {
    "id": "osm-n7468425214",
@@ -511,7 +535,25 @@
    "horaires": null,
    "lat": 36.876615,
    "lon": 10.185777,
-   "osm": "https://www.openstreetmap.org/node/7468425214"
+   "osm": "https://www.openstreetmap.org/node/7468425214",
+   "etiq": "brand=Agil"
+  },
+  {
+   "id": "osm-n14490942264",
+   "source": "osm",
+   "metier": "clinique",
+   "nom": "Ariana Eye Clinic - مصحة أريانة للعيون",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.851761,
+   "lon": 10.183727,
+   "osm": "https://www.openstreetmap.org/node/14490942264",
+   "etiq": "healthcare:speciality=abortion"
   },
   {
    "id": "osm-n9059598202",
@@ -527,7 +569,8 @@
    "horaires": null,
    "lat": 36.859829,
    "lon": 10.190364,
-   "osm": "https://www.openstreetmap.org/node/9059598202"
+   "osm": "https://www.openstreetmap.org/node/9059598202",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8941967295",
@@ -575,7 +618,8 @@
    "horaires": null,
    "lat": 36.865326,
    "lon": 10.2193,
-   "osm": "https://www.openstreetmap.org/node/6498956074"
+   "osm": "https://www.openstreetmap.org/node/6498956074",
+   "etiq": "brand=البنك العربي لتونس operator=البنك العربي لتونس"
   },
   {
    "id": "osm-n8944440277",
@@ -591,7 +635,8 @@
    "horaires": null,
    "lat": 36.860192,
    "lon": 10.189676,
-   "osm": "https://www.openstreetmap.org/node/8944440277"
+   "osm": "https://www.openstreetmap.org/node/8944440277",
+   "etiq": "craft=electronics_repair"
   },
   {
    "id": "osm-n1457650211",
@@ -655,7 +700,8 @@
    "horaires": null,
    "lat": 36.839751,
    "lon": 10.115486,
-   "osm": "https://www.openstreetmap.org/node/866761868"
+   "osm": "https://www.openstreetmap.org/node/866761868",
+   "etiq": "operator=Attijari Bank"
   },
   {
    "id": "osm-n1455877951",
@@ -671,7 +717,8 @@
    "horaires": null,
    "lat": 36.846454,
    "lon": 10.167588,
-   "osm": "https://www.openstreetmap.org/node/1455877951"
+   "osm": "https://www.openstreetmap.org/node/1455877951",
+   "etiq": "brand=التجاري بنك"
   },
   {
    "id": "osm-n1455877960",
@@ -687,7 +734,8 @@
    "horaires": null,
    "lat": 36.848967,
    "lon": 10.173457,
-   "osm": "https://www.openstreetmap.org/node/1455877960"
+   "osm": "https://www.openstreetmap.org/node/1455877960",
+   "etiq": "operator=التجاري بنك"
   },
   {
    "id": "osm-n2291235349",
@@ -703,7 +751,8 @@
    "horaires": null,
    "lat": 36.856461,
    "lon": 10.160051,
-   "osm": "https://www.openstreetmap.org/node/2291235349"
+   "osm": "https://www.openstreetmap.org/node/2291235349",
+   "etiq": "operator=التجاري بنك"
   },
   {
    "id": "osm-n4512305592",
@@ -719,7 +768,8 @@
    "horaires": "Mo-Fr 08:00-16:00",
    "lat": 36.849317,
    "lon": 10.174531,
-   "osm": "https://www.openstreetmap.org/node/4512305592"
+   "osm": "https://www.openstreetmap.org/node/4512305592",
+   "etiq": "operator=التجاري بنك"
   },
   {
    "id": "osm-n5268601897",
@@ -783,7 +833,8 @@
    "horaires": null,
    "lat": 36.85713,
    "lon": 10.188749,
-   "osm": "https://www.openstreetmap.org/node/8941296537"
+   "osm": "https://www.openstreetmap.org/node/8941296537",
+   "etiq": "brand=Attijariwafa Bank"
   },
   {
    "id": "osm-n5287343727",
@@ -831,7 +882,8 @@
    "horaires": null,
    "lat": 36.863581,
    "lon": 10.270089,
-   "osm": "https://www.openstreetmap.org/node/9026989931"
+   "osm": "https://www.openstreetmap.org/node/9026989931",
+   "etiq": "shop=hairdresser"
   },
   {
    "id": "osm-n3262987607",
@@ -847,7 +899,8 @@
    "horaires": null,
    "lat": 36.883815,
    "lon": 10.184762,
-   "osm": "https://www.openstreetmap.org/node/3262987607"
+   "osm": "https://www.openstreetmap.org/node/3262987607",
+   "etiq": "brand=عزيزة operator=مجموعة سلامة shop=supermarket"
   },
   {
    "id": "osm-n3866008804",
@@ -863,7 +916,8 @@
    "horaires": null,
    "lat": 36.838094,
    "lon": 10.111917,
-   "osm": "https://www.openstreetmap.org/node/3866008804"
+   "osm": "https://www.openstreetmap.org/node/3866008804",
+   "etiq": "brand=عزيزة operator=مجموعة سلامة shop=supermarket"
   },
   {
    "id": "osm-n6356377686",
@@ -879,7 +933,8 @@
    "horaires": null,
    "lat": 36.899198,
    "lon": 10.183914,
-   "osm": "https://www.openstreetmap.org/node/6356377686"
+   "osm": "https://www.openstreetmap.org/node/6356377686",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-n11257629432",
@@ -895,7 +950,8 @@
    "horaires": null,
    "lat": 36.88168,
    "lon": 10.189933,
-   "osm": "https://www.openstreetmap.org/node/11257629432"
+   "osm": "https://www.openstreetmap.org/node/11257629432",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-n2390119548",
@@ -909,8 +965,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 36.900925,
-   "lon": 10.124564,
+   "lat": 36.900968,
+   "lon": 10.124575,
    "osm": "https://www.openstreetmap.org/node/2390119548"
   },
   {
@@ -941,9 +997,10 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 36.900836,
-   "lon": 10.124203,
-   "osm": "https://www.openstreetmap.org/node/2390119549"
+   "lat": 36.900852,
+   "lon": 10.12418,
+   "osm": "https://www.openstreetmap.org/node/2390119549",
+   "etiq": "cuisine=burger brand=Baguette & Baguette"
   },
   {
    "id": "osm-n6345019188",
@@ -975,7 +1032,8 @@
    "horaires": null,
    "lat": 36.86282,
    "lon": 10.270289,
-   "osm": "https://www.openstreetmap.org/node/9021872118"
+   "osm": "https://www.openstreetmap.org/node/9021872118",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n4646706292",
@@ -1007,7 +1065,8 @@
    "horaires": null,
    "lat": 36.89955,
    "lon": 10.12259,
-   "osm": "https://www.openstreetmap.org/node/2390119550"
+   "osm": "https://www.openstreetmap.org/node/2390119550",
+   "etiq": "shop=optician"
   },
   {
    "id": "osm-n4354437601",
@@ -1023,7 +1082,8 @@
    "horaires": null,
    "lat": 36.859508,
    "lon": 10.162717,
-   "osm": "https://www.openstreetmap.org/node/4354437601"
+   "osm": "https://www.openstreetmap.org/node/4354437601",
+   "etiq": "cuisine=japanese"
   },
   {
    "id": "osm-n4916785154",
@@ -1055,7 +1115,8 @@
    "horaires": null,
    "lat": 36.899291,
    "lon": 10.121848,
-   "osm": "https://www.openstreetmap.org/node/2390119551"
+   "osm": "https://www.openstreetmap.org/node/2390119551",
+   "etiq": "brand=BIAT operator=Banque Internationale Arabe de Tunisie (BIAT)"
   },
   {
    "id": "osm-n1457650215",
@@ -1071,7 +1132,8 @@
    "horaires": null,
    "lat": 36.855663,
    "lon": 10.178538,
-   "osm": "https://www.openstreetmap.org/node/1457650215"
+   "osm": "https://www.openstreetmap.org/node/1457650215",
+   "etiq": "brand=مصرف الزيتونة"
   },
   {
    "id": "osm-n6240478433",
@@ -1087,7 +1149,8 @@
    "horaires": null,
    "lat": 36.853323,
    "lon": 10.185397,
-   "osm": "https://www.openstreetmap.org/node/6240478433"
+   "osm": "https://www.openstreetmap.org/node/6240478433",
+   "etiq": "brand=مصرف الزيتونة"
   },
   {
    "id": "osm-n6314605565",
@@ -1103,7 +1166,8 @@
    "horaires": null,
    "lat": 36.853362,
    "lon": 10.204399,
-   "osm": "https://www.openstreetmap.org/node/6314605565"
+   "osm": "https://www.openstreetmap.org/node/6314605565",
+   "etiq": "brand=مصرف الزيتونة operator=مصرف الزيتونة"
   },
   {
    "id": "osm-n3926228650",
@@ -1119,7 +1183,8 @@
    "horaires": null,
    "lat": 36.834655,
    "lon": 10.102038,
-   "osm": "https://www.openstreetmap.org/node/3926228650"
+   "osm": "https://www.openstreetmap.org/node/3926228650",
+   "etiq": "shop=shoes"
   },
   {
    "id": "osm-n3926258475",
@@ -1135,7 +1200,8 @@
    "horaires": null,
    "lat": 36.829636,
    "lon": 10.111657,
-   "osm": "https://www.openstreetmap.org/node/3926258475"
+   "osm": "https://www.openstreetmap.org/node/3926258475",
+   "etiq": "shop=shoes"
   },
   {
    "id": "osm-n8941437006",
@@ -1151,7 +1217,8 @@
    "horaires": null,
    "lat": 36.858271,
    "lon": 10.191691,
-   "osm": "https://www.openstreetmap.org/node/8941437006"
+   "osm": "https://www.openstreetmap.org/node/8941437006",
+   "etiq": "shop=appliance"
   },
   {
    "id": "osm-w389410993",
@@ -1167,7 +1234,8 @@
    "horaires": null,
    "lat": 36.838798,
    "lon": 10.116589,
-   "osm": "https://www.openstreetmap.org/way/389410993"
+   "osm": "https://www.openstreetmap.org/way/389410993",
+   "etiq": "shop=electronics"
   },
   {
    "id": "osm-n4299027209",
@@ -1199,7 +1267,8 @@
    "horaires": null,
    "lat": 36.851921,
    "lon": 10.207054,
-   "osm": "https://www.openstreetmap.org/node/1037118976"
+   "osm": "https://www.openstreetmap.org/node/1037118976",
+   "etiq": "brand=BMW shop=car"
   },
   {
    "id": "osm-n3839726231",
@@ -1231,7 +1300,8 @@
    "horaires": null,
    "lat": 36.860179,
    "lon": 10.191908,
-   "osm": "https://www.openstreetmap.org/node/9074434669"
+   "osm": "https://www.openstreetmap.org/node/9074434669",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n2390119554",
@@ -1247,7 +1317,8 @@
    "horaires": null,
    "lat": 36.899921,
    "lon": 10.123402,
-   "osm": "https://www.openstreetmap.org/node/2390119554"
+   "osm": "https://www.openstreetmap.org/node/2390119554",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n2390119553",
@@ -1263,7 +1334,8 @@
    "horaires": null,
    "lat": 36.900742,
    "lon": 10.124087,
-   "osm": "https://www.openstreetmap.org/node/2390119553"
+   "osm": "https://www.openstreetmap.org/node/2390119553",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944189797",
@@ -1279,7 +1351,8 @@
    "horaires": null,
    "lat": 36.858662,
    "lon": 10.194695,
-   "osm": "https://www.openstreetmap.org/node/8944189797"
+   "osm": "https://www.openstreetmap.org/node/8944189797",
+   "etiq": "shop=interior_decoration"
   },
   {
    "id": "osm-n2390119555",
@@ -1295,7 +1368,8 @@
    "horaires": null,
    "lat": 36.900192,
    "lon": 10.123798,
-   "osm": "https://www.openstreetmap.org/node/2390119555"
+   "osm": "https://www.openstreetmap.org/node/2390119555",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-w384816151",
@@ -1327,7 +1401,8 @@
    "horaires": null,
    "lat": 36.863011,
    "lon": 10.276284,
-   "osm": "https://www.openstreetmap.org/node/5188357719"
+   "osm": "https://www.openstreetmap.org/node/5188357719",
+   "etiq": "operator=بنك تونس العربي الدولي"
   },
   {
    "id": "osm-n5396452928",
@@ -1343,7 +1418,8 @@
    "horaires": null,
    "lat": 36.852998,
    "lon": 10.205048,
-   "osm": "https://www.openstreetmap.org/node/5396452928"
+   "osm": "https://www.openstreetmap.org/node/5396452928",
+   "etiq": "brand=بنك تونس العربي الدولي operator=بنك تونس العربي الدولي"
   },
   {
    "id": "osm-n6498956079",
@@ -1359,7 +1435,8 @@
    "horaires": null,
    "lat": 36.862086,
    "lon": 10.210828,
-   "osm": "https://www.openstreetmap.org/node/6498956079"
+   "osm": "https://www.openstreetmap.org/node/6498956079",
+   "etiq": "brand=بنك تونس العربي الدولي operator=بنك تونس العربي الدولي"
   },
   {
    "id": "osm-n7525942635",
@@ -1375,7 +1452,8 @@
    "horaires": null,
    "lat": 36.858376,
    "lon": 10.192066,
-   "osm": "https://www.openstreetmap.org/node/7525942635"
+   "osm": "https://www.openstreetmap.org/node/7525942635",
+   "etiq": "brand=بنك تونس العربي الدولي operator=بنك تونس العربي الدولي"
   },
   {
    "id": "osm-n3839546819",
@@ -1391,7 +1469,8 @@
    "horaires": null,
    "lat": 36.835423,
    "lon": 10.105884,
-   "osm": "https://www.openstreetmap.org/node/3839546819"
+   "osm": "https://www.openstreetmap.org/node/3839546819",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n3839546820",
@@ -1407,7 +1486,8 @@
    "horaires": null,
    "lat": 36.835536,
    "lon": 10.106035,
-   "osm": "https://www.openstreetmap.org/node/3839546820"
+   "osm": "https://www.openstreetmap.org/node/3839546820",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n3839546822",
@@ -1423,7 +1503,8 @@
    "horaires": null,
    "lat": 36.835647,
    "lon": 10.106289,
-   "osm": "https://www.openstreetmap.org/node/3839546822"
+   "osm": "https://www.openstreetmap.org/node/3839546822",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n3855238005",
@@ -1439,7 +1520,8 @@
    "horaires": null,
    "lat": 36.835519,
    "lon": 10.106484,
-   "osm": "https://www.openstreetmap.org/node/3855238005"
+   "osm": "https://www.openstreetmap.org/node/3855238005",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n3855238014",
@@ -1455,7 +1537,8 @@
    "horaires": null,
    "lat": 36.835195,
    "lon": 10.105851,
-   "osm": "https://www.openstreetmap.org/node/3855238014"
+   "osm": "https://www.openstreetmap.org/node/3855238014",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n3855238031",
@@ -1471,7 +1554,8 @@
    "horaires": null,
    "lat": 36.835336,
    "lon": 10.106111,
-   "osm": "https://www.openstreetmap.org/node/3855238031"
+   "osm": "https://www.openstreetmap.org/node/3855238031",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n3855238032",
@@ -1487,7 +1571,8 @@
    "horaires": null,
    "lat": 36.835416,
    "lon": 10.106266,
-   "osm": "https://www.openstreetmap.org/node/3855238032"
+   "osm": "https://www.openstreetmap.org/node/3855238032",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n3855238033",
@@ -1503,7 +1588,8 @@
    "horaires": null,
    "lat": 36.835446,
    "lon": 10.106328,
-   "osm": "https://www.openstreetmap.org/node/3855238033"
+   "osm": "https://www.openstreetmap.org/node/3855238033",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n3855238034",
@@ -1519,7 +1605,8 @@
    "horaires": null,
    "lat": 36.835479,
    "lon": 10.1064,
-   "osm": "https://www.openstreetmap.org/node/3855238034"
+   "osm": "https://www.openstreetmap.org/node/3855238034",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n9074343052",
@@ -1535,7 +1622,8 @@
    "horaires": null,
    "lat": 36.859996,
    "lon": 10.191671,
-   "osm": "https://www.openstreetmap.org/node/9074343052"
+   "osm": "https://www.openstreetmap.org/node/9074343052",
+   "etiq": "shop=jewelry"
   },
   {
    "id": "osm-n8944169102",
@@ -1551,7 +1639,8 @@
    "horaires": null,
    "lat": 36.857507,
    "lon": 10.188743,
-   "osm": "https://www.openstreetmap.org/node/8944169102"
+   "osm": "https://www.openstreetmap.org/node/8944169102",
+   "etiq": "shop=jewelry"
   },
   {
    "id": "osm-n8998551924",
@@ -1567,7 +1656,8 @@
    "horaires": null,
    "lat": 36.859528,
    "lon": 10.190528,
-   "osm": "https://www.openstreetmap.org/node/8998551924"
+   "osm": "https://www.openstreetmap.org/node/8998551924",
+   "etiq": "shop=jewelry"
   },
   {
    "id": "osm-n8944154483",
@@ -1583,7 +1673,8 @@
    "horaires": null,
    "lat": 36.859187,
    "lon": 10.18856,
-   "osm": "https://www.openstreetmap.org/node/8944154483"
+   "osm": "https://www.openstreetmap.org/node/8944154483",
+   "etiq": "shop=jewelry"
   },
   {
    "id": "osm-n8998986329",
@@ -1599,7 +1690,8 @@
    "horaires": null,
    "lat": 36.860794,
    "lon": 10.191748,
-   "osm": "https://www.openstreetmap.org/node/8998986329"
+   "osm": "https://www.openstreetmap.org/node/8998986329",
+   "etiq": "shop=jewelry"
   },
   {
    "id": "osm-n8941976854",
@@ -1615,7 +1707,8 @@
    "horaires": null,
    "lat": 36.85937,
    "lon": 10.191577,
-   "osm": "https://www.openstreetmap.org/node/8941976854"
+   "osm": "https://www.openstreetmap.org/node/8941976854",
+   "etiq": "shop=jewelry"
   },
   {
    "id": "osm-n3843896286",
@@ -1631,7 +1724,8 @@
    "horaires": null,
    "lat": 36.841967,
    "lon": 10.10161,
-   "osm": "https://www.openstreetmap.org/node/3843896286"
+   "osm": "https://www.openstreetmap.org/node/3843896286",
+   "etiq": "shop=books"
   },
   {
    "id": "osm-n3839474056",
@@ -1647,7 +1741,8 @@
    "horaires": null,
    "lat": 36.835766,
    "lon": 10.106515,
-   "osm": "https://www.openstreetmap.org/node/3839474056"
+   "osm": "https://www.openstreetmap.org/node/3839474056",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n5752159422",
@@ -1679,7 +1774,8 @@
    "horaires": null,
    "lat": 36.844539,
    "lon": 10.168394,
-   "osm": "https://www.openstreetmap.org/node/1455877967"
+   "osm": "https://www.openstreetmap.org/node/1455877967",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n2390119556",
@@ -1695,7 +1791,8 @@
    "horaires": null,
    "lat": 36.900298,
    "lon": 10.123688,
-   "osm": "https://www.openstreetmap.org/node/2390119556"
+   "osm": "https://www.openstreetmap.org/node/2390119556",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-w674269139",
@@ -1711,7 +1808,8 @@
    "horaires": null,
    "lat": 36.854121,
    "lon": 10.203789,
-   "osm": "https://www.openstreetmap.org/way/674269139"
+   "osm": "https://www.openstreetmap.org/way/674269139",
+   "etiq": "brand=BMW shop=car"
   },
   {
    "id": "osm-n8944189796",
@@ -1727,7 +1825,8 @@
    "horaires": null,
    "lat": 36.85864,
    "lon": 10.194484,
-   "osm": "https://www.openstreetmap.org/node/8944189796"
+   "osm": "https://www.openstreetmap.org/node/8944189796",
+   "etiq": "cuisine=pizza"
   },
   {
    "id": "osm-n7314559285",
@@ -1743,7 +1842,8 @@
    "horaires": "Mo-Su 06:30-22:00",
    "lat": 36.862048,
    "lon": 10.170291,
-   "osm": "https://www.openstreetmap.org/node/7314559285"
+   "osm": "https://www.openstreetmap.org/node/7314559285",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n8941964376",
@@ -1759,7 +1859,8 @@
    "horaires": null,
    "lat": 36.859006,
    "lon": 10.191632,
-   "osm": "https://www.openstreetmap.org/node/8941964376"
+   "osm": "https://www.openstreetmap.org/node/8941964376",
+   "etiq": "shop=coffee"
   },
   {
    "id": "osm-n9021872124",
@@ -1775,7 +1876,8 @@
    "horaires": null,
    "lat": 36.86259,
    "lon": 10.271314,
-   "osm": "https://www.openstreetmap.org/node/9021872124"
+   "osm": "https://www.openstreetmap.org/node/9021872124",
+   "etiq": "shop=butcher"
   },
   {
    "id": "osm-n3841893521",
@@ -1791,7 +1893,8 @@
    "horaires": null,
    "lat": 36.842725,
    "lon": 10.10095,
-   "osm": "https://www.openstreetmap.org/node/3841893521"
+   "osm": "https://www.openstreetmap.org/node/3841893521",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n1037430351",
@@ -1807,7 +1910,8 @@
    "horaires": null,
    "lat": 36.889784,
    "lon": 10.173235,
-   "osm": "https://www.openstreetmap.org/node/1037430351"
+   "osm": "https://www.openstreetmap.org/node/1037430351",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n1893389035",
@@ -1823,7 +1927,8 @@
    "horaires": null,
    "lat": 36.85721,
    "lon": 10.161034,
-   "osm": "https://www.openstreetmap.org/node/1893389035"
+   "osm": "https://www.openstreetmap.org/node/1893389035",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n1893389034",
@@ -1839,7 +1944,8 @@
    "horaires": null,
    "lat": 36.85579,
    "lon": 10.158977,
-   "osm": "https://www.openstreetmap.org/node/1893389034"
+   "osm": "https://www.openstreetmap.org/node/1893389034",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n8944629246",
@@ -1855,7 +1961,8 @@
    "horaires": null,
    "lat": 36.859619,
    "lon": 10.189535,
-   "osm": "https://www.openstreetmap.org/node/8944629246"
+   "osm": "https://www.openstreetmap.org/node/8944629246",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n5501171722",
@@ -1871,7 +1978,8 @@
    "horaires": null,
    "lat": 36.907715,
    "lon": 10.041318,
-   "osm": "https://www.openstreetmap.org/node/5501171722"
+   "osm": "https://www.openstreetmap.org/node/5501171722",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n3850095820",
@@ -1887,7 +1995,8 @@
    "horaires": null,
    "lat": 36.833224,
    "lon": 10.104106,
-   "osm": "https://www.openstreetmap.org/node/3850095820"
+   "osm": "https://www.openstreetmap.org/node/3850095820",
+   "etiq": "shop=shoes"
   },
   {
    "id": "osm-n3856696273",
@@ -1903,7 +2012,8 @@
    "horaires": null,
    "lat": 36.832883,
    "lon": 10.10458,
-   "osm": "https://www.openstreetmap.org/node/3856696273"
+   "osm": "https://www.openstreetmap.org/node/3856696273",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n3850061545",
@@ -1919,7 +2029,8 @@
    "horaires": null,
    "lat": 36.833402,
    "lon": 10.103898,
-   "osm": "https://www.openstreetmap.org/node/3850061545"
+   "osm": "https://www.openstreetmap.org/node/3850061545",
+   "etiq": "shop=shoes"
   },
   {
    "id": "osm-n3850061544",
@@ -1935,7 +2046,8 @@
    "horaires": null,
    "lat": 36.8335,
    "lon": 10.103745,
-   "osm": "https://www.openstreetmap.org/node/3850061544"
+   "osm": "https://www.openstreetmap.org/node/3850061544",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-w48419511",
@@ -1951,7 +2063,8 @@
    "horaires": null,
    "lat": 36.903742,
    "lon": 10.113774,
-   "osm": "https://www.openstreetmap.org/way/48419511"
+   "osm": "https://www.openstreetmap.org/way/48419511",
+   "etiq": "shop=doityourself"
   },
   {
    "id": "osm-w101405282",
@@ -1967,7 +2080,8 @@
    "horaires": null,
    "lat": 36.904524,
    "lon": 10.113247,
-   "osm": "https://www.openstreetmap.org/way/101405282"
+   "osm": "https://www.openstreetmap.org/way/101405282",
+   "etiq": "shop=doityourself"
   },
   {
    "id": "osm-n10747751084",
@@ -2000,6 +2114,22 @@
    "lat": 36.899745,
    "lon": 10.12249,
    "osm": "https://www.openstreetmap.org/node/2390119557"
+  },
+  {
+   "id": "osm-w208861384",
+   "source": "osm",
+   "metier": "ecole-privee",
+   "nom": "British International School of Tunis",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": "La Soukra",
+   "adresse": "49 Rue du Parc",
+   "tel": "71865682",
+   "site": "https://www.bistunis.com/",
+   "horaires": null,
+   "lat": 36.869144,
+   "lon": 10.259292,
+   "osm": "https://www.openstreetmap.org/way/208861384"
   },
   {
    "id": "osm-n1887107444",
@@ -2047,7 +2177,8 @@
    "horaires": null,
    "lat": 36.901994,
    "lon": 10.18565,
-   "osm": "https://www.openstreetmap.org/node/10747735659"
+   "osm": "https://www.openstreetmap.org/node/10747735659",
+   "etiq": "cuisine=pizza;burger;dessert"
   },
   {
    "id": "osm-n6240478440",
@@ -2063,7 +2194,8 @@
    "horaires": null,
    "lat": 36.850414,
    "lon": 10.182824,
-   "osm": "https://www.openstreetmap.org/node/6240478440"
+   "osm": "https://www.openstreetmap.org/node/6240478440",
+   "etiq": "brand=Banque de Tunisie operator=البنك التونسي"
   },
   {
    "id": "osm-n6314605571",
@@ -2079,7 +2211,8 @@
    "horaires": null,
    "lat": 36.854805,
    "lon": 10.205064,
-   "osm": "https://www.openstreetmap.org/node/6314605571"
+   "osm": "https://www.openstreetmap.org/node/6314605571",
+   "etiq": "brand=Banque de Tunisie operator=البنك التونسي"
   },
   {
    "id": "osm-n6498956077",
@@ -2095,7 +2228,8 @@
    "horaires": null,
    "lat": 36.863582,
    "lon": 10.215803,
-   "osm": "https://www.openstreetmap.org/node/6498956077"
+   "osm": "https://www.openstreetmap.org/node/6498956077",
+   "etiq": "brand=BTK"
   },
   {
    "id": "osm-n483149747",
@@ -2191,7 +2325,8 @@
    "horaires": null,
    "lat": 36.899234,
    "lon": 10.183938,
-   "osm": "https://www.openstreetmap.org/node/13788009391"
+   "osm": "https://www.openstreetmap.org/node/13788009391",
+   "etiq": "healthcare:speciality=dentist operator=Dr Ferjani Amir"
   },
   {
    "id": "osm-n14294673295",
@@ -2367,7 +2502,8 @@
    "horaires": null,
    "lat": 36.839551,
    "lon": 10.103785,
-   "osm": "https://www.openstreetmap.org/way/383589988"
+   "osm": "https://www.openstreetmap.org/way/383589988",
+   "etiq": "shop=coffee"
   },
   {
    "id": "osm-n6240478434",
@@ -2639,7 +2775,8 @@
    "horaires": null,
    "lat": 36.858758,
    "lon": 10.161794,
-   "osm": "https://www.openstreetmap.org/node/1900268532"
+   "osm": "https://www.openstreetmap.org/node/1900268532",
+   "etiq": "cuisine=coffee_shop"
   },
   {
    "id": "osm-n1455877977",
@@ -2703,7 +2840,8 @@
    "horaires": "Mo-Sa",
    "lat": 36.846923,
    "lon": 10.166851,
-   "osm": "https://www.openstreetmap.org/node/4552658989"
+   "osm": "https://www.openstreetmap.org/node/4552658989",
+   "etiq": "cuisine=sandwich;cake;breakfast;coffee_shop"
   },
   {
    "id": "osm-w346085280",
@@ -2719,7 +2857,8 @@
    "horaires": null,
    "lat": 36.852711,
    "lon": 10.159908,
-   "osm": "https://www.openstreetmap.org/way/346085280"
+   "osm": "https://www.openstreetmap.org/way/346085280",
+   "etiq": "cuisine=regional"
   },
   {
    "id": "osm-w172010359",
@@ -2943,7 +3082,8 @@
    "horaires": null,
    "lat": 36.835913,
    "lon": 10.093508,
-   "osm": "https://www.openstreetmap.org/node/5171190422"
+   "osm": "https://www.openstreetmap.org/node/5171190422",
+   "etiq": "cuisine=coffee_shop operator=اولاد عم صالح"
   },
   {
    "id": "osm-n8941964341",
@@ -3055,7 +3195,8 @@
    "horaires": null,
    "lat": 36.900343,
    "lon": 10.123755,
-   "osm": "https://www.openstreetmap.org/node/2390119558"
+   "osm": "https://www.openstreetmap.org/node/2390119558",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n12630999904",
@@ -3071,7 +3212,8 @@
    "horaires": null,
    "lat": 36.860293,
    "lon": 10.208368,
-   "osm": "https://www.openstreetmap.org/node/12630999904"
+   "osm": "https://www.openstreetmap.org/node/12630999904",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-n8747144918",
@@ -3087,7 +3229,8 @@
    "horaires": "Mo-Su 09:00-22:00",
    "lat": 36.888045,
    "lon": 10.215549,
-   "osm": "https://www.openstreetmap.org/node/8747144918"
+   "osm": "https://www.openstreetmap.org/node/8747144918",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-w100552801",
@@ -3103,7 +3246,8 @@
    "horaires": null,
    "lat": 36.879391,
    "lon": 10.180328,
-   "osm": "https://www.openstreetmap.org/way/100552801"
+   "osm": "https://www.openstreetmap.org/way/100552801",
+   "etiq": "brand=كارفور ماركت operator=مجموعة كارفور shop=supermarket"
   },
   {
    "id": "osm-w319826936",
@@ -3119,7 +3263,8 @@
    "horaires": null,
    "lat": 36.884387,
    "lon": 10.183825,
-   "osm": "https://www.openstreetmap.org/way/319826936"
+   "osm": "https://www.openstreetmap.org/way/319826936",
+   "etiq": "brand=كارفور ماركت operator=مجموعة كارفور shop=supermarket"
   },
   {
    "id": "osm-n8942005148",
@@ -3135,7 +3280,8 @@
    "horaires": null,
    "lat": 36.857291,
    "lon": 10.188428,
-   "osm": "https://www.openstreetmap.org/node/8942005148"
+   "osm": "https://www.openstreetmap.org/node/8942005148",
+   "etiq": "shop=tyres"
   },
   {
    "id": "osm-n2390119559",
@@ -3151,7 +3297,8 @@
    "horaires": null,
    "lat": 36.899637,
    "lon": 10.122337,
-   "osm": "https://www.openstreetmap.org/node/2390119559"
+   "osm": "https://www.openstreetmap.org/node/2390119559",
+   "etiq": "brand=Celio shop=clothes"
   },
   {
    "id": "osm-w382900729",
@@ -3183,7 +3330,8 @@
    "horaires": null,
    "lat": 36.847088,
    "lon": 10.166299,
-   "osm": "https://www.openstreetmap.org/node/1037021957"
+   "osm": "https://www.openstreetmap.org/node/1037021957",
+   "etiq": "shop=mall"
   },
   {
    "id": "osm-w499262716",
@@ -3202,6 +3350,38 @@
    "osm": "https://www.openstreetmap.org/way/499262716"
   },
   {
+   "id": "osm-w954603251",
+   "source": "osm",
+   "metier": "centre-formation",
+   "nom": "Centre de formation en patisserie",
+   "nom_ar": "مركز تكوين مهني في الحلويات",
+   "gouvernorat": "ariana",
+   "ville": "أريانة",
+   "adresse": "نهج محمد علي",
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.86015,
+   "lon": 10.192439,
+   "osm": "https://www.openstreetmap.org/way/954603251"
+  },
+  {
+   "id": "osm-w1199531957",
+   "source": "osm",
+   "metier": "centre-formation",
+   "nom": "Centre de formation TunisAIR",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.851856,
+   "lon": 10.207724,
+   "osm": "https://www.openstreetmap.org/way/1199531957"
+  },
+  {
    "id": "osm-n12883269740",
    "source": "osm",
    "metier": "hopital",
@@ -3215,7 +3395,8 @@
    "horaires": null,
    "lat": 36.876726,
    "lon": 10.199058,
-   "osm": "https://www.openstreetmap.org/node/12883269740"
+   "osm": "https://www.openstreetmap.org/node/12883269740",
+   "etiq": "operator=centre"
   },
   {
    "id": "osm-w1391798298",
@@ -3231,7 +3412,8 @@
    "horaires": null,
    "lat": 36.876727,
    "lon": 10.199058,
-   "osm": "https://www.openstreetmap.org/way/1391798298"
+   "osm": "https://www.openstreetmap.org/way/1391798298",
+   "etiq": "healthcare:speciality=community"
   },
   {
    "id": "osm-n1036980368",
@@ -3279,7 +3461,8 @@
    "horaires": null,
    "lat": 36.856064,
    "lon": 10.155399,
-   "osm": "https://www.openstreetmap.org/node/2081941506"
+   "osm": "https://www.openstreetmap.org/node/2081941506",
+   "etiq": "brand=Champion shop=supermarket"
   },
   {
    "id": "osm-n9021872123",
@@ -3375,7 +3558,8 @@
    "horaires": null,
    "lat": 36.85819,
    "lon": 10.190708,
-   "osm": "https://www.openstreetmap.org/node/8943925950"
+   "osm": "https://www.openstreetmap.org/node/8943925950",
+   "etiq": "shop=optician"
   },
   {
    "id": "osm-n9021872117",
@@ -3391,7 +3575,8 @@
    "horaires": null,
    "lat": 36.8628,
    "lon": 10.270172,
-   "osm": "https://www.openstreetmap.org/node/9021872117"
+   "osm": "https://www.openstreetmap.org/node/9021872117",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n3926228639",
@@ -3407,7 +3592,8 @@
    "horaires": null,
    "lat": 36.833965,
    "lon": 10.103063,
-   "osm": "https://www.openstreetmap.org/node/3926228639"
+   "osm": "https://www.openstreetmap.org/node/3926228639",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n1900268531",
@@ -3423,7 +3609,8 @@
    "horaires": null,
    "lat": 36.859775,
    "lon": 10.162604,
-   "osm": "https://www.openstreetmap.org/node/1900268531"
+   "osm": "https://www.openstreetmap.org/node/1900268531",
+   "etiq": "cuisine=coffee_shop"
   },
   {
    "id": "osm-n9059598204",
@@ -3439,7 +3626,8 @@
    "horaires": null,
    "lat": 36.85974,
    "lon": 10.190404,
-   "osm": "https://www.openstreetmap.org/node/9059598204"
+   "osm": "https://www.openstreetmap.org/node/9059598204",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8998572350",
@@ -3455,7 +3643,8 @@
    "horaires": null,
    "lat": 36.859543,
    "lon": 10.190755,
-   "osm": "https://www.openstreetmap.org/node/8998572350"
+   "osm": "https://www.openstreetmap.org/node/8998572350",
+   "etiq": "craft=electronics_repair"
   },
   {
    "id": "osm-n3527012245",
@@ -3471,7 +3660,8 @@
    "horaires": null,
    "lat": 36.852802,
    "lon": 10.159565,
-   "osm": "https://www.openstreetmap.org/node/3527012245"
+   "osm": "https://www.openstreetmap.org/node/3527012245",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n8944073865",
@@ -3519,7 +3709,8 @@
    "horaires": null,
    "lat": 36.858235,
    "lon": 10.190585,
-   "osm": "https://www.openstreetmap.org/node/8943925957"
+   "osm": "https://www.openstreetmap.org/node/8943925957",
+   "etiq": "cuisine=sandwich"
   },
   {
    "id": "osm-n4916785152",
@@ -3535,7 +3726,8 @@
    "horaires": null,
    "lat": 36.896629,
    "lon": 10.181374,
-   "osm": "https://www.openstreetmap.org/node/4916785152"
+   "osm": "https://www.openstreetmap.org/node/4916785152",
+   "etiq": "shop=hairdresser"
   },
   {
    "id": "osm-n9021872126",
@@ -3551,7 +3743,8 @@
    "horaires": null,
    "lat": 36.862652,
    "lon": 10.273413,
-   "osm": "https://www.openstreetmap.org/node/9021872126"
+   "osm": "https://www.openstreetmap.org/node/9021872126",
+   "etiq": "shop=beauty"
   },
   {
    "id": "osm-n3859013874",
@@ -3567,7 +3760,8 @@
    "horaires": null,
    "lat": 36.839223,
    "lon": 10.103653,
-   "osm": "https://www.openstreetmap.org/node/3859013874"
+   "osm": "https://www.openstreetmap.org/node/3859013874",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n2390119561",
@@ -3583,7 +3777,8 @@
    "horaires": null,
    "lat": 36.899335,
    "lon": 10.122283,
-   "osm": "https://www.openstreetmap.org/node/2390119561"
+   "osm": "https://www.openstreetmap.org/node/2390119561",
+   "etiq": "shop=sports"
   },
   {
    "id": "osm-n3898900660",
@@ -3599,7 +3794,8 @@
    "horaires": null,
    "lat": 36.859243,
    "lon": 10.199896,
-   "osm": "https://www.openstreetmap.org/node/3898900660"
+   "osm": "https://www.openstreetmap.org/node/3898900660",
+   "etiq": "shop=optician"
   },
   {
    "id": "osm-w100726949",
@@ -3615,7 +3811,8 @@
    "horaires": null,
    "lat": 36.863932,
    "lon": 10.277386,
-   "osm": "https://www.openstreetmap.org/way/100726949"
+   "osm": "https://www.openstreetmap.org/way/100726949",
+   "etiq": "healthcare:speciality=hand_surgery;orthopaedics;radiology;neurology;physiotherapy;rehabilitation;neurosurgery;plastic_surgery;anaesthetics;intensive_care;cosmetic_surgery;interventional_radiology"
   },
   {
    "id": "osm-w100727105",
@@ -3631,7 +3828,8 @@
    "horaires": null,
    "lat": 36.863946,
    "lon": 10.277439,
-   "osm": "https://www.openstreetmap.org/way/100727105"
+   "osm": "https://www.openstreetmap.org/way/100727105",
+   "etiq": "healthcare:speciality=orthopaedics;plastic_surgery;neurology;radiology;physiotherapy"
   },
   {
    "id": "osm-w789974879",
@@ -3695,7 +3893,8 @@
    "horaires": "24/7",
    "lat": 36.826521,
    "lon": 10.102949,
-   "osm": "https://www.openstreetmap.org/node/14395401201"
+   "osm": "https://www.openstreetmap.org/node/14395401201",
+   "etiq": "cuisine=coffee_shop"
   },
   {
    "id": "osm-n14395401601",
@@ -3711,7 +3910,8 @@
    "horaires": "24/7",
    "lat": 36.826521,
    "lon": 10.102949,
-   "osm": "https://www.openstreetmap.org/node/14395401601"
+   "osm": "https://www.openstreetmap.org/node/14395401601",
+   "etiq": "cuisine=coffee_shop"
   },
   {
    "id": "osm-w384816156",
@@ -3727,7 +3927,8 @@
    "horaires": null,
    "lat": 36.837424,
    "lon": 10.11624,
-   "osm": "https://www.openstreetmap.org/way/384816156"
+   "osm": "https://www.openstreetmap.org/way/384816156",
+   "etiq": "shop=hairdresser"
   },
   {
    "id": "osm-n8944317314",
@@ -3743,7 +3944,8 @@
    "horaires": null,
    "lat": 36.859952,
    "lon": 10.18852,
-   "osm": "https://www.openstreetmap.org/node/8944317314"
+   "osm": "https://www.openstreetmap.org/node/8944317314",
+   "etiq": "shop=hairdresser"
   },
   {
    "id": "osm-n8941882312",
@@ -3759,7 +3961,8 @@
    "horaires": null,
    "lat": 36.859246,
    "lon": 10.188986,
-   "osm": "https://www.openstreetmap.org/node/8941882312"
+   "osm": "https://www.openstreetmap.org/node/8941882312",
+   "etiq": "shop=hairdresser"
   },
   {
    "id": "osm-n8944073837",
@@ -3775,7 +3978,8 @@
    "horaires": null,
    "lat": 36.858892,
    "lon": 10.190513,
-   "osm": "https://www.openstreetmap.org/node/8944073837"
+   "osm": "https://www.openstreetmap.org/node/8944073837",
+   "etiq": "shop=hairdresser"
   },
   {
    "id": "osm-n8944468341",
@@ -3791,7 +3995,8 @@
    "horaires": null,
    "lat": 36.858983,
    "lon": 10.189478,
-   "osm": "https://www.openstreetmap.org/node/8944468341"
+   "osm": "https://www.openstreetmap.org/node/8944468341",
+   "etiq": "shop=beauty"
   },
   {
    "id": "osm-n4346009189",
@@ -3821,8 +4026,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 36.900922,
-   "lon": 10.124625,
+   "lat": 36.900965,
+   "lon": 10.124641,
    "osm": "https://www.openstreetmap.org/node/2390119565"
   },
   {
@@ -3839,7 +4044,25 @@
    "horaires": null,
    "lat": 36.859646,
    "lon": 10.188167,
-   "osm": "https://www.openstreetmap.org/node/8941882279"
+   "osm": "https://www.openstreetmap.org/node/8941882279",
+   "etiq": "shop=houseware"
+  },
+  {
+   "id": "osm-n8944441042",
+   "source": "osm",
+   "metier": "couturier",
+   "nom": "Couture et vente de vêtements et décoration",
+   "nom_ar": "خياطة وبيع الملابس والتزويق",
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.860064,
+   "lon": 10.189189,
+   "osm": "https://www.openstreetmap.org/node/8944441042",
+   "etiq": "craft=dressmaker"
   },
   {
    "id": "osm-n5838831385",
@@ -3871,7 +4094,8 @@
    "horaires": null,
    "lat": 36.859008,
    "lon": 10.188545,
-   "osm": "https://www.openstreetmap.org/node/8944154477"
+   "osm": "https://www.openstreetmap.org/node/8944154477",
+   "etiq": "shop=pastry"
   },
   {
    "id": "osm-n5212859027",
@@ -3903,7 +4127,8 @@
    "horaires": null,
    "lat": 36.868771,
    "lon": 10.170676,
-   "osm": "https://www.openstreetmap.org/node/8945006023"
+   "osm": "https://www.openstreetmap.org/node/8945006023",
+   "etiq": "cuisine=crepe"
   },
   {
    "id": "osm-n7203977057",
@@ -3919,7 +4144,8 @@
    "horaires": "24/7",
    "lat": 36.891121,
    "lon": 10.117198,
-   "osm": "https://www.openstreetmap.org/node/7203977057"
+   "osm": "https://www.openstreetmap.org/node/7203977057",
+   "etiq": "shop=furniture"
   },
   {
    "id": "osm-n2390119601",
@@ -3933,7 +4159,7 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 36.900913,
+   "lat": 36.90095,
    "lon": 10.124426,
    "osm": "https://www.openstreetmap.org/node/2390119601"
   },
@@ -3954,6 +4180,22 @@
    "osm": "https://www.openstreetmap.org/node/8941742605"
   },
   {
+   "id": "osm-n5212869324",
+   "source": "osm",
+   "metier": "hotel",
+   "nom": "Dar location",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.845234,
+   "lon": 10.170899,
+   "osm": "https://www.openstreetmap.org/node/5212869324"
+  },
+  {
    "id": "osm-n5593958022",
    "source": "osm",
    "metier": "articles-sport",
@@ -3967,7 +4209,8 @@
    "horaires": null,
    "lat": 36.897788,
    "lon": 10.123696,
-   "osm": "https://www.openstreetmap.org/node/5593958022"
+   "osm": "https://www.openstreetmap.org/node/5593958022",
+   "etiq": "shop=sports"
   },
   {
    "id": "osm-n8944629298",
@@ -3999,7 +4242,8 @@
    "horaires": null,
    "lat": 36.89998,
    "lon": 10.123219,
-   "osm": "https://www.openstreetmap.org/node/2390119607"
+   "osm": "https://www.openstreetmap.org/node/2390119607",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n1725343039",
@@ -4015,7 +4259,8 @@
    "horaires": null,
    "lat": 36.855765,
    "lon": 10.159257,
-   "osm": "https://www.openstreetmap.org/node/1725343039"
+   "osm": "https://www.openstreetmap.org/node/1725343039",
+   "etiq": "cuisine=coffee_shop"
   },
   {
    "id": "osm-n9438242383",
@@ -4063,7 +4308,25 @@
    "horaires": "Mo-Fr 09:00-17:00; Sa 09:00-13:00",
    "lat": 36.867142,
    "lon": 10.170906,
-   "osm": "https://www.openstreetmap.org/node/10304779204"
+   "osm": "https://www.openstreetmap.org/node/10304779204",
+   "etiq": "healthcare:speciality=surgery"
+  },
+  {
+   "id": "osm-n8944468346",
+   "source": "osm",
+   "metier": "grossiste",
+   "nom": "Dépot",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.859103,
+   "lon": 10.189234,
+   "osm": "https://www.openstreetmap.org/node/8944468346",
+   "etiq": "shop=wholesale"
   },
   {
    "id": "osm-n9062937073",
@@ -4079,7 +4342,8 @@
    "horaires": null,
    "lat": 36.859669,
    "lon": 10.191178,
-   "osm": "https://www.openstreetmap.org/node/9062937073"
+   "osm": "https://www.openstreetmap.org/node/9062937073",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n1887107415",
@@ -4095,7 +4359,8 @@
    "horaires": null,
    "lat": 36.855801,
    "lon": 10.158534,
-   "osm": "https://www.openstreetmap.org/node/1887107415"
+   "osm": "https://www.openstreetmap.org/node/1887107415",
+   "etiq": "cuisine=burger"
   },
   {
    "id": "osm-n1887107456",
@@ -4127,7 +4392,8 @@
    "horaires": null,
    "lat": 36.90004,
    "lon": 10.123577,
-   "osm": "https://www.openstreetmap.org/node/2390119610"
+   "osm": "https://www.openstreetmap.org/node/2390119610",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-w138744509",
@@ -4159,7 +4425,24 @@
    "horaires": null,
    "lat": 36.889916,
    "lon": 10.179342,
-   "osm": "https://www.openstreetmap.org/node/3262934971"
+   "osm": "https://www.openstreetmap.org/node/3262934971",
+   "etiq": "cuisine=pizza"
+  },
+  {
+   "id": "osm-w692343738",
+   "source": "osm",
+   "metier": "hotel",
+   "nom": "El Ikbel",
+   "nom_ar": "الإقبال",
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.860035,
+   "lon": 10.203483,
+   "osm": "https://www.openstreetmap.org/way/692343738"
   },
   {
    "id": "osm-n3859025561",
@@ -4175,7 +4458,8 @@
    "horaires": null,
    "lat": 36.837598,
    "lon": 10.097365,
-   "osm": "https://www.openstreetmap.org/node/3859025561"
+   "osm": "https://www.openstreetmap.org/node/3859025561",
+   "etiq": "shop=books"
   },
   {
    "id": "osm-n12973565323",
@@ -4191,7 +4475,8 @@
    "horaires": null,
    "lat": 36.863157,
    "lon": 10.269896,
-   "osm": "https://www.openstreetmap.org/node/12973565323"
+   "osm": "https://www.openstreetmap.org/node/12973565323",
+   "etiq": "shop=hairdresser"
   },
   {
    "id": "osm-n2306456791",
@@ -4223,7 +4508,8 @@
    "horaires": null,
    "lat": 36.860466,
    "lon": 10.192839,
-   "osm": "https://www.openstreetmap.org/node/8944463317"
+   "osm": "https://www.openstreetmap.org/node/8944463317",
+   "etiq": "shop=butcher"
   },
   {
    "id": "osm-n9021859181",
@@ -4239,7 +4525,8 @@
    "horaires": null,
    "lat": 36.863609,
    "lon": 10.270258,
-   "osm": "https://www.openstreetmap.org/node/9021859181"
+   "osm": "https://www.openstreetmap.org/node/9021859181",
+   "etiq": "shop=butcher"
   },
   {
    "id": "osm-n9074434666",
@@ -4255,7 +4542,8 @@
    "horaires": null,
    "lat": 36.860054,
    "lon": 10.191749,
-   "osm": "https://www.openstreetmap.org/node/9074434666"
+   "osm": "https://www.openstreetmap.org/node/9074434666",
+   "etiq": "shop=butcher"
   },
   {
    "id": "osm-n10747745667",
@@ -4271,7 +4559,8 @@
    "horaires": "Mo-Sa 08:00-20:00",
    "lat": 36.902251,
    "lon": 10.18625,
-   "osm": "https://www.openstreetmap.org/node/10747745667"
+   "osm": "https://www.openstreetmap.org/node/10747745667",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-n9059598212",
@@ -4287,7 +4576,8 @@
    "horaires": null,
    "lat": 36.859607,
    "lon": 10.190472,
-   "osm": "https://www.openstreetmap.org/node/9059598212"
+   "osm": "https://www.openstreetmap.org/node/9059598212",
+   "etiq": "craft=electronics_repair"
   },
   {
    "id": "osm-n5171942521",
@@ -4303,7 +4593,8 @@
    "horaires": null,
    "lat": 36.838473,
    "lon": 10.116691,
-   "osm": "https://www.openstreetmap.org/node/5171942521"
+   "osm": "https://www.openstreetmap.org/node/5171942521",
+   "etiq": "shop=department_store"
   },
   {
    "id": "osm-n9059598205",
@@ -4319,7 +4610,8 @@
    "horaires": null,
    "lat": 36.859703,
    "lon": 10.190421,
-   "osm": "https://www.openstreetmap.org/node/9059598205"
+   "osm": "https://www.openstreetmap.org/node/9059598205",
+   "etiq": "shop=electronics"
   },
   {
    "id": "osm-n8944317288",
@@ -4335,7 +4627,8 @@
    "horaires": null,
    "lat": 36.860214,
    "lon": 10.187806,
-   "osm": "https://www.openstreetmap.org/node/8944317288"
+   "osm": "https://www.openstreetmap.org/node/8944317288",
+   "etiq": "shop=appliance"
   },
   {
    "id": "osm-n9021859177",
@@ -4367,7 +4660,25 @@
    "horaires": null,
    "lat": 36.845207,
    "lon": 10.167534,
-   "osm": "https://www.openstreetmap.org/node/5212869323"
+   "osm": "https://www.openstreetmap.org/node/5212869323",
+   "etiq": "shop=clothes"
+  },
+  {
+   "id": "osm-n8944463312",
+   "source": "osm",
+   "metier": "grossiste",
+   "nom": "emballage et hygéiene",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.860503,
+   "lon": 10.1931,
+   "osm": "https://www.openstreetmap.org/node/8944463312",
+   "etiq": "shop=wholesale"
   },
   {
    "id": "osm-n4857768934",
@@ -4383,7 +4694,8 @@
    "horaires": "24/7",
    "lat": 36.833241,
    "lon": 10.109342,
-   "osm": "https://www.openstreetmap.org/node/4857768934"
+   "osm": "https://www.openstreetmap.org/node/4857768934",
+   "etiq": "operator=Bouhalli Famille shop=convenience"
   },
   {
    "id": "osm-n9021872113",
@@ -4399,7 +4711,8 @@
    "horaires": null,
    "lat": 36.863701,
    "lon": 10.269628,
-   "osm": "https://www.openstreetmap.org/node/9021872113"
+   "osm": "https://www.openstreetmap.org/node/9021872113",
+   "etiq": "sport=gymnastics"
   },
   {
    "id": "osm-n8941437016",
@@ -4415,7 +4728,8 @@
    "horaires": null,
    "lat": 36.858558,
    "lon": 10.19205,
-   "osm": "https://www.openstreetmap.org/node/8941437016"
+   "osm": "https://www.openstreetmap.org/node/8941437016",
+   "etiq": "shop=optician"
   },
   {
    "id": "osm-n8944441071",
@@ -4431,7 +4745,8 @@
    "horaires": null,
    "lat": 36.859858,
    "lon": 10.188727,
-   "osm": "https://www.openstreetmap.org/node/8944441071"
+   "osm": "https://www.openstreetmap.org/node/8944441071",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944441070",
@@ -4447,7 +4762,8 @@
    "horaires": null,
    "lat": 36.859819,
    "lon": 10.188807,
-   "osm": "https://www.openstreetmap.org/node/8944441070"
+   "osm": "https://www.openstreetmap.org/node/8944441070",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944384148",
@@ -4463,7 +4779,8 @@
    "horaires": null,
    "lat": 36.859837,
    "lon": 10.188601,
-   "osm": "https://www.openstreetmap.org/node/8944384148"
+   "osm": "https://www.openstreetmap.org/node/8944384148",
+   "etiq": "shop=beauty"
   },
   {
    "id": "osm-n2390119613",
@@ -4479,7 +4796,8 @@
    "horaires": null,
    "lat": 36.899719,
    "lon": 10.122711,
-   "osm": "https://www.openstreetmap.org/node/2390119613"
+   "osm": "https://www.openstreetmap.org/node/2390119613",
+   "etiq": "brand=Etam shop=clothes"
   },
   {
    "id": "osm-w369833347",
@@ -4511,7 +4829,8 @@
    "horaires": null,
    "lat": 36.861049,
    "lon": 10.189696,
-   "osm": "https://www.openstreetmap.org/node/8951310148"
+   "osm": "https://www.openstreetmap.org/node/8951310148",
+   "etiq": "shop=optician"
   },
   {
    "id": "osm-n2390119616",
@@ -4527,7 +4846,8 @@
    "horaires": null,
    "lat": 36.899737,
    "lon": 10.123135,
-   "osm": "https://www.openstreetmap.org/node/2390119616"
+   "osm": "https://www.openstreetmap.org/node/2390119616",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n1455877986",
@@ -4543,7 +4863,8 @@
    "horaires": null,
    "lat": 36.848607,
    "lon": 10.170836,
-   "osm": "https://www.openstreetmap.org/node/1455877986"
+   "osm": "https://www.openstreetmap.org/node/1455877986",
+   "etiq": "cuisine=kebab"
   },
   {
    "id": "osm-n2390119618",
@@ -4559,7 +4880,8 @@
    "horaires": null,
    "lat": 36.899862,
    "lon": 10.123046,
-   "osm": "https://www.openstreetmap.org/node/2390119618"
+   "osm": "https://www.openstreetmap.org/node/2390119618",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n10142228691",
@@ -4575,7 +4897,8 @@
    "horaires": "Mo-Sa 08:00-18:00",
    "lat": 36.90918,
    "lon": 10.182289,
-   "osm": "https://www.openstreetmap.org/node/10142228691"
+   "osm": "https://www.openstreetmap.org/node/10142228691",
+   "etiq": "shop=books"
   },
   {
    "id": "osm-n4362765804",
@@ -4671,7 +4994,8 @@
    "horaires": null,
    "lat": 36.835896,
    "lon": 10.113205,
-   "osm": "https://www.openstreetmap.org/way/386099421"
+   "osm": "https://www.openstreetmap.org/way/386099421",
+   "etiq": "shop=tailor"
   },
   {
    "id": "osm-n5698544072",
@@ -4735,7 +5059,8 @@
    "horaires": "Mo-Fr 08:00-22:00; Sa,Su 08:00-16:00",
    "lat": 36.855772,
    "lon": 10.142043,
-   "osm": "https://www.openstreetmap.org/node/11770734750"
+   "osm": "https://www.openstreetmap.org/node/11770734750",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-n10313283311",
@@ -4767,7 +5092,8 @@
    "horaires": null,
    "lat": 36.835188,
    "lon": 10.105412,
-   "osm": "https://www.openstreetmap.org/node/3839637280"
+   "osm": "https://www.openstreetmap.org/node/3839637280",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-n1247399638",
@@ -4783,7 +5109,8 @@
    "horaires": null,
    "lat": 36.844574,
    "lon": 10.166236,
-   "osm": "https://www.openstreetmap.org/node/1247399638"
+   "osm": "https://www.openstreetmap.org/node/1247399638",
+   "etiq": "shop=florist"
   },
   {
    "id": "osm-n4988287422",
@@ -4813,8 +5140,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 36.900922,
-   "lon": 10.124499,
+   "lat": 36.900964,
+   "lon": 10.124514,
    "osm": "https://www.openstreetmap.org/node/2390119620"
   },
   {
@@ -4831,7 +5158,8 @@
    "horaires": null,
    "lat": 36.858569,
    "lon": 10.189418,
-   "osm": "https://www.openstreetmap.org/node/8944384159"
+   "osm": "https://www.openstreetmap.org/node/8944384159",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463237",
@@ -4847,7 +5175,8 @@
    "horaires": null,
    "lat": 36.860046,
    "lon": 10.194963,
-   "osm": "https://www.openstreetmap.org/node/8944463237"
+   "osm": "https://www.openstreetmap.org/node/8944463237",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463241",
@@ -4863,7 +5192,8 @@
    "horaires": null,
    "lat": 36.860213,
    "lon": 10.194931,
-   "osm": "https://www.openstreetmap.org/node/8944463241"
+   "osm": "https://www.openstreetmap.org/node/8944463241",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463264",
@@ -4879,7 +5209,8 @@
    "horaires": null,
    "lat": 36.86053,
    "lon": 10.193743,
-   "osm": "https://www.openstreetmap.org/node/8944463264"
+   "osm": "https://www.openstreetmap.org/node/8944463264",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463265",
@@ -4895,7 +5226,8 @@
    "horaires": null,
    "lat": 36.860543,
    "lon": 10.193653,
-   "osm": "https://www.openstreetmap.org/node/8944463265"
+   "osm": "https://www.openstreetmap.org/node/8944463265",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463266",
@@ -4911,7 +5243,8 @@
    "horaires": null,
    "lat": 36.86054,
    "lon": 10.1936,
-   "osm": "https://www.openstreetmap.org/node/8944463266"
+   "osm": "https://www.openstreetmap.org/node/8944463266",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463268",
@@ -4927,7 +5260,8 @@
    "horaires": null,
    "lat": 36.860542,
    "lon": 10.193496,
-   "osm": "https://www.openstreetmap.org/node/8944463268"
+   "osm": "https://www.openstreetmap.org/node/8944463268",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463269",
@@ -4943,7 +5277,8 @@
    "horaires": null,
    "lat": 36.860543,
    "lon": 10.193465,
-   "osm": "https://www.openstreetmap.org/node/8944463269"
+   "osm": "https://www.openstreetmap.org/node/8944463269",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463271",
@@ -4959,7 +5294,8 @@
    "horaires": null,
    "lat": 36.860555,
    "lon": 10.193219,
-   "osm": "https://www.openstreetmap.org/node/8944463271"
+   "osm": "https://www.openstreetmap.org/node/8944463271",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463318",
@@ -4975,7 +5311,8 @@
    "horaires": null,
    "lat": 36.860485,
    "lon": 10.192851,
-   "osm": "https://www.openstreetmap.org/node/8944463318"
+   "osm": "https://www.openstreetmap.org/node/8944463318",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-w386099402",
@@ -4991,7 +5328,8 @@
    "horaires": null,
    "lat": 36.836526,
    "lon": 10.114257,
-   "osm": "https://www.openstreetmap.org/way/386099402"
+   "osm": "https://www.openstreetmap.org/way/386099402",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944629272",
@@ -5007,7 +5345,8 @@
    "horaires": null,
    "lat": 36.859566,
    "lon": 10.19023,
-   "osm": "https://www.openstreetmap.org/node/8944629272"
+   "osm": "https://www.openstreetmap.org/node/8944629272",
+   "etiq": "shop=cheese"
   },
   {
    "id": "osm-n3926283409",
@@ -5023,7 +5362,8 @@
    "horaires": null,
    "lat": 36.827873,
    "lon": 10.106403,
-   "osm": "https://www.openstreetmap.org/node/3926283409"
+   "osm": "https://www.openstreetmap.org/node/3926283409",
+   "etiq": "shop=greengrocer"
   },
   {
    "id": "osm-n9021859184",
@@ -5087,7 +5427,8 @@
    "horaires": null,
    "lat": 36.90008,
    "lon": 10.123635,
-   "osm": "https://www.openstreetmap.org/node/2390119634"
+   "osm": "https://www.openstreetmap.org/node/2390119634",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8941437009",
@@ -5119,7 +5460,8 @@
    "horaires": null,
    "lat": 36.900012,
    "lon": 10.124599,
-   "osm": "https://www.openstreetmap.org/node/4329256590"
+   "osm": "https://www.openstreetmap.org/node/4329256590",
+   "etiq": "shop=gift"
   },
   {
    "id": "osm-n2390119637",
@@ -5135,7 +5477,8 @@
    "horaires": null,
    "lat": 36.899906,
    "lon": 10.12311,
-   "osm": "https://www.openstreetmap.org/node/2390119637"
+   "osm": "https://www.openstreetmap.org/node/2390119637",
+   "etiq": "brand=Geox shop=shoes"
   },
   {
    "id": "osm-n13629552001",
@@ -5151,7 +5494,8 @@
    "horaires": null,
    "lat": 36.865217,
    "lon": 10.200053,
-   "osm": "https://www.openstreetmap.org/node/13629552001"
+   "osm": "https://www.openstreetmap.org/node/13629552001",
+   "etiq": "shop=nutrition_supplements"
   },
   {
    "id": "osm-n8941367366",
@@ -5167,7 +5511,8 @@
    "horaires": null,
    "lat": 36.858531,
    "lon": 10.193772,
-   "osm": "https://www.openstreetmap.org/node/8941367366"
+   "osm": "https://www.openstreetmap.org/node/8941367366",
+   "etiq": "shop=optician"
   },
   {
    "id": "osm-n8941976872",
@@ -5183,7 +5528,8 @@
    "horaires": null,
    "lat": 36.859564,
    "lon": 10.191425,
-   "osm": "https://www.openstreetmap.org/node/8941976872"
+   "osm": "https://www.openstreetmap.org/node/8941976872",
+   "etiq": "shop=optician"
   },
   {
    "id": "osm-n5323272421",
@@ -5215,7 +5561,8 @@
    "horaires": null,
    "lat": 36.858494,
    "lon": 10.192056,
-   "osm": "https://www.openstreetmap.org/node/8941437014"
+   "osm": "https://www.openstreetmap.org/node/8941437014",
+   "etiq": "shop=medical_supply"
   },
   {
    "id": "osm-n4016382317",
@@ -5231,7 +5578,8 @@
    "horaires": null,
    "lat": 36.878958,
    "lon": 10.242639,
-   "osm": "https://www.openstreetmap.org/node/4016382317"
+   "osm": "https://www.openstreetmap.org/node/4016382317",
+   "etiq": "cuisine=international"
   },
   {
    "id": "osm-n4512310991",
@@ -5247,7 +5595,8 @@
    "horaires": null,
    "lat": 36.85398,
    "lon": 10.172789,
-   "osm": "https://www.openstreetmap.org/node/4512310991"
+   "osm": "https://www.openstreetmap.org/node/4512310991",
+   "etiq": "cuisine=coffee_shop"
   },
   {
    "id": "osm-n7537727108",
@@ -5263,7 +5612,8 @@
    "horaires": "Mo-Su 08:00-22:00",
    "lat": 36.868423,
    "lon": 10.171404,
-   "osm": "https://www.openstreetmap.org/node/7537727108"
+   "osm": "https://www.openstreetmap.org/node/7537727108",
+   "etiq": "cuisine=ice_cream;coffee_shop shop=pastry"
   },
   {
    "id": "osm-n2390119644",
@@ -5279,7 +5629,8 @@
    "horaires": null,
    "lat": 36.899203,
    "lon": 10.122096,
-   "osm": "https://www.openstreetmap.org/node/2390119644"
+   "osm": "https://www.openstreetmap.org/node/2390119644",
+   "etiq": "brand=Guess shop=clothes"
   },
   {
    "id": "osm-n1170997071",
@@ -5295,7 +5646,8 @@
    "horaires": null,
    "lat": 36.900539,
    "lon": 10.122989,
-   "osm": "https://www.openstreetmap.org/node/1170997071"
+   "osm": "https://www.openstreetmap.org/node/1170997071",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-n5198517721",
@@ -5327,7 +5679,8 @@
    "horaires": null,
    "lat": 36.830745,
    "lon": 10.107879,
-   "osm": "https://www.openstreetmap.org/way/385924414"
+   "osm": "https://www.openstreetmap.org/way/385924414",
+   "etiq": "shop=car_repair"
   },
   {
    "id": "osm-n3839546823",
@@ -5359,7 +5712,40 @@
    "horaires": null,
    "lat": 36.859955,
    "lon": 10.196662,
-   "osm": "https://www.openstreetmap.org/way/966483334"
+   "osm": "https://www.openstreetmap.org/way/966483334",
+   "etiq": "shop=kiosk"
+  },
+  {
+   "id": "osm-n9081752801",
+   "source": "osm",
+   "metier": "hammam",
+   "nom": "Hammam El Benna",
+   "nom_ar": "حمام البنة",
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.860491,
+   "lon": 10.192396,
+   "osm": "https://www.openstreetmap.org/node/9081752801"
+  },
+  {
+   "id": "osm-n5137333621",
+   "source": "osm",
+   "metier": "hotel",
+   "nom": "Hedi New Home",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.895268,
+   "lon": 10.183579,
+   "osm": "https://www.openstreetmap.org/node/5137333621"
   },
   {
    "id": "osm-n8941696204",
@@ -5391,7 +5777,8 @@
    "horaires": null,
    "lat": 36.836599,
    "lon": 10.10601,
-   "osm": "https://www.openstreetmap.org/node/3860755136"
+   "osm": "https://www.openstreetmap.org/node/3860755136",
+   "etiq": "shop=doityourself"
   },
   {
    "id": "osm-w382858792",
@@ -5426,6 +5813,22 @@
    "osm": "https://www.openstreetmap.org/way/109870085"
   },
   {
+   "id": "osm-w1391798139",
+   "source": "osm",
+   "metier": "hotel",
+   "nom": "Hôtel Penthouse",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": "النصر 2",
+   "adresse": "Rue Medina Radhoua",
+   "tel": "71811535",
+   "site": "https://www.thepenthouse.tn/fr/#home",
+   "horaires": null,
+   "lat": 36.862638,
+   "lon": 10.160248,
+   "osm": "https://www.openstreetmap.org/way/1391798139"
+  },
+  {
    "id": "osm-n8941882311",
    "source": "osm",
    "metier": "agence-immobiliere",
@@ -5455,7 +5858,8 @@
    "horaires": "08:30-18:00",
    "lat": 36.84811,
    "lon": 10.16617,
-   "osm": "https://www.openstreetmap.org/node/7731854439"
+   "osm": "https://www.openstreetmap.org/node/7731854439",
+   "etiq": "operator=إمبكت اسبورت نوترشن shop=supermarket"
   },
   {
    "id": "osm-n8583009337",
@@ -5503,7 +5907,8 @@
    "horaires": null,
    "lat": 36.858597,
    "lon": 10.190167,
-   "osm": "https://www.openstreetmap.org/node/8944356398"
+   "osm": "https://www.openstreetmap.org/node/8944356398",
+   "etiq": "shop=computer"
   },
   {
    "id": "osm-n7185228158",
@@ -5519,7 +5924,8 @@
    "horaires": null,
    "lat": 36.856018,
    "lon": 10.155318,
-   "osm": "https://www.openstreetmap.org/node/7185228158"
+   "osm": "https://www.openstreetmap.org/node/7185228158",
+   "etiq": "cuisine=italian"
   },
   {
    "id": "osm-n2390119858",
@@ -5535,7 +5941,8 @@
    "horaires": null,
    "lat": 36.900085,
    "lon": 10.123121,
-   "osm": "https://www.openstreetmap.org/node/2390119858"
+   "osm": "https://www.openstreetmap.org/node/2390119858",
+   "etiq": "shop=computer"
   },
   {
    "id": "osm-n4560561890",
@@ -5551,7 +5958,8 @@
    "horaires": null,
    "lat": 36.885135,
    "lon": 10.169783,
-   "osm": "https://www.openstreetmap.org/node/4560561890"
+   "osm": "https://www.openstreetmap.org/node/4560561890",
+   "etiq": "shop=furniture"
   },
   {
    "id": "osm-n3859013870",
@@ -5567,7 +5975,8 @@
    "horaires": null,
    "lat": 36.839487,
    "lon": 10.103431,
-   "osm": "https://www.openstreetmap.org/node/3859013870"
+   "osm": "https://www.openstreetmap.org/node/3859013870",
+   "etiq": "shop=books"
   },
   {
    "id": "osm-n1900266986",
@@ -5631,7 +6040,8 @@
    "horaires": null,
    "lat": 36.844281,
    "lon": 10.17056,
-   "osm": "https://www.openstreetmap.org/node/1455877988"
+   "osm": "https://www.openstreetmap.org/node/1455877988",
+   "etiq": "shop=confectionery"
   },
   {
    "id": "osm-n3839826299",
@@ -5727,7 +6137,8 @@
    "horaires": null,
    "lat": 36.862958,
    "lon": 10.280789,
-   "osm": "https://www.openstreetmap.org/node/6356484387"
+   "osm": "https://www.openstreetmap.org/node/6356484387",
+   "etiq": "shop=hairdresser"
   },
   {
    "id": "osm-n3867252576",
@@ -5743,7 +6154,8 @@
    "horaires": null,
    "lat": 36.83919,
    "lon": 10.103673,
-   "osm": "https://www.openstreetmap.org/node/3867252576"
+   "osm": "https://www.openstreetmap.org/node/3867252576",
+   "etiq": "shop=variety_store"
   },
   {
    "id": "osm-n1458199901",
@@ -5759,7 +6171,8 @@
    "horaires": null,
    "lat": 36.859876,
    "lon": 10.20632,
-   "osm": "https://www.openstreetmap.org/node/1458199901"
+   "osm": "https://www.openstreetmap.org/node/1458199901",
+   "etiq": "shop=furniture"
   },
   {
    "id": "osm-n1659289237",
@@ -5791,7 +6204,8 @@
    "horaires": null,
    "lat": 36.89785,
    "lon": 10.124358,
-   "osm": "https://www.openstreetmap.org/node/6498956393"
+   "osm": "https://www.openstreetmap.org/node/6498956393",
+   "etiq": "cuisine=chicken brand=دجاج كنتاكي"
   },
   {
    "id": "osm-n8943925959",
@@ -5807,7 +6221,8 @@
    "horaires": null,
    "lat": 36.858204,
    "lon": 10.190658,
-   "osm": "https://www.openstreetmap.org/node/8943925959"
+   "osm": "https://www.openstreetmap.org/node/8943925959",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n4779261725",
@@ -5823,7 +6238,8 @@
    "horaires": null,
    "lat": 36.846733,
    "lon": 10.123684,
-   "osm": "https://www.openstreetmap.org/node/4779261725"
+   "osm": "https://www.openstreetmap.org/node/4779261725",
+   "etiq": "shop=travel_agency"
   },
   {
    "id": "osm-w677649405",
@@ -5839,7 +6255,8 @@
    "horaires": null,
    "lat": 36.854813,
    "lon": 10.209733,
-   "osm": "https://www.openstreetmap.org/way/677649405"
+   "osm": "https://www.openstreetmap.org/way/677649405",
+   "etiq": "brand=Kia shop=car"
   },
   {
    "id": "osm-n7347151318",
@@ -5871,7 +6288,8 @@
    "horaires": null,
    "lat": 36.859041,
    "lon": 10.18846,
-   "osm": "https://www.openstreetmap.org/node/8944350411"
+   "osm": "https://www.openstreetmap.org/node/8944350411",
+   "etiq": "shop=kiosk"
   },
   {
    "id": "osm-n9021872119",
@@ -5901,8 +6319,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 36.900906,
-   "lon": 10.124694,
+   "lat": 36.900956,
+   "lon": 10.124713,
    "osm": "https://www.openstreetmap.org/node/2390119648"
   },
   {
@@ -5919,7 +6337,8 @@
    "horaires": null,
    "lat": 36.853872,
    "lon": 10.130954,
-   "osm": "https://www.openstreetmap.org/node/7185287950"
+   "osm": "https://www.openstreetmap.org/node/7185287950",
+   "etiq": "cuisine=pizza"
   },
   {
    "id": "osm-n1995794224",
@@ -5967,7 +6386,8 @@
    "horaires": "Mo-Fr 10:00-22:00",
    "lat": 36.855739,
    "lon": 10.178647,
-   "osm": "https://www.openstreetmap.org/node/4416906290"
+   "osm": "https://www.openstreetmap.org/node/4416906290",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944158340",
@@ -5983,7 +6403,8 @@
    "horaires": null,
    "lat": 36.859301,
    "lon": 10.189037,
-   "osm": "https://www.openstreetmap.org/node/8944158340"
+   "osm": "https://www.openstreetmap.org/node/8944158340",
+   "etiq": "shop=computer"
   },
   {
    "id": "osm-n8944189799",
@@ -5999,7 +6420,8 @@
    "horaires": null,
    "lat": 36.85875,
    "lon": 10.195007,
-   "osm": "https://www.openstreetmap.org/node/8944189799"
+   "osm": "https://www.openstreetmap.org/node/8944189799",
+   "etiq": "shop=kiosk"
   },
   {
    "id": "osm-n12973541944",
@@ -6034,6 +6456,22 @@
    "osm": "https://www.openstreetmap.org/node/8078179379"
   },
   {
+   "id": "osm-w692343739",
+   "source": "osm",
+   "metier": "hotel",
+   "nom": "La Coupole",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.909176,
+   "lon": 10.099758,
+   "osm": "https://www.openstreetmap.org/way/692343739"
+  },
+  {
    "id": "osm-n8941437007",
    "source": "osm",
    "metier": "patisserie",
@@ -6047,7 +6485,8 @@
    "horaires": null,
    "lat": 36.858285,
    "lon": 10.191738,
-   "osm": "https://www.openstreetmap.org/node/8941437007"
+   "osm": "https://www.openstreetmap.org/node/8941437007",
+   "etiq": "shop=pastry"
   },
   {
    "id": "osm-n4469891189",
@@ -6063,7 +6502,8 @@
    "horaires": null,
    "lat": 36.850595,
    "lon": 10.178871,
-   "osm": "https://www.openstreetmap.org/node/4469891189"
+   "osm": "https://www.openstreetmap.org/node/4469891189",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n5306458425",
@@ -6111,7 +6551,8 @@
    "horaires": null,
    "lat": 36.889603,
    "lon": 10.172179,
-   "osm": "https://www.openstreetmap.org/node/4705003262"
+   "osm": "https://www.openstreetmap.org/node/4705003262",
+   "etiq": "shop=pastry"
   },
   {
    "id": "osm-n8944384120",
@@ -6143,7 +6584,8 @@
    "horaires": null,
    "lat": 36.855839,
    "lon": 10.158146,
-   "osm": "https://www.openstreetmap.org/node/1725345542"
+   "osm": "https://www.openstreetmap.org/node/1725345542",
+   "etiq": "cuisine=coffee_shop"
   },
   {
    "id": "osm-n1737213470",
@@ -6175,7 +6617,8 @@
    "horaires": null,
    "lat": 36.845342,
    "lon": 10.164749,
-   "osm": "https://www.openstreetmap.org/node/7619451885"
+   "osm": "https://www.openstreetmap.org/node/7619451885",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n1037073584",
@@ -6223,7 +6666,8 @@
    "horaires": null,
    "lat": 36.857264,
    "lon": 10.188781,
-   "osm": "https://www.openstreetmap.org/node/8941339637"
+   "osm": "https://www.openstreetmap.org/node/8941339637",
+   "etiq": "craft=photographer"
   },
   {
    "id": "osm-n8944154484",
@@ -6239,7 +6683,8 @@
    "horaires": null,
    "lat": 36.859164,
    "lon": 10.188558,
-   "osm": "https://www.openstreetmap.org/node/8944154484"
+   "osm": "https://www.openstreetmap.org/node/8944154484",
+   "etiq": "shop=optician"
   },
   {
    "id": "osm-n2590406140",
@@ -6271,7 +6716,8 @@
    "horaires": null,
    "lat": 36.874795,
    "lon": 10.245421,
-   "osm": "https://www.openstreetmap.org/node/4518012990"
+   "osm": "https://www.openstreetmap.org/node/4518012990",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n4353991544",
@@ -6287,7 +6733,8 @@
    "horaires": "12:00 - 00:00",
    "lat": 36.859004,
    "lon": 10.162466,
-   "osm": "https://www.openstreetmap.org/node/4353991544"
+   "osm": "https://www.openstreetmap.org/node/4353991544",
+   "etiq": "cuisine=japanese"
   },
   {
    "id": "osm-n1887107457",
@@ -6303,7 +6750,8 @@
    "horaires": null,
    "lat": 36.857552,
    "lon": 10.160476,
-   "osm": "https://www.openstreetmap.org/node/1887107457"
+   "osm": "https://www.openstreetmap.org/node/1887107457",
+   "etiq": "cuisine=coffee_shop"
   },
   {
    "id": "osm-n6498956082",
@@ -6351,7 +6799,8 @@
    "horaires": null,
    "lat": 36.832759,
    "lon": 10.105437,
-   "osm": "https://www.openstreetmap.org/way/381107913"
+   "osm": "https://www.openstreetmap.org/way/381107913",
+   "etiq": "shop=greengrocer"
   },
   {
    "id": "osm-n1247399658",
@@ -6399,7 +6848,8 @@
    "horaires": "Tue-Tu 12:00 - 22:00  Fri-Sat 12:00 - 23:00  Sun 12:00 - 22:00",
    "lat": 36.846691,
    "lon": 10.173407,
-   "osm": "https://www.openstreetmap.org/node/14207350859"
+   "osm": "https://www.openstreetmap.org/node/14207350859",
+   "etiq": "cuisine=burger;salad;pasta;beef_&_chicken;cheesy_saucy_poutine"
   },
   {
    "id": "osm-n12980470034",
@@ -6415,7 +6865,8 @@
    "horaires": "Mo-Su 08:00-00:00",
    "lat": 36.859873,
    "lon": 10.162575,
-   "osm": "https://www.openstreetmap.org/node/12980470034"
+   "osm": "https://www.openstreetmap.org/node/12980470034",
+   "etiq": "cuisine=turkish"
   },
   {
    "id": "osm-n1887107411",
@@ -6447,7 +6898,8 @@
    "horaires": null,
    "lat": 36.874559,
    "lon": 10.240873,
-   "osm": "https://www.openstreetmap.org/node/4589203689"
+   "osm": "https://www.openstreetmap.org/node/4589203689",
+   "etiq": "cuisine=coffee_shop"
   },
   {
    "id": "osm-n2390119655",
@@ -6463,7 +6915,8 @@
    "horaires": null,
    "lat": 36.900223,
    "lon": 10.123578,
-   "osm": "https://www.openstreetmap.org/node/2390119655"
+   "osm": "https://www.openstreetmap.org/node/2390119655",
+   "etiq": "brand=Lee Cooper shop=clothes"
   },
   {
    "id": "osm-n8941753323",
@@ -6511,7 +6964,8 @@
    "horaires": null,
    "lat": 36.875128,
    "lon": 10.244808,
-   "osm": "https://www.openstreetmap.org/node/4591202989"
+   "osm": "https://www.openstreetmap.org/node/4591202989",
+   "etiq": "cuisine=coffee_shop"
   },
   {
    "id": "osm-n1831292904",
@@ -6527,7 +6981,8 @@
    "horaires": null,
    "lat": 36.856782,
    "lon": 10.18855,
-   "osm": "https://www.openstreetmap.org/node/1831292904"
+   "osm": "https://www.openstreetmap.org/node/1831292904",
+   "etiq": "shop=books"
   },
   {
    "id": "osm-n9026976983",
@@ -6543,7 +6998,8 @@
    "horaires": null,
    "lat": 36.862716,
    "lon": 10.275114,
-   "osm": "https://www.openstreetmap.org/node/9026976983"
+   "osm": "https://www.openstreetmap.org/node/9026976983",
+   "etiq": "shop=books"
   },
   {
    "id": "osm-n5291539441",
@@ -6559,7 +7015,8 @@
    "horaires": null,
    "lat": 36.891172,
    "lon": 10.164755,
-   "osm": "https://www.openstreetmap.org/node/5291539441"
+   "osm": "https://www.openstreetmap.org/node/5291539441",
+   "etiq": "shop=books"
   },
   {
    "id": "osm-n8944158338",
@@ -6575,7 +7032,8 @@
    "horaires": null,
    "lat": 36.859272,
    "lon": 10.189087,
-   "osm": "https://www.openstreetmap.org/node/8944158338"
+   "osm": "https://www.openstreetmap.org/node/8944158338",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944384147",
@@ -6591,7 +7049,8 @@
    "horaires": null,
    "lat": 36.859851,
    "lon": 10.188562,
-   "osm": "https://www.openstreetmap.org/node/8944384147"
+   "osm": "https://www.openstreetmap.org/node/8944384147",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8913714106",
@@ -6607,7 +7066,8 @@
    "horaires": null,
    "lat": 36.871912,
    "lon": 10.190401,
-   "osm": "https://www.openstreetmap.org/node/8913714106"
+   "osm": "https://www.openstreetmap.org/node/8913714106",
+   "etiq": "sport=fitness;musculation"
   },
   {
    "id": "osm-n4612057392",
@@ -6639,7 +7099,8 @@
    "horaires": null,
    "lat": 36.858478,
    "lon": 10.190184,
-   "osm": "https://www.openstreetmap.org/node/8944073863"
+   "osm": "https://www.openstreetmap.org/node/8944073863",
+   "etiq": "shop=pastry"
   },
   {
    "id": "osm-n8944356384",
@@ -6655,7 +7116,8 @@
    "horaires": null,
    "lat": 36.858414,
    "lon": 10.190021,
-   "osm": "https://www.openstreetmap.org/node/8944356384"
+   "osm": "https://www.openstreetmap.org/node/8944356384",
+   "etiq": "shop=pastry"
   },
   {
    "id": "osm-n2390119662",
@@ -6671,7 +7133,8 @@
    "horaires": null,
    "lat": 36.900458,
    "lon": 10.123775,
-   "osm": "https://www.openstreetmap.org/node/2390119662"
+   "osm": "https://www.openstreetmap.org/node/2390119662",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463240",
@@ -6687,7 +7150,8 @@
    "horaires": null,
    "lat": 36.860159,
    "lon": 10.194942,
-   "osm": "https://www.openstreetmap.org/node/8944463240"
+   "osm": "https://www.openstreetmap.org/node/8944463240",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n6345018771",
@@ -6704,6 +7168,22 @@
    "lat": 36.85686,
    "lon": 10.206438,
    "osm": "https://www.openstreetmap.org/node/6345018771"
+  },
+  {
+   "id": "osm-w382900770",
+   "source": "osm",
+   "metier": "ecole-privee",
+   "nom": "Lyçé Nasr",
+   "nom_ar": "المعهد الخاص النصر",
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.839328,
+   "lon": 10.115111,
+   "osm": "https://www.openstreetmap.org/way/382900770"
   },
   {
    "id": "osm-n1037080671",
@@ -6735,7 +7215,8 @@
    "horaires": null,
    "lat": 36.900264,
    "lon": 10.123902,
-   "osm": "https://www.openstreetmap.org/node/2390119695"
+   "osm": "https://www.openstreetmap.org/node/2390119695",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n2390119698",
@@ -6751,7 +7232,8 @@
    "horaires": null,
    "lat": 36.900402,
    "lon": 10.124097,
-   "osm": "https://www.openstreetmap.org/node/2390119698"
+   "osm": "https://www.openstreetmap.org/node/2390119698",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n3839826296",
@@ -6783,7 +7265,8 @@
    "horaires": null,
    "lat": 36.899791,
    "lon": 10.122763,
-   "osm": "https://www.openstreetmap.org/node/2390119701"
+   "osm": "https://www.openstreetmap.org/node/2390119701",
+   "etiq": "shop=confectionery"
   },
   {
    "id": "osm-n8944629267",
@@ -6799,7 +7282,8 @@
    "horaires": null,
    "lat": 36.85948,
    "lon": 10.190196,
-   "osm": "https://www.openstreetmap.org/node/8944629267"
+   "osm": "https://www.openstreetmap.org/node/8944629267",
+   "etiq": "shop=spices"
   },
   {
    "id": "osm-n1037109145",
@@ -6815,7 +7299,8 @@
    "horaires": null,
    "lat": 36.852858,
    "lon": 10.164717,
-   "osm": "https://www.openstreetmap.org/node/1037109145"
+   "osm": "https://www.openstreetmap.org/node/1037109145",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-w389410986",
@@ -6831,7 +7316,8 @@
    "horaires": null,
    "lat": 36.839488,
    "lon": 10.11646,
-   "osm": "https://www.openstreetmap.org/way/389410986"
+   "osm": "https://www.openstreetmap.org/way/389410986",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-n8944440253",
@@ -6847,7 +7333,8 @@
    "horaires": null,
    "lat": 36.860117,
    "lon": 10.189984,
-   "osm": "https://www.openstreetmap.org/node/8944440253"
+   "osm": "https://www.openstreetmap.org/node/8944440253",
+   "etiq": "shop=spices"
   },
   {
    "id": "osm-n6535365913",
@@ -6863,7 +7350,8 @@
    "horaires": null,
    "lat": 36.844297,
    "lon": 10.170362,
-   "osm": "https://www.openstreetmap.org/node/6535365913"
+   "osm": "https://www.openstreetmap.org/node/6535365913",
+   "etiq": "shop=electronics"
   },
   {
    "id": "osm-n8998632343",
@@ -6879,7 +7367,8 @@
    "horaires": null,
    "lat": 36.861681,
    "lon": 10.187924,
-   "osm": "https://www.openstreetmap.org/node/8998632343"
+   "osm": "https://www.openstreetmap.org/node/8998632343",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-w105411004",
@@ -6895,7 +7384,8 @@
    "horaires": null,
    "lat": 36.861662,
    "lon": 10.187939,
-   "osm": "https://www.openstreetmap.org/way/105411004"
+   "osm": "https://www.openstreetmap.org/way/105411004",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-n3855238012",
@@ -6927,7 +7417,41 @@
    "horaires": null,
    "lat": 36.858795,
    "lon": 10.190425,
-   "osm": "https://www.openstreetmap.org/node/8944073840"
+   "osm": "https://www.openstreetmap.org/node/8944073840",
+   "etiq": "craft=electronics_repair"
+  },
+  {
+   "id": "osm-n4448596989",
+   "source": "osm",
+   "metier": "hotel",
+   "nom": "Maison Bouhalli",
+   "nom_ar": "عائلة بوحلي",
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": "26 نهج عليّ الزواوي 1712",
+   "tel": "29499484",
+   "site": null,
+   "horaires": null,
+   "lat": 36.831961,
+   "lon": 10.108393,
+   "osm": "https://www.openstreetmap.org/node/4448596989",
+   "etiq": "operator=ooredoo"
+  },
+  {
+   "id": "osm-w151118546",
+   "source": "osm",
+   "metier": "hotel",
+   "nom": "Maison des Jeunes de la Soukra",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.874262,
+   "lon": 10.242774,
+   "osm": "https://www.openstreetmap.org/way/151118546"
   },
   {
    "id": "osm-n2390119705",
@@ -6943,7 +7467,8 @@
    "horaires": null,
    "lat": 36.899851,
    "lon": 10.122807,
-   "osm": "https://www.openstreetmap.org/node/2390119705"
+   "osm": "https://www.openstreetmap.org/node/2390119705",
+   "etiq": "shop=furniture"
   },
   {
    "id": "osm-n3873120983",
@@ -6959,7 +7484,8 @@
    "horaires": null,
    "lat": 36.839473,
    "lon": 10.10369,
-   "osm": "https://www.openstreetmap.org/node/3873120983"
+   "osm": "https://www.openstreetmap.org/node/3873120983",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n2390119708",
@@ -6973,8 +7499,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 36.900869,
-   "lon": 10.124272,
+   "lat": 36.900906,
+   "lon": 10.124254,
    "osm": "https://www.openstreetmap.org/node/2390119708"
   },
   {
@@ -6991,7 +7517,8 @@
    "horaires": null,
    "lat": 36.899412,
    "lon": 10.122393,
-   "osm": "https://www.openstreetmap.org/node/2390119711"
+   "osm": "https://www.openstreetmap.org/node/2390119711",
+   "etiq": "brand=Mango shop=clothes"
   },
   {
    "id": "osm-n3866341681",
@@ -7071,7 +7598,8 @@
    "horaires": null,
    "lat": 36.859595,
    "lon": 10.19338,
-   "osm": "https://www.openstreetmap.org/node/8944463291"
+   "osm": "https://www.openstreetmap.org/node/8944463291",
+   "etiq": "craft=carpenter"
   },
   {
    "id": "osm-n8944384151",
@@ -7087,7 +7615,8 @@
    "horaires": null,
    "lat": 36.859753,
    "lon": 10.18863,
-   "osm": "https://www.openstreetmap.org/node/8944384151"
+   "osm": "https://www.openstreetmap.org/node/8944384151",
+   "etiq": "shop=sewing"
   },
   {
    "id": "osm-w105411021",
@@ -7103,7 +7632,8 @@
    "horaires": null,
    "lat": 36.862497,
    "lon": 10.187448,
-   "osm": "https://www.openstreetmap.org/way/105411021"
+   "osm": "https://www.openstreetmap.org/way/105411021",
+   "etiq": "shop=furniture"
   },
   {
    "id": "osm-n8941501151",
@@ -7119,7 +7649,8 @@
    "horaires": null,
    "lat": 36.858677,
    "lon": 10.191985,
-   "osm": "https://www.openstreetmap.org/node/8941501151"
+   "osm": "https://www.openstreetmap.org/node/8941501151",
+   "etiq": "shop=general"
   },
   {
    "id": "osm-n8941501154",
@@ -7135,7 +7666,8 @@
    "horaires": null,
    "lat": 36.85887,
    "lon": 10.191824,
-   "osm": "https://www.openstreetmap.org/node/8941501154"
+   "osm": "https://www.openstreetmap.org/node/8941501154",
+   "etiq": "shop=general"
   },
   {
    "id": "osm-n12973536168",
@@ -7151,7 +7683,8 @@
    "horaires": "Mo-Su 08:00-22:00",
    "lat": 36.862456,
    "lon": 10.268267,
-   "osm": "https://www.openstreetmap.org/node/12973536168"
+   "osm": "https://www.openstreetmap.org/node/12973536168",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-n10747789712",
@@ -7167,7 +7700,8 @@
    "horaires": "Mo-Su 8:00-22:00",
    "lat": 36.898604,
    "lon": 10.180354,
-   "osm": "https://www.openstreetmap.org/node/10747789712"
+   "osm": "https://www.openstreetmap.org/node/10747789712",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-n14357301401",
@@ -7183,7 +7717,8 @@
    "horaires": "Mo-Su 06:00-22:00",
    "lat": 36.888564,
    "lon": 10.177765,
-   "osm": "https://www.openstreetmap.org/node/14357301401"
+   "osm": "https://www.openstreetmap.org/node/14357301401",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n10747735658",
@@ -7199,7 +7734,8 @@
    "horaires": "Mo-Su 11:00-21:30",
    "lat": 36.902189,
    "lon": 10.186112,
-   "osm": "https://www.openstreetmap.org/node/10747735658"
+   "osm": "https://www.openstreetmap.org/node/10747735658",
+   "etiq": "cuisine=sandwich"
   },
   {
    "id": "osm-n12439561021",
@@ -7231,7 +7767,8 @@
    "horaires": null,
    "lat": 36.858774,
    "lon": 10.191926,
-   "osm": "https://www.openstreetmap.org/node/8941501153"
+   "osm": "https://www.openstreetmap.org/node/8941501153",
+   "etiq": "shop=spices"
   },
   {
    "id": "osm-n7185245863",
@@ -7247,7 +7784,8 @@
    "horaires": null,
    "lat": 36.861801,
    "lon": 10.164673,
-   "osm": "https://www.openstreetmap.org/node/7185245863"
+   "osm": "https://www.openstreetmap.org/node/7185245863",
+   "etiq": "cuisine=italian"
   },
   {
    "id": "osm-n6795844185",
@@ -7263,7 +7801,8 @@
    "horaires": null,
    "lat": 36.889559,
    "lon": 10.180474,
-   "osm": "https://www.openstreetmap.org/node/6795844185"
+   "osm": "https://www.openstreetmap.org/node/6795844185",
+   "etiq": "shop=sports"
   },
   {
    "id": "osm-n3693166753",
@@ -7295,7 +7834,8 @@
    "horaires": null,
    "lat": 36.857513,
    "lon": 10.189626,
-   "osm": "https://www.openstreetmap.org/node/1037100552"
+   "osm": "https://www.openstreetmap.org/node/1037100552",
+   "etiq": "brand=Monoprix operator=مونوبري shop=supermarket"
   },
   {
    "id": "osm-n1037411362",
@@ -7311,7 +7851,8 @@
    "horaires": null,
    "lat": 36.856171,
    "lon": 10.157981,
-   "osm": "https://www.openstreetmap.org/node/1037411362"
+   "osm": "https://www.openstreetmap.org/node/1037411362",
+   "etiq": "brand=Monoprix shop=supermarket"
   },
   {
    "id": "osm-n1453584693",
@@ -7327,7 +7868,8 @@
    "horaires": null,
    "lat": 36.857178,
    "lon": 10.127378,
-   "osm": "https://www.openstreetmap.org/node/1453584693"
+   "osm": "https://www.openstreetmap.org/node/1453584693",
+   "etiq": "brand=مونوبري shop=supermarket"
   },
   {
    "id": "osm-n1886249316",
@@ -7343,7 +7885,8 @@
    "horaires": "Mo-Su 08:00-22:00",
    "lat": 36.862063,
    "lon": 10.164028,
-   "osm": "https://www.openstreetmap.org/node/1886249316"
+   "osm": "https://www.openstreetmap.org/node/1886249316",
+   "etiq": "brand=مونوبري shop=supermarket"
   },
   {
    "id": "osm-n3869518329",
@@ -7359,7 +7902,8 @@
    "horaires": null,
    "lat": 36.839622,
    "lon": 10.116556,
-   "osm": "https://www.openstreetmap.org/node/3869518329"
+   "osm": "https://www.openstreetmap.org/node/3869518329",
+   "etiq": "brand=مونوبري shop=supermarket"
   },
   {
    "id": "osm-n5111953464",
@@ -7375,7 +7919,8 @@
    "horaires": null,
    "lat": 36.862608,
    "lon": 10.269516,
-   "osm": "https://www.openstreetmap.org/node/5111953464"
+   "osm": "https://www.openstreetmap.org/node/5111953464",
+   "etiq": "brand=مونوبري shop=supermarket"
   },
   {
    "id": "osm-n6127265785",
@@ -7391,7 +7936,8 @@
    "horaires": null,
    "lat": 36.864071,
    "lon": 10.21579,
-   "osm": "https://www.openstreetmap.org/node/6127265785"
+   "osm": "https://www.openstreetmap.org/node/6127265785",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-n635336484",
@@ -7407,7 +7953,8 @@
    "horaires": null,
    "lat": 36.846242,
    "lon": 10.166307,
-   "osm": "https://www.openstreetmap.org/node/635336484"
+   "osm": "https://www.openstreetmap.org/node/635336484",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-n5838829785",
@@ -7439,7 +7986,8 @@
    "horaires": null,
    "lat": 36.859258,
    "lon": 10.191676,
-   "osm": "https://www.openstreetmap.org/node/8941964383"
+   "osm": "https://www.openstreetmap.org/node/8941964383",
+   "etiq": "shop=spices"
   },
   {
    "id": "osm-n4512305593",
@@ -7487,7 +8035,8 @@
    "horaires": null,
    "lat": 36.868118,
    "lon": 10.171307,
-   "osm": "https://www.openstreetmap.org/node/7537727109"
+   "osm": "https://www.openstreetmap.org/node/7537727109",
+   "etiq": "shop=toys"
   },
   {
    "id": "osm-n8944629304",
@@ -7551,7 +8100,8 @@
    "horaires": null,
    "lat": 36.835681,
    "lon": 10.106895,
-   "osm": "https://www.openstreetmap.org/node/3855238035"
+   "osm": "https://www.openstreetmap.org/node/3855238035",
+   "etiq": "craft=photographer"
   },
   {
    "id": "osm-n9074434667",
@@ -7567,7 +8117,8 @@
    "horaires": null,
    "lat": 36.860081,
    "lon": 10.191795,
-   "osm": "https://www.openstreetmap.org/node/9074434667"
+   "osm": "https://www.openstreetmap.org/node/9074434667",
+   "etiq": "shop=butcher"
   },
   {
    "id": "osm-n2390119717",
@@ -7583,7 +8134,8 @@
    "horaires": null,
    "lat": 36.899768,
    "lon": 10.122906,
-   "osm": "https://www.openstreetmap.org/node/2390119717"
+   "osm": "https://www.openstreetmap.org/node/2390119717",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n4539214391",
@@ -7727,7 +8279,8 @@
    "horaires": null,
    "lat": 36.840502,
    "lon": 10.102705,
-   "osm": "https://www.openstreetmap.org/node/3933132920"
+   "osm": "https://www.openstreetmap.org/node/3933132920",
+   "etiq": "shop=hairdresser"
   },
   {
    "id": "osm-n3873120969",
@@ -7743,7 +8296,24 @@
    "horaires": null,
    "lat": 36.839678,
    "lon": 10.103425,
-   "osm": "https://www.openstreetmap.org/node/3873120969"
+   "osm": "https://www.openstreetmap.org/node/3873120969",
+   "etiq": "shop=kiosk"
+  },
+  {
+   "id": "osm-w101404947",
+   "source": "osm",
+   "metier": "hotel",
+   "nom": "Néopole",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.899906,
+   "lon": 10.115948,
+   "osm": "https://www.openstreetmap.org/way/101404947"
   },
   {
    "id": "osm-w172205721",
@@ -7759,7 +8329,8 @@
    "horaires": null,
    "lat": 36.855131,
    "lon": 10.203138,
-   "osm": "https://www.openstreetmap.org/way/172205721"
+   "osm": "https://www.openstreetmap.org/way/172205721",
+   "etiq": "brand=أويليبيا operator=أويليبيا"
   },
   {
    "id": "osm-n8951238024",
@@ -7775,7 +8346,8 @@
    "horaires": null,
    "lat": 36.861082,
    "lon": 10.189193,
-   "osm": "https://www.openstreetmap.org/node/8951238024"
+   "osm": "https://www.openstreetmap.org/node/8951238024",
+   "etiq": "shop=pet"
   },
   {
    "id": "osm-n633717528",
@@ -7791,7 +8363,8 @@
    "horaires": null,
    "lat": 36.864239,
    "lon": 10.117552,
-   "osm": "https://www.openstreetmap.org/node/633717528"
+   "osm": "https://www.openstreetmap.org/node/633717528",
+   "etiq": "brand=OLA Energy"
   },
   {
    "id": "osm-n2390119719",
@@ -7807,7 +8380,8 @@
    "horaires": null,
    "lat": 36.900161,
    "lon": 10.123487,
-   "osm": "https://www.openstreetmap.org/node/2390119719"
+   "osm": "https://www.openstreetmap.org/node/2390119719",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n1455877990",
@@ -7871,7 +8445,8 @@
    "horaires": null,
    "lat": 36.835232,
    "lon": 10.105918,
-   "osm": "https://www.openstreetmap.org/node/3855238013"
+   "osm": "https://www.openstreetmap.org/node/3855238013",
+   "etiq": "brand=أوريدو"
   },
   {
    "id": "osm-n8944189809",
@@ -7887,7 +8462,8 @@
    "horaires": null,
    "lat": 36.858961,
    "lon": 10.19574,
-   "osm": "https://www.openstreetmap.org/node/8944189809"
+   "osm": "https://www.openstreetmap.org/node/8944189809",
+   "etiq": "brand=Ooredoo shop=telecommunication"
   },
   {
    "id": "osm-n8944189798",
@@ -7903,7 +8479,8 @@
    "horaires": null,
    "lat": 36.858741,
    "lon": 10.194974,
-   "osm": "https://www.openstreetmap.org/node/8944189798"
+   "osm": "https://www.openstreetmap.org/node/8944189798",
+   "etiq": "shop=sports"
   },
   {
    "id": "osm-n8941437015",
@@ -7919,7 +8496,8 @@
    "horaires": null,
    "lat": 36.858505,
    "lon": 10.192046,
-   "osm": "https://www.openstreetmap.org/node/8941437015"
+   "osm": "https://www.openstreetmap.org/node/8941437015",
+   "etiq": "shop=optician"
   },
   {
    "id": "osm-n8944169101",
@@ -7935,7 +8513,8 @@
    "horaires": null,
    "lat": 36.857477,
    "lon": 10.188718,
-   "osm": "https://www.openstreetmap.org/node/8944169101"
+   "osm": "https://www.openstreetmap.org/node/8944169101",
+   "etiq": "shop=optician"
   },
   {
    "id": "osm-n8941655412",
@@ -7951,7 +8530,8 @@
    "horaires": null,
    "lat": 36.857187,
    "lon": 10.188925,
-   "osm": "https://www.openstreetmap.org/node/8941655412"
+   "osm": "https://www.openstreetmap.org/node/8941655412",
+   "etiq": "shop=optician"
   },
   {
    "id": "osm-n8944189804",
@@ -7967,7 +8547,8 @@
    "horaires": null,
    "lat": 36.858927,
    "lon": 10.195615,
-   "osm": "https://www.openstreetmap.org/node/8944189804"
+   "osm": "https://www.openstreetmap.org/node/8944189804",
+   "etiq": "shop=optician"
   },
   {
    "id": "osm-n8941655411",
@@ -7983,7 +8564,8 @@
    "horaires": null,
    "lat": 36.857234,
    "lon": 10.189056,
-   "osm": "https://www.openstreetmap.org/node/8941655411"
+   "osm": "https://www.openstreetmap.org/node/8941655411",
+   "etiq": "shop=optician"
   },
   {
    "id": "osm-n2390119723",
@@ -7999,7 +8581,8 @@
    "horaires": null,
    "lat": 36.900591,
    "lon": 10.124163,
-   "osm": "https://www.openstreetmap.org/node/2390119723"
+   "osm": "https://www.openstreetmap.org/node/2390119723",
+   "etiq": "brand=Orange shop=mobile_phone"
   },
   {
    "id": "osm-n3839591982",
@@ -8015,7 +8598,8 @@
    "horaires": null,
    "lat": 36.835042,
    "lon": 10.105541,
-   "osm": "https://www.openstreetmap.org/node/3839591982"
+   "osm": "https://www.openstreetmap.org/node/3839591982",
+   "etiq": "brand=أورنج"
   },
   {
    "id": "osm-n3867252574",
@@ -8031,7 +8615,8 @@
    "horaires": null,
    "lat": 36.839463,
    "lon": 10.103449,
-   "osm": "https://www.openstreetmap.org/node/3867252574"
+   "osm": "https://www.openstreetmap.org/node/3867252574",
+   "etiq": "brand=أورنج shop=mobile_phone"
   },
   {
    "id": "osm-n2390119755",
@@ -8047,7 +8632,8 @@
    "horaires": null,
    "lat": 36.900714,
    "lon": 10.124025,
-   "osm": "https://www.openstreetmap.org/node/2390119755"
+   "osm": "https://www.openstreetmap.org/node/2390119755",
+   "etiq": "brand=Orchestra shop=clothes"
   },
   {
    "id": "osm-n7185288383",
@@ -8063,7 +8649,8 @@
    "horaires": null,
    "lat": 36.867603,
    "lon": 10.171024,
-   "osm": "https://www.openstreetmap.org/node/7185288383"
+   "osm": "https://www.openstreetmap.org/node/7185288383",
+   "etiq": "cuisine=sushi"
   },
   {
    "id": "osm-n5188357720",
@@ -8079,7 +8666,8 @@
    "horaires": null,
    "lat": 36.863245,
    "lon": 10.276391,
-   "osm": "https://www.openstreetmap.org/node/5188357720"
+   "osm": "https://www.openstreetmap.org/node/5188357720",
+   "etiq": "shop=chemist"
   },
   {
    "id": "osm-n5198459322",
@@ -8111,7 +8699,8 @@
    "horaires": null,
    "lat": 36.863435,
    "lon": 10.269562,
-   "osm": "https://www.openstreetmap.org/node/12973572351"
+   "osm": "https://www.openstreetmap.org/node/12973572351",
+   "etiq": "shop=perfumery"
   },
   {
    "id": "osm-w384816169",
@@ -8127,7 +8716,8 @@
    "horaires": null,
    "lat": 36.837138,
    "lon": 10.116348,
-   "osm": "https://www.openstreetmap.org/way/384816169"
+   "osm": "https://www.openstreetmap.org/way/384816169",
+   "etiq": "shop=beauty"
   },
   {
    "id": "osm-n3670859064",
@@ -8191,7 +8781,8 @@
    "horaires": null,
    "lat": 36.833246,
    "lon": 10.103923,
-   "osm": "https://www.openstreetmap.org/way/381838283"
+   "osm": "https://www.openstreetmap.org/way/381838283",
+   "etiq": "shop=cosmetics"
   },
   {
    "id": "osm-n3859025558",
@@ -8207,7 +8798,8 @@
    "horaires": null,
    "lat": 36.837603,
    "lon": 10.097565,
-   "osm": "https://www.openstreetmap.org/node/3859025558"
+   "osm": "https://www.openstreetmap.org/node/3859025558",
+   "etiq": "shop=cosmetics"
   },
   {
    "id": "osm-n8999183414",
@@ -8223,7 +8815,8 @@
    "horaires": null,
    "lat": 36.860909,
    "lon": 10.190679,
-   "osm": "https://www.openstreetmap.org/node/8999183414"
+   "osm": "https://www.openstreetmap.org/node/8999183414",
+   "etiq": "shop=perfumery"
   },
   {
    "id": "osm-n8944073866",
@@ -8239,7 +8832,8 @@
    "horaires": null,
    "lat": 36.858375,
    "lon": 10.190129,
-   "osm": "https://www.openstreetmap.org/node/8944073866"
+   "osm": "https://www.openstreetmap.org/node/8944073866",
+   "etiq": "shop=perfumery"
   },
   {
    "id": "osm-n5171942022",
@@ -8255,7 +8849,8 @@
    "horaires": null,
    "lat": 36.851875,
    "lon": 10.126896,
-   "osm": "https://www.openstreetmap.org/node/5171942022"
+   "osm": "https://www.openstreetmap.org/node/5171942022",
+   "etiq": "cuisine=coffee_shop"
   },
   {
    "id": "osm-n3843766487",
@@ -8271,7 +8866,8 @@
    "horaires": null,
    "lat": 36.834928,
    "lon": 10.105351,
-   "osm": "https://www.openstreetmap.org/node/3843766487"
+   "osm": "https://www.openstreetmap.org/node/3843766487",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-w383042072",
@@ -8287,7 +8883,8 @@
    "horaires": null,
    "lat": 36.837468,
    "lon": 10.114512,
-   "osm": "https://www.openstreetmap.org/way/383042072"
+   "osm": "https://www.openstreetmap.org/way/383042072",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n8944629291",
@@ -8303,7 +8900,8 @@
    "horaires": null,
    "lat": 36.859774,
    "lon": 10.190155,
-   "osm": "https://www.openstreetmap.org/node/8944629291"
+   "osm": "https://www.openstreetmap.org/node/8944629291",
+   "etiq": "shop=pastry"
   },
   {
    "id": "osm-n9062937077",
@@ -8319,7 +8917,8 @@
    "horaires": null,
    "lat": 36.859699,
    "lon": 10.191228,
-   "osm": "https://www.openstreetmap.org/node/9062937077"
+   "osm": "https://www.openstreetmap.org/node/9062937077",
+   "etiq": "shop=pastry"
   },
   {
    "id": "osm-n8999183409",
@@ -8335,7 +8934,8 @@
    "horaires": null,
    "lat": 36.860896,
    "lon": 10.190842,
-   "osm": "https://www.openstreetmap.org/node/8999183409"
+   "osm": "https://www.openstreetmap.org/node/8999183409",
+   "etiq": "shop=pastry"
   },
   {
    "id": "osm-w319827010",
@@ -8351,7 +8951,8 @@
    "horaires": null,
    "lat": 36.900317,
    "lon": 10.180376,
-   "osm": "https://www.openstreetmap.org/way/319827010"
+   "osm": "https://www.openstreetmap.org/way/319827010",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-w386263374",
@@ -8367,7 +8968,8 @@
    "horaires": null,
    "lat": 36.827387,
    "lon": 10.106772,
-   "osm": "https://www.openstreetmap.org/way/386263374"
+   "osm": "https://www.openstreetmap.org/way/386263374",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n3846106703",
@@ -8383,7 +8985,8 @@
    "horaires": null,
    "lat": 36.833598,
    "lon": 10.103613,
-   "osm": "https://www.openstreetmap.org/node/3846106703"
+   "osm": "https://www.openstreetmap.org/node/3846106703",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n8944073823",
@@ -8415,7 +9018,8 @@
    "horaires": null,
    "lat": 36.900593,
    "lon": 10.123751,
-   "osm": "https://www.openstreetmap.org/node/2390119778"
+   "osm": "https://www.openstreetmap.org/node/2390119778",
+   "etiq": "brand=Pepe Jeans shop=clothes"
   },
   {
    "id": "osm-w146289452",
@@ -8463,7 +9067,8 @@
    "horaires": null,
    "lat": 36.85845,
    "lon": 10.190162,
-   "osm": "https://www.openstreetmap.org/node/8944073864"
+   "osm": "https://www.openstreetmap.org/node/8944073864",
+   "etiq": "shop=cosmetics"
   },
   {
    "id": "osm-n2590406136",
@@ -8479,7 +9084,8 @@
    "horaires": null,
    "lat": 36.863952,
    "lon": 10.252714,
-   "osm": "https://www.openstreetmap.org/node/2590406136"
+   "osm": "https://www.openstreetmap.org/node/2590406136",
+   "etiq": "operator=Raoudha Bayoudh"
   },
   {
    "id": "osm-n976118084",
@@ -8639,7 +9245,8 @@
    "horaires": null,
    "lat": 36.855946,
    "lon": 10.15595,
-   "osm": "https://www.openstreetmap.org/node/1886249295"
+   "osm": "https://www.openstreetmap.org/node/1886249295",
+   "etiq": "operator=هادية الجلولي المصمودي"
   },
   {
    "id": "osm-n1025317145",
@@ -8767,7 +9374,8 @@
    "horaires": null,
    "lat": 36.859075,
    "lon": 10.191953,
-   "osm": "https://www.openstreetmap.org/node/2273670304"
+   "osm": "https://www.openstreetmap.org/node/2273670304",
+   "etiq": "operator=منصف غزيل"
   },
   {
    "id": "osm-n1025321393",
@@ -8847,7 +9455,8 @@
    "horaires": null,
    "lat": 36.838945,
    "lon": 10.116566,
-   "osm": "https://www.openstreetmap.org/way/389410992"
+   "osm": "https://www.openstreetmap.org/way/389410992",
+   "etiq": "cuisine=pizza"
   },
   {
    "id": "osm-n9021859182",
@@ -8863,7 +9472,8 @@
    "horaires": null,
    "lat": 36.863561,
    "lon": 10.26997,
-   "osm": "https://www.openstreetmap.org/node/9021859182"
+   "osm": "https://www.openstreetmap.org/node/9021859182",
+   "etiq": "cuisine=pizza"
   },
   {
    "id": "osm-n4512307693",
@@ -8895,7 +9505,8 @@
    "horaires": "Mo-Su 11:00-23:00",
    "lat": 36.868672,
    "lon": 10.170916,
-   "osm": "https://www.openstreetmap.org/node/7537727114"
+   "osm": "https://www.openstreetmap.org/node/7537727114",
+   "etiq": "cuisine=burger;sandwich"
   },
   {
    "id": "osm-w806041063",
@@ -8943,7 +9554,8 @@
    "horaires": null,
    "lat": 36.900687,
    "lon": 10.123963,
-   "osm": "https://www.openstreetmap.org/node/2390119772"
+   "osm": "https://www.openstreetmap.org/node/2390119772",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n4511703393",
@@ -8959,7 +9571,8 @@
    "horaires": "Mo-Sa 08:00-08:00, 19:00-19:30",
    "lat": 36.866255,
    "lon": 10.16875,
-   "osm": "https://www.openstreetmap.org/node/4511703393"
+   "osm": "https://www.openstreetmap.org/node/4511703393",
+   "etiq": "shop=laundry"
   },
   {
    "id": "osm-n4511782589",
@@ -8975,7 +9588,8 @@
    "horaires": "Mo-Sa 08:00-18:30",
    "lat": 36.873258,
    "lon": 10.181279,
-   "osm": "https://www.openstreetmap.org/node/4511782589"
+   "osm": "https://www.openstreetmap.org/node/4511782589",
+   "etiq": "shop=laundry"
   },
   {
    "id": "osm-n8944463242",
@@ -8991,7 +9605,8 @@
    "horaires": null,
    "lat": 36.860264,
    "lon": 10.194889,
-   "osm": "https://www.openstreetmap.org/node/8944463242"
+   "osm": "https://www.openstreetmap.org/node/8944463242",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463243",
@@ -9007,7 +9622,8 @@
    "horaires": null,
    "lat": 36.860276,
    "lon": 10.194845,
-   "osm": "https://www.openstreetmap.org/node/8944463243"
+   "osm": "https://www.openstreetmap.org/node/8944463243",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463244",
@@ -9023,7 +9639,8 @@
    "horaires": null,
    "lat": 36.860283,
    "lon": 10.194778,
-   "osm": "https://www.openstreetmap.org/node/8944463244"
+   "osm": "https://www.openstreetmap.org/node/8944463244",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463245",
@@ -9039,7 +9656,8 @@
    "horaires": null,
    "lat": 36.860297,
    "lon": 10.194726,
-   "osm": "https://www.openstreetmap.org/node/8944463245"
+   "osm": "https://www.openstreetmap.org/node/8944463245",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463248",
@@ -9055,7 +9673,8 @@
    "horaires": null,
    "lat": 36.860321,
    "lon": 10.194579,
-   "osm": "https://www.openstreetmap.org/node/8944463248"
+   "osm": "https://www.openstreetmap.org/node/8944463248",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463249",
@@ -9071,7 +9690,8 @@
    "horaires": null,
    "lat": 36.860336,
    "lon": 10.194511,
-   "osm": "https://www.openstreetmap.org/node/8944463249"
+   "osm": "https://www.openstreetmap.org/node/8944463249",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463250",
@@ -9087,7 +9707,8 @@
    "horaires": null,
    "lat": 36.860338,
    "lon": 10.194474,
-   "osm": "https://www.openstreetmap.org/node/8944463250"
+   "osm": "https://www.openstreetmap.org/node/8944463250",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463273",
@@ -9103,7 +9724,8 @@
    "horaires": null,
    "lat": 36.860517,
    "lon": 10.193293,
-   "osm": "https://www.openstreetmap.org/node/8944463273"
+   "osm": "https://www.openstreetmap.org/node/8944463273",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463306",
@@ -9119,7 +9741,8 @@
    "horaires": null,
    "lat": 36.860643,
    "lon": 10.192911,
-   "osm": "https://www.openstreetmap.org/node/8944463306"
+   "osm": "https://www.openstreetmap.org/node/8944463306",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463315",
@@ -9135,7 +9758,8 @@
    "horaires": null,
    "lat": 36.860442,
    "lon": 10.192821,
-   "osm": "https://www.openstreetmap.org/node/8944463315"
+   "osm": "https://www.openstreetmap.org/node/8944463315",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n990532100",
@@ -9151,7 +9775,8 @@
    "horaires": null,
    "lat": 36.852336,
    "lon": 10.126096,
-   "osm": "https://www.openstreetmap.org/node/990532100"
+   "osm": "https://www.openstreetmap.org/node/990532100",
+   "etiq": "cuisine=coffee_shop"
   },
   {
    "id": "osm-n8944154470",
@@ -9199,7 +9824,8 @@
    "horaires": null,
    "lat": 36.836907,
    "lon": 10.098706,
-   "osm": "https://www.openstreetmap.org/node/3881888858"
+   "osm": "https://www.openstreetmap.org/node/3881888858",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n8944629277",
@@ -9215,7 +9841,8 @@
    "horaires": null,
    "lat": 36.859617,
    "lon": 10.190203,
-   "osm": "https://www.openstreetmap.org/node/8944629277"
+   "osm": "https://www.openstreetmap.org/node/8944629277",
+   "etiq": "shop=pastry"
   },
   {
    "id": "osm-w191810571",
@@ -9231,7 +9858,8 @@
    "horaires": null,
    "lat": 36.860535,
    "lon": 10.164253,
-   "osm": "https://www.openstreetmap.org/way/191810571"
+   "osm": "https://www.openstreetmap.org/way/191810571",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n8944189803",
@@ -9247,7 +9875,8 @@
    "horaires": null,
    "lat": 36.858888,
    "lon": 10.195445,
-   "osm": "https://www.openstreetmap.org/node/8944189803"
+   "osm": "https://www.openstreetmap.org/node/8944189803",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n7343391076",
@@ -9263,7 +9892,8 @@
    "horaires": null,
    "lat": 36.849892,
    "lon": 10.164631,
-   "osm": "https://www.openstreetmap.org/node/7343391076"
+   "osm": "https://www.openstreetmap.org/node/7343391076",
+   "etiq": "shop=pastry"
   },
   {
    "id": "osm-n11819337976",
@@ -9279,7 +9909,8 @@
    "horaires": null,
    "lat": 36.872886,
    "lon": 10.262802,
-   "osm": "https://www.openstreetmap.org/node/11819337976"
+   "osm": "https://www.openstreetmap.org/node/11819337976",
+   "etiq": "shop=florist"
   },
   {
    "id": "osm-n6498956073",
@@ -9295,7 +9926,8 @@
    "horaires": null,
    "lat": 36.865404,
    "lon": 10.219545,
-   "osm": "https://www.openstreetmap.org/node/6498956073"
+   "osm": "https://www.openstreetmap.org/node/6498956073",
+   "etiq": "brand=QNB"
   },
   {
    "id": "osm-n1886249291",
@@ -9311,7 +9943,8 @@
    "horaires": "Mo-Su 08:00-24:00",
    "lat": 36.860073,
    "lon": 10.162536,
-   "osm": "https://www.openstreetmap.org/node/1886249291"
+   "osm": "https://www.openstreetmap.org/node/1886249291",
+   "etiq": "cuisine=coffee_shop"
   },
   {
    "id": "osm-n8941984374",
@@ -9343,7 +9976,8 @@
    "horaires": null,
    "lat": 36.859161,
    "lon": 10.1884,
-   "osm": "https://www.openstreetmap.org/node/8941882254"
+   "osm": "https://www.openstreetmap.org/node/8941882254",
+   "etiq": "shop=hardware"
   },
   {
    "id": "osm-n14395510501",
@@ -9359,7 +9993,8 @@
    "horaires": null,
    "lat": 36.833585,
    "lon": 10.105943,
-   "osm": "https://www.openstreetmap.org/node/14395510501"
+   "osm": "https://www.openstreetmap.org/node/14395510501",
+   "etiq": "shop=hardware"
   },
   {
    "id": "osm-n4766736588",
@@ -9375,7 +10010,8 @@
    "horaires": null,
    "lat": 36.831719,
    "lon": 10.095947,
-   "osm": "https://www.openstreetmap.org/node/4766736588"
+   "osm": "https://www.openstreetmap.org/node/4766736588",
+   "etiq": "shop=doityourself"
   },
   {
    "id": "osm-n8941882283",
@@ -9391,7 +10027,8 @@
    "horaires": null,
    "lat": 36.859723,
    "lon": 10.188118,
-   "osm": "https://www.openstreetmap.org/node/8941882283"
+   "osm": "https://www.openstreetmap.org/node/8941882283",
+   "etiq": "shop=hardware"
   },
   {
    "id": "osm-n7314556785",
@@ -9455,7 +10092,8 @@
    "horaires": null,
    "lat": 36.86392,
    "lon": 10.215509,
-   "osm": "https://www.openstreetmap.org/node/4487015989"
+   "osm": "https://www.openstreetmap.org/node/4487015989",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944189795",
@@ -9503,7 +10141,8 @@
    "horaires": null,
    "lat": 36.860009,
    "lon": 10.193586,
-   "osm": "https://www.openstreetmap.org/node/8944463235"
+   "osm": "https://www.openstreetmap.org/node/8944463235",
+   "etiq": "craft=electronics_repair"
   },
   {
    "id": "osm-n8943925951",
@@ -9519,7 +10158,8 @@
    "horaires": null,
    "lat": 36.858145,
    "lon": 10.190866,
-   "osm": "https://www.openstreetmap.org/node/8943925951"
+   "osm": "https://www.openstreetmap.org/node/8943925951",
+   "etiq": "cuisine=sandwich;pizza"
   },
   {
    "id": "osm-n7057952785",
@@ -9631,7 +10271,8 @@
    "horaires": "Mo-Su 10:00-22:00",
    "lat": 36.84941,
    "lon": 10.165304,
-   "osm": "https://www.openstreetmap.org/node/7343391058"
+   "osm": "https://www.openstreetmap.org/node/7343391058",
+   "etiq": "cuisine=burger;chicken;fish;italian;italian_pizza;kebab;mediterranean"
   },
   {
    "id": "osm-n4705015130",
@@ -9663,7 +10304,8 @@
    "horaires": null,
    "lat": 36.859502,
    "lon": 10.189535,
-   "osm": "https://www.openstreetmap.org/node/8944158325"
+   "osm": "https://www.openstreetmap.org/node/8944158325",
+   "etiq": "craft=electronics_repair"
   },
   {
    "id": "osm-n3926228642",
@@ -9679,7 +10321,8 @@
    "horaires": null,
    "lat": 36.83432,
    "lon": 10.102652,
-   "osm": "https://www.openstreetmap.org/node/3926228642"
+   "osm": "https://www.openstreetmap.org/node/3926228642",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944441032",
@@ -9695,7 +10338,8 @@
    "horaires": null,
    "lat": 36.860131,
    "lon": 10.189359,
-   "osm": "https://www.openstreetmap.org/node/8944441032"
+   "osm": "https://www.openstreetmap.org/node/8944441032",
+   "etiq": "craft=electronics_repair"
   },
   {
    "id": "osm-n8944629249",
@@ -9711,7 +10355,8 @@
    "horaires": null,
    "lat": 36.859605,
    "lon": 10.189604,
-   "osm": "https://www.openstreetmap.org/node/8944629249"
+   "osm": "https://www.openstreetmap.org/node/8944629249",
+   "etiq": "shop=car_repair"
   },
   {
    "id": "osm-n3867857700",
@@ -9727,7 +10372,8 @@
    "horaires": null,
    "lat": 36.843527,
    "lon": 10.10614,
-   "osm": "https://www.openstreetmap.org/node/3867857700"
+   "osm": "https://www.openstreetmap.org/node/3867857700",
+   "etiq": "shop=mobile_phone"
   },
   {
    "id": "osm-n8944158324",
@@ -9743,7 +10389,8 @@
    "horaires": null,
    "lat": 36.859445,
    "lon": 10.189533,
-   "osm": "https://www.openstreetmap.org/node/8944158324"
+   "osm": "https://www.openstreetmap.org/node/8944158324",
+   "etiq": "shop=motorcycle_repair"
   },
   {
    "id": "osm-n9059598203",
@@ -9759,7 +10406,8 @@
    "horaires": null,
    "lat": 36.85979,
    "lon": 10.190381,
-   "osm": "https://www.openstreetmap.org/node/9059598203"
+   "osm": "https://www.openstreetmap.org/node/9059598203",
+   "etiq": "shop=electronics"
   },
   {
    "id": "osm-n12827989502",
@@ -9791,7 +10439,8 @@
    "horaires": null,
    "lat": 36.860784,
    "lon": 10.191603,
-   "osm": "https://www.openstreetmap.org/node/8999045072"
+   "osm": "https://www.openstreetmap.org/node/8999045072",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n13336666637",
@@ -9807,7 +10456,8 @@
    "horaires": "Mo-Su 09:00-19:00",
    "lat": 36.875038,
    "lon": 10.246248,
-   "osm": "https://www.openstreetmap.org/node/13336666637"
+   "osm": "https://www.openstreetmap.org/node/13336666637",
+   "etiq": "operator=bilel keyrouz shop=hairdresser"
   },
   {
    "id": "osm-n8944154498",
@@ -9823,7 +10473,8 @@
    "horaires": null,
    "lat": 36.859677,
    "lon": 10.188681,
-   "osm": "https://www.openstreetmap.org/node/8944154498"
+   "osm": "https://www.openstreetmap.org/node/8944154498",
+   "etiq": "operator=ليلى shop=beauty"
   },
   {
    "id": "osm-n8944463290",
@@ -9839,7 +10490,8 @@
    "horaires": null,
    "lat": 36.859623,
    "lon": 10.193438,
-   "osm": "https://www.openstreetmap.org/node/8944463290"
+   "osm": "https://www.openstreetmap.org/node/8944463290",
+   "etiq": "shop=hairdresser"
   },
   {
    "id": "osm-n8944154499",
@@ -9855,7 +10507,8 @@
    "horaires": null,
    "lat": 36.859709,
    "lon": 10.188688,
-   "osm": "https://www.openstreetmap.org/node/8944154499"
+   "osm": "https://www.openstreetmap.org/node/8944154499",
+   "etiq": "operator=مراد shop=hairdresser"
   },
   {
    "id": "osm-n8944463263",
@@ -9871,7 +10524,8 @@
    "horaires": null,
    "lat": 36.860518,
    "lon": 10.193805,
-   "osm": "https://www.openstreetmap.org/node/8944463263"
+   "osm": "https://www.openstreetmap.org/node/8944463263",
+   "etiq": "cuisine=salon_de_the"
   },
   {
    "id": "osm-w966508857",
@@ -9938,6 +10592,22 @@
    "osm": "https://www.openstreetmap.org/node/7453172058"
   },
   {
+   "id": "osm-n3701716352",
+   "source": "osm",
+   "metier": "hotel",
+   "nom": "Samarons",
+   "nom_ar": "سمرونس",
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.868149,
+   "lon": 10.171774,
+   "osm": "https://www.openstreetmap.org/node/3701716352"
+  },
+  {
    "id": "osm-n9021859183",
    "source": "osm",
    "metier": "fast-food",
@@ -9967,7 +10637,8 @@
    "horaires": null,
    "lat": 36.855858,
    "lon": 10.142105,
-   "osm": "https://www.openstreetmap.org/node/14170446787"
+   "osm": "https://www.openstreetmap.org/node/14170446787",
+   "etiq": "cuisine=kebab;sandwich;syrian"
   },
   {
    "id": "osm-n8951310146",
@@ -9983,7 +10654,8 @@
    "horaires": null,
    "lat": 36.861047,
    "lon": 10.189639,
-   "osm": "https://www.openstreetmap.org/node/8951310146"
+   "osm": "https://www.openstreetmap.org/node/8951310146",
+   "etiq": "shop=confectionery"
   },
   {
    "id": "osm-n1455878000",
@@ -9999,7 +10671,8 @@
    "horaires": null,
    "lat": 36.847683,
    "lon": 10.17943,
-   "osm": "https://www.openstreetmap.org/node/1455878000"
+   "osm": "https://www.openstreetmap.org/node/1455878000",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n2390119781",
@@ -10015,7 +10688,8 @@
    "horaires": null,
    "lat": 36.900106,
    "lon": 10.123406,
-   "osm": "https://www.openstreetmap.org/node/2390119781"
+   "osm": "https://www.openstreetmap.org/node/2390119781",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n1455878002",
@@ -10031,7 +10705,8 @@
    "horaires": null,
    "lat": 36.846294,
    "lon": 10.166819,
-   "osm": "https://www.openstreetmap.org/node/1455878002"
+   "osm": "https://www.openstreetmap.org/node/1455878002",
+   "etiq": "shop=computer"
   },
   {
    "id": "osm-n2390119783",
@@ -10047,7 +10722,8 @@
    "horaires": null,
    "lat": 36.899825,
    "lon": 10.122991,
-   "osm": "https://www.openstreetmap.org/node/2390119783"
+   "osm": "https://www.openstreetmap.org/node/2390119783",
+   "etiq": "shop=shoes"
   },
   {
    "id": "osm-n9062937070",
@@ -10063,7 +10739,8 @@
    "horaires": null,
    "lat": 36.859591,
    "lon": 10.190964,
-   "osm": "https://www.openstreetmap.org/node/9062937070"
+   "osm": "https://www.openstreetmap.org/node/9062937070",
+   "etiq": "shop=butcher"
   },
   {
    "id": "osm-n2390119821",
@@ -10079,7 +10756,24 @@
    "horaires": null,
    "lat": 36.900783,
    "lon": 10.124124,
-   "osm": "https://www.openstreetmap.org/node/2390119821"
+   "osm": "https://www.openstreetmap.org/node/2390119821",
+   "etiq": "shop=supermarket"
+  },
+  {
+   "id": "osm-w382861060",
+   "source": "osm",
+   "metier": "radiologie",
+   "nom": "service radiologie",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.833059,
+   "lon": 10.096334,
+   "osm": "https://www.openstreetmap.org/way/382861060"
   },
   {
    "id": "osm-n390881119",
@@ -10095,7 +10789,8 @@
    "horaires": null,
    "lat": 36.852281,
    "lon": 10.152783,
-   "osm": "https://www.openstreetmap.org/node/390881119"
+   "osm": "https://www.openstreetmap.org/node/390881119",
+   "etiq": "brand=شل operator=شل تونس"
   },
   {
    "id": "osm-n1097865753",
@@ -10111,7 +10806,8 @@
    "horaires": null,
    "lat": 36.866464,
    "lon": 10.19831,
-   "osm": "https://www.openstreetmap.org/node/1097865753"
+   "osm": "https://www.openstreetmap.org/node/1097865753",
+   "etiq": "brand=شل"
   },
   {
    "id": "osm-n2434564044",
@@ -10127,7 +10823,8 @@
    "horaires": null,
    "lat": 36.852356,
    "lon": 10.152802,
-   "osm": "https://www.openstreetmap.org/node/2434564044"
+   "osm": "https://www.openstreetmap.org/node/2434564044",
+   "etiq": "brand=شل operator=شل تونس"
   },
   {
    "id": "osm-w105411264",
@@ -10143,7 +10840,8 @@
    "horaires": null,
    "lat": 36.859,
    "lon": 10.200546,
-   "osm": "https://www.openstreetmap.org/way/105411264"
+   "osm": "https://www.openstreetmap.org/way/105411264",
+   "etiq": "brand=شل operator=شل تونس"
   },
   {
    "id": "osm-w130874148",
@@ -10159,7 +10857,8 @@
    "horaires": null,
    "lat": 36.870698,
    "lon": 10.230393,
-   "osm": "https://www.openstreetmap.org/way/130874148"
+   "osm": "https://www.openstreetmap.org/way/130874148",
+   "etiq": "brand=شل operator=شل تونس"
   },
   {
    "id": "osm-w172205719",
@@ -10175,7 +10874,8 @@
    "horaires": "24/7",
    "lat": 36.854827,
    "lon": 10.186538,
-   "osm": "https://www.openstreetmap.org/way/172205719"
+   "osm": "https://www.openstreetmap.org/way/172205719",
+   "etiq": "brand=شل operator=شل تونس"
   },
   {
    "id": "osm-n2390119824",
@@ -10191,7 +10891,8 @@
    "horaires": null,
    "lat": 36.89953,
    "lon": 10.122186,
-   "osm": "https://www.openstreetmap.org/node/2390119824"
+   "osm": "https://www.openstreetmap.org/node/2390119824",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944189806",
@@ -10223,7 +10924,8 @@
    "horaires": null,
    "lat": 36.858816,
    "lon": 10.194175,
-   "osm": "https://www.openstreetmap.org/node/8941530921"
+   "osm": "https://www.openstreetmap.org/node/8941530921",
+   "etiq": "shop=chemist"
   },
   {
    "id": "osm-n8944356351",
@@ -10287,7 +10989,8 @@
    "horaires": null,
    "lat": 36.851302,
    "lon": 10.117336,
-   "osm": "https://www.openstreetmap.org/node/4779262321"
+   "osm": "https://www.openstreetmap.org/node/4779262321",
+   "etiq": "shop=travel_agency"
   },
   {
    "id": "osm-n3855699187",
@@ -10317,8 +11020,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 36.899946,
-   "lon": 10.126234,
+   "lat": 36.899956,
+   "lon": 10.126265,
    "osm": "https://www.openstreetmap.org/way/128232739"
   },
   {
@@ -10335,7 +11038,8 @@
    "horaires": null,
    "lat": 36.85214,
    "lon": 10.165722,
-   "osm": "https://www.openstreetmap.org/node/2761670482"
+   "osm": "https://www.openstreetmap.org/node/2761670482",
+   "etiq": "shop=car_parts"
   },
   {
    "id": "osm-n2390119827",
@@ -10351,7 +11055,8 @@
    "horaires": null,
    "lat": 36.899333,
    "lon": 10.121906,
-   "osm": "https://www.openstreetmap.org/node/2390119827"
+   "osm": "https://www.openstreetmap.org/node/2390119827",
+   "etiq": "shop=mobile_phone"
   },
   {
    "id": "osm-n2390119830",
@@ -10367,7 +11072,8 @@
    "horaires": null,
    "lat": 36.900174,
    "lon": 10.123252,
-   "osm": "https://www.openstreetmap.org/node/2390119830"
+   "osm": "https://www.openstreetmap.org/node/2390119830",
+   "etiq": "shop=jewelry"
   },
   {
    "id": "osm-n4247121122",
@@ -10399,7 +11105,8 @@
    "horaires": null,
    "lat": 36.859539,
    "lon": 10.190235,
-   "osm": "https://www.openstreetmap.org/node/8944629271"
+   "osm": "https://www.openstreetmap.org/node/8944629271",
+   "etiq": "craft=photographer"
   },
   {
    "id": "osm-n8944440286",
@@ -10415,7 +11122,8 @@
    "horaires": null,
    "lat": 36.860176,
    "lon": 10.189559,
-   "osm": "https://www.openstreetmap.org/node/8944440286"
+   "osm": "https://www.openstreetmap.org/node/8944440286",
+   "etiq": "craft=photographer"
   },
   {
    "id": "osm-n2390119833",
@@ -10429,8 +11137,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 36.900895,
-   "lon": 10.124348,
+   "lat": 36.900929,
+   "lon": 10.124347,
    "osm": "https://www.openstreetmap.org/node/2390119833"
   },
   {
@@ -10447,7 +11155,8 @@
    "horaires": null,
    "lat": 36.899589,
    "lon": 10.122269,
-   "osm": "https://www.openstreetmap.org/node/2390119837"
+   "osm": "https://www.openstreetmap.org/node/2390119837",
+   "etiq": "shop=sports"
   },
   {
    "id": "osm-n4428458092",
@@ -10463,7 +11172,8 @@
    "horaires": null,
    "lat": 36.948377,
    "lon": 10.161656,
-   "osm": "https://www.openstreetmap.org/node/4428458092"
+   "osm": "https://www.openstreetmap.org/node/4428458092",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-n5128202834",
@@ -10479,7 +11189,8 @@
    "horaires": null,
    "lat": 36.846959,
    "lon": 10.163116,
-   "osm": "https://www.openstreetmap.org/node/5128202834"
+   "osm": "https://www.openstreetmap.org/node/5128202834",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n5128218722",
@@ -10495,7 +11206,8 @@
    "horaires": null,
    "lat": 36.847042,
    "lon": 10.161418,
-   "osm": "https://www.openstreetmap.org/node/5128218722"
+   "osm": "https://www.openstreetmap.org/node/5128218722",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n5128215028",
@@ -10511,7 +11223,8 @@
    "horaires": null,
    "lat": 36.849727,
    "lon": 10.158499,
-   "osm": "https://www.openstreetmap.org/node/5128215028"
+   "osm": "https://www.openstreetmap.org/node/5128215028",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n5128215048",
@@ -10527,7 +11240,8 @@
    "horaires": null,
    "lat": 36.850103,
    "lon": 10.158158,
-   "osm": "https://www.openstreetmap.org/node/5128215048"
+   "osm": "https://www.openstreetmap.org/node/5128215048",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n5128258421",
@@ -10543,7 +11257,8 @@
    "horaires": null,
    "lat": 36.8514,
    "lon": 10.156948,
-   "osm": "https://www.openstreetmap.org/node/5128258421"
+   "osm": "https://www.openstreetmap.org/node/5128258421",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n5128272825",
@@ -10559,7 +11274,8 @@
    "horaires": null,
    "lat": 36.851172,
    "lon": 10.156389,
-   "osm": "https://www.openstreetmap.org/node/5128272825"
+   "osm": "https://www.openstreetmap.org/node/5128272825",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n5128543637",
@@ -10575,7 +11291,8 @@
    "horaires": null,
    "lat": 36.852024,
    "lon": 10.133293,
-   "osm": "https://www.openstreetmap.org/node/5128543637"
+   "osm": "https://www.openstreetmap.org/node/5128543637",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n5128544125",
@@ -10591,7 +11308,8 @@
    "horaires": null,
    "lat": 36.853922,
    "lon": 10.131298,
-   "osm": "https://www.openstreetmap.org/node/5128544125"
+   "osm": "https://www.openstreetmap.org/node/5128544125",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n5128544425",
@@ -10607,7 +11325,8 @@
    "horaires": null,
    "lat": 36.853705,
    "lon": 10.131442,
-   "osm": "https://www.openstreetmap.org/node/5128544425"
+   "osm": "https://www.openstreetmap.org/node/5128544425",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n5128615622",
@@ -10623,7 +11342,8 @@
    "horaires": null,
    "lat": 36.852453,
    "lon": 10.122976,
-   "osm": "https://www.openstreetmap.org/node/5128615622"
+   "osm": "https://www.openstreetmap.org/node/5128615622",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n5128585022",
@@ -10639,7 +11359,8 @@
    "horaires": null,
    "lat": 36.861613,
    "lon": 10.130934,
-   "osm": "https://www.openstreetmap.org/node/5128585022"
+   "osm": "https://www.openstreetmap.org/node/5128585022",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n5128695621",
@@ -10655,7 +11376,8 @@
    "horaires": null,
    "lat": 36.854217,
    "lon": 10.152254,
-   "osm": "https://www.openstreetmap.org/node/5128695621"
+   "osm": "https://www.openstreetmap.org/node/5128695621",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n5128673222",
@@ -10671,7 +11393,8 @@
    "horaires": null,
    "lat": 36.852963,
    "lon": 10.15971,
-   "osm": "https://www.openstreetmap.org/node/5128673222"
+   "osm": "https://www.openstreetmap.org/node/5128673222",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n5128699424",
@@ -10687,7 +11410,8 @@
    "horaires": null,
    "lat": 36.852735,
    "lon": 10.160259,
-   "osm": "https://www.openstreetmap.org/node/5128699424"
+   "osm": "https://www.openstreetmap.org/node/5128699424",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n5128725421",
@@ -10703,7 +11427,8 @@
    "horaires": null,
    "lat": 36.853195,
    "lon": 10.16223,
-   "osm": "https://www.openstreetmap.org/node/5128725421"
+   "osm": "https://www.openstreetmap.org/node/5128725421",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n5128744021",
@@ -10719,7 +11444,8 @@
    "horaires": null,
    "lat": 36.854029,
    "lon": 10.164303,
-   "osm": "https://www.openstreetmap.org/node/5128744021"
+   "osm": "https://www.openstreetmap.org/node/5128744021",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n5128752721",
@@ -10735,7 +11461,8 @@
    "horaires": null,
    "lat": 36.854024,
    "lon": 10.164659,
-   "osm": "https://www.openstreetmap.org/node/5128752721"
+   "osm": "https://www.openstreetmap.org/node/5128752721",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n2390119840",
@@ -10751,7 +11478,8 @@
    "horaires": null,
    "lat": 36.899693,
    "lon": 10.122416,
-   "osm": "https://www.openstreetmap.org/node/2390119840"
+   "osm": "https://www.openstreetmap.org/node/2390119840",
+   "etiq": "brand=Swatch shop=watches"
   },
   {
    "id": "osm-w389410989",
@@ -10767,7 +11495,8 @@
    "horaires": null,
    "lat": 36.839324,
    "lon": 10.116491,
-   "osm": "https://www.openstreetmap.org/way/389410989"
+   "osm": "https://www.openstreetmap.org/way/389410989",
+   "etiq": "shop=department_store"
   },
   {
    "id": "osm-n5171942023",
@@ -10783,7 +11512,8 @@
    "horaires": null,
    "lat": 36.852393,
    "lon": 10.127011,
-   "osm": "https://www.openstreetmap.org/node/5171942023"
+   "osm": "https://www.openstreetmap.org/node/5171942023",
+   "etiq": "cuisine=coffee_shop"
   },
   {
    "id": "osm-n4428387190",
@@ -10799,7 +11529,8 @@
    "horaires": "24/7",
    "lat": 36.943315,
    "lon": 10.166682,
-   "osm": "https://www.openstreetmap.org/node/4428387190"
+   "osm": "https://www.openstreetmap.org/node/4428387190",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n3860826452",
@@ -10815,7 +11546,8 @@
    "horaires": null,
    "lat": 36.838241,
    "lon": 10.10077,
-   "osm": "https://www.openstreetmap.org/node/3860826452"
+   "osm": "https://www.openstreetmap.org/node/3860826452",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-n8943925944",
@@ -10847,7 +11579,8 @@
    "horaires": null,
    "lat": 36.858768,
    "lon": 10.18993,
-   "osm": "https://www.openstreetmap.org/node/8944356368"
+   "osm": "https://www.openstreetmap.org/node/8944356368",
+   "etiq": "shop=tobacco"
   },
   {
    "id": "osm-n7479989325",
@@ -10863,7 +11596,8 @@
    "horaires": "11:00-00:00",
    "lat": 36.863113,
    "lon": 10.165999,
-   "osm": "https://www.openstreetmap.org/node/7479989325"
+   "osm": "https://www.openstreetmap.org/node/7479989325",
+   "etiq": "cuisine=sandwich;mexican"
   },
   {
    "id": "osm-n5171941821",
@@ -10879,7 +11613,8 @@
    "horaires": null,
    "lat": 36.83301,
    "lon": 10.104867,
-   "osm": "https://www.openstreetmap.org/node/5171941821"
+   "osm": "https://www.openstreetmap.org/node/5171941821",
+   "etiq": "shop=supermarket"
   },
   {
    "id": "osm-w386099420",
@@ -10895,7 +11630,8 @@
    "horaires": null,
    "lat": 36.835921,
    "lon": 10.113267,
-   "osm": "https://www.openstreetmap.org/way/386099420"
+   "osm": "https://www.openstreetmap.org/way/386099420",
+   "etiq": "shop=car_repair"
   },
   {
    "id": "osm-n4512307692",
@@ -10911,7 +11647,8 @@
    "horaires": null,
    "lat": 36.852816,
    "lon": 10.170623,
-   "osm": "https://www.openstreetmap.org/node/4512307692"
+   "osm": "https://www.openstreetmap.org/node/4512307692",
+   "etiq": "shop=confectionery"
   },
   {
    "id": "osm-n4720080689",
@@ -10927,7 +11664,8 @@
    "horaires": null,
    "lat": 36.879253,
    "lon": 10.179495,
-   "osm": "https://www.openstreetmap.org/node/4720080689"
+   "osm": "https://www.openstreetmap.org/node/4720080689",
+   "etiq": "shop=confectionery"
   },
   {
    "id": "osm-n1458198551",
@@ -10943,7 +11681,8 @@
    "horaires": null,
    "lat": 36.855783,
    "lon": 10.159489,
-   "osm": "https://www.openstreetmap.org/node/1458198551"
+   "osm": "https://www.openstreetmap.org/node/1458198551",
+   "etiq": "shop=confectionery"
   },
   {
    "id": "osm-n6498956081",
@@ -10975,7 +11714,8 @@
    "horaires": null,
    "lat": 36.858872,
    "lon": 10.190492,
-   "osm": "https://www.openstreetmap.org/node/8944073838"
+   "osm": "https://www.openstreetmap.org/node/8944073838",
+   "etiq": "craft=key_cutter"
   },
   {
    "id": "osm-n4554257989",
@@ -10991,7 +11731,8 @@
    "horaires": null,
    "lat": 36.845461,
    "lon": 10.166988,
-   "osm": "https://www.openstreetmap.org/node/4554257989"
+   "osm": "https://www.openstreetmap.org/node/4554257989",
+   "etiq": "shop=optician"
   },
   {
    "id": "osm-n3670859065",
@@ -11010,6 +11751,22 @@
    "osm": "https://www.openstreetmap.org/node/3670859065"
   },
   {
+   "id": "osm-w499262722",
+   "source": "osm",
+   "metier": "enseignement-superieur-prive",
+   "nom": "TEK-UP Ecole Supérieure Privée Technologie & Ingénierie",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.897463,
+   "lon": 10.190143,
+   "osm": "https://www.openstreetmap.org/way/499262722"
+  },
+  {
    "id": "osm-n8941437008",
    "source": "osm",
    "metier": "cordonnier",
@@ -11023,7 +11780,8 @@
    "horaires": null,
    "lat": 36.858297,
    "lon": 10.191777,
-   "osm": "https://www.openstreetmap.org/node/8941437008"
+   "osm": "https://www.openstreetmap.org/node/8941437008",
+   "etiq": "shop=watches"
   },
   {
    "id": "osm-n1886249288",
@@ -11071,7 +11829,8 @@
    "horaires": null,
    "lat": 36.86351,
    "lon": 10.2698,
-   "osm": "https://www.openstreetmap.org/node/9021859185"
+   "osm": "https://www.openstreetmap.org/node/9021859185",
+   "etiq": "cuisine=pizza"
   },
   {
    "id": "osm-n5698547221",
@@ -11119,7 +11878,8 @@
    "horaires": "Mo-Su 10:00-21:00",
    "lat": 36.837851,
    "lon": 10.098431,
-   "osm": "https://www.openstreetmap.org/node/14339529094"
+   "osm": "https://www.openstreetmap.org/node/14339529094",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n1437379938",
@@ -11135,7 +11895,8 @@
    "horaires": null,
    "lat": 36.856405,
    "lon": 10.154911,
-   "osm": "https://www.openstreetmap.org/node/1437379938"
+   "osm": "https://www.openstreetmap.org/node/1437379938",
+   "etiq": "brand=طوطال operator=طوطال"
   },
   {
    "id": "osm-n2686858096",
@@ -11151,7 +11912,8 @@
    "horaires": null,
    "lat": 37.060505,
    "lon": 10.113194,
-   "osm": "https://www.openstreetmap.org/node/2686858096"
+   "osm": "https://www.openstreetmap.org/node/2686858096",
+   "etiq": "brand=طوطال operator=طوطال"
   },
   {
    "id": "osm-w94512512",
@@ -11167,7 +11929,8 @@
    "horaires": null,
    "lat": 36.876968,
    "lon": 10.183116,
-   "osm": "https://www.openstreetmap.org/way/94512512"
+   "osm": "https://www.openstreetmap.org/way/94512512",
+   "etiq": "brand=طوطال"
   },
   {
    "id": "osm-n9791268288",
@@ -11183,7 +11946,8 @@
    "horaires": null,
    "lat": 36.851631,
    "lon": 10.116421,
-   "osm": "https://www.openstreetmap.org/node/9791268288"
+   "osm": "https://www.openstreetmap.org/node/9791268288",
+   "etiq": "brand=Total"
   },
   {
    "id": "osm-w172266957",
@@ -11199,7 +11963,8 @@
    "horaires": null,
    "lat": 36.856789,
    "lon": 10.188047,
-   "osm": "https://www.openstreetmap.org/way/172266957"
+   "osm": "https://www.openstreetmap.org/way/172266957",
+   "etiq": "brand=TotalEnergies"
   },
   {
    "id": "osm-n8944189792",
@@ -11247,7 +12012,8 @@
    "horaires": null,
    "lat": 36.858992,
    "lon": 10.207612,
-   "osm": "https://www.openstreetmap.org/way/677649409"
+   "osm": "https://www.openstreetmap.org/way/677649409",
+   "etiq": "shop=travel_agency"
   },
   {
    "id": "osm-n1455878006",
@@ -11279,7 +12045,8 @@
    "horaires": null,
    "lat": 36.84913,
    "lon": 10.16462,
-   "osm": "https://www.openstreetmap.org/node/7343391077"
+   "osm": "https://www.openstreetmap.org/node/7343391077",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-w34392127",
@@ -11293,9 +12060,26 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 36.900277,
-   "lon": 10.123161,
-   "osm": "https://www.openstreetmap.org/way/34392127"
+   "lat": 36.900275,
+   "lon": 10.123188,
+   "osm": "https://www.openstreetmap.org/way/34392127",
+   "etiq": "shop=mall"
+  },
+  {
+   "id": "osm-n2159463671",
+   "source": "osm",
+   "metier": "hotel",
+   "nom": "Tunis Grand Hotel",
+   "nom_ar": "تونس نزل الكبير",
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": "71235700",
+   "site": "https://www.tunis-grandhotel.com/",
+   "horaires": null,
+   "lat": 36.85503,
+   "lon": 10.16231,
+   "osm": "https://www.openstreetmap.org/node/2159463671"
   },
   {
    "id": "osm-n2390119843",
@@ -11311,7 +12095,8 @@
    "horaires": null,
    "lat": 36.899954,
    "lon": 10.12296,
-   "osm": "https://www.openstreetmap.org/node/2390119843"
+   "osm": "https://www.openstreetmap.org/node/2390119843",
+   "etiq": "brand=اتصالات تونس shop=mobile_phone"
   },
   {
    "id": "osm-n6240478432",
@@ -11327,7 +12112,8 @@
    "horaires": null,
    "lat": 36.854644,
    "lon": 10.186964,
-   "osm": "https://www.openstreetmap.org/node/6240478432"
+   "osm": "https://www.openstreetmap.org/node/6240478432",
+   "etiq": "brand=اتصالات تونس"
   },
   {
    "id": "osm-w674269137",
@@ -11343,7 +12129,8 @@
    "horaires": null,
    "lat": 36.851273,
    "lon": 10.209187,
-   "osm": "https://www.openstreetmap.org/way/674269137"
+   "osm": "https://www.openstreetmap.org/way/674269137",
+   "etiq": "brand=الاتحاد البنكي للتجارة والصناعة operator=الاتحاد البنكي للتجارة والصناعة"
   },
   {
    "id": "osm-n1831292913",
@@ -11375,7 +12162,8 @@
    "horaires": null,
    "lat": 36.862773,
    "lon": 10.269994,
-   "osm": "https://www.openstreetmap.org/node/9021872116"
+   "osm": "https://www.openstreetmap.org/node/9021872116",
+   "etiq": "shop=computer"
   },
   {
    "id": "osm-n2081935879",
@@ -11391,7 +12179,8 @@
    "horaires": null,
    "lat": 36.856289,
    "lon": 10.155441,
-   "osm": "https://www.openstreetmap.org/node/2081935879"
+   "osm": "https://www.openstreetmap.org/node/2081935879",
+   "etiq": "brand=UIB operator=الاتحاد الدولي للبنوك"
   },
   {
    "id": "osm-n6240478439",
@@ -11407,7 +12196,8 @@
    "horaires": null,
    "lat": 36.852402,
    "lon": 10.184491,
-   "osm": "https://www.openstreetmap.org/node/6240478439"
+   "osm": "https://www.openstreetmap.org/node/6240478439",
+   "etiq": "brand=الاتحاد الدولي للبنوك operator=الاتحاد الدولي للبنوك"
   },
   {
    "id": "osm-w677649408",
@@ -11423,7 +12213,8 @@
    "horaires": null,
    "lat": 36.859438,
    "lon": 10.207047,
-   "osm": "https://www.openstreetmap.org/way/677649408"
+   "osm": "https://www.openstreetmap.org/way/677649408",
+   "etiq": "brand=الاتحاد الدولي للبنوك operator=الاتحاد الدولي للبنوك"
   },
   {
    "id": "osm-n2390119853",
@@ -11439,7 +12230,8 @@
    "horaires": null,
    "lat": 36.899913,
    "lon": 10.122899,
-   "osm": "https://www.openstreetmap.org/node/2390119853"
+   "osm": "https://www.openstreetmap.org/node/2390119853",
+   "etiq": "shop=newsagent"
   },
   {
    "id": "osm-n1886249281",
@@ -11458,6 +12250,23 @@
    "osm": "https://www.openstreetmap.org/node/1886249281"
   },
   {
+   "id": "osm-n8941898420",
+   "source": "osm",
+   "metier": "grossiste",
+   "nom": "Vente d'emballage",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": "أريانة",
+   "adresse": "نهج فلسطين",
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.859128,
+   "lon": 10.19268,
+   "osm": "https://www.openstreetmap.org/node/8941898420",
+   "etiq": "shop=wholesale"
+  },
+  {
    "id": "osm-n8941378615",
    "source": "osm",
    "metier": "vetements",
@@ -11471,7 +12280,8 @@
    "horaires": null,
    "lat": 36.858937,
    "lon": 10.192034,
-   "osm": "https://www.openstreetmap.org/node/8941378615"
+   "osm": "https://www.openstreetmap.org/node/8941378615",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944372655",
@@ -11487,7 +12297,8 @@
    "horaires": null,
    "lat": 36.860132,
    "lon": 10.192114,
-   "osm": "https://www.openstreetmap.org/node/8944372655"
+   "osm": "https://www.openstreetmap.org/node/8944372655",
+   "etiq": "shop=variety_store"
   },
   {
    "id": "osm-n8944395770",
@@ -11503,7 +12314,8 @@
    "horaires": null,
    "lat": 36.859771,
    "lon": 10.192211,
-   "osm": "https://www.openstreetmap.org/node/8944395770"
+   "osm": "https://www.openstreetmap.org/node/8944395770",
+   "etiq": "shop=variety_store"
   },
   {
    "id": "osm-w966484192",
@@ -11519,7 +12331,42 @@
    "horaires": null,
    "lat": 36.858628,
    "lon": 10.193002,
-   "osm": "https://www.openstreetmap.org/way/966484192"
+   "osm": "https://www.openstreetmap.org/way/966484192",
+   "etiq": "shop=electronics"
+  },
+  {
+   "id": "osm-n8941904953",
+   "source": "osm",
+   "metier": "grossiste",
+   "nom": "Vente de miel",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": "أريانة",
+   "adresse": "نهج فلسطين",
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.859246,
+   "lon": 10.192875,
+   "osm": "https://www.openstreetmap.org/node/8941904953",
+   "etiq": "shop=wholesale"
+  },
+  {
+   "id": "osm-n8941898421",
+   "source": "osm",
+   "metier": "grossiste",
+   "nom": "Vente de miel + huile",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": "أريانة",
+   "adresse": "نهج فلسطين",
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.859175,
+   "lon": 10.192711,
+   "osm": "https://www.openstreetmap.org/node/8941898421",
+   "etiq": "shop=wholesale"
   },
   {
    "id": "osm-n8944372657",
@@ -11535,7 +12382,8 @@
    "horaires": null,
    "lat": 36.860075,
    "lon": 10.192051,
-   "osm": "https://www.openstreetmap.org/node/8944372657"
+   "osm": "https://www.openstreetmap.org/node/8944372657",
+   "etiq": "cuisine=chicken"
   },
   {
    "id": "osm-n8944386622",
@@ -11551,7 +12399,8 @@
    "horaires": null,
    "lat": 36.859936,
    "lon": 10.192101,
-   "osm": "https://www.openstreetmap.org/node/8944386622"
+   "osm": "https://www.openstreetmap.org/node/8944386622",
+   "etiq": "cuisine=chicken"
   },
   {
    "id": "osm-n8941984419",
@@ -11567,7 +12416,8 @@
    "horaires": null,
    "lat": 36.858527,
    "lon": 10.193497,
-   "osm": "https://www.openstreetmap.org/node/8941984419"
+   "osm": "https://www.openstreetmap.org/node/8941984419",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944629264",
@@ -11583,7 +12433,59 @@
    "horaires": null,
    "lat": 36.859475,
    "lon": 10.189981,
-   "osm": "https://www.openstreetmap.org/node/8944629264"
+   "osm": "https://www.openstreetmap.org/node/8944629264",
+   "etiq": "shop=cheese"
+  },
+  {
+   "id": "osm-n8944463292",
+   "source": "osm",
+   "metier": "grossiste",
+   "nom": "vente emballages",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.85957,
+   "lon": 10.193325,
+   "osm": "https://www.openstreetmap.org/node/8944463292",
+   "etiq": "shop=wholesale"
+  },
+  {
+   "id": "osm-n8998632353",
+   "source": "osm",
+   "metier": "grossiste",
+   "nom": "Vente emballages et plastique",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.860147,
+   "lon": 10.192785,
+   "osm": "https://www.openstreetmap.org/node/8998632353",
+   "etiq": "shop=wholesale"
+  },
+  {
+   "id": "osm-w966771334",
+   "source": "osm",
+   "metier": "grossiste",
+   "nom": "vente emballages et plastique",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": "أريانة",
+   "adresse": "نهج محمد علي طاهر",
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.860138,
+   "lon": 10.192795,
+   "osm": "https://www.openstreetmap.org/way/966771334",
+   "etiq": "shop=wholesale"
   },
   {
    "id": "osm-n8944441048",
@@ -11599,7 +12501,8 @@
    "horaires": null,
    "lat": 36.860014,
    "lon": 10.189076,
-   "osm": "https://www.openstreetmap.org/node/8944441048"
+   "osm": "https://www.openstreetmap.org/node/8944441048",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944441047",
@@ -11615,7 +12518,8 @@
    "horaires": null,
    "lat": 36.860023,
    "lon": 10.189119,
-   "osm": "https://www.openstreetmap.org/node/8944441047"
+   "osm": "https://www.openstreetmap.org/node/8944441047",
+   "etiq": "craft=electronics_repair"
   },
   {
    "id": "osm-n8941361443",
@@ -11631,7 +12535,8 @@
    "horaires": null,
    "lat": 36.859117,
    "lon": 10.191949,
-   "osm": "https://www.openstreetmap.org/node/8941361443"
+   "osm": "https://www.openstreetmap.org/node/8941361443",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944441033",
@@ -11647,7 +12552,8 @@
    "horaires": null,
    "lat": 36.86009,
    "lon": 10.189256,
-   "osm": "https://www.openstreetmap.org/node/8944441033"
+   "osm": "https://www.openstreetmap.org/node/8944441033",
+   "etiq": "shop=houseware"
   },
   {
    "id": "osm-n8941964378",
@@ -11663,7 +12569,8 @@
    "horaires": null,
    "lat": 36.859203,
    "lon": 10.191688,
-   "osm": "https://www.openstreetmap.org/node/8941964378"
+   "osm": "https://www.openstreetmap.org/node/8941964378",
+   "etiq": "shop=butcher"
   },
   {
    "id": "osm-n3843896285",
@@ -11679,7 +12586,8 @@
    "horaires": null,
    "lat": 36.843026,
    "lon": 10.100558,
-   "osm": "https://www.openstreetmap.org/node/3843896285"
+   "osm": "https://www.openstreetmap.org/node/3843896285",
+   "etiq": "shop=books"
   },
   {
    "id": "osm-n3862820748",
@@ -11695,7 +12603,8 @@
    "horaires": null,
    "lat": 36.838327,
    "lon": 10.099073,
-   "osm": "https://www.openstreetmap.org/node/3862820748"
+   "osm": "https://www.openstreetmap.org/node/3862820748",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n2390119854",
@@ -11711,7 +12620,8 @@
    "horaires": null,
    "lat": 36.900236,
    "lon": 10.123346,
-   "osm": "https://www.openstreetmap.org/node/2390119854"
+   "osm": "https://www.openstreetmap.org/node/2390119854",
+   "etiq": "shop=optician"
   },
   {
    "id": "osm-n3855237991",
@@ -11775,7 +12685,8 @@
    "horaires": null,
    "lat": 36.858722,
    "lon": 10.191959,
-   "osm": "https://www.openstreetmap.org/node/8941501152"
+   "osm": "https://www.openstreetmap.org/node/8941501152",
+   "etiq": "shop=computer"
   },
   {
    "id": "osm-n8690087306",
@@ -11842,6 +12753,22 @@
    "osm": "https://www.openstreetmap.org/node/11417082323"
   },
   {
+   "id": "osm-w966771309",
+   "source": "osm",
+   "metier": "cours-langues",
+   "nom": "Yes You Can",
+   "nom_ar": "يس يو كن",
+   "gouvernorat": "ariana",
+   "ville": "أريانة",
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.859997,
+   "lon": 10.194155,
+   "osm": "https://www.openstreetmap.org/way/966771309"
+  },
+  {
    "id": "osm-n3839726228",
    "source": "osm",
    "metier": "agence-immobiliere",
@@ -11871,7 +12798,8 @@
    "horaires": null,
    "lat": 36.900037,
    "lon": 10.12305,
-   "osm": "https://www.openstreetmap.org/node/2390119856"
+   "osm": "https://www.openstreetmap.org/node/2390119856",
+   "etiq": "brand=Yves Rocher shop=beauty"
   },
   {
    "id": "osm-n9021872114",
@@ -11903,7 +12831,8 @@
    "horaires": null,
    "lat": 36.89943,
    "lon": 10.122044,
-   "osm": "https://www.openstreetmap.org/node/2390119857"
+   "osm": "https://www.openstreetmap.org/node/2390119857",
+   "etiq": "brand=Zara shop=clothes"
   },
   {
    "id": "osm-n8944189805",
@@ -11919,7 +12848,8 @@
    "horaires": null,
    "lat": 36.85893,
    "lon": 10.195655,
-   "osm": "https://www.openstreetmap.org/node/8944189805"
+   "osm": "https://www.openstreetmap.org/node/8944189805",
+   "etiq": "shop=toys"
   },
   {
    "id": "osm-n1828599228",
@@ -11938,6 +12868,22 @@
    "osm": "https://www.openstreetmap.org/node/1828599228"
   },
   {
+   "id": "osm-w171875096",
+   "source": "osm",
+   "metier": "ecole-privee",
+   "nom": "École Superieur Privée d'Ingénierie et de Technologie (ESPRIT)",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": "https://esprit.tn/",
+   "horaires": null,
+   "lat": 36.898922,
+   "lon": 10.189724,
+   "osm": "https://www.openstreetmap.org/way/171875096"
+  },
+  {
    "id": "osm-n4741443021",
    "source": "osm",
    "metier": "informatique",
@@ -11951,7 +12897,8 @@
    "horaires": null,
    "lat": 36.884253,
    "lon": 10.184552,
-   "osm": "https://www.openstreetmap.org/node/4741443021"
+   "osm": "https://www.openstreetmap.org/node/4741443021",
+   "etiq": "shop=computer"
   },
   {
    "id": "osm-w384816164",
@@ -11967,7 +12914,8 @@
    "horaires": null,
    "lat": 36.837317,
    "lon": 10.116015,
-   "osm": "https://www.openstreetmap.org/way/384816164"
+   "osm": "https://www.openstreetmap.org/way/384816164",
+   "etiq": "shop=car_repair"
   },
   {
    "id": "osm-n1830255054",
@@ -11983,7 +12931,8 @@
    "horaires": null,
    "lat": 36.855313,
    "lon": 10.195782,
-   "osm": "https://www.openstreetmap.org/node/1830255054"
+   "osm": "https://www.openstreetmap.org/node/1830255054",
+   "etiq": "shop=kiosk"
   },
   {
    "id": "osm-n8998632363",
@@ -11999,7 +12948,8 @@
    "horaires": null,
    "lat": 36.859116,
    "lon": 10.196574,
-   "osm": "https://www.openstreetmap.org/node/8998632363"
+   "osm": "https://www.openstreetmap.org/node/8998632363",
+   "etiq": "shop=travel_agency"
   },
   {
    "id": "osm-w966483329",
@@ -12015,7 +12965,25 @@
    "horaires": null,
    "lat": 36.859116,
    "lon": 10.196572,
-   "osm": "https://www.openstreetmap.org/way/966483329"
+   "osm": "https://www.openstreetmap.org/way/966483329",
+   "etiq": "shop=travel_agency"
+  },
+  {
+   "id": "osm-n9074343047",
+   "source": "osm",
+   "metier": "poissonnerie",
+   "nom": "أسماك رفراف",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.859923,
+   "lon": 10.191567,
+   "osm": "https://www.openstreetmap.org/node/9074343047",
+   "etiq": "shop=seafood"
   },
   {
    "id": "osm-n1457650213",
@@ -12031,7 +12999,8 @@
    "horaires": null,
    "lat": 36.855924,
    "lon": 10.167942,
-   "osm": "https://www.openstreetmap.org/node/1457650213"
+   "osm": "https://www.openstreetmap.org/node/1457650213",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n1037100808",
@@ -12079,7 +13048,8 @@
    "horaires": null,
    "lat": 36.833273,
    "lon": 10.095504,
-   "osm": "https://www.openstreetmap.org/node/5171178724"
+   "osm": "https://www.openstreetmap.org/node/5171178724",
+   "etiq": "shop=butcher"
   },
   {
    "id": "osm-n8944154489",
@@ -12111,7 +13081,8 @@
    "horaires": null,
    "lat": 36.858165,
    "lon": 10.207486,
-   "osm": "https://www.openstreetmap.org/way/677649407"
+   "osm": "https://www.openstreetmap.org/way/677649407",
+   "etiq": "brand=البنك الوطني الفلاحي operator=البنك الوطني الفلاحي"
   },
   {
    "id": "osm-n1037113634",
@@ -12127,7 +13098,8 @@
    "horaires": null,
    "lat": 36.855209,
    "lon": 10.169119,
-   "osm": "https://www.openstreetmap.org/node/1037113634"
+   "osm": "https://www.openstreetmap.org/node/1037113634",
+   "etiq": "brand=التجاري بنك"
   },
   {
    "id": "osm-n5171942522",
@@ -12143,7 +13115,8 @@
    "horaires": null,
    "lat": 36.850737,
    "lon": 10.125672,
-   "osm": "https://www.openstreetmap.org/node/5171942522"
+   "osm": "https://www.openstreetmap.org/node/5171942522",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-w677649406",
@@ -12159,7 +13132,8 @@
    "horaires": null,
    "lat": 36.856274,
    "lon": 10.206886,
-   "osm": "https://www.openstreetmap.org/way/677649406"
+   "osm": "https://www.openstreetmap.org/way/677649406",
+   "etiq": "brand=الشركة التونسية للبنك operator=الشركة التونسية للبنك"
   },
   {
    "id": "osm-n2017454957",
@@ -12191,7 +13165,8 @@
    "horaires": null,
    "lat": 36.860309,
    "lon": 10.192058,
-   "osm": "https://www.openstreetmap.org/node/9074434672"
+   "osm": "https://www.openstreetmap.org/node/9074434672",
+   "etiq": "shop=butcher"
   },
   {
    "id": "osm-n8941753322",
@@ -12207,7 +13182,8 @@
    "horaires": null,
    "lat": 36.858741,
    "lon": 10.19084,
-   "osm": "https://www.openstreetmap.org/node/8941753322"
+   "osm": "https://www.openstreetmap.org/node/8941753322",
+   "etiq": "shop=butcher"
   },
   {
    "id": "osm-n8941976869",
@@ -12223,7 +13199,8 @@
    "horaires": null,
    "lat": 36.859495,
    "lon": 10.191555,
-   "osm": "https://www.openstreetmap.org/node/8941976869"
+   "osm": "https://www.openstreetmap.org/node/8941976869",
+   "etiq": "shop=butcher"
   },
   {
    "id": "osm-n8944463259",
@@ -12239,7 +13216,24 @@
    "horaires": null,
    "lat": 36.860449,
    "lon": 10.194093,
-   "osm": "https://www.openstreetmap.org/node/8944463259"
+   "osm": "https://www.openstreetmap.org/node/8944463259",
+   "etiq": "shop=clothes"
+  },
+  {
+   "id": "osm-n5171942121",
+   "source": "osm",
+   "metier": "hotel",
+   "nom": "الناصر العمري",
+   "nom_ar": "الناصر العمري",
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": "2 نهج ابن باديس",
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.850173,
+   "lon": 10.122568,
+   "osm": "https://www.openstreetmap.org/node/5171942121"
   },
   {
    "id": "osm-n5039919922",
@@ -12255,7 +13249,8 @@
    "horaires": null,
    "lat": 36.896249,
    "lon": 10.02625,
-   "osm": "https://www.openstreetmap.org/node/5039919922"
+   "osm": "https://www.openstreetmap.org/node/5039919922",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n7347151314",
@@ -12287,7 +13282,8 @@
    "horaires": null,
    "lat": 36.859639,
    "lon": 10.191119,
-   "osm": "https://www.openstreetmap.org/node/9062937072"
+   "osm": "https://www.openstreetmap.org/node/9062937072",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n8944463246",
@@ -12303,7 +13299,8 @@
    "horaires": null,
    "lat": 36.860304,
    "lon": 10.194692,
-   "osm": "https://www.openstreetmap.org/node/8944463246"
+   "osm": "https://www.openstreetmap.org/node/8944463246",
+   "etiq": "shop=herbalist"
   },
   {
    "id": "osm-n8941753342",
@@ -12319,7 +13316,8 @@
    "horaires": null,
    "lat": 36.858894,
    "lon": 10.191077,
-   "osm": "https://www.openstreetmap.org/node/8941753342"
+   "osm": "https://www.openstreetmap.org/node/8941753342",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n8944463295",
@@ -12335,7 +13333,8 @@
    "horaires": null,
    "lat": 36.860682,
    "lon": 10.192387,
-   "osm": "https://www.openstreetmap.org/node/8944463295"
+   "osm": "https://www.openstreetmap.org/node/8944463295",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944463299",
@@ -12351,7 +13350,8 @@
    "horaires": null,
    "lat": 36.860708,
    "lon": 10.192568,
-   "osm": "https://www.openstreetmap.org/node/8944463299"
+   "osm": "https://www.openstreetmap.org/node/8944463299",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8998873996",
@@ -12367,7 +13367,8 @@
    "horaires": null,
    "lat": 36.860512,
    "lon": 10.192097,
-   "osm": "https://www.openstreetmap.org/node/8998873996"
+   "osm": "https://www.openstreetmap.org/node/8998873996",
+   "etiq": "shop=greengrocer"
   },
   {
    "id": "osm-n8998869354",
@@ -12383,7 +13384,8 @@
    "horaires": null,
    "lat": 36.860634,
    "lon": 10.192265,
-   "osm": "https://www.openstreetmap.org/node/8998869354"
+   "osm": "https://www.openstreetmap.org/node/8998869354",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n8944463309",
@@ -12415,7 +13417,8 @@
    "horaires": null,
    "lat": 36.860414,
    "lon": 10.192799,
-   "osm": "https://www.openstreetmap.org/node/8944463316"
+   "osm": "https://www.openstreetmap.org/node/8944463316",
+   "etiq": "cuisine=donut"
   },
   {
    "id": "osm-n8998847887",
@@ -12431,7 +13434,8 @@
    "horaires": null,
    "lat": 36.860543,
    "lon": 10.192217,
-   "osm": "https://www.openstreetmap.org/node/8998847887"
+   "osm": "https://www.openstreetmap.org/node/8998847887",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8998847888",
@@ -12447,7 +13451,8 @@
    "horaires": null,
    "lat": 36.860518,
    "lon": 10.192201,
-   "osm": "https://www.openstreetmap.org/node/8998847888"
+   "osm": "https://www.openstreetmap.org/node/8998847888",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8941964322",
@@ -12463,7 +13468,8 @@
    "horaires": null,
    "lat": 36.858979,
    "lon": 10.19102,
-   "osm": "https://www.openstreetmap.org/node/8941964322"
+   "osm": "https://www.openstreetmap.org/node/8941964322",
+   "etiq": "shop=houseware"
   },
   {
    "id": "osm-n8998873995",
@@ -12479,7 +13485,8 @@
    "horaires": null,
    "lat": 36.86051,
    "lon": 10.192164,
-   "osm": "https://www.openstreetmap.org/node/8998873995"
+   "osm": "https://www.openstreetmap.org/node/8998873995",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n8998887292",
@@ -12495,7 +13502,8 @@
    "horaires": null,
    "lat": 36.860743,
    "lon": 10.192122,
-   "osm": "https://www.openstreetmap.org/node/8998887292"
+   "osm": "https://www.openstreetmap.org/node/8998887292",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n8998869355",
@@ -12511,7 +13519,8 @@
    "horaires": null,
    "lat": 36.860667,
    "lon": 10.192287,
-   "osm": "https://www.openstreetmap.org/node/8998869355"
+   "osm": "https://www.openstreetmap.org/node/8998869355",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n8941753330",
@@ -12527,7 +13536,8 @@
    "horaires": null,
    "lat": 36.85877,
    "lon": 10.190898,
-   "osm": "https://www.openstreetmap.org/node/8941753330"
+   "osm": "https://www.openstreetmap.org/node/8941753330",
+   "etiq": "shop=mobile_phone"
   },
   {
    "id": "osm-n8998887291",
@@ -12543,7 +13553,8 @@
    "horaires": null,
    "lat": 36.860746,
    "lon": 10.192083,
-   "osm": "https://www.openstreetmap.org/node/8998887291"
+   "osm": "https://www.openstreetmap.org/node/8998887291",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n8944154513",
@@ -12559,7 +13570,8 @@
    "horaires": null,
    "lat": 36.859601,
    "lon": 10.189244,
-   "osm": "https://www.openstreetmap.org/node/8944154513"
+   "osm": "https://www.openstreetmap.org/node/8944154513",
+   "etiq": "operator=الدرويش shop=spices"
   },
   {
    "id": "osm-n8941436980",
@@ -12575,7 +13587,8 @@
    "horaires": null,
    "lat": 36.858097,
    "lon": 10.191112,
-   "osm": "https://www.openstreetmap.org/node/8941436980"
+   "osm": "https://www.openstreetmap.org/node/8941436980",
+   "etiq": "shop=furniture"
   },
   {
    "id": "osm-n8944384152",
@@ -12591,7 +13604,8 @@
    "horaires": null,
    "lat": 36.85971,
    "lon": 10.188618,
-   "osm": "https://www.openstreetmap.org/node/8944384152"
+   "osm": "https://www.openstreetmap.org/node/8944384152",
+   "etiq": "shop=tailor"
   },
   {
    "id": "osm-n8944547409",
@@ -12607,7 +13621,8 @@
    "horaires": null,
    "lat": 36.860847,
    "lon": 10.187863,
-   "osm": "https://www.openstreetmap.org/node/8944547409"
+   "osm": "https://www.openstreetmap.org/node/8944547409",
+   "etiq": "craft=electronics_repair"
   },
   {
    "id": "osm-n8944669256",
@@ -12623,7 +13638,8 @@
    "horaires": null,
    "lat": 36.86084,
    "lon": 10.188107,
-   "osm": "https://www.openstreetmap.org/node/8944669256"
+   "osm": "https://www.openstreetmap.org/node/8944669256",
+   "etiq": "craft=electronics_repair"
   },
   {
    "id": "osm-n8941753324",
@@ -12639,7 +13655,8 @@
    "horaires": null,
    "lat": 36.858745,
    "lon": 10.190791,
-   "osm": "https://www.openstreetmap.org/node/8941753324"
+   "osm": "https://www.openstreetmap.org/node/8941753324",
+   "etiq": "shop=shoe_repair"
   },
   {
    "id": "osm-n8944384124",
@@ -12655,7 +13672,8 @@
    "horaires": null,
    "lat": 36.859702,
    "lon": 10.188408,
-   "osm": "https://www.openstreetmap.org/node/8944384124"
+   "osm": "https://www.openstreetmap.org/node/8944384124",
+   "etiq": "shop=appliance"
   },
   {
    "id": "osm-n8944384121",
@@ -12671,7 +13689,25 @@
    "horaires": null,
    "lat": 36.859622,
    "lon": 10.188533,
-   "osm": "https://www.openstreetmap.org/node/8944384121"
+   "osm": "https://www.openstreetmap.org/node/8944384121",
+   "etiq": "shop=appliance"
+  },
+  {
+   "id": "osm-n8944384135",
+   "source": "osm",
+   "metier": "grossiste",
+   "nom": "تصليح العجلات المطاطية والشابمون",
+   "nom_ar": "تصليح العجلات المطاطية والشابمون",
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.860041,
+   "lon": 10.187952,
+   "osm": "https://www.openstreetmap.org/node/8944384135",
+   "etiq": "shop=wholesale"
   },
   {
    "id": "osm-n8944441049",
@@ -12687,7 +13723,8 @@
    "horaires": null,
    "lat": 36.859999,
    "lon": 10.189033,
-   "osm": "https://www.openstreetmap.org/node/8944441049"
+   "osm": "https://www.openstreetmap.org/node/8944441049",
+   "etiq": "craft=upholsterer"
   },
   {
    "id": "osm-n9074434674",
@@ -12703,7 +13740,8 @@
    "horaires": null,
    "lat": 36.86037,
    "lon": 10.192093,
-   "osm": "https://www.openstreetmap.org/node/9074434674"
+   "osm": "https://www.openstreetmap.org/node/9074434674",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n8998847886",
@@ -12719,7 +13757,8 @@
    "horaires": null,
    "lat": 36.860566,
    "lon": 10.19223,
-   "osm": "https://www.openstreetmap.org/node/8998847886"
+   "osm": "https://www.openstreetmap.org/node/8998847886",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n8998940437",
@@ -12735,7 +13774,8 @@
    "horaires": null,
    "lat": 36.860775,
    "lon": 10.1919,
-   "osm": "https://www.openstreetmap.org/node/8998940437"
+   "osm": "https://www.openstreetmap.org/node/8998940437",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n8944463239",
@@ -12751,7 +13791,8 @@
    "horaires": null,
    "lat": 36.859836,
    "lon": 10.193698,
-   "osm": "https://www.openstreetmap.org/node/8944463239"
+   "osm": "https://www.openstreetmap.org/node/8944463239",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n12973599911",
@@ -12783,7 +13824,8 @@
    "horaires": null,
    "lat": 36.857282,
    "lon": 10.188795,
-   "osm": "https://www.openstreetmap.org/node/8941339638"
+   "osm": "https://www.openstreetmap.org/node/8941339638",
+   "etiq": "shop=hairdresser"
   },
   {
    "id": "osm-n8941867598",
@@ -12799,7 +13841,8 @@
    "horaires": null,
    "lat": 36.857588,
    "lon": 10.189058,
-   "osm": "https://www.openstreetmap.org/node/8941867598"
+   "osm": "https://www.openstreetmap.org/node/8941867598",
+   "etiq": "shop=hairdresser"
   },
   {
    "id": "osm-n8999129597",
@@ -12815,7 +13858,8 @@
    "horaires": null,
    "lat": 36.860837,
    "lon": 10.191389,
-   "osm": "https://www.openstreetmap.org/node/8999129597"
+   "osm": "https://www.openstreetmap.org/node/8999129597",
+   "etiq": "shop=hairdresser"
   },
   {
    "id": "osm-n8941882297",
@@ -12831,7 +13875,8 @@
    "horaires": null,
    "lat": 36.859473,
    "lon": 10.188675,
-   "osm": "https://www.openstreetmap.org/node/8941882297"
+   "osm": "https://www.openstreetmap.org/node/8941882297",
+   "etiq": "operator=صابر shop=hairdresser"
   },
   {
    "id": "osm-n9074343046",
@@ -12847,7 +13892,8 @@
    "horaires": null,
    "lat": 36.859906,
    "lon": 10.191541,
-   "osm": "https://www.openstreetmap.org/node/9074343046"
+   "osm": "https://www.openstreetmap.org/node/9074343046",
+   "etiq": "shop=pastry"
   },
   {
    "id": "osm-n4177101492",
@@ -12879,7 +13925,8 @@
    "horaires": null,
    "lat": 36.857169,
    "lon": 10.188877,
-   "osm": "https://www.openstreetmap.org/node/8941655413"
+   "osm": "https://www.openstreetmap.org/node/8941655413",
+   "etiq": "shop=kiosk"
   },
   {
    "id": "osm-n8999132555",
@@ -12895,7 +13942,40 @@
    "horaires": null,
    "lat": 36.860868,
    "lon": 10.191176,
-   "osm": "https://www.openstreetmap.org/node/8999132555"
+   "osm": "https://www.openstreetmap.org/node/8999132555",
+   "etiq": "shop=convenience"
+  },
+  {
+   "id": "osm-n8944461687",
+   "source": "osm",
+   "metier": "hammam",
+   "nom": "حمام السدراوي",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.859376,
+   "lon": 10.188529,
+   "osm": "https://www.openstreetmap.org/node/8944461687"
+  },
+  {
+   "id": "osm-n9088334851",
+   "source": "osm",
+   "metier": "hammam",
+   "nom": "حمام حجيج",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.858374,
+   "lon": 10.188574,
+   "osm": "https://www.openstreetmap.org/node/9088334851"
   },
   {
    "id": "osm-n8944463236",
@@ -12911,7 +13991,8 @@
    "horaires": null,
    "lat": 36.859928,
    "lon": 10.193613,
-   "osm": "https://www.openstreetmap.org/node/8944463236"
+   "osm": "https://www.openstreetmap.org/node/8944463236",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n9074434676",
@@ -12927,7 +14008,93 @@
    "horaires": null,
    "lat": 36.860411,
    "lon": 10.192118,
-   "osm": "https://www.openstreetmap.org/node/9074434676"
+   "osm": "https://www.openstreetmap.org/node/9074434676",
+   "etiq": "shop=greengrocer"
+  },
+  {
+   "id": "osm-n3867857695",
+   "source": "osm",
+   "metier": "couturier",
+   "nom": "خياطة",
+   "nom_ar": "خياطة",
+   "gouvernorat": "ariana",
+   "ville": "التضامن",
+   "adresse": "Rue al Najechi",
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.842577,
+   "lon": 10.106292,
+   "osm": "https://www.openstreetmap.org/node/3867857695",
+   "etiq": "craft=dressmaker"
+  },
+  {
+   "id": "osm-n8944317311",
+   "source": "osm",
+   "metier": "couturier",
+   "nom": "خياطة",
+   "nom_ar": "خياطة",
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.860024,
+   "lon": 10.188325,
+   "osm": "https://www.openstreetmap.org/node/8944317311",
+   "etiq": "craft=dressmaker"
+  },
+  {
+   "id": "osm-n8944384123",
+   "source": "osm",
+   "metier": "couturier",
+   "nom": "خياطة",
+   "nom_ar": "خياطة",
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.859678,
+   "lon": 10.18845,
+   "osm": "https://www.openstreetmap.org/node/8944384123",
+   "etiq": "craft=dressmaker"
+  },
+  {
+   "id": "osm-n8999183415",
+   "source": "osm",
+   "metier": "couturier",
+   "nom": "خياطة القفطان التقليدي",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.860906,
+   "lon": 10.190717,
+   "osm": "https://www.openstreetmap.org/node/8999183415",
+   "etiq": "craft=dressmaker"
+  },
+  {
+   "id": "osm-n8944287989",
+   "source": "osm",
+   "metier": "couturier",
+   "nom": "خياطة المفروشات والستائر",
+   "nom_ar": "خياطة المفروشات والستائر",
+   "gouvernorat": "ariana",
+   "ville": "أريانة",
+   "adresse": "نهج فلسطين",
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.859341,
+   "lon": 10.192836,
+   "osm": "https://www.openstreetmap.org/node/8944287989",
+   "etiq": "craft=dressmaker"
   },
   {
    "id": "osm-n8943925969",
@@ -12943,7 +14110,8 @@
    "horaires": null,
    "lat": 36.858244,
    "lon": 10.190539,
-   "osm": "https://www.openstreetmap.org/node/8943925969"
+   "osm": "https://www.openstreetmap.org/node/8943925969",
+   "etiq": "cuisine=steak_house"
   },
   {
    "id": "osm-n4560016491",
@@ -12959,7 +14127,8 @@
    "horaires": "Mo-Su 10:00-02:00",
    "lat": 36.854292,
    "lon": 10.169308,
-   "osm": "https://www.openstreetmap.org/node/4560016491"
+   "osm": "https://www.openstreetmap.org/node/4560016491",
+   "etiq": "cuisine=pizza"
   },
   {
    "id": "osm-n8944440276",
@@ -12975,7 +14144,8 @@
    "horaires": null,
    "lat": 36.860195,
    "lon": 10.189717,
-   "osm": "https://www.openstreetmap.org/node/8944440276"
+   "osm": "https://www.openstreetmap.org/node/8944440276",
+   "etiq": "craft=watchmaker"
   },
   {
    "id": "osm-n9073840622",
@@ -12991,7 +14161,25 @@
    "horaires": null,
    "lat": 36.859861,
    "lon": 10.191482,
-   "osm": "https://www.openstreetmap.org/node/9073840622"
+   "osm": "https://www.openstreetmap.org/node/9073840622",
+   "etiq": "shop=perfumery"
+  },
+  {
+   "id": "osm-n9074343055",
+   "source": "osm",
+   "metier": "poissonnerie",
+   "nom": "سمك قليبية",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.860019,
+   "lon": 10.191702,
+   "osm": "https://www.openstreetmap.org/node/9074343055",
+   "etiq": "shop=seafood"
   },
   {
    "id": "osm-n8941964320",
@@ -13007,7 +14195,8 @@
    "horaires": null,
    "lat": 36.858922,
    "lon": 10.191047,
-   "osm": "https://www.openstreetmap.org/node/8941964320"
+   "osm": "https://www.openstreetmap.org/node/8941964320",
+   "etiq": "shop=spices"
   },
   {
    "id": "osm-n8944073836",
@@ -13023,7 +14212,24 @@
    "horaires": null,
    "lat": 36.85886,
    "lon": 10.190546,
-   "osm": "https://www.openstreetmap.org/node/8944073836"
+   "osm": "https://www.openstreetmap.org/node/8944073836",
+   "etiq": "cuisine=sandwich"
+  },
+  {
+   "id": "osm-n7212370987",
+   "source": "osm",
+   "metier": "hotel",
+   "nom": "شقة اجار تونس نهاية حي النصر بجنب الفندق",
+   "nom_ar": "شقة اجار تونس نهاية حي النصر بجنب الفندق",
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.868598,
+   "lon": 10.171004,
+   "osm": "https://www.openstreetmap.org/node/7212370987"
   },
   {
    "id": "osm-n1457650214",
@@ -13039,7 +14245,8 @@
    "horaires": null,
    "lat": 36.855247,
    "lon": 10.169067,
-   "osm": "https://www.openstreetmap.org/node/1457650214"
+   "osm": "https://www.openstreetmap.org/node/1457650214",
+   "etiq": "shop=shoes"
   },
   {
    "id": "osm-n8944495707",
@@ -13071,7 +14278,25 @@
    "horaires": null,
    "lat": 36.860843,
    "lon": 10.187804,
-   "osm": "https://www.openstreetmap.org/node/8944547408"
+   "osm": "https://www.openstreetmap.org/node/8944547408",
+   "etiq": "shop=spices"
+  },
+  {
+   "id": "osm-n8941882288",
+   "source": "osm",
+   "metier": "grossiste",
+   "nom": "عجال",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.859821,
+   "lon": 10.18809,
+   "osm": "https://www.openstreetmap.org/node/8941882288",
+   "etiq": "shop=wholesale"
   },
   {
    "id": "osm-w170524745",
@@ -13087,7 +14312,8 @@
    "horaires": null,
    "lat": 36.938001,
    "lon": 10.17847,
-   "osm": "https://www.openstreetmap.org/way/170524745"
+   "osm": "https://www.openstreetmap.org/way/170524745",
+   "etiq": "brand=عجيل"
   },
   {
    "id": "osm-n8998869356",
@@ -13103,7 +14329,8 @@
    "horaires": null,
    "lat": 36.860712,
    "lon": 10.192286,
-   "osm": "https://www.openstreetmap.org/node/8998869356"
+   "osm": "https://www.openstreetmap.org/node/8998869356",
+   "etiq": "shop=perfumery"
   },
   {
    "id": "osm-n8941964339",
@@ -13119,7 +14346,8 @@
    "horaires": null,
    "lat": 36.859477,
    "lon": 10.191045,
-   "osm": "https://www.openstreetmap.org/node/8941964339"
+   "osm": "https://www.openstreetmap.org/node/8941964339",
+   "etiq": "shop=cosmetics"
   },
   {
    "id": "osm-n9074434675",
@@ -13135,7 +14363,8 @@
    "horaires": null,
    "lat": 36.860394,
    "lon": 10.192108,
-   "osm": "https://www.openstreetmap.org/node/9074434675"
+   "osm": "https://www.openstreetmap.org/node/9074434675",
+   "etiq": "craft=key_cutter"
   },
   {
    "id": "osm-n9074343050",
@@ -13151,7 +14380,8 @@
    "horaires": null,
    "lat": 36.85995,
    "lon": 10.191603,
-   "osm": "https://www.openstreetmap.org/node/9074343050"
+   "osm": "https://www.openstreetmap.org/node/9074343050",
+   "etiq": "shop=cheese"
   },
   {
    "id": "osm-n9073840623",
@@ -13167,7 +14397,8 @@
    "horaires": null,
    "lat": 36.859888,
    "lon": 10.191515,
-   "osm": "https://www.openstreetmap.org/node/9073840623"
+   "osm": "https://www.openstreetmap.org/node/9073840623",
+   "etiq": "shop=cheese"
   },
   {
    "id": "osm-n8998869353",
@@ -13183,7 +14414,8 @@
    "horaires": null,
    "lat": 36.860604,
    "lon": 10.192245,
-   "osm": "https://www.openstreetmap.org/node/8998869353"
+   "osm": "https://www.openstreetmap.org/node/8998869353",
+   "etiq": "shop=kiosk"
   },
   {
    "id": "osm-n8998940438",
@@ -13199,7 +14431,8 @@
    "horaires": null,
    "lat": 36.860771,
    "lon": 10.191954,
-   "osm": "https://www.openstreetmap.org/node/8998940438"
+   "osm": "https://www.openstreetmap.org/node/8998940438",
+   "etiq": "shop=hairdresser"
   },
   {
    "id": "osm-n8944468348",
@@ -13215,7 +14448,8 @@
    "horaires": null,
    "lat": 36.859151,
    "lon": 10.189149,
-   "osm": "https://www.openstreetmap.org/node/8944468348"
+   "osm": "https://www.openstreetmap.org/node/8944468348",
+   "etiq": "shop=beauty"
   },
   {
    "id": "osm-n8941753341",
@@ -13231,7 +14465,8 @@
    "horaires": null,
    "lat": 36.858852,
    "lon": 10.191064,
-   "osm": "https://www.openstreetmap.org/node/8941753341"
+   "osm": "https://www.openstreetmap.org/node/8941753341",
+   "etiq": "operator=حمادي shop=hairdresser"
   },
   {
    "id": "osm-w548178173",
@@ -13279,7 +14514,8 @@
    "horaires": null,
    "lat": 36.860833,
    "lon": 10.187982,
-   "osm": "https://www.openstreetmap.org/node/8944634957"
+   "osm": "https://www.openstreetmap.org/node/8944634957",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944384146",
@@ -13295,7 +14531,8 @@
    "horaires": null,
    "lat": 36.859866,
    "lon": 10.188526,
-   "osm": "https://www.openstreetmap.org/node/8944384146"
+   "osm": "https://www.openstreetmap.org/node/8944384146",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-n8944384149",
@@ -13311,7 +14548,8 @@
    "horaires": null,
    "lat": 36.859822,
    "lon": 10.188641,
-   "osm": "https://www.openstreetmap.org/node/8944384149"
+   "osm": "https://www.openstreetmap.org/node/8944384149",
+   "etiq": "shop=clothes"
   },
   {
    "id": "osm-w389410984",
@@ -13327,7 +14565,8 @@
    "horaires": null,
    "lat": 36.839703,
    "lon": 10.11641,
-   "osm": "https://www.openstreetmap.org/way/389410984"
+   "osm": "https://www.openstreetmap.org/way/389410984",
+   "etiq": "shop=shoes"
   },
   {
    "id": "osm-n8944468352",
@@ -13359,7 +14598,8 @@
    "horaires": null,
    "lat": 36.860873,
    "lon": 10.191142,
-   "osm": "https://www.openstreetmap.org/node/8999132556"
+   "osm": "https://www.openstreetmap.org/node/8999132556",
+   "etiq": "shop=cheese"
   },
   {
    "id": "osm-n8944427712",
@@ -13407,7 +14647,8 @@
    "horaires": null,
    "lat": 36.839844,
    "lon": 10.093917,
-   "osm": "https://www.openstreetmap.org/node/5171190427"
+   "osm": "https://www.openstreetmap.org/node/5171190427",
+   "etiq": "operator=كمال"
   },
   {
    "id": "osm-n8944154478",
@@ -13439,7 +14680,25 @@
    "horaires": null,
    "lat": 36.860221,
    "lon": 10.191965,
-   "osm": "https://www.openstreetmap.org/node/9074434670"
+   "osm": "https://www.openstreetmap.org/node/9074434670",
+   "etiq": "shop=butcher"
+  },
+  {
+   "id": "osm-n8944384132",
+   "source": "osm",
+   "metier": "grossiste",
+   "nom": "لوازم الأفراح",
+   "nom_ar": "لوازم الأفراح",
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.859987,
+   "lon": 10.188115,
+   "osm": "https://www.openstreetmap.org/node/8944384132",
+   "etiq": "shop=wholesale"
   },
   {
    "id": "osm-n8944338741",
@@ -13455,7 +14714,8 @@
    "horaires": null,
    "lat": 36.85995,
    "lon": 10.192721,
-   "osm": "https://www.openstreetmap.org/node/8944338741"
+   "osm": "https://www.openstreetmap.org/node/8944338741",
+   "etiq": "shop=fabric"
   },
   {
    "id": "osm-n8998887293",
@@ -13519,7 +14779,8 @@
    "horaires": null,
    "lat": 36.860669,
    "lon": 10.187649,
-   "osm": "https://www.openstreetmap.org/node/8944547415"
+   "osm": "https://www.openstreetmap.org/node/8944547415",
+   "etiq": "shop=spices"
   },
   {
    "id": "osm-n8941964338",
@@ -13535,7 +14796,8 @@
    "horaires": null,
    "lat": 36.859496,
    "lon": 10.191095,
-   "osm": "https://www.openstreetmap.org/node/8941964338"
+   "osm": "https://www.openstreetmap.org/node/8941964338",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n8941964340",
@@ -13551,7 +14813,8 @@
    "horaires": null,
    "lat": 36.85943,
    "lon": 10.190971,
-   "osm": "https://www.openstreetmap.org/node/8941964340"
+   "osm": "https://www.openstreetmap.org/node/8941964340",
+   "etiq": "shop=bakery"
   },
   {
    "id": "osm-n8998918145",
@@ -13567,7 +14830,8 @@
    "horaires": null,
    "lat": 36.860759,
    "lon": 10.19202,
-   "osm": "https://www.openstreetmap.org/node/8998918145"
+   "osm": "https://www.openstreetmap.org/node/8998918145",
+   "etiq": "shop=pastry"
   },
   {
    "id": "osm-n5235174121",
@@ -13583,7 +14847,8 @@
    "horaires": null,
    "lat": 36.855702,
    "lon": 10.159456,
-   "osm": "https://www.openstreetmap.org/node/5235174121"
+   "osm": "https://www.openstreetmap.org/node/5235174121",
+   "etiq": "shop=beauty"
   },
   {
    "id": "osm-n9073840621",
@@ -13599,7 +14864,8 @@
    "horaires": null,
    "lat": 36.859836,
    "lon": 10.191438,
-   "osm": "https://www.openstreetmap.org/node/9073840621"
+   "osm": "https://www.openstreetmap.org/node/9073840621",
+   "etiq": "shop=butcher"
   },
   {
    "id": "osm-n4512305391",
@@ -13647,7 +14913,8 @@
    "horaires": null,
    "lat": 36.859522,
    "lon": 10.191517,
-   "osm": "https://www.openstreetmap.org/node/8941976870"
+   "osm": "https://www.openstreetmap.org/node/8941976870",
+   "etiq": "shop=jewelry"
   },
   {
    "id": "osm-n8941976873",
@@ -13663,7 +14930,8 @@
    "horaires": null,
    "lat": 36.859572,
    "lon": 10.191364,
-   "osm": "https://www.openstreetmap.org/node/8941976873"
+   "osm": "https://www.openstreetmap.org/node/8941976873",
+   "etiq": "shop=jewelry"
   },
   {
    "id": "osm-n8944356356",
@@ -13743,7 +15011,8 @@
    "horaires": null,
    "lat": 37.059384,
    "lon": 10.117975,
-   "osm": "https://www.openstreetmap.org/node/10732514500"
+   "osm": "https://www.openstreetmap.org/node/10732514500",
+   "etiq": "shop=boutique"
   },
   {
    "id": "osm-n8941964337",
@@ -13759,7 +15028,8 @@
    "horaires": null,
    "lat": 36.859509,
    "lon": 10.191131,
-   "osm": "https://www.openstreetmap.org/node/8941964337"
+   "osm": "https://www.openstreetmap.org/node/8941964337",
+   "etiq": "shop=houseware"
   },
   {
    "id": "osm-n9074434671",
@@ -13775,7 +15045,8 @@
    "horaires": null,
    "lat": 36.860267,
    "lon": 10.192013,
-   "osm": "https://www.openstreetmap.org/node/9074434671"
+   "osm": "https://www.openstreetmap.org/node/9074434671",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n9059598213",
@@ -13791,7 +15062,8 @@
    "horaires": null,
    "lat": 36.859562,
    "lon": 10.190487,
-   "osm": "https://www.openstreetmap.org/node/9059598213"
+   "osm": "https://www.openstreetmap.org/node/9059598213",
+   "etiq": "shop=pastry"
   },
   {
    "id": "osm-n1830255527",
@@ -13922,6 +15194,22 @@
    "osm": "https://www.openstreetmap.org/node/8944073834"
   },
   {
+   "id": "osm-n4177152891",
+   "source": "osm",
+   "metier": "hotel",
+   "nom": "منزل الحاج الفيتوري",
+   "nom_ar": "منزل الحاج الفيتوري",
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.854395,
+   "lon": 10.123877,
+   "osm": "https://www.openstreetmap.org/node/4177152891"
+  },
+  {
    "id": "osm-n8999123623",
    "source": "osm",
    "metier": "epicerie",
@@ -13935,7 +15223,8 @@
    "horaires": null,
    "lat": 36.860772,
    "lon": 10.191516,
-   "osm": "https://www.openstreetmap.org/node/8999123623"
+   "osm": "https://www.openstreetmap.org/node/8999123623",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n9074434668",
@@ -13951,7 +15240,8 @@
    "horaires": null,
    "lat": 36.860123,
    "lon": 10.191854,
-   "osm": "https://www.openstreetmap.org/node/9074434668"
+   "osm": "https://www.openstreetmap.org/node/9074434668",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n9074434673",
@@ -13967,7 +15257,8 @@
    "horaires": null,
    "lat": 36.860341,
    "lon": 10.192078,
-   "osm": "https://www.openstreetmap.org/node/9074434673"
+   "osm": "https://www.openstreetmap.org/node/9074434673",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n8999129601",
@@ -13983,7 +15274,8 @@
    "horaires": null,
    "lat": 36.860857,
    "lon": 10.191244,
-   "osm": "https://www.openstreetmap.org/node/8999129601"
+   "osm": "https://www.openstreetmap.org/node/8999129601",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n8999129600",
@@ -13999,7 +15291,8 @@
    "horaires": null,
    "lat": 36.860847,
    "lon": 10.191307,
-   "osm": "https://www.openstreetmap.org/node/8999129600"
+   "osm": "https://www.openstreetmap.org/node/8999129600",
+   "etiq": "shop=convenience"
   },
   {
    "id": "osm-n8944629305",
@@ -14015,7 +15308,24 @@
    "horaires": null,
    "lat": 36.859929,
    "lon": 10.190079,
-   "osm": "https://www.openstreetmap.org/node/8944629305"
+   "osm": "https://www.openstreetmap.org/node/8944629305",
+   "etiq": "shop=convenience"
+  },
+  {
+   "id": "osm-n5218260122",
+   "source": "osm",
+   "metier": "hotel",
+   "nom": "مينو",
+   "nom_ar": "مينو",
+   "gouvernorat": "ariana",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.855274,
+   "lon": 10.163381,
+   "osm": "https://www.openstreetmap.org/node/5218260122"
   },
   {
    "id": "osm-n8951643140",
@@ -14063,7 +15373,8 @@
    "horaires": null,
    "lat": 36.850802,
    "lon": 10.128118,
-   "osm": "https://www.openstreetmap.org/node/5171941824"
+   "osm": "https://www.openstreetmap.org/node/5171941824",
+   "etiq": "cuisine=coffee_shop"
   },
   {
    "id": "osm-n330466662",
