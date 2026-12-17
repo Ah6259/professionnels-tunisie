@@ -710,7 +710,7 @@ def source_apii_site(pour_pros):
     cache = os.path.expanduser(os.environ["APII_CACHE"]) if os.environ.get("APII_CACHE") else None
     budget = float(os.environ.get("APII_BUDGET", "12")) * 60
     if os.environ.get("GITHUB_ENV") and not HORS_LIGNE:   # le robot garde le cache (reprise la nuit suivante)
-        with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as e:
+        with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8", newline="\n") as e:
             e.write("APII_CACHE_SAVE=1\n")
     if pour_pros:
         filtre = lambda x: bool(classer_apii_pros(x["activite"]))   # noqa: E731 (~100 fiches lues au lieu de 4 500)

@@ -152,6 +152,9 @@ for (const f of FICHES) { const t = texteSpec(f); f.spec = (SPECS[f.metier] || [
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const bi = (fr, ar) => `<span data-l="fr">${fr}</span><span data-l="ar">${ar}</span>`;
 const biO = o => bi(esc(o.fr), esc(o.ar));
+// § 93 (titres courts, 17/12/2026) : grand titre de l'accueil en 2 lignes voulues (config.titre_court = { fr: [ligne 1, ligne 2], ar: [...] })
+// et petite phrase courte (config.intro_courte) ; titre_accueil (<title>) et intro (description arabe) ne changent pas (référencement, § 72).
+const titreCourt = c => c.titre_court ? bi(c.titre_court.fr.map(esc).join("<br>"), c.titre_court.ar.map(esc).join("<br>")) : biO(c.titre_accueil);
 // catégories de métiers (facultatives, config.categories : [{id, fr, ar, metiers: [ids]}]) : rangée de boutons sur l'accueil,
 // comme les catégories de Documents (demande d'Ahmed, 08/10/2026). Chaque métier appartient à une seule catégorie (testé).
 const CATS = C.categories || [];
@@ -471,8 +474,8 @@ function accueilDepart() {
     ar: { titre: `${C.titre_accueil.ar} | ${C.nom.ar}`, desc: (C.intro || {}).ar || C.titre_accueil.ar } }) + `
 <section class="hero hero-accueil">${P ? `<img class="hero-fond" src="${esc(P.fichier)}" alt="" width="${P.largeur}" height="${P.hauteur}">` : ""}<div class="wrap">
   <div class="hero-texte">
-  <h1>${biO(C.titre_accueil)}</h1>
-  <p class="intro">${biO(C.intro)}</p>
+  <h1>${titreCourt(C)}</h1>
+  <p class="intro">${biO(C.intro_courte || C.intro)}</p>
   <p class="chiffre">${bi(`${FICHES.length} ${esc(metierPl.fr_pl.toLowerCase())} dans ${Object.values(compteG).filter(Boolean).length} gouvernorats`, `${ISO(FICHES.length)} ${esc(metierPl.ar_pl)} في ${ISO(Object.values(compteG).filter(Boolean).length)} ولاية`)}</p>
   <p class="lien-comment"><a href="a-propos/">${bi("Comment fonctionne le site\u00a0?", "كيف يعمل الموقع؟")}</a> · <a href="chiffres/">${bi("Chiffres du marché", "أرقام السوق")}</a>${AVEC_POS.length ? ` · <a href="carte/" data-bouton="carte-accueil">${bi("Carte", "الخريطة")}</a>` : ""}</p>
   <p class="appel-pro"><a class="btn btn-pro" href="inscription/#offres" data-inscription="accueil-haut">${bi("Professionnel ? Inscription Pro : 1er mois gratuit", "مهني؟ تسجيل Pro: الشهر الأول مجاني")}</a></p>

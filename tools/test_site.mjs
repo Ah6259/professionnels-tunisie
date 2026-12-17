@@ -1177,5 +1177,18 @@ else {
   } catch (e) { check("activer-pro --position : " + e.message, false); }
   finally { rmSync(tmp, { recursive: true, force: true }); } }
 
+// § 93 (17/12/2026) : titre court de l'accueil en 2 lignes voulues (≤ 8 mots), phrase dessous ≤ 14 mots, <title> inchangé (titre_accueil)
+if (C.titre_court) {
+  const mots = t => t.split(/\s+/).filter(m => /[\p{L}\p{N}]/u.test(m)).length;
+  const esc0 = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  for (const [l, page] of [["fr", "index.html"], ["ar", "ar/index.html"]]) {
+    if (!existsSync(join(root, page))) continue;
+    const h = lire(page), h1 = (/<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(h) || [])[1] || "", lignes = C.titre_court[l], phrase = (C.intro_courte || C.intro)[l];
+    check(`§ 93 : titre court ${l} en 2 lignes (<br>), ≤ 8 mots, 2e ligne de 2 mots ou plus, phrase ≤ 14 mots, <title> = titre_accueil`,
+      lignes.length === 2 && h1.includes(esc0(lignes[0]) + "<br>" + esc0(lignes[1])) && mots(lignes.join(" ")) <= 8 && mots(lignes[1]) >= 2
+      && mots(phrase) <= 14 && h.includes(esc0(phrase)) && h.includes(`<title>${esc0(C.titre_accueil[l])}`));
+  }
+}
+
 console.log(ko ? `\n${ko} PROBLÈME(S) sur ${ok + ko} vérifications` : `\nTOUT PASSE (${ok} vérifications)`);
 process.exit(ko ? 1 : 0);

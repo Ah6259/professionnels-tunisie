@@ -86,7 +86,7 @@ def essai():
         for r in ("index.html", "fiche/a/index.html", "donnees/osm.json", "tools/x.py", "config.json", ".github/w.yml",
                   "assets/__pycache__/x.pyc", "node_modules/m/i.js", "404.html", "CNAME"):
             os.makedirs(os.path.dirname(os.path.join(t, r)), exist_ok=True)
-            open(os.path.join(t, r), "w").write("x")
+            open(os.path.join(t, r), "w", newline="\n").write("x")
         assert publies(t) == ["404.html", "fiche/a/index.html", "index.html"], publies(t)
         assert controle(t) == 0
         open(os.path.join(t, "gros.bin"), "wb").write(b"0" * (MAX_OCTETS + 1))

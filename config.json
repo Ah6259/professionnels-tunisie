@@ -21,6 +21,20 @@
     "fr": "Annuaire gratuit des professionnels en Tunisie : artisans (plombier, électricien, menuisier, climatisation…), garages, informatique, avocats, notaires, comptables, auto-écoles et mariage. Adresse, téléphone, WhatsApp et itinéraire, gouvernorat par gouvernorat. Sans inscription.",
     "ar": "دليل مجاني للمهنيين في تونس: الحرفيون (سباك، كهربائي، نجار، تكييف…)، ورشات الميكانيك، الإعلامية، المحامون، عدول الإشهاد، المحاسبون، مدارس السياقة والأعراس. العنوان والهاتف وواتساب والطريق، ولاية بولاية. دون تسجيل."
   },
+  "titre_court": {
+    "fr": [
+      "Annuaire professionnel Tunisie :",
+      "artisans, électriciens"
+    ],
+    "ar": [
+      "دليل المهنيين في تونس:",
+      "حرفيون وكهربائيون"
+    ]
+  },
+  "intro_courte": {
+    "fr": "Annuaire gratuit des artisans, garages et professionnels : adresse, téléphone, WhatsApp et itinéraire",
+    "ar": "دليل مجاني للحرفيين والورشات والمهنيين: العنوان والهاتف وواتساب والطريق"
+  },
   "description": "Annuaire gratuit des professionnels en Tunisie par gouvernorat : plombiers, électriciens, menuisiers, climatisation, garages, informatique, architectes, avocats, comptables, auto-écoles, mariage. En français et en arabe.",
   "couleur": "#2E6B4E",
   "couleur_fonce": "#1E4A36",
