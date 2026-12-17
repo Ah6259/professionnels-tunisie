@@ -154,7 +154,9 @@ const bi = (fr, ar) => `<span data-l="fr">${fr}</span><span data-l="ar">${ar}</s
 const biO = o => bi(esc(o.fr), esc(o.ar));
 // § 93 (titres courts, 17/12/2026) : grand titre de l'accueil en 2 lignes voulues (config.titre_court = { fr: [ligne 1, ligne 2], ar: [...] })
 // et petite phrase courte (config.intro_courte) ; titre_accueil (<title>) et intro (description arabe) ne changent pas (référencement, § 72).
-const titreCourt = c => c.titre_court ? bi(c.titre_court.fr.map(esc).join("<br>"), c.titre_court.ar.map(esc).join("<br>")) : biO(c.titre_accueil);
+// trait d'union insécable (« auto‑école » jamais coupé en « auto- / école » au téléphone)
+const ligneT = l => esc(l).replace(/(\p{L})-(\p{L})/gu, "$1\u2011$2");
+const titreCourt = c => c.titre_court ? bi(c.titre_court.fr.map(ligneT).join("<br>"), c.titre_court.ar.map(ligneT).join("<br>")) : biO(c.titre_accueil);
 // catégories de métiers (facultatives, config.categories : [{id, fr, ar, metiers: [ids]}]) : rangée de boutons sur l'accueil,
 // comme les catégories de Documents (demande d'Ahmed, 08/10/2026). Chaque métier appartient à une seule catégorie (testé).
 const CATS = C.categories || [];
