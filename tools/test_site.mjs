@@ -1179,6 +1179,8 @@ else {
 
 // § 93 (17/12/2026) : titre court de l'accueil en 2 lignes voulues (≤ 8 mots), phrase dessous ≤ 14 mots, <title> inchangé (titre_accueil)
 if (C.titre_court) {
+  check("§ 93 : titre de l'accueil coupé sans mot seul sur une ligne au téléphone (.hero h1 en text-wrap:balance)",
+    /\.hero h1\{[^}]*text-wrap:balance/.test(lire("assets/style.css")));
   const mots = t => t.split(/\s+/).filter(m => /[\p{L}\p{N}]/u.test(m)).length;
   const esc0 = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   for (const [l, page] of [["fr", "index.html"], ["ar", "ar/index.html"]]) {
