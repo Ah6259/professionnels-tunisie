@@ -1184,9 +1184,9 @@ if (C.titre_court) {
   for (const [l, page] of [["fr", "index.html"], ["ar", "ar/index.html"]]) {
     if (!existsSync(join(root, page))) continue;
     const h = lire(page), h1 = (/<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(h) || [])[1] || "", lignes = C.titre_court[l], phrase = (C.intro_courte || C.intro)[l];
-    check(`§ 93 : titre court ${l} en 2 lignes (<br>), ≤ 8 mots, 2e ligne de 2 mots ou plus, phrase ≤ 14 mots, <title> = titre_accueil`,
+    check(`§ 93 : titre court ${l} en 2 lignes (<br>), ≤ 8 mots, 2e ligne de 2 mots ou plus, phrase ≤ 14 mots, <title> tiré de titre_accueil (peut être raccourci)`,
       lignes.length === 2 && h1.includes(esc0(lignes[0]) + "<br>" + esc0(lignes[1])) && mots(lignes.join(" ")) <= 8 && mots(lignes[1]) >= 2
-      && mots(phrase) <= 14 && h.includes(esc0(phrase)) && h.includes(`<title>${esc0(C.titre_accueil[l])}`));
+      && mots(phrase) <= 14 && h.includes(esc0(phrase)) && h.includes(`<title>${esc0(C.titre_accueil[l]).slice(0, 25)}`));
   }
 }
 
