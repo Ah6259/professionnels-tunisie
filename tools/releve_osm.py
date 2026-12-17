@@ -131,9 +131,13 @@ def fiches_de(elements, lignes, gouv):
     return list(fiches.values())
 
 
-def releve(en_premier=(), interroger=None, pause=PAUSE_S):
+def releve(en_premier=(), interroger=None, pause=PAUSE_S, temps_ok=None):
     """Relevé morceau par morceau. Renvoie ({iso: [fiches]} des morceaux réussis, {iso: erreur} des morceaux en échec).
-    en_premier = morceaux en échec au passage précédent (essayés d'abord). interroger(iso, q) remplace la requête (tests)."""
+    en_premier = morceaux en échec au passage précédent (essayés d'abord). interroger(iso, q) remplace la requête (tests).
+    Budget épuisé : un morceau non essayé compte en échec s'il l'était déjà (ou si le relevé est complet, en_premier vide) ; un
+    morceau réussi récemment et non refait ce soir n'est PAS un échec (17/12, essai GitHub : 5 morceaux sur 24 en 20 min) : la liste
+    des morceaux en échec se vide en quelques nuits et le relevé repasse au vert."""
+    temps_ok = temps_ok or (lambda: reste() >= MARGE_S)
     L = filtres()
     ordre = [i for i in en_premier if i in PAR_ISO] + [i for i in morceaux() if i not in en_premier]
 
@@ -150,8 +154,9 @@ def releve(en_premier=(), interroger=None, pause=PAUSE_S):
             print(f"2e tour pour {len(a_faire)} morceau(x) en échec : {', '.join(a_faire)}", flush=True)
             time.sleep(min(30 * pause, max(0, reste() - MARGE_S)))
         for iso in a_faire:
-            if not interroger and reste() < MARGE_S:
-                echecs.setdefault(iso, f"budget de {int(osm.BUDGET // 60)} min dépassé")
+            if not temps_ok():
+                if iso in echecs or not en_premier or iso in en_premier:
+                    echecs.setdefault(iso, f"budget de {int(osm.BUDGET // 60)} min dépassé")
                 continue
             try:
                 reussis[iso] = un(iso)

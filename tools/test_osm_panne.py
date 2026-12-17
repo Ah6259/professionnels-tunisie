@@ -122,6 +122,20 @@ assert all(f["gouvernorat"] == R.PAR_ISO[f"TN-{f['id'][5:7]}"][1] for f in _f if
 _vus.clear()
 R.releve(en_premier=["TN-11"], interroger=_faux, pause=0)
 assert _vus[0] == "TN-11", "le morceau en échec au passage précédent doit être réessayé EN PREMIER"
+# budget de temps épuisé après 2 morceaux : un morceau déjà en échec non refait reste en échec ; un morceau réussi la veille non refait
+# n'est PAS un échec (sinon la liste ne se vide jamais) ; relevé complet (aucun échec noté) : tout morceau non fait est en échec
+def _budget(n):
+    c = [0]
+    def ok():
+        c[0] += 1
+        return c[0] <= n
+    return ok
+
+
+_ok, _ko = R.releve(en_premier=["TN-11", "TN-61", "TN-12"], interroger=lambda i, q: _rep(i, 1), pause=0, temps_ok=_budget(2))
+assert set(_ok) == {"TN-11", "TN-61"} and set(_ko) == {"TN-12"}, f"budget épuisé, reprise : {sorted(_ko)}"
+_ok, _ko = R.releve(interroger=lambda i, q: _rep(i, 1), pause=0, temps_ok=_budget(2))
+assert len(_ok) == 2 and len(_ko) == 22, "relevé complet coupé par le budget : les morceaux non faits doivent être en échec"
 import tempfile  # noqa: E402
 with tempfile.TemporaryDirectory() as _d:
     O.noter(_d, "releve", False, leur_cote=True, morceaux={"TN-11": "504"})
