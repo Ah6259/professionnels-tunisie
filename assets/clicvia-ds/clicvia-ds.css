@@ -1,20 +1,28 @@
-/* clicvia-ds — design system COMMUN de clicvia.com et de tous ses sites (règle § 91, 15/12/2026). Version 2026-12-15a.
-   NE PAS MODIFIER DANS UN SITE : copie faite par « outils communs/design-system/synchroniser.py » (projets-ahmed) ; on l'améliore là-bas.
+/* ds — design system COMMUN (règle § 91). Version 2026-12-18a.
+   NE PAS MODIFIER DANS UN SITE : copie faite par « outils communs/design-system/synchroniser.py » ; on l'améliore là-bas.
    Le système unifie la FORME (police, tailles, espaces, arrondis, ombres, boutons, cartes, champs, en-tête, pied, langues) ;
    chaque site garde SA couleur d'identité : il définit --p (et si besoin --p-fonce, --p-clair, --sur-p) dans SON style.css.
-   Propriétés logiques (inline-start/end) : l'arabe (RTL) se met en place seul. Clair ET sombre (§ 65), contraste AA, focus visible,
+   Propriétés logiques (inline-start/end) : l'arabe (RTL) se met en place seul. Clair ET sombre, contraste AA, focus visible,
    cibles ≥ 44 px, « réduire les animations » respecté. Aucun réseau : polices hébergées dans le site (fonts/). */
 @font-face{font-family:Figtree;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/figtree-latin.woff2) format("woff2");
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Figtree;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/figtree-latin-ext.woff2) format("woff2");
   unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Noto Kufi Arabic";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/noto-kufi-arabic.woff2) format("woff2");
+  unicode-range:U+0020,U+00A0,U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+/* l'espace (U+0020, U+00A0, présents dans le fichier) fait de Noto Kufi la « première police » de la pile arabe : la boîte d'un lien ou d'un
+   texte arabe prend la hauteur de l'arabe (31 px pour 16 px) et non celle de Figtree (19 px : lien arabe trop bas, cible < 24 px) ;
+   dans la pile latine (Figtree d'abord) l'espace reste à Figtree : rien n'est téléchargé pour une page sans arabe */
+/* Amiri (calligraphique) : textes du Coran et des hadiths, classe .ds-coran ; chargée seulement si elle est affichée */
+@font-face{font-family:Amiri;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-400.woff2) format("woff2");
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:Amiri;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/amiri-arabic-700.woff2) format("woff2");
   unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 
 :root{
-  /* couleur d'identité du site (définie par le site ; valeur de secours = bleu Clicvia) */
+  /* couleur d'identité du site (définie par le site ; valeur de secours = bleu) */
   --ds-p:var(--p,#1F5FA8);--ds-p-fonce:var(--p-fonce,#174A84);--ds-p-clair:var(--p-clair,#E4EDF8);--ds-sur-p:var(--sur-p,#fff);
-  /* marque Clicvia (commune) */
+  /* couleurs de marque communes */
   --ds-marine:#0B1726;--ds-or:#F2B33D;--ds-or-texte:#8A5D06;
   /* neutres */
   --ds-fond:#F5F6F8;--ds-surface:#fff;--ds-surface-2:#EDF0F4;--ds-encre:#0D1B2A;--ds-doux:#526072;--ds-ligne:#E2E6EC;--ds-ligne-forte:#C9D1DC;
@@ -22,8 +30,9 @@
   --ds-ok:#157538;--ds-ok-clair:#E1F4E7;--ds-erreur:#B42318;--ds-erreur-clair:#FCE5E2;--ds-attention:#9A4A06;--ds-attention-clair:#FDEFD9;--ds-info:#1D5FA8;--ds-info-clair:#E3EDF9;
   --ds-focus:#1F5FA8;
   /* typographie : une police, une échelle (rapport ~1,2) */
-  --ds-police:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ds-police:Figtree,"Noto Kufi Arabic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;   /* un mot arabe dans une page latine : Noto Kufi */
   --ds-police-ar:"Noto Kufi Arabic",Figtree,system-ui,sans-serif;
+  --ds-police-coran:Amiri,"Noto Kufi Arabic",serif;
   --ds-t-xs:.75rem;--ds-t-sm:.875rem;--ds-t-base:1rem;--ds-t-md:1.125rem;--ds-t-lg:1.375rem;--ds-t-xl:1.75rem;--ds-t-2xl:clamp(1.75rem,1.2rem + 2.4vw,2.6rem);
   --ds-interligne:1.55;--ds-interligne-titre:1.15;
   /* espaces : base 4 / 8 */
@@ -51,6 +60,11 @@
 html.ds[dir="rtl"] body,html.ds:lang(ar) body,.ds [lang="ar"]{font-family:var(--ds-police-ar)}
 .ds :focus-visible{outline:3px solid var(--ds-focus);outline-offset:2px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){.ds *,.ds *::before,.ds *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.ds .ds-coran,.ds .ds-coran[lang]{font-family:var(--ds-police-coran)}   /* Coran / hadiths : plus fort que .ds [lang="ar"] */
+/* .ds-place : garde la place d'un contenu rempli par un script (la page ne saute pas, CLS) ; hauteur : style="--ds-place:120px" */
+.ds-place{min-height:var(--ds-place,48px)}
+.ds-place:not(:empty){min-height:0}
+.ds-place--garde:not(:empty){min-height:var(--ds-place,48px)}
 .ds-cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ds-ic{width:1.25em;height:1.25em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
 [dir="rtl"] .ds-ic--sens{transform:scaleX(-1)}
@@ -98,6 +112,28 @@ a.ds-carte:hover{border-color:var(--ds-p);box-shadow:var(--ds-ombre-2)}
 .ds-langues a:hover{color:var(--ds-encre);background:var(--ds-surface-2)}
 .ds-langues a[aria-current="true"],.ds-langues a[aria-current="page"]{background:var(--ds-p);color:var(--ds-sur-p)}
 .ds-langues a[lang="ar"]{font-family:var(--ds-police-ar)}
+.ds-langues{flex:none}
+/* au téléphone : en-tête resserré (le nom du site garde sa place), sélecteur sans bordure */
+@media (max-width:420px){
+  .ds-entete-in{gap:var(--ds-2);padding-inline:var(--ds-3)}
+  .ds-langues{border-color:transparent;padding:0}
+  .ds-langues a{min-width:40px;padding:0 8px}
+}
+
+/* sélecteur de langue en LISTE (au-delà de 4 langues) : bouton (globe + code) .ds-langues-bouton qui ouvre .ds-langues-liste (2 colonnes,
+   défile si l'écran est petit) ; structure : <div class="ds-langues-menu"><button class="ds-langues-bouton" aria-expanded>…</button>
+   <ul class="ds-langues-liste" hidden><li><button aria-pressed>…</button> (ou <a aria-current>)</li></ul></div> ; le script est au site */
+.ds-langues-menu{flex:none;position:relative}
+.ds-langues-bouton{display:inline-flex;align-items:center;gap:var(--ds-1);min-height:36px;padding:0 10px;border:1px solid var(--ds-ligne);border-radius:var(--ds-r-rond);background:var(--ds-surface);color:var(--ds-encre);font:inherit;font-size:var(--ds-t-sm);font-weight:700;line-height:1;cursor:pointer}
+.ds-langues-bouton:hover,.ds-langues-bouton[aria-expanded="true"]{border-color:var(--ds-p)}
+.ds-langues-bouton svg{width:17px;height:17px;fill:none;stroke:var(--ds-p);stroke-width:1.8}
+.ds-langues-liste{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:1100;display:grid;grid-template-columns:1fr 1fr;gap:0 var(--ds-1);width:max-content;min-width:180px;max-width:calc(100vw - 16px);
+  max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain;margin:0;padding:5px;list-style:none;background:var(--ds-surface);border:1px solid var(--ds-ligne);border-radius:var(--ds-r);box-shadow:var(--ds-ombre-2)}
+.ds-langues-liste[hidden]{display:none}
+.ds-langues-liste :is(a,button){display:flex;align-items:center;width:100%;min-height:var(--ds-cible);padding:0 12px;border:0;border-radius:var(--ds-r-sm);background:none;color:var(--ds-encre);font:inherit;font-size:15px;font-weight:600;text-align:start;text-decoration:none;cursor:pointer}
+.ds-langues-liste :is(a,button):hover,.ds-langues-liste :is(a,button):focus-visible{background:var(--ds-p-clair)}
+.ds-langues-liste :is(a[aria-current],button[aria-pressed="true"]){background:var(--ds-p);color:var(--ds-sur-p)}
+.ds-langues-liste [lang="ar"],.ds-langues-liste [lang="ur"],.ds-langues-liste [lang="fa"]{font-family:var(--ds-police-ar)}
 
 /* fil d'Ariane */
 .ds-ariane{font-size:var(--ds-t-sm);color:var(--ds-doux)}
@@ -114,11 +150,13 @@ a.ds-carte:hover{border-color:var(--ds-p);box-shadow:var(--ds-ombre-2)}
 .ds-message--erreur{border-style:solid;border-color:var(--ds-erreur);background:var(--ds-erreur-clair);color:var(--ds-encre)}
 .ds-message--erreur .ds-ic{color:var(--ds-erreur)}
 
-/* pied de page commun : signature Clicvia identique sur tous les sites */
+/* pied de page commun : signature identique sur tous les sites */
 .ds-pied{margin-block-start:var(--ds-10);border-block-start:1px solid var(--ds-ligne);background:var(--ds-surface);color:var(--ds-doux);font-size:var(--ds-t-sm)}
 .ds-pied-in{max-width:var(--ds-moyen);margin-inline:auto;padding:var(--ds-6) var(--ds-4) calc(var(--ds-6) + env(safe-area-inset-bottom,0px));display:grid;gap:var(--ds-3)}
 .ds-pied nav{display:flex;flex-wrap:wrap;gap:0 var(--ds-4)}
-.ds-pied a{color:var(--ds-doux);display:inline-flex;align-items:center;min-height:var(--ds-cible);text-decoration:none}
+.ds-pied a{color:var(--ds-doux);text-decoration:none}
+.ds-pied a:not(p a){display:inline-flex;align-items:center;min-height:var(--ds-cible)}   /* lien dans une phrase du pied : reste dans la ligne */
+.ds-pied p a{text-decoration:underline;text-underline-offset:2px}
 .ds-pied a:hover{color:var(--ds-p);text-decoration:underline}
 .ds-signature{display:flex;align-items:center;gap:var(--ds-2);color:var(--ds-encre);font-weight:700;text-decoration:none}
 .ds-signature::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--ds-or);box-shadow:-5px -5px 0 -1px var(--ds-ligne-forte),5px 5px 0 -1px var(--ds-ligne-forte);margin-inline:6px 8px}

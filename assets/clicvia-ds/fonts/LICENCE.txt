@@ -1,3 +1,4 @@
-Polices hébergées dans chaque site par clicvia-ds (aucune requête vers Google).
-Figtree (Erik Kennedy) et Noto Kufi Arabic (Google) : licence SIL Open Font License 1.1, https://openfontlicense.org
+Polices hébergées dans chaque site par le module (aucune requête vers Google).
+Figtree (Erik Kennedy), Noto Kufi Arabic (Google) et Amiri (Khaled Hosny) : licence SIL Open Font License 1.1, https://openfontlicense.org
 Téléchargées depuis Google Fonts le 15/12/2026 (Figtree v9 variable 400-800, sous-ensembles latin et latin-ext ; Noto Kufi Arabic v27 variable 400-700, sous-ensemble arabe).
+Amiri 400 et 700, sous-ensemble arabe (Google Fonts, 17/12/2026) : textes du Coran et des hadiths (classe .ds-coran), chargée seulement si elle est affichée.
