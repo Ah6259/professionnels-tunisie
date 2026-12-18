@@ -1961,6 +1961,23 @@
    "annuaire": "auto-ecoles-tunisie"
   },
   {
+   "id": "ae-osm-w352892607",
+   "source": "osm",
+   "metier": "auto-ecole",
+   "nom": "Auto école Med Fadhel Chaoued",
+   "nom_ar": null,
+   "gouvernorat": "kebili",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 33.704603,
+   "lon": 8.970976,
+   "osm": "https://www.openstreetmap.org/way/352892607",
+   "annuaire": "auto-ecoles-tunisie"
+  },
+  {
    "id": "ma-web-le-kef-prestige",
    "source": "web",
    "metier": "salle-des-fetes",
