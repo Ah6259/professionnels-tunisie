@@ -277,7 +277,7 @@ check("carte de la Tunisie EN HAUT (bandeau) : accueil (24 bulles cliquables) et
 const rob = lire("robots.txt");
 check("robots.txt : tous les robots d'IA et aspirateurs de la consigne refusés, moteurs de recherche autorisés",
   ["GPTBot", "ClaudeBot", "Claude-Web", "anthropic-ai", "CCBot", "Google-Extended", "Applebot-Extended", "Bytespider", "Amazonbot", "Meta-ExternalAgent", "FacebookBot", "Diffbot", "Omgilibot", "cohere-ai", "ImagesiftBot", "HTTrack", "WebCopier", "WebZIP", "Offline Explorer", "wget", "SiteSnagger"].every(b => rob.includes("User-agent: " + b + "\nDisallow: /")) && !rob.includes("User-agent: Googlebot\nDisallow"));
-check("anti-copie : meta noai sur chaque page, script de protection (copie, clic droit), listes protégées", pages.every(p => lire(p).includes('content="noai, noimageai"')) && /addEventListener\("copy"/.test(lire("assets/page.js")) && /contextmenu/.test(lire("assets/page.js")) && lire("index.html").includes('class="liste protege"'));
+check("anti-copie : meta noai sur chaque page, script de protection (copie, clic droit), listes protégées", pages.every(p => /content="(noindex, follow, )?noai, noimageai"/.test(lire(p))) && /addEventListener\("copy"/.test(lire("assets/page.js")) && /contextmenu/.test(lire("assets/page.js")) && lire("index.html").includes('class="liste protege"'));
 const SECRETS = /(AIza[0-9A-Za-z_-]{20,}|gh[pousr]_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z]{20,}|[0-9a-z._%+-]+@(yahoo|gmail|hotmail|outlook)\.[a-z]+)/i;
 check("aucun secret ni adresse e-mail privée dans le site", ![...pages, "config.json", "assets/page.js", "assets/annuaire.js", "assets/conf.js"].some(f => SECRETS.test(lire(f))));
 
@@ -333,7 +333,24 @@ check("doublons : pas deux fiches au même nom à moins de 300 m", (() => {
 const man = JSON.parse(lire("manifest.webmanifest"));
 check("manifeste : id unique du site, icônes présentes", man.id === BASE && man.icons.every(i => existsSync(join(root, i.src))) && existsSync(join(root, "assets/icons/apple-touch-icon.png")) && existsSync(join(root, "assets/logo.svg")));
 const sm = lire("sitemap.xml");
-check("plan du site : toutes les pages", pages.every(p => sm.includes(C.url + p.replace(/index\.html$/, ""))));
+const estNoindex = p => /<meta name="robots" content="noindex/.test(lire(p));
+/* GOOGLE.SORTI (18/12/2026, § 72 point 4) : plan du site RÉDUIT = accueil, chiffres, carte, gouvernorats, métiers (≥ 3 fiches), pages
+   fixes ; JAMAIS une fiche, une page métier × gouvernorat ni une page en noindex ; toute page du plan existe ; fiche maigre (sans
+   téléphone, WhatsApp, Pro ni vérification) en « noindex, follow » ; lastmod honnête gardé dans donnees/lastmod.json.
+   Vérifié par sabotage le 18/12 (fiche remise dans le plan / fiche maigre sans noindex = rouge). */
+{
+  const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(C.url, ""));
+  check(`plan du site RÉDUIT (${locs.length} adresses) : ni fiche, ni métier × gouvernorat, au plus 400 adresses`,
+    locs.length >= 2 && locs.length <= 400 && !locs.some(l => /^(ar\/)?fiche\//.test(l) || /^(ar\/)?metier\/[^/]+\/[^/]+\//.test(l)));
+  check("plan du site : chaque adresse existe, aucune en noindex, l'accueil et les gouvernorats y sont",
+    locs.every(l => existsSync(join(root, l, "index.html")) && !/<meta name="robots" content="noindex/.test(lire(l + "index.html")))
+    && locs.includes("") && locs.some(l => l.startsWith("gouvernorat/")));
+  const maigres = pages.filter(p => p.startsWith("fiche/") && !lire(p).includes('href="tel:') && !lire(p).includes('data-clic="whatsapp"') && !/class="badge (pro|verifiee)"/.test(lire(p)));
+  check(`fiches maigres (${maigres.length}) : toutes en « noindex, follow »`, maigres.every(p => lire(p).includes('<meta name="robots" content="noindex, follow, noai, noimageai">')));
+  check("fiches avec téléphone : jamais en noindex", pages.filter(p => p.startsWith("fiche/") && lire(p).includes('href="tel:')).every(p => !estNoindex(p)));
+  check("lastmod honnête : mémoire donnees/lastmod.json pour chaque page du plan", existsSync(join(root, "donnees/lastmod.json"))
+    && locs.filter(l => !/^(ar|video)/.test(l)).every(l => JSON.parse(lire("donnees/lastmod.json"))[l]));
+}
 /* UNE ADRESSE PAR LANGUE (A.9 d'Ahmed, 11/12/2026 ; règles communes § 73 et § 73.6 ; contrôle complet points 11 et 16) :
    accueil, gouvernorats, métiers, métiers × gouvernorat = page française + page arabe ar/ ; chaque page une seule langue, textes cachés
    compris ; vrai <a hreflang> sans script ; content-language ; titres <= 60 (70 en arabe) sans « … », descriptions <= 155 ; plan xhtml:link ;
@@ -362,7 +379,7 @@ check("plan du site : toutes les pages", pages.every(p => sm.includes(C.url + p.
     const rf = (fr.match(/data-reste="([^"?]+)/) || [])[1], ra = (ar.match(/data-reste="([^"?]+)/) || [])[1];
     if (rf && ra !== new URL(rf, ufr).pathname) pb.push(`${ap} : index de liste ${ra} ≠ celui de la page française`);
     const blocs = [ufr, uar].map(u => (sm.match(new RegExp(`<url><loc>${u.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</loc>[^\n]*`)) || [""])[0]);
-    if (!sm.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"') || !blocs.every(b => b.includes(`hreflang="fr" href="${ufr}"`) && b.includes(`hreflang="ar" href="${uar}"`) && b.includes('hreflang="x-default"'))) pb.push(`${p} : plan du site sans xhtml:link fr / ar / x-default`);
+    if (sm.includes(`<loc>${ufr}</loc>`) && (!sm.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"') || !blocs.every(b => b.includes(`hreflang="fr" href="${ufr}"`) && b.includes(`hreflang="ar" href="${uar}"`) && b.includes('hreflang="x-default"')))) pb.push(`${p} : plan du site sans xhtml:link fr / ar / x-default`);   // seulement les pages du plan RÉDUIT (§ 72)
     if (pb.length > 8) break;
   }
   check(`une adresse par langue : ${DBL.length} pages françaises + ${pagesAr.length} pages arabes ar/, une seule langue chacune (textes cachés compris), <a hreflang> sans script, content-language, titres et descriptions courts, plan xhtml:link (${pb.slice(0, 4).join(" ; ")})`,
@@ -466,9 +483,9 @@ if (C.metiers.length > 1) {
   for (const [, g, m] of accueilComplet(lire).matchAll(/class="fiche-carte[^"]*" (?:href|data-fiche)="[^"]*"(?: data-cherche="[^"]*")? data-g="([^"]+)" data-m="([^"]+)"/g)) paires[m + "/" + g] = (paires[m + "/" + g] || 0) + 1;
   const metiersAvec = [...new Set(Object.keys(paires).map(k => k.split("/")[0]))];
   const pagesMG = pages.filter(p => /^metier\/[^/]+\/[^/]+\/index\.html$/.test(p));
-  check(`pages « métier » (${metiersAvec.length}) et « métier dans un gouvernorat » (${Object.keys(paires).length}) : une par combinaison qui a des fiches, jamais de page vide, dans le plan du site`,
+  check(`pages « métier » (${metiersAvec.length}) et « métier dans un gouvernorat » (${Object.keys(paires).length}) : une par combinaison qui a des fiches, jamais de page vide, HORS du plan du site (plan réduit, § 72, 18/12/2026)`,
     metiersAvec.length > 1 && metiersAvec.every(m => pages.includes(`metier/${m}/index.html`)) && pagesMG.length === Object.keys(paires).length &&
-    Object.entries(paires).every(([k, n]) => pages.includes(`metier/${k}/index.html`) && (listeComplete(lire, `metier/${k}/index.html`).match(/class="fiche-carte/g) || []).length === n && sm.includes(`${C.url}metier/${k}/`)));
+    Object.entries(paires).every(([k, n]) => pages.includes(`metier/${k}/index.html`) && (listeComplete(lire, `metier/${k}/index.html`).match(/class="fiche-carte/g) || []).length === n && !sm.includes(`<loc>${C.url}metier/${k}/</loc>`)));
   const [k0] = Object.keys(paires), m0 = C.metiers.find(m => m.id === k0.split("/")[0]), p0 = lire(`metier/${k0}/index.html`);
   check("page « métier dans un gouvernorat » : titre « <métier> à <gouvernorat> », FR + AR, liens vers les autres gouvernorats de ce métier",
     p0.includes(`<title>${m0.fr_pl} à `) && /<title>[^<]*[\u0600-\u06ff]/.test(lire(`ar/metier/${k0}/index.html`)) && p0.includes(`href="../../../metier/${m0.id}/"`));

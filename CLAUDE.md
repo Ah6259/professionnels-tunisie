@@ -127,3 +127,12 @@ et du Sud (Béja, Jendouba, Kasserine, Kébili, Siliana, Sidi Bouzid, Tozeur, Za
 - **03/12/2026 — position sur la carte** (moteur commun) : bouton « Placer ma boutique sur la carte » sous l'adresse des formulaires professionnels ; Leaflet local chargé au clic, tuiles OpenStreetMap ; lat / lng envoyés seulement si le pro les choisit. Détail : CLAUDE.md du moteur (annuaires/moteur/ de projets-ahmed).
 
 - **16/12/2026 — carte des établissements** (moteur commun, ANN.CARTE) : page `carte/` + `ar/carte/` avec chaque fiche qui a une vraie position (OpenStreetMap ou position choisie par l'établissement) ; Leaflet local et positions chargés au 1er geste ; fiches sans position jamais placées (comptées sur la page). Détail : CLAUDE.md du moteur.
+
+## 18/12/2026 — GOOGLE.SORTI (défaut « google-sorti-pros ») : cause trouvée et réparée dans le moteur commun
+- Cause : depuis le 12/12 le plan du site avait 50 473 adresses (48 278 fiches, surtout registre INNORPI/RNE 2016 sans téléphone) :
+  au-dessus de la limite de 50 000 de Google = plan ENTIER refusé ; des dizaines de milliers de pages presque vides (« téléphone non
+  renseigné ») sur un domaine que Google juge neuf ; lastmod = date du jour partout. Accueil « Explorée, non indexée » depuis le 23/10.
+- Réparé dans le moteur commun (`tools/construire.mjs`, les 6 annuaires, § 72 point 4) : plan du site RÉDUIT (accueil, chiffres, carte,
+  gouvernorats, métiers ≥ 3 fiches, + pages arabes ; fiches et métier × gouvernorat en ligne mais hors du plan), fiche maigre (sans
+  téléphone, WhatsApp, Pro ni vérification) en « noindex, follow », lastmod honnête (`donnees/lastmod.json`). Tests qui bloquent dans
+  `tools/test_site.mjs`, vérifiés par sabotage. Geste d'Ahmed : B.GSC.SORTIS (renvoyer le plan du site + demander l'indexation).

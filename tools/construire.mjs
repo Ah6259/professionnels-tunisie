@@ -126,6 +126,12 @@ if (vides) console.log(`(${vides} fiche(s) sans téléphone ni adresse exacte no
    But : rester sous ~1 Go (GitHub Pages) avec des dizaines de milliers de sociétés. Test qui bloque « fiches sans page » de test_site.mjs. */
 const PREF_SANS_PAGE = C.fiches_sans_page || [];
 export const sansPage = f => PREF_SANS_PAGE.some(p => String(f.id).startsWith(p)) && !f.tel && !f.whatsapp && !f.pro && !f.verifiee && !ETAT_PROS[f.id];
+/* FICHE MAIGRE (GOOGLE.SORTI, 18/12/2026 ; plan Google B.1 du 25/11 déjà appliqué à Conférences ; § 72 plan réduit) : pros.clicvia.com
+   était sorti de Google (33 affichages -> 0) avec 48 278 fiches dans son plan du site, dont la plupart sans téléphone (registre 2016) :
+   plan de 50 473 adresses = AU-DESSUS de la limite de 50 000 de Google (plan entier refusé) et des dizaines de milliers de pages presque
+   vides qui font juger tout le site « peu utile ». Une fiche SANS téléphone ni WhatsApp, ni Pro, ni vérifiée reste EN LIGNE pour le visiteur
+   (listes, carte, itinéraire) mais en « noindex, follow » et HORS du plan du site ; elle revient seule dès qu'un téléphone arrive. */
+export const ficheMaigre = f => !f.tel && !f.whatsapp && !f.pro && !f.verifiee && !ETAT_PROS[f.id];
 // Itinéraire = Google Maps (Ahmed, 09/12/2026 : openstreetmap.org/directions répondait « 429 Too Many Requests »).
 // TOUTE fiche a son bouton : coordonnées si on les a, sinon recherche sur l'adresse (nom, adresse, ville, gouvernorat), même approximative.
 // adresse dans un lien : lettres arabes laissées telles quelles (le navigateur les code ; 2 octets au lieu de 6), seuls les signes spéciaux codés
@@ -211,7 +217,7 @@ function descSeo(d, maxi = 155) {
   return i >= 60 ? c.slice(0, i + 1) : c.slice(0, maxi - 1).replace(/\s+\S*$/, "").replace(/[\s,;:—(،-]+$/, "") + "…";
 }
 // ar = { titre, desc } : page DOUBLE (une adresse par langue, tools/langues.mjs) ; textes cachés écrits avec L2(fr, ar)
-function tete({ titre, desc, chemin, racine, jsonld = [], ar = null }) {
+function tete({ titre, desc, chemin, racine, jsonld = [], ar = null, noindex = false }) {
   titre = ar ? L2(titreSeo(titre), titreSeo(ar.titre, 70)) : titreSeo(titre);
   desc = ar ? L2(descSeo(desc), descSeo(ar.desc)) : descSeo(desc);
   return `<!doctype html>
@@ -222,7 +228,7 @@ function tete({ titre, desc, chemin, racine, jsonld = [], ar = null }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="robots" content="noai, noimageai">
+<meta name="robots" content="${noindex ? "noindex, follow, " : ""}noai, noimageai">
 <title>${esc(titre)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${URL_SITE}${chemin}">
@@ -719,7 +725,7 @@ for (const f of FICHES) {
     ...(sameAs(f).length ? { sameAs: sameAs(f) } : {}) };
   const itin = itineraire(f);
   const titre = `${f.nom} — ${m.fr} à ${f.ville || g[1]} : téléphone, adresse | ${C.nom.fr}`;
-  pages[`fiche/${f.id}/`] = tete({ titre, desc: `${f.nom}, ${m.fr.toLowerCase()} à ${f.ville || g[1]} (gouvernorat de ${g[1]}) : ${f.tel ? "téléphone, " : ""}adresse et itinéraire. Annuaire gratuit.`, chemin: `fiche/${f.id}/`, racine: "../../", jsonld: [ld] }) + `
+  pages[`fiche/${f.id}/`] = tete({ titre, desc: `${f.nom}, ${m.fr.toLowerCase()} à ${f.ville || g[1]} (gouvernorat de ${g[1]}) : ${f.tel ? "téléphone, " : ""}adresse et itinéraire. Annuaire gratuit.`, chemin: `fiche/${f.id}/`, racine: "../../", jsonld: [ld], noindex: ficheMaigre(f) }) + `
 <section class="hero hero-photo">${fondPhoto(photoDe(m), "../../")}<div class="wrap">
   ${fil("../../", `<a href="../../gouvernorat/${g[0]}/">${bi(esc(g[1]), esc(g[2]))}</a>`)}
   <h1 class="titre-fiche">${imgMetier(m, "../../", 48)}<span>${esc(f.nom)}</span></h1>
@@ -1067,14 +1073,32 @@ writeFileSync(join(root, "manifest.webmanifest"), JSON.stringify({ id: BASE, nam
   start_url: "./", scope: "./", display: "standalone", lang: "fr", dir: "auto", theme_color: C.couleur, background_color: "#F4F7FA",
   icons: [{ src: "assets/icons/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "assets/icons/icon-512.png", sizes: "512x512", type: "image/png" },
           { src: "assets/icons/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }] }, null, 2) + "\n", "utf8");
-writeFileSync(join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${Object.keys(pages).flatMap(p => { const j = new Date().toISOString().slice(0, 10);
+/* PLAN DU SITE RÉDUIT (GOOGLE.SORTI, 18/12/2026, règle § 72 point 4, comme Immobilier et Conférences) : pros.clicvia.com avait 50 473
+   adresses dans son plan (au-dessus de la limite de 50 000 de Google : plan ENTIER refusé) et est sorti de Google. Le plan ne garde que les
+   meilleures pages : accueil, chiffres, carte, gouvernorats, métiers qui ont au moins 3 fiches (chacune avec sa page arabe), pages
+   Professionnels / À propos / Conditions / vidéos. Les fiches et les pages métier × gouvernorat restent EN LIGNE (liées par les listes),
+   hors du plan. Jamais une page en noindex. <lastmod> HONNÊTE : date du dernier VRAI changement de la page (empreinte sans dates, heures
+   ni ?v=, mémoire donnees/lastmod.json), jamais « aujourd'hui » pour tout (Google n'y croit plus). Test « plan du site RÉDUIT ». */
+const NOINDEX_SM = c => /<meta name="robots" content="noindex/.test(pages[c]);
+const PAR_METIER = {}; for (const f of FICHES) PAR_METIER[f.metier] = (PAR_METIER[f.metier] || 0) + 1;
+export const DANS_PLAN = c => !NOINDEX_SM(c) && !c.startsWith("fiche/") && !/^metier\/[^/]+\/[^/]+\//.test(c)
+  && (!/^metier\//.test(c) || (PAR_METIER[c.split("/")[1]] || 0) >= 3);
+const empreinteSm = h => createHash("sha1").update(h.replace(/\?v=[\w.-]+/g, "").replace(/\d{4}-\d{2}-\d{2}(T[\d:.]+Z?)?/g, "")
+  .replace(/\d{1,2}\/\d{1,2}\/\d{4}/g, "").replace(/(?<![\d,.])\d{1,2}:\d{2}(?![\d,.])/g, "").replace(/\s+/g, "")).digest("hex").slice(0, 16);
+const MEM_LM = lire("donnees/lastmod.json", {}), NOUV_LM = {};
+const dateSm = c => { const e = empreinteSm(pages[c]), m = MEM_LM[c]; NOUV_LM[c] = m && m.e === e ? m : { e, d: AUJ }; return NOUV_LM[c].d; };
+const lignesSm = Object.keys(pages).filter(DANS_PLAN).flatMap(p => { const j = dateSm(p);
   if (!DOUBLES.has(p)) return [`  <url><loc>${URL_SITE}${p}</loc><lastmod>${j}</lastmod></url>`];
   const alt = `<xhtml:link rel="alternate" hreflang="fr" href="${URL_SITE}${p}"/><xhtml:link rel="alternate" hreflang="ar" href="${URL_SITE}ar/${p}"/><xhtml:link rel="alternate" hreflang="x-default" href="${URL_SITE}${p}"/>`;
-  return [`  <url><loc>${URL_SITE}${p}</loc><lastmod>${j}</lastmod>${alt}</url>`, `  <url><loc>${URL_SITE}ar/${p}</loc><lastmod>${j}</lastmod>${alt}</url>`]; }).join("\n")}
+  return [`  <url><loc>${URL_SITE}${p}</loc><lastmod>${j}</lastmod>${alt}</url>`, `  <url><loc>${URL_SITE}ar/${p}</loc><lastmod>${j}</lastmod>${alt}</url>`]; });
+mkdirSync(join(root, "donnees"), { recursive: true });
+writeFileSync(join(root, "donnees", "lastmod.json"), JSON.stringify(NOUV_LM) + "\n", "utf8");
+writeFileSync(join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${lignesSm.join("\n")}
 </urlset>
 `, "utf8");
+console.log(`plan du site RÉDUIT : ${lignesSm.length} adresses (fiches et métier × gouvernorat hors du plan ; ${Object.keys(pages).filter(NOINDEX_SM).length} fiches maigres en noindex)`);
 writeFileSync(join(root, "robots.txt"), `# Assistants IA qui répondent à une question en citant leur source : bienvenus (référencement sur les IA, 13/10/2026)
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
