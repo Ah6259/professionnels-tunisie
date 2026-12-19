@@ -192,6 +192,14 @@ check("aucun bouton ni choix « Retirer » (fiches + formulaire)", fichesPages.e
 const nomN = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9؀-ۿ]+/g, " ").trim();
 const distM = (a, b) => Math.hypot((a.lat - b.lat) * 111000, (a.lon - b.lon) * 111000 * Math.cos(a.lat * Math.PI / 180));
 const aUnePage = f => existsSync(join(root, `fiche/${f.id}/index.html`));
+// TEL.GOOGLE (19/12/2026, Ahmed) : fiche sans téléphone ni WhatsApp = bouton « Téléphone sur Google Maps » (recherche, aucune clé) ;
+// fiche avec téléphone = pas de ce bouton ; jamais de clé Google (key=) dans une page
+{ const sansTel = fichesPages.filter(p => !/data-clic="tel"/.test(lire(p)) && !/data-clic="whatsapp"/.test(lire(p))).slice(0, 200);
+  const avecTel = fichesPages.filter(p => /data-clic="tel"/.test(lire(p))).slice(0, 200);
+  check("fiche sans téléphone : bouton « Téléphone sur Google Maps » (recherche Google Maps, sans clé) ; fiche avec téléphone : pas de ce bouton",
+    sansTel.every(p => /<a class="btn clair" href="https:\/\/www\.google\.com\/maps\/search\/\?api=1&amp;query=[^"]+" rel="noopener nofollow" data-clic="telgoogle">/.test(lire(p)))
+    && avecTel.every(p => !/data-clic="telgoogle"/.test(lire(p)))
+    && fichesPages.slice(0, 400).every(p => !/maps[^"]*[?&](amp;)?key=/.test(lire(p)))); }
 // 09/12/2026 (Ahmed) : CHAQUE fiche a un bouton Itinéraire vers Google Maps (coordonnées, ou adresse si pas de coordonnées) ; plus jamais openstreetmap.org/directions
 check("chaque fiche : bouton Itinéraire vers Google Maps (même sans coordonnées), jamais openstreetmap.org/directions",
   fichesPages.every(p => { const s = lire(p); return /data-clic="itineraire"/.test(s) && /href="https:\/\/www\.google\.com\/maps\/(dir|search)\/\?api=1&amp;|href="https:\/\/www\.google\.com\/maps\/(dir|search)\/\?api=1&/.test(s) && !s.includes("openstreetmap.org/directions"); }));
