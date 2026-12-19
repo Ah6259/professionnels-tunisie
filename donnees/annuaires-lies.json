@@ -1,6 +1,6 @@
 {
  "https://avocats.clicvia.com/": {
-  "maj": "2026-12-18",
+  "maj": "2026-12-19",
   "metiers": {
    "avocat": 9283,
    "huissier": 955,
@@ -10,7 +10,7 @@
   "total": 11846
  },
  "https://comptables.clicvia.com/": {
-  "maj": "2026-12-18",
+  "maj": "2026-12-19",
   "metiers": {
    "comptable": 1919,
    "conseiller-fiscal": 4
@@ -18,12 +18,12 @@
   "total": 1923
  },
  "https://entreprises.clicvia.com/": {
-  "maj": "2026-12-18",
+  "maj": "2026-12-19",
   "metiers": {
    "agriculture": 6824,
    "alimentation-generale": 540,
    "centre-appel": 1248,
-   "commerce-divers": 10214,
+   "commerce-divers": 10226,
    "commerce-vetements": 1510,
    "conseil": 7173,
    "cosmetique-parfumerie": 1145,
@@ -33,7 +33,7 @@
    "grossiste": 15689,
    "grossiste-alimentaire": 2680,
    "import-export": 15646,
-   "industrie": 11577,
+   "industrie": 11589,
    "maintenance-industrielle": 1672,
    "materiaux-quincaillerie": 3296,
    "materiel-medical": 1246,
@@ -43,9 +43,9 @@
    "promoteur-immobilier": 2348,
    "publicite-evenementiel": 1199,
    "textile-habillement": 9562,
-   "transport-marchandises": 638,
+   "transport-marchandises": 639,
    "travaux-electricite": 1602
   },
-  "total": 110068
+  "total": 110093
  }
 }
