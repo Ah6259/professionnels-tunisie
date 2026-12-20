@@ -493,11 +493,11 @@ function accueilDepart() {
   <h1>${titreCourt(C)}</h1>
   <p class="intro">${biO(C.intro_courte || C.intro)}</p>
   <div class="hero-ligne"><p class="chiffre">${bi(`${FICHES.length.toLocaleString("fr-FR").replace(/\s/g, NB)} ${esc(metierPl.fr_pl.toLowerCase())} dans ${Object.values(compteG).filter(Boolean).length} gouvernorats`, `${ISO(FICHES.length)} ${esc(metierPl.ar_pl)} في ${ISO(Object.values(compteG).filter(Boolean).length)} ولاية`)}</p>
-  <p class="lien-comment"><a href="a-propos/">${bi("Comment fonctionne le site\u00a0?", "كيف يعمل الموقع؟")}</a> · <a href="chiffres/">${bi("Chiffres du marché", "أرقام السوق")}</a>${AVEC_POS.length ? ` · <a href="carte/" data-bouton="carte-accueil">${bi("Carte", "الخريطة")}</a>` : ""}</p></div>
+  <p class="lien-comment"><a href="a-propos/">${bi("Comment fonctionne le site\u00a0?", "كيف يعمل الموقع؟")}</a> · <a href="chiffres/">${bi("Chiffres du marché", "أرقام السوق")}</a></p></div>
   <p class="appel-pro"><a class="btn btn-pro" href="inscription/#offres" data-inscription="accueil-haut">${bi("Professionnel ? Inscription Pro : 1er mois gratuit", "مهني؟ تسجيل Pro: الشهر الأول مجاني")}</a></p>
   ${lienVedette("")}
   </div>
-  <figure class="hero-carte">${carteTunisie("", compteG)}<figcaption>${bi("Touchez un gouvernorat", "اضغط على ولاية")}</figcaption></figure>
+  <figure class="hero-carte">${carteTunisie("", compteG)}<figcaption>${AVEC_POS.length ? `<a href="carte/" data-bouton="carte-accueil">${bi("Grande carte", "الخريطة الكبيرة")}</a> · ` : ""}${bi("Touchez un gouvernorat", "اضغط على ولاية")}</figcaption></figure>
 </div></section>
 <main class="wrap">
   ${filtres("", false, FICHES)}
