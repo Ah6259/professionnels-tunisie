@@ -399,6 +399,9 @@ const liensPros = () => `<p class="note liens-pros">${bi("Gratuit aussi pour vot
 const lienVedette = racine => (C.liens || []).filter(l => l.vedette).map(l => `<a class="lien-vedette" href="${esc(l.url)}" data-lien="${esc(nomLien(l.url))}">${l.logo ? `<img src="${racine}${esc(l.logo)}" alt="" width="36" height="36">` : ""}<span><strong>${biO(l)}</strong>${l.desc_fr ? `<small>${biO({ fr: l.desc_fr, ar: l.desc_ar || l.desc_fr })}</small>` : ""}</span><span class="lv-fleche" aria-hidden="true">→</span></a>`).join("");
 const liensAmis = () => C.liens && C.liens.length ? `<section class="carte liens-amis"><h2>${bi("Gratuit aussi sur nos sites", "مجانًا أيضًا على مواقعنا")}</h2>${C.liens.map(l => `<a href="${esc(l.url)}" data-lien="${esc(nomLien(l.url))}"><strong>${biO(l)} →</strong>${l.desc_fr ? `<small>${biO({ fr: l.desc_fr, ar: l.desc_ar || l.desc_fr })}</small>` : ""}</a>`).join("")}</section>` : "";
 
+// § 86 MESSAGES.SITE (20/12/2026) : annuaires qui ont LEUR adresse (<site>@clicvia.com) : « Votre avis » part d'abord au service d'e-mails
+// (api-email.clicvia.com/message, table MESSAGES du Worker email-clients), Formspree en secours ; les autres restent sur Formspree.
+export const MESSAGES_ANNUAIRES = ["professionnels-tunisie", "entreprises-tunisie"];
 const AVIS = `<section class="carte avis" id="avis">
   <h2>${bi("Votre avis", "رأيك يهمّنا")}</h2>
   <p>${bi("Une remarque, une erreur, une idée ? Écrivez-nous : chaque message est lu.", "ملاحظة، خطأ، فكرة؟ اكتب لنا: كل رسالة تُقرأ.")}</p>
@@ -1066,7 +1069,7 @@ writeFileSync(join(root, "404.html"), readFileSync(join(root, "tools", "404-mode
   if (hote !== "ah6259.github.io") writeFileSync(join(root, "CNAME"), hote + "\n", "utf8"); }
 // conf.js (lu par page.js : pas de script dans les pages, la CSP l'interdit)
 writeFileSync(join(root, "assets", "conf.js"), `/* FABRIQUÉ par tools/construire.mjs à partir de config.json — ne pas modifier */
-window.CONF = ${JSON.stringify({ id: C.id, url: C.url, nom: C.nom, sous_titre: C.sous_titre, base: BASE, liens: (C.liens || []).map(l => ({ ...l, url_ar: lienLangue(l.url, "ar") })), gouvernorats: GOUVERNORATS })};
+window.CONF = ${JSON.stringify({ id: C.id, messages: MESSAGES_ANNUAIRES.includes(C.id), url: C.url, nom: C.nom, sous_titre: C.sous_titre, base: BASE, liens: (C.liens || []).map(l => ({ ...l, url_ar: lienLangue(l.url, "ar") })), gouvernorats: GOUVERNORATS })};
 `, "utf8");
 // clicvia-ds (§ 91) + mode sombre (§ 65, 15/12/2026) : --p = couleur d'identité du site ; --bandeau = la même, gardée foncée pour le
 // bandeau (texte blanc) ; en sombre, --p devient une version CLAIRE de la couleur (liens et boutons lisibles sur fond foncé, texte foncé sur bouton)

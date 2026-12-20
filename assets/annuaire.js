@@ -505,7 +505,14 @@ document.addEventListener("submit", async e => {
   statut.classList.remove("err");
   bouton.disabled = true; statut.textContent = T("Envoi…", "جارٍ الإرسال…");
   try {
-    const rep = await fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } });
+    // § 86 (20/12/2026) : « Votre avis » d'un annuaire qui a son adresse -> service d'e-mails Clicvia (pros@, entreprises@…), Formspree en secours
+    let rep = null;
+    if (f.dataset.envoi === "avis" && (window.CONF || {}).messages) {
+      const fd = new FormData(f);
+      rep = await fetch("https://api-email.clicvia.com/message", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ site: window.CONF.id, email: mail, message: String(fd.get("message") || ""), page: location.href.split("#")[0], _gotcha: "" }) }).catch(() => null);
+    }
+    if (!rep || !rep.ok) rep = await fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } });
     if (!rep.ok) throw new Error(rep.status);
     const formule = new FormData(f).get("formule") || "", action = f.dataset.envoi === "demande" ? new FormData(f).get("action") || "" : "";   // « envoi-pro-<formule> » inchangé (tableau de bord)
     if (f.dataset.envoi === "demande" && action === "ajouter") envoyerFiche(f);
