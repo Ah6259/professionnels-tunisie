@@ -401,7 +401,7 @@ const liensAmis = () => C.liens && C.liens.length ? `<section class="carte liens
 
 // § 86 MESSAGES.SITE (20/12/2026) : annuaires qui ont LEUR adresse (<site>@clicvia.com) : « Votre avis » part d'abord au service d'e-mails
 // (api-email.clicvia.com/message, table MESSAGES du Worker email-clients), Formspree en secours ; les autres restent sur Formspree.
-export const MESSAGES_ANNUAIRES = ["professionnels-tunisie", "entreprises-tunisie"];
+export const MESSAGES_ANNUAIRES = ["professionnels-tunisie", "entreprises-tunisie", "auto-ecoles-tunisie", "avocats-notaires-tunisie", "comptables-tunisie", "mariage-tunisie"];
 const AVIS = `<section class="carte avis" id="avis">
   <h2>${bi("Votre avis", "رأيك يهمّنا")}</h2>
   <p>${bi("Une remarque, une erreur, une idée ? Écrivez-nous : chaque message est lu.", "ملاحظة، خطأ، فكرة؟ اكتب لنا: كل رسالة تُقرأ.")}</p>

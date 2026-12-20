@@ -292,7 +292,7 @@ check("aucun secret ni adresse e-mail privée dans le site", ![...pages, "config
 check("Votre avis : e-mail obligatoire (15/10/2026) et confirmation dans la carte (avis-merci)", /<input type="email" id="avis-email" name="email" maxlength="200" autocomplete="email" required>/.test(lire("index.html"))
   && /obligatoire, pour vous répondre/.test(lire("index.html")) && /function merciAvis\(/.test(lire("assets/annuaire.js")) && /Merci ! Votre avis a bien été envoyé/.test(lire("assets/annuaire.js")));
 // § 86 MESSAGES.SITE (20/12/2026) : « Votre avis » -> adresse de l'annuaire (pros@, entreprises@) par le service d'e-mails, Formspree en secours
-{ const AVEC = ["professionnels-tunisie", "entreprises-tunisie"].includes(C.id), js = lire("assets/annuaire.js"), acc = lire("index.html");
+{ const AVEC = ["professionnels-tunisie", "entreprises-tunisie", "auto-ecoles-tunisie", "avocats-notaires-tunisie", "comptables-tunisie", "mariage-tunisie"].includes(C.id), js = lire("assets/annuaire.js"), acc = lire("index.html");
   check(`§ 86 : « Votre avis » ${AVEC ? "envoyé d'abord à l'adresse de l'annuaire (service d'e-mails), Formspree en secours" : "reste sur Formspree (pas encore d'adresse propre)"}`,
     lire("assets/conf.js").includes(`"messages":${AVEC}`) && /api-email\.clicvia\.com\/message/.test(js) && /if \(!rep \|\| !rep\.ok\) rep = await fetch\(f\.action/.test(js)
     && /connect-src[^;"]*https:\/\/api-email\.clicvia\.com/.test(acc)); }
