@@ -1,6 +1,6 @@
 {
  "https://avocats.clicvia.com/": {
-  "maj": "2026-12-19",
+  "maj": "2026-12-20",
   "metiers": {
    "avocat": 9283,
    "huissier": 955,
@@ -10,7 +10,7 @@
   "total": 11846
  },
  "https://comptables.clicvia.com/": {
-  "maj": "2026-12-19",
+  "maj": "2026-12-20",
   "metiers": {
    "comptable": 1919,
    "conseiller-fiscal": 4
@@ -18,7 +18,7 @@
   "total": 1923
  },
  "https://entreprises.clicvia.com/": {
-  "maj": "2026-12-19",
+  "maj": "2026-12-20",
   "metiers": {
    "agriculture": 6824,
    "alimentation-generale": 540,
