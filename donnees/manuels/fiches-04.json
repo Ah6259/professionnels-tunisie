@@ -75551,6 +75551,23 @@
     "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
     "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
    }
+  },
+  {
+   "id": "web-infirmier-tunis-medicare-solutions",
+   "source": "web",
+   "metier": "infirmier",
+   "nom": "Medicare Solutions",
+   "nom_ar": null,
+   "gouvernorat": "tunis",
+   "ville": "Grand Tunis",
+   "adresse": null,
+   "tel": "28460911",
+   "site": "https://medi-care.tn",
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "source_url": "https://medi-care.tn",
+   "releve": "2026-12-20"
   }
  ]
 }

@@ -3710,6 +3710,32 @@
       }
     },
     {
+      "id": "infirmier",
+      "osm": [
+        "healthcare=nurse",
+        "healthcare=infirmier"
+      ],
+      "fr": "Infirmier",
+      "fr_pl": "Infirmiers",
+      "ar": "ممرض",
+      "ar_pl": "الممرضون",
+      "mots": "infirmier infirmière soins à domicile prise de sang prélèvement injection pansement perfusion ممرض ممرضة تمريض حقن تحليل الدم في المنزل",
+      "organisme_aucun": "19/12/2026 : pas d'Ordre des infirmiers en Tunisie ; libre pratique encadrée par un cahier des charges du ministère de la Santé (pas de liste publique)",
+      "photo": {
+        "fichier": "assets/metiers-photos/infirmier.webp",
+        "largeur": 600,
+        "hauteur": 450,
+        "alt": {
+          "fr": "Photo d'illustration : analyse d'une prise de sang",
+          "ar": "صورة توضيحية: تحليل عينة دم"
+        },
+        "auteur": "Ja muzalevskaya",
+        "licence": "CC0",
+        "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=118524530"
+      }
+    },
+    {
       "id": "enseignement-superieur-prive",
       "osm": [],
       "noms": "(universit[ée]|[ée]cole sup[ée]rieure|institut sup[ée]rieur|facult[ée]).{0,40}priv|priv[ée]e?.{0,20}(universit|sup[ée]rieur)|جامعة.{0,20}خاصة|(المدرسة|المعهد) العالي?ة?.{0,30}الخاص",
@@ -4072,6 +4098,7 @@
         "opticien",
         "laboratoire",
         "kinesitherapeute",
+        "infirmier",
         "materiel-medical",
         "veterinaire",
         "hopital",

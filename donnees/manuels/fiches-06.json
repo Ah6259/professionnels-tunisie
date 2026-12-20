@@ -73656,6 +73656,23 @@
     "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
     "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
    }
+  },
+  {
+   "id": "medtn-infirmier-mlle-alia-ghazouani-200811",
+   "source": "web",
+   "metier": "infirmier",
+   "nom": "Infirmier Alia Ghazouani",
+   "nom_ar": null,
+   "gouvernorat": "tunis",
+   "ville": "Aîn Zaghouan",
+   "adresse": "Aîn Zaghouan Tunis",
+   "tel": "55050085",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "source_url": "https://www.med.tn/medecin/infirmier/tunis/mlle-alia-ghazouani-200811.html",
+   "releve": "2026-12-19"
   }
  ]
 }

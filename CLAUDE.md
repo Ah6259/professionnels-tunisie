@@ -136,3 +136,9 @@ et du Sud (Béja, Jendouba, Kasserine, Kébili, Siliana, Sidi Bouzid, Tozeur, Za
   gouvernorats, métiers ≥ 3 fiches, + pages arabes ; fiches et métier × gouvernorat en ligne mais hors du plan), fiche maigre (sans
   téléphone, WhatsApp, Pro ni vérification) en « noindex, follow », lastmod honnête (`donnees/lastmod.json`). Tests qui bloquent dans
   `tools/test_site.mjs`, vérifiés par sabotage. Geste d'Ahmed : B.GSC.SORTIS (renvoyer le plan du site + demander l'indexation).
+
+## 20/12/2026 — métier « Infirmier » (demande d'Ahmed)
+- `infirmier` (catégorie Santé, OSM `healthcare=nurse`, `healthcare=infirmier`) : pas d'Ordre des infirmiers en Tunisie, pas de liste publique.
+- 8 fiches `medtn-infirmier-*` (donnees/manuels, source « web », lien de la page d'origine) reprises d'un annuaire médical AVEC L'ACCORD
+  de son éditeur selon Ahmed (exception à la règle « jamais d'annuaire concurrent » ; preuve écrite demandée : SANG.ACCORD dans projets-ahmed).
+- Prépare le futur site « prise de sang à domicile » (étude dans projets-ahmed) : les infirmiers s'inscrivent gratuitement ici.

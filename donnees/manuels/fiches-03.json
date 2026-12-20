@@ -73649,6 +73649,40 @@
     "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
     "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
    }
+  },
+  {
+   "id": "medtn-infirmier-mr-imed-jellali-188091",
+   "source": "web",
+   "metier": "infirmier",
+   "nom": "Infirmier Imed Jellali",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": "Cité Ennasr 2",
+   "adresse": "Cité Ennasr 2 Ariana",
+   "tel": "20590197",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "source_url": "https://www.med.tn/medecin/infirmier/ariana/mr-imed-jellali-188091.html",
+   "releve": "2026-12-19"
+  },
+  {
+   "id": "web-infirmier-ariana-infirmerie-24-a-domicile",
+   "source": "web",
+   "metier": "infirmier",
+   "nom": "Infirmerie 24 à domicile",
+   "nom_ar": null,
+   "gouvernorat": "ariana",
+   "ville": "El Menzah 6",
+   "adresse": null,
+   "tel": "25167131",
+   "site": "https://infirmerie-24-domicile.com",
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "source_url": "https://infirmerie-24-domicile.com",
+   "releve": "2026-12-20"
   }
  ]
 }

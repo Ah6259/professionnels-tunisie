@@ -73159,6 +73159,23 @@
     "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
     "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
    }
+  },
+  {
+   "id": "medtn-infirmier-mr-radhouan-chandoul-187155",
+   "source": "web",
+   "metier": "infirmier",
+   "nom": "Infirmier Radhouan Chandoul",
+   "nom_ar": null,
+   "gouvernorat": "nabeul",
+   "ville": null,
+   "adresse": "Nabeul Nabeul",
+   "tel": "50525949",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "source_url": "https://www.med.tn/medecin/infirmier/nabeul/mr-radhouan-chandoul-187155.html",
+   "releve": "2026-12-19"
   }
  ]
 }

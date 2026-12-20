@@ -71435,6 +71435,40 @@
     "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
     "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
    }
+  },
+  {
+   "id": "medtn-infirmier-safouane-abbassi-204617",
+   "source": "web",
+   "metier": "infirmier",
+   "nom": "Infirmier Safouane Abbassi",
+   "nom_ar": null,
+   "gouvernorat": "zaghouan",
+   "ville": null,
+   "adresse": null,
+   "tel": "50910353",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "source_url": "https://www.med.tn/medecin/infirmier/zaghouan/-safouane-abbassi-204617.html",
+   "releve": "2026-12-19"
+  },
+  {
+   "id": "medtn-infirmier-mr-laouiti-houssem-188244",
+   "source": "web",
+   "metier": "infirmier",
+   "nom": "Infirmier Laouiti Houssem",
+   "nom_ar": null,
+   "gouvernorat": "tunis",
+   "ville": "Sidi Hassine",
+   "adresse": "Sidi Hassine Tunis",
+   "tel": "58967052",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "source_url": "https://www.med.tn/medecin/infirmier/tunis/mr-laouiti-houssem-188244.html",
+   "releve": "2026-12-19"
   }
  ]
 }

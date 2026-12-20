@@ -103,6 +103,11 @@
  ["audition", "Audition et surdité", "السمع", "audition|surdit[ée]|audiolog|السمع"],
  ["enfants", "Enfants (dys, autisme)", "الأطفال (عسر التعلم، التوحد)", "enfant|dys|autis|التوحد|الأطفال"]
 ],
+"infirmier": [
+ ["domicile", "Soins à domicile", "العلاج في المنزل", "domicile|المنزل"],
+ ["prise-de-sang", "Prise de sang et prélèvements", "سحب الدم والتحاليل", "prise de sang|pr[ée]l[èe]vement|analyse|تحليل|سحب الدم"],
+ ["injections-pansements", "Injections et pansements", "الحقن والضمادات", "injection|piq[uû]re|pansement|perfusion|حقن|ضماد"]
+],
 "opticien": [
  ["lunettes", "Lunettes de vue et de soleil", "نظارات طبية وشمسية", "lunette|optique|optic|نظارات|بصريات"],
  ["lentilles", "Lentilles de contact", "عدسات لاصقة", "lentille|contact lens|عدسات"],
