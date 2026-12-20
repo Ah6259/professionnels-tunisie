@@ -1,0 +1,35 @@
+# § 96 (20/12/2026, Ahmed) : PUBLICATION SANS GARDER LES PAGES DANS GIT. Les pages fabriquées (fiche/, gouvernorat/, metier/, ar/, carte/,
+# assets/liste/) ne sont plus enregistrées dans le dépôt (.gitignore) : 51 000 pages suivies par git rendaient chaque commande git très lente
+# (commit de 25 min sur le PC). Ce bloc commun met en ligne le site DÉJÀ construit et testé par le robot qui l'appelle (maj, fiches-confirmees,
+# activer-pro, publier) : seulement les fichiers publics (tools/cloudflare_pages.py --preparer-github : jamais donnees/, tools/, config.json), puis
+# GitHub Pages « par GitHub Actions ». Annuaire hébergé chez Cloudflare (Entreprises) ou dépôt encore en publication « depuis la branche » :
+# rien à faire ici (message clair). Le robot qui l'appelle doit avoir : permissions pages: write + id-token: write, environment github-pages.
+name: publier-pages
+description: Met en ligne sur GitHub Pages le site deja construit et teste (sans pages dans git, regle 96)
+runs:
+  using: composite
+  steps:
+    - name: GitHub Pages par Actions ?
+      id: mode
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        h=$(python3 -c "import json; print((json.load(open('config.json')).get('hebergement') or {}).get('type',''))")
+        if [ "$h" = "cloudflare-pages" ]; then echo "Annuaire publié chez Cloudflare Pages : rien à faire ici"; echo "go=non" >> "$GITHUB_OUTPUT"; exit 0; fi
+        t=$(gh api "repos/${{ github.repository }}/pages" -q .build_type 2>/dev/null || echo "?")
+        echo "Publication GitHub Pages du dépôt : $t"
+        if [ "$t" = "workflow" ]; then echo "go=oui" >> "$GITHUB_OUTPUT"; else echo "::warning::GitHub Pages n'est pas en mode « GitHub Actions » ($t) : pages non publiées par ce bloc (§ 96)"; echo "go=non" >> "$GITHUB_OUTPUT"; fi
+    - name: Fichiers publics seulement
+      if: steps.mode.outputs.go == 'oui'
+      shell: bash
+      run: |
+        python3 tools/cloudflare_pages.py --preparer-github _site
+        test -f _site/index.html && ! test -e _site/donnees && ! test -e _site/tools && ! test -e _site/config.json
+    - uses: actions/upload-pages-artifact@v3
+      if: steps.mode.outputs.go == 'oui'
+      with:
+        path: _site
+    - name: Mise en ligne
+      if: steps.mode.outputs.go == 'oui'
+      uses: actions/deploy-pages@v4

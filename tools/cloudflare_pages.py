@@ -103,6 +103,9 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["--test"]:
         sys.exit(essai())
+    if a[:1] == ["--preparer-github"] and len(a) == 2:
+        # § 96 (20/12/2026) : mêmes fichiers publics pour GitHub Pages par Actions (jamais donnees/, tools/, config.json)
+        sys.exit(preparer(a[1]) or (0 if os.path.isfile(os.path.join(a[1], "index.html")) else 1))
     if not reglage():
         print("Annuaire publié par GitHub Pages (pas d'hébergement Cloudflare dans config.json) : rien à faire.")
         sys.exit(0)

@@ -1,0 +1,44 @@
+# § 96 (20/12/2026, Ahmed) : les pages ne sont plus gardées dans git. Ce robot construit, teste et met en ligne le site après un ENVOI
+# du PC ou du téléphone (code, assets, données, config), et à la main. Les robots maj, fiches-confirmees et activer-pro publient eux-mêmes
+# (bloc commun .github/actions/publier-pages) : leurs envois ne déclenchent pas ce robot (règle de GitHub). Dépôt public = minutes gratuites.
+name: publier
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: publier-site      # à part de maj-site : GitHub ne garde qu'UN robot en attente par groupe (la nuit de maj ne doit jamais sauter)
+  cancel-in-progress: true  # un nouvel envoi remplace le précédent (le site publié = le dernier état)
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - name: Annuaire publie par GitHub Pages ? (Cloudflare = robot maj, rien ici)
+        id: h
+        run: |
+          h=$(python3 -c "import json; print((json.load(open('config.json')).get('hebergement') or {}).get('type',''))")
+          if [ "$h" = "cloudflare-pages" ]; then echo "go=non" >> "$GITHUB_OUTPUT"; echo "Annuaire chez Cloudflare Pages : publié par le robot maj"; else echo "go=oui" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.h.outputs.go == 'oui'
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        if: steps.h.outputs.go == 'oui'
+        with: { node-version: "20" }
+      - name: Pages
+        if: steps.h.outputs.go == 'oui'
+        run: node tools/construire.mjs
+      - name: Tests (rien n'est publié si un test échoue)
+        if: steps.h.outputs.go == 'oui'
+        run: |
+          npm install --no-save --no-package-lock jsdom
+          node tools/test_site.mjs
+      - uses: ./.github/actions/publier-pages
+        if: steps.h.outputs.go == 'oui'

@@ -37,12 +37,15 @@ on:
         required: false
 permissions:
   contents: write
+  pages: write      # § 96 : mise en ligne sans pages dans git
+  id-token: write
 concurrency:
   group: maj-site
   cancel-in-progress: false
 jobs:
   activer:
     runs-on: ubuntu-latest
+    environment: github-pages   # § 96
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -77,6 +80,8 @@ jobs:
           git diff --cached --quiet || git commit -m "Formule Pro : ${{ inputs.action }} ${{ inputs.fiche }}${{ inputs.nom }}"
           git pull --rebase -X theirs --autostash
           git push
+      - name: Mise en ligne GitHub Pages (§ 96 sans pages dans git)
+        uses: ./.github/actions/publier-pages
       # 12/12/2026 (A.15) : annuaire hébergé chez Cloudflare Pages (Entreprises) : la fiche doit être EN LIGNE avant l'e-mail n° 2
       - name: Envoi vers Cloudflare Pages (seulement pour un annuaire heberge chez Cloudflare)
         env:

@@ -1,3 +1,12 @@
 node_modules/
 __pycache__/
 _cf/
+# § 96 (20/12/2026) : pages FABRIQUÉES par tools/construire.mjs, jamais gardées dans git (51 000 pages = git bloqué) ;
+# le robot les construit et les met en ligne lui-même (.github/actions/publier-pages).
+/fiche/
+/gouvernorat/
+/metier/
+/ar/
+/carte/
+/assets/liste/
+/_site/

@@ -27,8 +27,17 @@ def nombres(lies, ancien, lire=None):
             if lire:
                 d = lire(l["depot"])
             else:
-                with urllib.request.urlopen(urllib.request.Request(INDEX_PUBLIE.format(depot=l["depot"]), headers=AGENT), timeout=60) as r:
-                    d = json.loads(r.read().decode("utf-8"))
+                d = None
+                # § 96 (20/12/2026) : assets/liste/ n'est plus dans git -> lu sur le SITE EN LIGNE ; l'ancienne adresse du dépôt en secours
+                for adr in (l["url"].rstrip("/") + "/assets/liste/index.json", INDEX_PUBLIE.format(depot=l["depot"])):
+                    try:
+                        with urllib.request.urlopen(urllib.request.Request(adr, headers=AGENT), timeout=60) as r:
+                            d = json.loads(r.read().decode("utf-8"))
+                        break
+                    except Exception as e2:
+                        print(f"  {adr} illisible ({e2})")
+                if d is None:
+                    raise RuntimeError("liste publiée illisible (site et dépôt)")
             ms = {}
             for x in d.get("f", []):
                 ms[x[1]] = ms.get(x[1], 0) + 1

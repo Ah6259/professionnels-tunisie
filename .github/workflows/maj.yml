@@ -19,12 +19,15 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write      # § 96 : mise en ligne sans pages dans git
+  id-token: write
 concurrency:
   group: maj-site
   cancel-in-progress: false
 jobs:
   maj:
     runs-on: ubuntu-latest
+    environment: github-pages   # § 96
     timeout-minutes: 75   # 12/12/2026 : + relevé APII (au plus 12 min par nuit) ; 10/12/2026 : relevé OSM jusqu'à 20 min (budget) + listes officielles + pages + tests (18 min avec 8 847 fiches) : 30 min ne suffisaient plus (1er essai coupé), 42 min mesurées
     steps:
       - uses: actions/checkout@v4
@@ -129,6 +132,9 @@ jobs:
             echo "Envoi refusé ou réseau en panne, nouvel essai dans $((i * 10)) s"; sleep $((i * 10))
           done
           echo "ÉCHEC : pages non publiées"; exit 1
+      - name: Mise en ligne GitHub Pages (§ 96 sans pages dans git)
+        if: steps.chg.outputs.change == 'oui'
+        uses: ./.github/actions/publier-pages
       # 12/12/2026 (A.16 d'Ahmed) : annuaire trop grand pour GitHub Pages (Entreprises) -> publié chez Cloudflare Pages
       # (config.json "hebergement"), seulement les fichiers publics (jamais donnees/, tools/ : cloudflare_pages.py), après les tests.
       - name: Envoi vers Cloudflare Pages (seulement pour un annuaire heberge chez Cloudflare)
