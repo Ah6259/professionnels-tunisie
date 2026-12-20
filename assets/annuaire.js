@@ -728,9 +728,30 @@ document.addEventListener("click", e => {
       calque.clearLayers();
       const vus = D.p.filter(p => (gi < 0 || p[3] === gi) && (mi < 0 || p[2] === mi));
       for (const p of vus) L.circleMarker([p[0], p[1]], { renderer: rendu, radius: 7, color: "#fff", weight: 2, fillColor: coul, fillOpacity: .9 }).bindPopup(() => bulle(p)).addTo(calque);
-      if (cadrer && vus.length) carte.fitBounds(vus.map(p => [p[0], p[1]]), { padding: [24, 24], maxZoom: 14 });
-      dire(vus.length === 1 ? "1 établissement sur la carte." : `${vus.length} établissements sur la carte.`, `${vus.length} مؤسسة على الخريطة.`);
-      bloc.dataset.vus = String(vus.length);
+      // 20/12/2026 (Ahmed) : fiches SANS position exacte = une bulle claire par gouvernorat (au chef-lieu, « position approximative »),
+      // qui ouvre leur liste ; jamais un faux point à une fausse adresse. Compteur : exactes + autres, lien vers la liste.
+      const parG = {};
+      for (const x of D.s || []) if ((gi < 0 || x[0] === gi) && (mi < 0 || x[1] === mi)) parG[x[0]] = (parG[x[0]] || 0) + x[2];
+      let nA = 0; const centres = [];
+      for (const k of Object.keys(parG)) {
+        const c = D.c && D.c[k], n = parG[k], gg = D.g[k]; if (!c || !L.marker) continue; nA += n; centres.push(c);
+        const ic = L.divIcon({ className: "ca-approx", html: `<span>${n > 999 ? Math.round(n / 100) / 10 + "k" : n}</span>`, iconSize: [34, 34], iconAnchor: [-2, 6] });   // décalée à droite du chef-lieu : un point exact ne cache jamais le nombre
+        L.marker(c, { icon: ic, pane: carte.getPane && carte.getPane("approx") ? "approx" : undefined, title: T(`${n} sans position exacte — ${gg[1]}`, `${n} دون موقع دقيق — ${gg[2]}`) }).bindPopup(() => {
+          const d = document.createElement("div"); d.className = "ca-bulle";
+          const t = document.createElement("strong"); t.textContent = T(`${n} ${n > 1 ? "fiches" : "fiche"} à ${gg[1]}`, `${n} بطاقة في ${gg[2]}`); d.appendChild(t);
+          const sm = document.createElement("small"); sm.textContent = T("Sans position exacte : bulle placée au chef-lieu (approximatif).", "دون موقع دقيق: الفقاعة في مركز الولاية (تقريبي)."); d.appendChild(sm);
+          const l = document.createElement("span"); l.className = "ca-liens"; d.appendChild(l);
+          const a = document.createElement("a"); a.href = (C.base || "/") + "?g=" + gg[0] + (m ? "&m=" + encodeURIComponent(m) : "") + "#liste"; a.dataset.bouton = "carte-liste-gouv";
+          a.textContent = T("Voir la liste", "عرض القائمة"); l.appendChild(a); return d; }).addTo(calque);
+      }
+      const TN = [[30.24, 7.52], [37.54, 11.6]];
+      if (cadrer) { const tout = vus.map(p => [p[0], p[1]]).concat(centres); if (gi < 0 || !tout.length) carte.fitBounds(TN, { padding: [8, 8] }); else carte.fitBounds(tout, { padding: [28, 28], maxZoom: 14 }); }
+      dire(nA ? `${vus.length} sur la carte (adresse exacte) · ${nA} autres sans position exacte (bulles claires).` : (vus.length === 1 ? "1 établissement sur la carte." : `${vus.length} établissements sur la carte.`),
+        nA ? `${vus.length} على الخريطة (عنوان دقيق) · ${nA} أخرى دون موقع دقيق (فقاعات فاتحة).` : `${vus.length} مؤسسة على الخريطة.`);
+      const pl = document.getElementById("ca-liste"), ll = document.getElementById("ca-liste-lien");
+      if (pl && ll) { const tot = vus.length + nA; pl.hidden = !nA; ll.href = (C.base || "/") + "?" + [g && "g=" + g, m && "m=" + encodeURIComponent(m)].filter(Boolean).join("&") + "#liste";
+        ll.textContent = T(`Voir les ${tot} dans la liste (chaque fiche s'ouvre dans Google Maps)`, `عرض الـ ${tot} في القائمة (كل بطاقة تُفتح في خرائط Google)`); }
+      bloc.dataset.vus = String(vus.length); bloc.dataset.approx = String(nA);
     }
     function demarrer(clic) {
       if (clic) compter(`bouton/${C.id || "annuaire"}-carte-ouvrir`, "Bouton carte-ouvrir");
@@ -739,9 +760,10 @@ document.addEventListener("click", e => {
       dire("Chargement de la carte…", "جارٍ تحميل الخريطة…");
       encours = Promise.all([window.chargerLeaflet(), fetch(bloc.dataset.points).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })]).then(([L, d]) => {
         D = d; D.mid = null;
-        if (selM) D.mid = [...selM.options].map(o => o.value).filter(Boolean);   // ordre des métiers = ordre de points.json (construire.mjs)
+        if (selM) D.mid = [...selM.options].filter(o => o.value).sort((x, y) => +x.dataset.i - +y.dataset.i).map(o => o.value);   // data-i = rang dans points.json (liste groupée par catégorie, 20/12)   // ordre des métiers = ordre de points.json (construire.mjs)
         zone.innerHTML = "";
-        carte = L.map(zone, { scrollWheelZoom: false, maxZoom: 18 }).setView([34.0, 9.6], 6);
+        carte = L.map(zone, { scrollWheelZoom: false, maxZoom: 18, minZoom: 5, maxBounds: [[29.3, 6.3], [38.4, 12.8]], maxBoundsViscosity: .8, zoomSnap: .25 }).setView([34.0, 9.6], 6);
+        if (carte.createPane) { carte.createPane("approx"); carte.getPane("approx").style.zIndex = 350; }   // bulles claires SOUS les points exacts   // 20/12/2026 : cadrée sur la Tunisie
         carte.attributionControl.setPrefix('<a href="https://leafletjs.com" rel="noopener">Leaflet</a>');
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19,
           attribution: '© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>' }).addTo(carte);

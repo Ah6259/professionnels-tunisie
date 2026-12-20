@@ -670,31 +670,49 @@ if (AVEC_PAGES_METIER) for (const m of C.metiers) {
    Positions : carte/points.json = { m: [[fr, ar]], g: [[slug, fr, ar]], p: [[lat, lon, métier, gouvernorat, nom, nom arabe, id, page 1/0]] }. */
 if (AVEC_POS.length) {
   const fmt = n => n.toLocaleString("fr-FR").replace(/ /g, " ");
-  const mIdx = C.metiers.filter(m => AVEC_POS.some(f => f.metier === m.id)), gIdx = GOUVERNORATS.filter(g => posG[g[0]]);
+  // 20/12/2026 (Ahmed : « sur carte 10 résultats, dans le filtre plus de 400 ») : la carte montre AUSSI les fiches sans position, comptées
+  // par gouvernorat (bulle claire au chef-lieu, « position approximative », lien vers leur liste) ; jamais un faux point à une fausse adresse.
+  const mIdx = C.metiers.filter(m => FICHES.some(f => f.metier === m.id)), gIdx = GOUVERNORATS.filter(g => FICHES.some(f => f.gouvernorat === g[0]));
+  const CHEFS_LIEUX = { ariana: [36.866, 10.193], beja: [36.725, 9.182], "ben-arous": [36.753, 10.219], bizerte: [37.274, 9.874], gabes: [33.882, 10.098],
+    gafsa: [34.425, 8.784], jendouba: [36.501, 8.78], kairouan: [35.678, 10.096], kasserine: [35.168, 8.836], kebili: [33.705, 8.965], "le-kef": [36.182, 8.715],
+    mahdia: [35.504, 11.062], "la-manouba": [36.808, 10.097], medenine: [33.354, 10.505], monastir: [35.778, 10.826], nabeul: [36.451, 10.735], sfax: [34.74, 10.76],
+    "sidi-bouzid": [35.038, 9.484], siliana: [36.085, 9.371], sousse: [35.825, 10.637], tataouine: [32.929, 10.452], tozeur: [33.919, 8.134], tunis: [36.806, 10.181],
+    zaghouan: [36.402, 10.143] };
+  const totG = g => FICHES.filter(f => f.gouvernorat === g).length;
   const mi = Object.fromEntries(mIdx.map((m, i) => [m.id, i])), gi = Object.fromEntries(gIdx.map((g, i) => [g[0], i]));
   const R5 = x => Math.round(x * 1e5) / 1e5;
-  const pts = JSON.stringify({ m: mIdx.map(m => [m.fr, m.ar]), g: gIdx.map(g => [g[0], g[1], g[2]]),
+  const sansPos = {};
+  for (const f of FICHES) if (!posOk(f) && gi[f.gouvernorat] !== undefined && mi[f.metier] !== undefined) { const k = gi[f.gouvernorat] + "," + mi[f.metier]; sansPos[k] = (sansPos[k] || 0) + 1; }
+  const pts = JSON.stringify({ m: mIdx.map(m => [m.fr, m.ar]), g: gIdx.map(g => [g[0], g[1], g[2]]), c: gIdx.map(g => CHEFS_LIEUX[g[0]] || null),
+    s: Object.entries(sansPos).map(([k, n]) => [...k.split(",").map(Number), n]),
     p: AVEC_POS.map(f => [R5(f.lat), R5(f.lon), mi[f.metier], gi[f.gouvernorat], f.nom, f.nom_ar || "", f.id, sansPage(f) ? 0 : 1]) });
   fichiersListes["carte/points.json"] = pts;
   const hp = createHash("sha256").update(pts).digest("hex").slice(0, 10), sans = FICHES.length - AVEC_POS.length;
-  const nM = m => AVEC_POS.filter(f => f.metier === m.id).length;
+  const nM = m => FICHES.filter(f => f.metier === m.id).length;
   pages["carte/"] = tete({ titre: `Carte des ${metierPl.fr_pl.toLowerCase()} en Tunisie | ${C.court.fr}`,
     desc: `Carte gratuite des ${metierPl.fr_pl.toLowerCase()} en Tunisie : ${AVEC_POS.length} établissements placés à leur adresse exacte, avec itinéraire. Fond OpenStreetMap.`, chemin: "carte/", racine: "../",
     ar: { titre: `خريطة ${metierPl.ar_pl} في تونس | ${C.court.ar || C.court.fr}`, desc: `خريطة مجانية لـ${metierPl.ar_pl} في تونس: ${AVEC_POS.length} مؤسسة في مكانها الدقيق مع الطريق إليها. خلفية OpenStreetMap.` } }) + `
 <section class="hero"><div class="wrap">
   ${fil("../", bi("Carte", "الخريطة"))}
   <h1>${bi(`Carte des ${esc(metierPl.fr_pl.toLowerCase())}`, `خريطة ${esc(metierPl.ar_pl)}`)}</h1>
-  <p class="intro">${bi(`<strong>${fmt(AVEC_POS.length)}</strong> ${AVEC_POS.length > 1 ? "fiches" : "fiche"} sur ${fmt(FICHES.length)} ${AVEC_POS.length > 1 ? "ont une position exacte et sont" : "a une position exacte et est"} sur la carte.${sans ? ` ${sans > 1 ? `Les ${fmt(sans)} autres n'ont` : "L'autre n'a"} pas encore de position : elles restent dans les listes par gouvernorat (jamais placées au hasard).` : ""}`,
-    `<strong>${ISO(AVEC_POS.length)}</strong> بطاقة من ${ISO(FICHES.length)} لها موقع دقيق وتظهر على الخريطة.${sans ? ` البطاقات الأخرى (${ISO(sans)}) ليس لها موقع بعد: تبقى في القوائم حسب الولاية (لا نضعها أبدًا بالتخمين).` : ""}`)}</p>
+  <p class="intro">${bi(`<strong>${fmt(AVEC_POS.length)}</strong> ${AVEC_POS.length > 1 ? "points" : "point"} à l'adresse exacte.${sans ? ` Les ${fmt(sans)} autres fiches n'ont pas encore de position exacte : une <strong>bulle claire</strong> par gouvernorat les compte et ouvre leur liste (chaque fiche s'ouvre dans Google Maps).` : ""}`,
+    `<strong>${ISO(AVEC_POS.length)}</strong> نقطة في العنوان الدقيق.${sans ? ` البطاقات الأخرى (${ISO(sans)}) ليس لها موقع دقيق بعد: <strong>فقاعة فاتحة</strong> في كل ولاية تعدّها وتفتح قائمتها (كل بطاقة تُفتح في خرائط Google).` : ""}`)}</p>
 </div></section>
 <main class="wrap">
   <section class="carte carte-annuaire" id="carte-annuaire" data-points="${BASE}carte/points.json?v=${hp}" data-n="${AVEC_POS.length}">
     <div class="ca-filtres">
-      <label class="ca-choix"><span>${bi("Gouvernorat", "الولاية")}</span><select id="ca-g"><option value="">${bi(`Toute la Tunisie (${AVEC_POS.length})`, `كل تونس (${ISO(AVEC_POS.length)})`)}</option>${gIdx.map(g => `<option value="${g[0]}">${bi(`${esc(g[1])} (${posG[g[0]]})`, `${esc(g[2])} (${ISO(posG[g[0]])})`)}</option>`).join("")}</select></label>
-      ${mIdx.length > 1 ? `<label class="ca-choix"><span>${bi("Métier", "المهنة")}</span><select id="ca-m"><option value="">${bi("Tous les métiers", "كل المهن")}</option>${mIdx.map(m => `<option value="${m.id}">${bi(`${esc(m.fr_pl || m.fr)} (${nM(m)})`, `${esc(m.ar_pl || m.ar)} (${ISO(nM(m))})`)}</option>`).join("")}</select></label>` : ""}
+      <label class="ca-choix"><span>${bi("Gouvernorat", "الولاية")}</span><select id="ca-g"><option value="">${bi(`Toute la Tunisie (${fmt(FICHES.length)})`, `كل تونس (${ISO(FICHES.length)})`)}</option>${gIdx.map(g => `<option value="${g[0]}">${bi(`${esc(g[1])} (${fmt(totG(g[0]))})`, `${esc(g[2])} (${ISO(totG(g[0]))})`)}</option>`).join("")}</select></label>
+      ${mIdx.length > 1 ? `<label class="ca-choix"><span>${bi("Métier", "المهنة")}</span><select id="ca-m"><option value="">${bi("Tous les métiers", "كل المهن")}</option>${(() => {   // 20/12/2026 (Ahmed : « longue liste de métiers, difficile de trouver ») : groupés par catégorie, A→Z, comme le filtre de l'accueil
+        const optC = m => `<option value="${m.id}" data-i="${mi[m.id]}">${bi(`${esc(m.fr_pl || m.fr)} (${fmt(nM(m))})`, `${esc(m.ar_pl || m.ar)} (${ISO(nM(m))})`)}</option>`;
+        const az = l => [...l].sort((a, b) => (a.fr_pl || a.fr).localeCompare(b.fr_pl || b.fr, "fr"));
+        const cats = CATS.map(k => ({ k, ms: az(mIdx.filter(m => k.metiers.includes(m.id))) })).filter(x => x.ms.length);
+        const hors = az(mIdx.filter(m => !cats.some(x => x.ms.includes(m))));
+        return cats.length > 1 ? cats.map(x => `<optgroup label="${esc(L2(x.k.fr, x.k.ar))}">${x.ms.map(optC).join("")}</optgroup>`).join("") + hors.map(optC).join("") : az(mIdx).map(optC).join("");
+      })()}</select></label>` : ""}
     </div>
     <div class="ca-zone" id="ca-zone" dir="ltr"><button type="button" class="ca-ouvrir" id="ca-ouvrir"><svg class="ca-tn" viewBox="0 0 232 462" aria-hidden="true" focusable="false"><path class="tn-terre" d="${TN_CONTOUR}"/><ellipse class="tn-terre" cx="${TN_DJERBA[0]}" cy="${TN_DJERBA[1]}" rx="9" ry="6.5"/>${gIdx.map(g => `<circle class="ca-pt" cx="${TN_POS[g[0]][0]}" cy="${TN_POS[g[0]][1]}" r="${Math.min(16, 4 + Math.sqrt(posG[g[0]]) * 1.6).toFixed(1)}"/>`).join("")}</svg><span class="btn">${bi(`Afficher la carte (${AVEC_POS.length})`, `اعرض الخريطة (${ISO(AVEC_POS.length)})`)}</span></button></div>
     <p class="ca-statut" id="ca-statut" role="status" aria-live="polite"></p>
+    <p class="ca-liste" id="ca-liste" hidden><a id="ca-liste-lien" href="../" data-bouton="carte-liste"></a></p>
     <p class="petit">${bi("Touchez un point pour voir le nom, la fiche et l'itinéraire. Fond de carte et positions : © contributeurs OpenStreetMap (ODbL), ou position choisie par l'établissement lui-même.", "اضغط على نقطة لترى الاسم والبطاقة والطريق. خلفية الخريطة والمواقع: © مساهمو OpenStreetMap (ODbL)، أو موقع اختارته المؤسسة نفسها.")}</p>
   </section>
   <p class="lien-comment"><a href="../chiffres/">${bi("Chiffres du marché par gouvernorat", "أرقام السوق حسب الولاية")}</a></p>
