@@ -442,3 +442,11 @@ h1,h2,h3{letter-spacing:-.015em}
 .ca-bulle .ca-liens{display:flex;flex-wrap:wrap;gap:6px 12px}
 .ca-bulle .ca-liens a{color:#0B57A4;font-weight:700;min-height:32px;display:inline-flex;align-items:center}
 .lien-comment a[data-bouton]{white-space:nowrap}
+
+/* 20/12/2026 (Ahmed) : haut de l'accueil allégé — chiffre et liens sur une ligne, cartes vedettes côte à côte, crédits photo en bas */
+.hero-ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:12px 0 0}.hero-ligne .chiffre,.hero-ligne .lien-comment{margin:0!important}
+.liens-vedette{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0;max-width:640px}
+.liens-vedette .lien-vedette{margin:0;max-width:none;min-height:56px;padding:8px 10px;gap:9px}
+.liens-vedette .lien-vedette img{width:30px;height:30px}.liens-vedette .lien-vedette strong{font-size:14px}.liens-vedette .lv-fleche{display:none}
+@media (max-width:560px){.liens-vedette .lien-vedette small{display:none}.liens-vedette .lien-vedette strong{font-size:13px}}
+.credit-bas{font-size:12px;color:var(--doux);margin:18px 0 0}.credit-bas a{color:inherit}

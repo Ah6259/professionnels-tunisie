@@ -255,9 +255,9 @@ check("inscriptions : formulaire de demande (ajout / correction), envoi Formspre
 
 // -- checklist visuelle obligatoire (règle d'Ahmed du 05/10/2026 : aucun site « basique »)
 const P = C.photo || {};
-check("photo du bandeau : fichier présent (≤ 200 Ko), crédit complet (auteur, licence, lien Wikimedia) sur l'accueil",
+check("photo du bandeau : fichier présent (≤ 200 Ko) ; § 97 : ligne « Photos : Wikimedia Commons » en bas de l'accueil (lien a-propos/), crédit complet (licence) sur a-propos/",
   !!P.fichier && existsSync(join(root, P.fichier)) && statSync(join(root, P.fichier)).size <= 200 * 1024 && P.auteur && P.licence && P.licence_url && /commons\.wikimedia\.org/.test(P.source || "") &&
-  lire("index.html").includes(P.fichier) && lire("index.html").includes(P.licence) && /Wikimedia Commons/.test(lire("index.html")));
+  lire("index.html").includes(P.fichier) && /class="credit-bas"[^]*?Wikimedia Commons[^]*?href="a-propos\/"/.test(lire("index.html")) && lire("a-propos/index.html").includes(P.licence));
 check("image en couleur pour chaque métier (assets/metiers/<id>.svg), affichée sur les fiches",
   C.metiers.every(m => existsSync(join(root, "assets/metiers", m.id + ".svg")) && /<svg[\s\S]*viewBox/.test(lire("assets/metiers/" + m.id + ".svg"))) && s0.includes("assets/metiers/" + f0.metier + ".svg"));
 if (C.categories) {

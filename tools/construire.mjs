@@ -202,7 +202,7 @@ const P = C.photo;
 // photo réelle par métier (config.metiers[].photo, Wikimedia, licence libre) : plus de sérieux ; crédits sur la page À propos
 const photoDe = m => (m && m.photo) || P;
 const fondPhoto = (ph, racine) => ph ? `<img class="hero-fond" src="${racine}${esc(ph.fichier)}" alt="" width="${ph.largeur || 900}" height="${ph.hauteur || 675}">` : "";
-const creditPhoto = () => P && P.mosaique ? `<p class="credit">${bi("Mosaïque de photos", "فسيفساء صور")} : ${P.mosaique.map(c => `<bdi>${esc(c.auteur)}</bdi>`).join(", ")} — ${bi("licences libres", "رخص حرة")} (<a href="${esc(P.licence_url)}" rel="noopener license">${esc(P.licence)}</a>…), <a href="a-propos/">${bi("détail", "التفاصيل")}</a>, Wikimedia Commons</p>` : P ? `<p class="credit">${bi("Photo", "صورة")} : <bdi>${esc(P.auteur)}</bdi>, <a href="${esc(P.licence_url)}" rel="noopener license">${esc(P.licence)}</a>, <a href="${esc(P.source)}" rel="noopener">Wikimedia Commons</a></p>` : "";
+const creditPhoto = () => P ? `<p class="credit-bas">${bi("Photos", "صور")} : Wikimedia Commons, ${bi("licences libres", "رخص حرة")} — <a href="a-propos/">${bi("auteurs et licences", "المؤلفون والرخص")}</a></p>` : "";
 
 // SEO (08/11/2026, plan d'Ahmed pour tous les sites) : Google coupe les titres vers 60-70 caractères et les descriptions vers 160 :
 // le suffixe « | nom du site » saute si le titre dépasse, puis coupe à un séparateur ; description coupée en fin de phrase
@@ -396,7 +396,7 @@ const LIENS_PROS = [["documents", "https://documents.clicvia.com/fr/contrat-de-t
 const liensPros = () => `<p class="note liens-pros">${bi("Gratuit aussi pour votre activité :", "مجانًا أيضًا لنشاطك:")} ${LIENS_PROS.map(([s, fr, ar, tfr, tar]) => {
   const nom = `${C.id.replace(/-tunisie$/, "")}-${s}${new URL(fr).pathname.replace(/^\/(fr\/)?|\/$/g, "").replace(/^(.)/, "-$1")}`;
   return `<a href="${fr}" data-href-ar="${ar}" rel="noopener" data-lien="${nom}">${bi(tfr, tar)}</a>`; }).join(" · ")}</p>`;
-const lienVedette = racine => (C.liens || []).filter(l => l.vedette).map(l => `<a class="lien-vedette" href="${esc(l.url)}" data-lien="${esc(nomLien(l.url))}">${l.logo ? `<img src="${racine}${esc(l.logo)}" alt="" width="36" height="36">` : ""}<span><strong>${biO(l)}</strong>${l.desc_fr ? `<small>${biO({ fr: l.desc_fr, ar: l.desc_ar || l.desc_fr })}</small>` : ""}</span><span class="lv-fleche" aria-hidden="true">→</span></a>`).join("");
+const lienVedette = racine => { const v = (C.liens || []).filter(l => l.vedette); return v.length ? `<div class="liens-vedette">${v.map(l => `<a class="lien-vedette" href="${esc(l.url)}" data-lien="${esc(nomLien(l.url))}">${l.logo ? `<img src="${racine}${esc(l.logo)}" alt="" width="36" height="36">` : ""}<span><strong>${biO(l)}</strong>${l.desc_fr ? `<small>${biO({ fr: l.desc_fr, ar: l.desc_ar || l.desc_fr })}</small>` : ""}</span><span class="lv-fleche" aria-hidden="true">→</span></a>`).join("")}</div>` : ""; }; // 20/12/2026 (Ahmed) : côte à côte, plus compact
 const liensAmis = () => C.liens && C.liens.length ? `<section class="carte liens-amis"><h2>${bi("Gratuit aussi sur nos sites", "مجانًا أيضًا على مواقعنا")}</h2>${C.liens.map(l => `<a href="${esc(l.url)}" data-lien="${esc(nomLien(l.url))}"><strong>${biO(l)} →</strong>${l.desc_fr ? `<small>${biO({ fr: l.desc_fr, ar: l.desc_ar || l.desc_fr })}</small>` : ""}</a>`).join("")}</section>` : "";
 
 // § 86 MESSAGES.SITE (20/12/2026) : annuaires qui ont LEUR adresse (<site>@clicvia.com) : « Votre avis » part d'abord au service d'e-mails
@@ -492,13 +492,13 @@ function accueilDepart() {
   <div class="hero-texte">
   <h1>${titreCourt(C)}</h1>
   <p class="intro">${biO(C.intro_courte || C.intro)}</p>
-  <p class="chiffre">${bi(`${FICHES.length} ${esc(metierPl.fr_pl.toLowerCase())} dans ${Object.values(compteG).filter(Boolean).length} gouvernorats`, `${ISO(FICHES.length)} ${esc(metierPl.ar_pl)} في ${ISO(Object.values(compteG).filter(Boolean).length)} ولاية`)}</p>
-  <p class="lien-comment"><a href="a-propos/">${bi("Comment fonctionne le site\u00a0?", "كيف يعمل الموقع؟")}</a> · <a href="chiffres/">${bi("Chiffres du marché", "أرقام السوق")}</a>${AVEC_POS.length ? ` · <a href="carte/" data-bouton="carte-accueil">${bi("Carte", "الخريطة")}</a>` : ""}</p>
+  <div class="hero-ligne"><p class="chiffre">${bi(`${FICHES.length.toLocaleString("fr-FR").replace(/\s/g, NB)} ${esc(metierPl.fr_pl.toLowerCase())} dans ${Object.values(compteG).filter(Boolean).length} gouvernorats`, `${ISO(FICHES.length)} ${esc(metierPl.ar_pl)} في ${ISO(Object.values(compteG).filter(Boolean).length)} ولاية`)}</p>
+  <p class="lien-comment"><a href="a-propos/">${bi("Comment fonctionne le site\u00a0?", "كيف يعمل الموقع؟")}</a> · <a href="chiffres/">${bi("Chiffres du marché", "أرقام السوق")}</a>${AVEC_POS.length ? ` · <a href="carte/" data-bouton="carte-accueil">${bi("Carte", "الخريطة")}</a>` : ""}</p></div>
   <p class="appel-pro"><a class="btn btn-pro" href="inscription/#offres" data-inscription="accueil-haut">${bi("Professionnel ? Inscription Pro : 1er mois gratuit", "مهني؟ تسجيل Pro: الشهر الأول مجاني")}</a></p>
   ${lienVedette("")}
   </div>
   <figure class="hero-carte">${carteTunisie("", compteG)}<figcaption>${bi("Touchez un gouvernorat", "اضغط على ولاية")}</figcaption></figure>
-</div>${P ? `<div class="wrap">${creditPhoto()}</div>` : ""}</section>
+</div></section>
 <main class="wrap">
   ${filtres("", false, FICHES)}
   ${encadreLies()}
@@ -506,6 +506,7 @@ function accueilDepart() {
   ${notePro(FICHES)}
   ${listeHtml(FICHES, "", "", true)}
   ${navPages}
+  ${creditPhoto()}
   <p class="vide" id="aucun" hidden>${bi("Aucun résultat. Essayez un autre mot ou un autre gouvernorat.", "لا توجد نتيجة. جرّب كلمة أو ولاية أخرى.")}</p>
   ${C.metiers.length > 1 ? `<h2 class="titre-section">${bi("Tous les métiers", "كل المهن")}</h2>${CATS.length > 1 ? arbreMetiers() : `<div class="metiers">${C.metiers.filter(m => FICHES.some(f => f.metier === m.id)).map(carteMetier).join("")}</div>`}` : ""}
   ${C.metiers.length === 1 ? blocLiens({ fr: "Voir aussi", ar: "انظر أيضًا" }, C.metiers[0].liens) : "" /* annuaire à un seul métier : pas de page métier, l'organisme est sur l'accueil (22/10/2026) */}
