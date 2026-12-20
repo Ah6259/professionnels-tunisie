@@ -256,6 +256,23 @@
    "releve": "2026-10-06"
   },
   {
+   "id": "medtn-infirmier-mlle-houda-debbich-187431",
+   "source": "web",
+   "metier": "infirmier",
+   "nom": "Infirmier Houda Debbich",
+   "nom_ar": null,
+   "gouvernorat": "le-kef",
+   "ville": "Le Sers Le",
+   "adresse": "Le Sers Le Kef",
+   "tel": "58164404",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "source_url": "https://www.med.tn/medecin/infirmier/le-kef/mlle-houda-debbich-187431.html",
+   "releve": "2026-12-19"
+  },
+  {
    "id": "off-oat-A080874011200",
    "source": "officiel",
    "metier": "architecte",
@@ -77051,23 +77068,6 @@
     "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
     "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
    }
-  },
-  {
-   "id": "medtn-infirmier-mlle-houda-debbich-187431",
-   "source": "web",
-   "metier": "infirmier",
-   "nom": "Infirmier Houda Debbich",
-   "nom_ar": null,
-   "gouvernorat": "le-kef",
-   "ville": "Le Sers Le",
-   "adresse": "Le Sers Le Kef",
-   "tel": "58164404",
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "source_url": "https://www.med.tn/medecin/infirmier/le-kef/mlle-houda-debbich-187431.html",
-   "releve": "2026-12-19"
   }
  ]
 }

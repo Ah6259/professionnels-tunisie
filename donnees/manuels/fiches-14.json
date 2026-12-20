@@ -375,6 +375,23 @@
    "releve": "2026-10-06"
   },
   {
+   "id": "medtn-infirmier-mlle-fadwa-kemala-187216",
+   "source": "web",
+   "metier": "infirmier",
+   "nom": "Infirmier Fadwa Kemala",
+   "nom_ar": null,
+   "gouvernorat": "medenine",
+   "ville": "Cite Ennour",
+   "adresse": "Cite Ennour Medenine",
+   "tel": "29148233",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "source_url": "https://www.med.tn/medecin/infirmier/medenine/mlle-fadwa-kemala-187216.html",
+   "releve": "2026-12-19"
+  },
+  {
    "id": "off-oat-A101079030600",
    "source": "officiel",
    "metier": "architecte",
@@ -73457,23 +73474,6 @@
     "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
     "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
    }
-  },
-  {
-   "id": "medtn-infirmier-mlle-fadwa-kemala-187216",
-   "source": "web",
-   "metier": "infirmier",
-   "nom": "Infirmier Fadwa Kemala",
-   "nom_ar": null,
-   "gouvernorat": "medenine",
-   "ville": "Cite Ennour",
-   "adresse": "Cite Ennour Medenine",
-   "tel": "29148233",
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "source_url": "https://www.med.tn/medecin/infirmier/medenine/mlle-fadwa-kemala-187216.html",
-   "releve": "2026-12-19"
   }
  ]
 }

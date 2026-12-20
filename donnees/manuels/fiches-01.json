@@ -392,6 +392,40 @@
    "releve": "2026-10-06"
   },
   {
+   "id": "medtn-infirmier-mr-ahmed-ouiderni-187658",
+   "source": "web",
+   "metier": "infirmier",
+   "nom": "Infirmier Ahmed Ouiderni",
+   "nom_ar": null,
+   "gouvernorat": "medenine",
+   "ville": "Midoun",
+   "adresse": "Midoun Medenine",
+   "tel": "22040632",
+   "site": null,
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "source_url": "https://www.med.tn/medecin/infirmier/medenine/mr-ahmed-ouiderni-187658.html",
+   "releve": "2026-12-19"
+  },
+  {
+   "id": "web-infirmier-tunis-gsg-medical-groupe",
+   "source": "web",
+   "metier": "infirmier",
+   "nom": "GSG Medical Groupe",
+   "nom_ar": null,
+   "gouvernorat": "tunis",
+   "ville": "Tunis",
+   "adresse": null,
+   "tel": "94111213",
+   "site": "https://ambulancetunisie.tn",
+   "horaires": null,
+   "lat": null,
+   "lon": null,
+   "source_url": "https://ambulancetunisie.tn",
+   "releve": "2026-12-20"
+  },
+  {
    "id": "off-oat-A121185070100",
    "source": "officiel",
    "metier": "architecte",
@@ -73343,40 +73377,6 @@
     "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
     "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
    }
-  },
-  {
-   "id": "medtn-infirmier-mr-ahmed-ouiderni-187658",
-   "source": "web",
-   "metier": "infirmier",
-   "nom": "Infirmier Ahmed Ouiderni",
-   "nom_ar": null,
-   "gouvernorat": "medenine",
-   "ville": "Midoun",
-   "adresse": "Midoun Medenine",
-   "tel": "22040632",
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "source_url": "https://www.med.tn/medecin/infirmier/medenine/mr-ahmed-ouiderni-187658.html",
-   "releve": "2026-12-19"
-  },
-  {
-   "id": "web-infirmier-tunis-gsg-medical-groupe",
-   "source": "web",
-   "metier": "infirmier",
-   "nom": "GSG Medical Groupe",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": "Tunis",
-   "adresse": null,
-   "tel": "94111213",
-   "site": "https://ambulancetunisie.tn",
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "source_url": "https://ambulancetunisie.tn",
-   "releve": "2026-12-20"
   }
  ]
 }
