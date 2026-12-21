@@ -21,7 +21,9 @@
     var vus = ORIG.map(function (x) { return x[0]; });
     for (var i = 0; i < document.styleSheets.length; i++) { try { collecter(document.styleSheets[i].cssRules, vus); } catch (e) {} }
   }
-  function lire() { try { return localStorage.getItem(K); } catch (e) { return null; } }
+  // 21/12/2026 (Ahmed) : un site peut choisir son mode quand le visiteur n'a rien choisi : <html data-theme-defaut="dark"> (prophete)
+  var DEFAUT = document.documentElement.getAttribute("data-theme-defaut");
+  function lire() { try { return localStorage.getItem(K) || DEFAUT; } catch (e) { return DEFAUT; } }
   function appliquer(m) {
     lister();
     ORIG.forEach(function (x) { x[0].media.mediaText = m ? x[1].replace(RE, function (_, s) { return s === m ? OUI : NON; }) : x[1]; });
@@ -73,7 +75,11 @@
       if (en) {   // juste après le bouton « Partager » s'il y en a un dans cette place, sinon à la fin
         var pt = en.querySelector(".partager, [class*=partag], [data-partager-video]");
         if (pt) pt.insertAdjacentElement("afterend", b); else en.appendChild(b);
-        b.style.marginInline = "8px"; b.style.verticalAlign = "middle"; habiller(b, "");   // sa vraie taille AVANT de mesurer
+        // 21/12/2026 (visiteur simulé de l'Immobilier : « espaces inégaux autour de Partager, 8 px / 16 px ») : dans une rangée
+        // flex/grid qui a déjà un écart (gap), aucune marge en plus ; sinon la même marge que le bouton voisin (8 px par défaut)
+        var ps = getComputedStyle(b.parentNode), ecart = parseFloat(ps.columnGap) || 0;
+        b.style.marginInline = /flex|grid/.test(ps.display) && ecart > 0 ? "0" : (pt && parseFloat(getComputedStyle(pt).marginInlineEnd) > 0 ? getComputedStyle(pt).marginInlineEnd : "8px");
+        b.style.verticalAlign = "middle"; habiller(b, "");   // sa vraie taille AVANT de mesurer
       }
       // jamais plus large que l'écran, jamais caché (menu replié du téléphone) : sinon il passe en bas de l'écran
       var r = en && b.getBoundingClientRect(), cache = en && (!r.width || !r.height || getComputedStyle(b).visibility === "hidden");

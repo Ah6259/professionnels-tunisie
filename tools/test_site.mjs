@@ -315,7 +315,12 @@ check("arabe : le champ anti-robot des formulaires garde 1 px de large (sinon la
   check("mode sombre (§ 65) : plus aucune surface blanche fixe dans style.css (jetons --carte / --ds-*), polices du module",
     !/background:#fff\b/i.test(css.replace(/@media \(prefers-color-scheme:dark\)\{[\s\S]*?\n\}/g, "")) && !/"Noto Kufi Arabic"|Figtree,/.test(css));
   check("clicvia-ds (§ 91) : pied signé Clicvia (.ds-pied / .ds-signature) et sélecteur de langue commun (.ds-langues)",
-    /class="ds-signature"/.test(pjs) && /class="ds-langues"/.test(pjs) && /<footer id="pied" class="ds-pied">/.test(acc)); }
+    /class="ds-signature"/.test(pjs) && /class="ds-langues"/.test(pjs) && /<footer id="pied" class="ds-pied">/.test(acc));
+  // 21/12/2026 (§ 100) : bouton sombre/clair chargé, placé dans la rangée des boutons (sinon « header nav » = le sélecteur de langue :
+  // bouton glissé entre « ع » et le bord, espaces inégaux, 6 annuaires rouges) ; version ?v= suit aussi theme.js
+  check("§ 100 : theme.js chargé, bouton placé dans .entete-boutons (data-theme-place), jamais dans le sélecteur de langue",
+    /assets\/clicvia-ds\/theme\.js\?v=/.test(acc) && existsSync(join(root, "assets/clicvia-ds/theme.js"))
+    && /class="entete-boutons" data-theme-place>/.test(pjs)); }
 check("un élément caché (attribut hidden) reste toujours caché, même avec un style d'affichage", /\[hidden\]\{display:none!important\}/.test(lire("assets/style.css")));
 // 08/12/2026 (Ahmed : « au lieu de ces boutons, un filtre ; la recherche en haut ») : UNE barre de filtres titrée en haut de la liste,
 // plus aucune rangée de boutons de métier ou de catégorie ; chaque choix de la liste « Métier » / « Catégorie » a au moins une fiche.

@@ -37,7 +37,7 @@
     if (e) e.innerHTML = `<div class="wrap">
       <a class="logo" href="${accueil}"><img src="${racine}assets/logo.svg" alt="" width="34" height="34">
         <span>${t(C.nom)}<small>${t(C.sous_titre)}</small></span></a>
-      <div class="entete-boutons"><button class="partager" type="button" aria-label="${T("Partager cette page", "شارك هذه الصفحة")}" title="${T("Partager", "شارك")}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><a class="entete-pro" href="${racine}inscription/#offres" data-inscription="entete">${T("Inscription Pro", "تسجيل Pro")}</a>
+      <div class="entete-boutons" data-theme-place><button class="partager" type="button" aria-label="${T("Partager cette page", "شارك هذه الصفحة")}" title="${T("Partager", "شارك")}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><a class="entete-pro" href="${racine}inscription/#offres" data-inscription="entete">${T("Inscription Pro", "تسجيل Pro")}</a>
       ${langues()}</div></div>`;
     const p = document.getElementById("pied");
     if (p) p.innerHTML = `<div class="ds-pied-in">

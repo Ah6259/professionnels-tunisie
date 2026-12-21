@@ -169,3 +169,8 @@ a.ds-carte:hover{border-color:var(--ds-p);box-shadow:var(--ds-ombre-2)}
 .ds-haut{position:fixed;bottom:16px;inset-inline-start:16px;z-index:60;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--ds-ligne);background:var(--ds-surface);color:var(--ds-encre);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .ds-haut[hidden]{display:none}.ds-haut svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .theme-btn.flottant{bottom:68px}
+/* 21/12/2026 (Ahmed) : page ARABE traduite par le navigateur (Chrome pose html.translated-ltr) : lue de gauche à droite, lignes
+   normales, liens jamais coupés au milieu. Le site ne change pas tant que personne ne traduit. */
+html[dir=rtl].translated-ltr,html[dir=rtl].translated-ltr body{direction:ltr;text-align:left}
+html[dir=rtl].translated-ltr body :is(p,li,h1,h2,h3,a,span){line-height:1.5}
+html[dir=rtl].translated-ltr body :is(nav,.raccourcis) a{white-space:nowrap}

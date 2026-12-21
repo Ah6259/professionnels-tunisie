@@ -181,7 +181,7 @@ const ISO = t => "⁦" + t + "⁩";
 const NB = "\u00a0";                                          // espace insécable (nombre + unité, « ? »)
 const telLisible = t => t ? t.replace(/(\d{2})(\d{3})(\d{3})/, "$1 $2 $3") : "";
 const mobile = t => !!t && /^[2459]/.test(t);                   // portables tunisiens : 2x, 4x, 5x, 9x
-const V = createHash("sha256").update(["assets/clicvia-ds/clicvia-ds.css", "assets/style.css", "assets/page.js", "assets/annuaire.js", "assets/avis.js", "tools/classement.json"]
+const V = createHash("sha256").update(["assets/clicvia-ds/clicvia-ds.css", "assets/clicvia-ds/theme.js", "assets/style.css", "assets/page.js", "assets/annuaire.js", "assets/avis.js", "tools/classement.json"]
   .map(f => existsSync(join(root, f)) ? readFileSync(join(root, f), "utf8") : "").join("") + JSON.stringify(C)).digest("hex").slice(0, 10);
 const CSP = `default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' data: ${C.goatcounter} https://tile.openstreetmap.org; connect-src 'self' ${C.goatcounter} https://formspree.io https://api-email.clicvia.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; upgrade-insecure-requests`;
 const ICO = {
