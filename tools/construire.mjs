@@ -257,7 +257,7 @@ ${C.og_image ? `<meta property="og:image" content="${URL_SITE}assets/${C.og_imag
 <link rel="preload" href="${racine}assets/clicvia-ds/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${racine}assets/clicvia-ds/clicvia-ds.css?v=${V}">
 <link rel="stylesheet" href="${racine}assets/style.css?v=${V}">
-<link rel="stylesheet" href="${racine}assets/couleurs.css?v=${V}">
+<link rel="stylesheet" href="${racine}assets/couleurs.css?v=${V}"><script defer src="${racine}assets/clicvia-ds/theme.js?v=${V}"></script>
 <script defer src="${racine}assets/conf.js?v=${V}"></script>
 <script defer src="${racine}assets/page.js?v=${V}"></script>
 <script defer src="${racine}assets/annuaire.js?v=${V}"></script>
