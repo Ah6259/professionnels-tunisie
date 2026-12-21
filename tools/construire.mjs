@@ -1079,17 +1079,17 @@ for (const vieux of ["assets/liste-accueil.json", "assets/liste"]) if (existsSyn
 if (C.metiers.length > 1 || Object.values(SPECS).some(x => x.length)) fichiersListes["assets/classement.json"] = JSON.stringify({
   m: C.metiers.map(m => [m.id, m.fr_pl, m.ar_pl, m.mots || ""]),
   s: C.metiers.flatMap(m => SPECS[m.id].map(x => [x.cle, x.fr, x.ar, x.mots])) });
-// § 77.7 RELAIS VERS NOS PLATEFORMES (Ahmed, 21/12/2026 : « dès que l'annuaire a une nouvelle fiche d'infirmier ou de laboratoire, il
-// l'ajoute à la plateforme tahlil, et de même pour les autres plateformes ») : tools/relais.json = { plateforme: { metiers } } ;
-// relais/<plateforme>.json = fiches publiées de ces métiers (rien de plus que la page de la fiche), relu par la plateforme elle-même.
-const RELAIS = lire("tools/relais.json", {});
+// § 77.7 LISTES PRIVÉES POUR NOS PLATEFORMES (21/12/2026) : jamais publiées (ni nom de plateforme ni liste dans un dépôt public).
+// Sur le PC seulement : RELAIS_CONFIG = fichier { plateforme: { metiers } } du dépôt privé, RELAIS_SORTIE = dossier privé où écrire.
+const RELAIS = process.env.RELAIS_CONFIG && existsSync(process.env.RELAIS_CONFIG) ? JSON.parse(readFileSync(process.env.RELAIS_CONFIG, "utf8")) : {};
 for (const [pf, r] of Object.entries(RELAIS)) {
-  if (pf.startsWith("_") || !Array.isArray(r.metiers)) continue;
+  if (pf.startsWith("_") || !Array.isArray(r.metiers) || !process.env.RELAIS_SORTIE) continue;
   const liste = FICHES.filter(f => r.metiers.includes(f.metier) && !sansPage(f) && (f.tel || f.whatsapp || f.adresse || posOk(f))).map(f => ({ id: f.id, metier: f.metier,
     nom: f.nom, nom_ar: f.nom_ar || "", tel: f.tel || "", whatsapp: f.whatsapp || "", gouvernorat: f.gouvernorat || "", ville: f.ville || "",
     adresse: f.adresse || "", lat: posOk(f) ? Math.round(f.lat * 1e5) / 1e5 : null, lon: posOk(f) ? Math.round(f.lon * 1e5) / 1e5 : null, verifiee: !!f.verifiee,
     source: f.source || "", fiche: `${URL_SITE}fiche/${f.id}/` }));
-  if (liste.length) fichiersListes[`relais/${pf}.json`] = JSON.stringify({ annuaire: C.id, plateforme: pf, maj: new Date().toISOString().slice(0, 10), n: liste.length, fiches: liste });
+  if (liste.length) { const f = join(process.env.RELAIS_SORTIE, C.id, `${pf}.json`); mkdirSync(dirname(f), { recursive: true });
+    writeFileSync(f, JSON.stringify({ annuaire: C.id, plateforme: pf, maj: new Date().toISOString().slice(0, 10), n: liste.length, fiches: liste }), "utf8"); }
 }
 for (const [chemin, contenu] of Object.entries(fichiersListes)) { mkdirSync(dirname(join(root, chemin)), { recursive: true }); writeFileSync(join(root, chemin), contenu, "utf8"); }
 // page 404 COMMUNE (17/11/2026, outils communs/page-404 du dépôt projets-ahmed, copiée dans tools/404-modele.html et 404.js du moteur) :
