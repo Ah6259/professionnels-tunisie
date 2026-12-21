@@ -74083,23 +74083,6 @@
    "releve": "2026-12-21"
   },
   {
-   "id": "gmaps-decoration-tunis-luxe-decors",
-   "source": "web",
-   "metier": "decoration",
-   "nom": "LUXE DECORS",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": "Tunisia",
-   "adresse": "4 AVENUE MONGI GRIRA, Sousse 4054, Tunisia",
-   "tel": "58400859",
-   "site": null,
-   "horaires": null,
-   "lat": 35.835402,
-   "lon": 10.601312,
-   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJubx4P4qK_RIReTwDzaIsAbc",
-   "releve": "2026-12-21"
-  },
-  {
    "id": "gmaps-decoration-tunis-tunisie-electro",
    "source": "web",
    "metier": "decoration",
@@ -74233,23 +74216,6 @@
    "lat": 36.857726,
    "lon": 10.18895,
    "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJUxmX3nM1_RIRvW4LIzqFE_M",
-   "releve": "2026-12-21"
-  },
-  {
-   "id": "gmaps-clinique-tunis-clinique-la-corniche",
-   "source": "web",
-   "metier": "clinique",
-   "nom": "Clinique La Corniche",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": "Tunisia",
-   "adresse": "Rue Mongi Bali, Sousse 4000, Tunisia",
-   "tel": "73222666",
-   "site": null,
-   "horaires": null,
-   "lat": 35.837134,
-   "lon": 10.631077,
-   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJX0F01Zx1AhMRlw-RHEyD0Uc",
    "releve": "2026-12-21"
   },
   {

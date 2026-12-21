@@ -73583,23 +73583,6 @@
    "releve": "2026-12-21"
   },
   {
-   "id": "gmaps-restaurant-nabeul-le-barberousse",
-   "source": "web",
-   "metier": "restaurant",
-   "nom": "Le Barberousse",
-   "nom_ar": null,
-   "gouvernorat": "nabeul",
-   "ville": "Tunisia",
-   "adresse": "ville Arabe, Hammamet 8050, Tunisia",
-   "tel": "72280037",
-   "site": null,
-   "horaires": null,
-   "lat": 36.394879,
-   "lon": 10.612713,
-   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJQ9tBnvhh_RIRriZVJmta8sE",
-   "releve": "2026-12-21"
-  },
-  {
    "id": "gmaps-kinesitherapeute-tunis-cabinet-khansa-romdhane-de-kinesitherapie",
    "source": "web",
    "metier": "kinesitherapeute",
@@ -74042,23 +74025,6 @@
    "releve": "2026-12-21"
   },
   {
-   "id": "gmaps-concessionnaire-tunis-afrique-auto",
-   "source": "web",
-   "metier": "concessionnaire",
-   "nom": "Afrique Auto",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": "Tunisia",
-   "adresse": "Rue de l'artisanat, Tunis, Tunisia",
-   "tel": "71941411",
-   "site": null,
-   "horaires": null,
-   "lat": 36.850673,
-   "lon": 10.207054,
-   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJ2w-SC9E0_RIRgqu4SI-ZSlY",
-   "releve": "2026-12-21"
-  },
-  {
    "id": "gmaps-medecin-tunis-sos-medecin-urgence-domicile-ariana",
    "source": "web",
    "metier": "medecin",
@@ -74158,23 +74124,6 @@
    "lat": 34.717545,
    "lon": 10.737325,
    "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJOUTCB-osABMR_pUlmWNFLV4",
-   "releve": "2026-12-21"
-  },
-  {
-   "id": "gmaps-dentiste-tunis-cabinet-dentaire-dr-chaima-harb",
-   "source": "web",
-   "metier": "dentiste",
-   "nom": "Cabinet dentaire Dr Chaima Harb",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": "Tunisia",
-   "adresse": "Imm Jradi, 3éme étage, Appartement N•5, Souk du Henné Jara-Gabès, Rue de Bizerte, Gabes 6000, Tunisia",
-   "tel": "23444450",
-   "site": null,
-   "horaires": null,
-   "lat": 33.888031,
-   "lon": 10.095633,
-   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJvZog_11vVRIR5ZsUUjJnjDU",
    "releve": "2026-12-21"
   },
   {

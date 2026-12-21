@@ -76976,23 +76976,6 @@
    "releve": "2026-12-21"
   },
   {
-   "id": "gmaps-boucherie-tunis-les-plaisirs-de-la-bouche",
-   "source": "web",
-   "metier": "boucherie",
-   "nom": "Les Plaisirs de la Bouche",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": "Tunisia",
-   "adresse": "89 Avenue Jugurtha Mutuelleville, Tunis 1082, Tunisia",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": 36.832591,
-   "lon": 10.168134,
-   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJM8jwXmIz_RIRRzzNH-LmTis",
-   "releve": "2026-12-21"
-  },
-  {
    "id": "gmaps-boucherie-tunis-boucherie-meet-and-meat",
    "source": "web",
    "metier": "boucherie",
@@ -77126,23 +77109,6 @@
    "lat": 36.746804,
    "lon": 10.212871,
    "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJ0XjGsfU2_RIRNlanCCTSnI8",
-   "releve": "2026-12-21"
-  },
-  {
-   "id": "gmaps-clinique-tunis-polyclinique-sfax-medina",
-   "source": "web",
-   "metier": "clinique",
-   "nom": "Polyclinique sfax medina",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": "Tunisia",
-   "adresse": "Sfax, Tunisia",
-   "tel": "74416000",
-   "site": null,
-   "horaires": null,
-   "lat": 34.737511,
-   "lon": 10.752838,
-   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJB_ybMdUsABMRqZGvjcteJCY",
    "releve": "2026-12-21"
   },
   {

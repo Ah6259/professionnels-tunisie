@@ -75301,23 +75301,6 @@
    "releve": "2026-12-21"
   },
   {
-   "id": "gmaps-restaurant-nabeul-la-bella-marina",
-   "source": "web",
-   "metier": "restaurant",
-   "nom": "La Bella Marina",
-   "nom_ar": null,
-   "gouvernorat": "nabeul",
-   "ville": "Tunisia",
-   "adresse": "Hammamet Sud, Tunisia",
-   "tel": "98351491",
-   "site": null,
-   "horaires": null,
-   "lat": 36.405036,
-   "lon": 10.578961,
-   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJG_-AYINh_RIRiU7gg8lSwNQ",
-   "releve": "2026-12-21"
-  },
-  {
    "id": "gmaps-kinesitherapeute-tunis-cabinet-najeh-mosbahi-de-kinesitherapie-et-re",
    "source": "web",
    "metier": "kinesitherapeute",

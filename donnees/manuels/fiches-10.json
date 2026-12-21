@@ -73050,23 +73050,6 @@
    "releve": "2026-12-21"
   },
   {
-   "id": "gmaps-clinique-ben-arous-clinique-beau-sejour",
-   "source": "web",
-   "metier": "clinique",
-   "nom": "Clinique Beau Séjour",
-   "nom_ar": null,
-   "gouvernorat": "ben-arous",
-   "ville": "Tunisia",
-   "adresse": "Rte GP1 - Km 6, Megrine 2033, Tunisia",
-   "tel": "70220000",
-   "site": null,
-   "horaires": null,
-   "lat": 36.761218,
-   "lon": 10.234564,
-   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJi62j8ZA3_RIRpEMfUhfEIYY",
-   "releve": "2026-12-21"
-  },
-  {
    "id": "gmaps-medecin-tunis-dr-hassen-derbel",
    "source": "web",
    "metier": "medecin",

@@ -77257,23 +77257,6 @@
    }
   },
   {
-   "id": "gmaps-station-service-tunis-shell",
-   "source": "web",
-   "metier": "station-service",
-   "nom": "Shell",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": "Tunisia",
-   "adresse": "Avenue Habib Bourguiba 6 2080 Gp 8، Rte De Bizerteariana، Tunis 2080, Tunisia",
-   "tel": "71249149",
-   "site": null,
-   "horaires": null,
-   "lat": 36.854827,
-   "lon": 10.186482,
-   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJ5f0z8LM0_RIRtvIaJblWaTw",
-   "releve": "2026-12-21"
-  },
-  {
    "id": "gmaps-veterinaire-tunis-cabinet-veterinaire-dr-sami-akermi",
    "source": "web",
    "metier": "veterinaire",
@@ -77475,23 +77458,6 @@
    "lat": 36.845932,
    "lon": 10.17677,
    "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJlQevny01_RIR_uS28J0yVf8",
-   "releve": "2026-12-21"
-  },
-  {
-   "id": "gmaps-fast-food-tunis-garage-41",
-   "source": "web",
-   "metier": "fast-food",
-   "nom": "GARAGE 41",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": "Tunisia",
-   "adresse": "41 Av. Hédi Nouira, Nabeul 8000, Tunisia",
-   "tel": "29514141",
-   "site": null,
-   "horaires": null,
-   "lat": 36.446619,
-   "lon": 10.718592,
-   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJH2SPDMeZAhMRzVcS_RF66tQ",
    "releve": "2026-12-21"
   },
   {
@@ -77883,23 +77849,6 @@
    "lat": 35.827541,
    "lon": 10.631782,
    "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJlW5rryZ1AhMR3nxZTkCWKi8",
-   "releve": "2026-12-21"
-  },
-  {
-   "id": "gmaps-clinique-tunis-clinique-amen-nabeul",
-   "source": "web",
-   "metier": "clinique",
-   "nom": "Clinique Amen Nabeul",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": "Tunisia",
-   "adresse": "Av. Hédi Nouira, Nabeul, Tunisia",
-   "tel": "70130320",
-   "site": null,
-   "horaires": null,
-   "lat": 36.444764,
-   "lon": 10.715093,
-   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJV20GasmYAhMR4FWW88qqthI",
    "releve": "2026-12-21"
   },
   {

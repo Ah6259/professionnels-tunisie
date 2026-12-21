@@ -74059,23 +74059,6 @@
    "releve": "2026-12-21"
   },
   {
-   "id": "gmaps-opticien-tunis-optic-2000",
-   "source": "web",
-   "metier": "opticien",
-   "nom": "Optic 2000",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": "Tunisia",
-   "adresse": "Ave. Hedi Chaker, Nabeul, Tunisia",
-   "tel": "72287262",
-   "site": null,
-   "horaires": null,
-   "lat": 36.453118,
-   "lon": 10.73623,
-   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJ9XdRDaeZAhMRZQYJzCv3moY",
-   "releve": "2026-12-21"
-  },
-  {
    "id": "gmaps-laboratoire-tunis-laboratoire-d-analyses-medicales-yosr-boudaou",
    "source": "web",
    "metier": "laboratoire",

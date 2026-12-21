@@ -71862,23 +71862,6 @@
    "releve": "2026-12-21"
   },
   {
-   "id": "gmaps-fast-food-tunis-mixmax",
-   "source": "web",
-   "metier": "fast-food",
-   "nom": "MixMax",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": "Tunisia",
-   "adresse": "1 C100e, Monastir 5000, Tunisia",
-   "tel": "73504050",
-   "site": null,
-   "horaires": null,
-   "lat": 35.76994,
-   "lon": 10.819227,
-   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJ91TONrQSAhMR4W36ZQCsyTY",
-   "releve": "2026-12-21"
-  },
-  {
    "id": "gmaps-hotel-tunis-hotel-eden-star-zarzis",
    "source": "web",
    "metier": "hotel",
@@ -71927,23 +71910,6 @@
    "lat": 36.839796,
    "lon": 10.206601,
    "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJp6pW9tw0_RIR_QLxST8W9mI",
-   "releve": "2026-12-21"
-  },
-  {
-   "id": "gmaps-supermarche-tunis-monoprix-monastir",
-   "source": "web",
-   "metier": "supermarche",
-   "nom": "Monoprix Monastir",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": "Tunisia",
-   "adresse": "25 Av. Habib Bourguiba, Monastir 5000, Tunisia",
-   "tel": "80103456",
-   "site": null,
-   "horaires": null,
-   "lat": 35.772433,
-   "lon": 10.830894,
-   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJ5-yl2cwSAhMRi5AOHlW6rvY",
    "releve": "2026-12-21"
   },
   {

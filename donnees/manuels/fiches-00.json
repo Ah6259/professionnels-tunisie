@@ -74997,23 +74997,6 @@
    "releve": "2026-12-21"
   },
   {
-   "id": "gmaps-decoration-tunis-nabli-electrosat",
-   "source": "web",
-   "metier": "decoration",
-   "nom": "Nabli Electrosat",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": "Tunisia",
-   "adresse": "Av. 5 août, Sfax 3002, Tunisia",
-   "tel": "28450499",
-   "site": null,
-   "horaires": null,
-   "lat": 34.745439,
-   "lon": 10.762833,
-   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJ5_uTAtHSARMR1ajT62qFmsg",
-   "releve": "2026-12-21"
-  },
-  {
    "id": "gmaps-mecanicien-tunis-station-de-service-auto-ghawar",
    "source": "web",
    "metier": "mecanicien",

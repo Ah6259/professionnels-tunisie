@@ -73918,23 +73918,6 @@
    "releve": "2026-12-21"
   },
   {
-   "id": "gmaps-cafe-tunis-ci-gusta",
-   "source": "web",
-   "metier": "cafe",
-   "nom": "Ci Gusta !",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": "Tunisia",
-   "adresse": "Av. Mohamed Jmal, Sfax 3062, Tunisia",
-   "tel": "97626925",
-   "site": null,
-   "horaires": null,
-   "lat": 34.770105,
-   "lon": 10.74251,
-   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJo3oQbBDTARMRAx0hKMYWWy8",
-   "releve": "2026-12-21"
-  },
-  {
    "id": "gmaps-cafe-tunis-lorenzia-restaurant",
    "source": "web",
    "metier": "cafe",

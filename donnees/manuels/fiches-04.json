@@ -75859,23 +75859,6 @@
    "releve": "2026-12-21"
   },
   {
-   "id": "gmaps-cafe-tunis-solana-coffee",
-   "source": "web",
-   "metier": "cafe",
-   "nom": "Solana coffee",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": "Tunisia",
-   "adresse": "résidence le rivage bleu, 20 Ave d'Afrique, Ariana, Tunisia",
-   "tel": "52074074",
-   "site": null,
-   "horaires": null,
-   "lat": 36.847476,
-   "lon": 10.178478,
-   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJ3_N8XgA1_RIRvpky60_rH0Q",
-   "releve": "2026-12-21"
-  },
-  {
    "id": "gmaps-epicerie-tunis-alimentation-generale-adel-chaabani",
    "source": "web",
    "metier": "epicerie",
@@ -76162,23 +76145,6 @@
    "lat": 37.267919,
    "lon": 9.855843,
    "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJ-xjQhgAf4xIR2ymwNhjTxjw",
-   "releve": "2026-12-21"
-  },
-  {
-   "id": "gmaps-clinique-tunis-clinique-essouani",
-   "source": "web",
-   "metier": "clinique",
-   "nom": "Clinique Essouani",
-   "nom_ar": null,
-   "gouvernorat": "tunis",
-   "ville": "Tunisia",
-   "adresse": "Monastir, Tunisia",
-   "tel": "73907350",
-   "site": null,
-   "horaires": null,
-   "lat": 35.77595,
-   "lon": 10.817046,
-   "source_url": "https://www.google.com/maps/place/?q=place_id:ChIJPTNxYEttAhMRE-5RubdswOA",
    "releve": "2026-12-21"
   },
   {
