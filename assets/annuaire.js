@@ -733,16 +733,27 @@ document.addEventListener("click", e => {
       const parG = {};
       for (const x of D.s || []) if ((gi < 0 || x[0] === gi) && (mi < 0 || x[1] === mi)) parG[x[0]] = (parG[x[0]] || 0) + x[2];
       let nA = 0; const centres = [];
+      // 21/12/2026 (Ahmed) : les 4 bulles du Grand Tunis se recouvraient (une seule cliquable) : vue large = UNE bulle « Grand Tunis »
+      // dont la fenêtre donne les 4 gouvernorats ; en zoomant (>= 9) chacune reprend sa place.
+      const GT = ["tunis", "ariana", "ben-arous", "la-manouba"], large = !carte.getZoom || carte.getZoom() < 9;
+      const groupes = [];
       for (const k of Object.keys(parG)) {
         const c = D.c && D.c[k], n = parG[k], gg = D.g[k]; if (!c || !L.marker) continue; nA += n; centres.push(c);
+        const enGT = large && GT.includes(gg[0]), g0 = enGT && groupes.find(x => x.gt);
+        if (g0) { g0.n += n; g0.l.push([gg, n]); } else groupes.push({ c: enGT ? [36.806, 10.181] : c, n, l: [[gg, n]], gt: enGT });
+      }
+      for (const x of groupes) {
+        const n = x.n, seul = x.l.length === 1, gg = x.l[0][0], nomFr = seul ? gg[1] : "Grand Tunis", nomAr = seul ? gg[2] : "تونس الكبرى";
         const ic = L.divIcon({ className: "ca-approx", html: `<span>${n > 999 ? Math.round(n / 100) / 10 + "k" : n}</span>`, iconSize: [34, 34], iconAnchor: [-2, 6] });   // décalée à droite du chef-lieu : un point exact ne cache jamais le nombre
-        L.marker(c, { icon: ic, pane: carte.getPane && carte.getPane("approx") ? "approx" : undefined, title: T(`${n} sans position exacte — ${gg[1]}`, `${n} دون موقع دقيق — ${gg[2]}`) }).bindPopup(() => {
+        L.marker(x.c, { icon: ic, pane: carte.getPane && carte.getPane("approx") ? "approx" : undefined, title: T(`${n} sans position exacte — ${nomFr}`, `${n} دون موقع دقيق — ${nomAr}`) }).bindPopup(() => {
           const d = document.createElement("div"); d.className = "ca-bulle";
-          const t = document.createElement("strong"); t.textContent = T(`${n} ${n > 1 ? "fiches" : "fiche"} à ${gg[1]}`, `${n} بطاقة في ${gg[2]}`); d.appendChild(t);
+          const t = document.createElement("strong"); t.textContent = T(`${n} ${n > 1 ? "fiches" : "fiche"} à ${nomFr}`, `${n} بطاقة في ${nomAr}`); d.appendChild(t);
           const sm = document.createElement("small"); sm.textContent = T("Sans position exacte : bulle placée au chef-lieu (approximatif).", "دون موقع دقيق: الفقاعة في مركز الولاية (تقريبي)."); d.appendChild(sm);
           const l = document.createElement("span"); l.className = "ca-liens"; d.appendChild(l);
-          const a = document.createElement("a"); a.href = (C.base || "/") + "?g=" + gg[0] + (m ? "&m=" + encodeURIComponent(m) : "") + "#liste"; a.dataset.bouton = "carte-liste-gouv";
-          a.textContent = T("Voir la liste", "عرض القائمة"); l.appendChild(a); return d; }).addTo(calque);
+          for (const [g1, n1] of x.l) {
+            const a = document.createElement("a"); a.href = (C.base || "/") + "?g=" + g1[0] + (m ? "&m=" + encodeURIComponent(m) : "") + "#liste"; a.dataset.bouton = "carte-liste-gouv";
+            a.textContent = seul ? T("Voir la liste", "عرض القائمة") : T(`${g1[1]} (${n1})`, `${g1[2]} (${n1})`); l.appendChild(a); }
+          return d; }).addTo(calque);
       }
       const TN = [[30.24, 7.52], [37.54, 11.6]];
       if (cadrer) { const tout = vus.map(p => [p[0], p[1]]).concat(centres); if (gi < 0 || !tout.length) carte.fitBounds(TN, { padding: [8, 8] }); else carte.fitBounds(tout, { padding: [28, 28], maxZoom: 14 }); }
@@ -763,7 +774,8 @@ document.addEventListener("click", e => {
         if (selM) D.mid = [...selM.options].filter(o => o.value).sort((x, y) => +x.dataset.i - +y.dataset.i).map(o => o.value);   // data-i = rang dans points.json (liste groupée par catégorie, 20/12)   // ordre des métiers = ordre de points.json (construire.mjs)
         zone.innerHTML = "";
         carte = L.map(zone, { scrollWheelZoom: false, maxZoom: 18, minZoom: 5, maxBounds: [[29.3, 6.3], [38.4, 12.8]], maxBoundsViscosity: .8, zoomSnap: .25 }).setView([34.0, 9.6], 6);
-        if (carte.createPane) { carte.createPane("approx"); carte.getPane("approx").style.zIndex = 350; }   // bulles claires SOUS les points exacts   // 20/12/2026 : cadrée sur la Tunisie
+        if (carte.on) carte.on("zoomend", () => dessiner(false));   // Grand Tunis regroupé ou non selon le zoom
+        if (carte.createPane) { carte.createPane("approx"); carte.getPane("approx").style.zIndex = 450; }   // 21/12 (Ahmed : « en cliquant sur ces bulles rien ne se passe ») : AU-DESSUS du canevas des points (400), sinon il prend le clic ; bulles décalées : les points restent visibles   // 20/12/2026 : cadrée sur la Tunisie
         carte.attributionControl.setPrefix('<a href="https://leafletjs.com" rel="noopener">Leaflet</a>');
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19,
           attribution: '© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>' }).addTo(carte);
