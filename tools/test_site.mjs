@@ -401,6 +401,16 @@ const estNoindex = p => /<meta name="robots" content="noindex/.test(lire(p));
   const reste = pages.filter(p => !DBL.includes(p)).filter(p => { const h = lire(p), t = titreDe(h);
     return !h.includes('<meta http-equiv="content-language" content="fr">') || t.length > 60 || /…/.test(t) || descDe(h).length > 155; });
   check(`autres pages : content-language, titre <= 60 sans « … », description <= 155 (${reste.slice(0, 3).join(", ")})`, !reste.length);
+  // § 77.7 (21/12/2026) : relais vers nos plateformes (tools/relais.json) : chaque plateforme dont l'annuaire a des fiches reçoit
+  // relais/<plateforme>.json, à jour, avec seulement des fiches publiées et joignables, et rien de privé (e-mail, notes)
+  { const RL = existsSync(join(root, "tools/relais.json")) ? JSON.parse(lire("tools/relais.json")) : {}, pb = [];
+    for (const [pf, r] of Object.entries(RL)) { if (pf.startsWith("_")) continue;
+      const voulu = C.metiers.some(m => r.metiers.includes(m.id)), f = join(root, `relais/${pf}.json`);
+      if (!existsSync(f)) { if (voulu && C.id === "professionnels-tunisie") pb.push(`${pf} : relais absent`); continue; }
+      const j = JSON.parse(lire(`relais/${pf}.json`));
+      if (!j.n || j.n !== j.fiches.length) pb.push(`${pf} : nombre faux`);
+      if (j.fiches.some(x => !r.metiers.includes(x.metier) || !(x.tel || x.whatsapp || x.adresse || x.lat) || !x.fiche.startsWith(C.url) || "email" in x || "note" in x)) pb.push(`${pf} : fiche hors règle`); }
+    check(`relais vers nos plateformes (§ 77.7) ${pb.join(", ")}`, !pb.length); }
   // § 73.7 (21/12/2026, défaut lien-pros-langue) : une page arabe ne mène jamais à un AUTRE annuaire en français (recherches ?s= comprises)
   const annu = /href="https:\/\/(?:pros|entreprises|auto-ecoles|avocats|comptables|mariage)\.clicvia\.com\/(?!ar\/)(?:\?|metier\/|gouvernorat\/|")/;
   const arFr = pagesAr.filter(p => annu.test(lire(p).replace(new RegExp(`href="${String(C.url || "-").replace(/[.\/]/g, "\\$&")}`, "g"), "")));
