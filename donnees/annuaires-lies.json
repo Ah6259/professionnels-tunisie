@@ -23,7 +23,7 @@
    "agriculture": 6824,
    "alimentation-generale": 540,
    "centre-appel": 1248,
-   "commerce-divers": 10223,
+   "commerce-divers": 10226,
    "commerce-vetements": 1510,
    "conseil": 7173,
    "cosmetique-parfumerie": 1145,
@@ -33,7 +33,7 @@
    "grossiste": 15689,
    "grossiste-alimentaire": 2680,
    "import-export": 15646,
-   "industrie": 11587,
+   "industrie": 11589,
    "maintenance-industrielle": 1672,
    "materiaux-quincaillerie": 3296,
    "materiel-medical": 1246,
@@ -46,6 +46,6 @@
    "transport-marchandises": 639,
    "travaux-electricite": 1602
   },
-  "total": 110088
+  "total": 110093
  }
 }
