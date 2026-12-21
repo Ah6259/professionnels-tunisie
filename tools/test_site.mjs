@@ -401,6 +401,11 @@ const estNoindex = p => /<meta name="robots" content="noindex/.test(lire(p));
   const reste = pages.filter(p => !DBL.includes(p)).filter(p => { const h = lire(p), t = titreDe(h);
     return !h.includes('<meta http-equiv="content-language" content="fr">') || t.length > 60 || /…/.test(t) || descDe(h).length > 155; });
   check(`autres pages : content-language, titre <= 60 sans « … », description <= 155 (${reste.slice(0, 3).join(", ")})`, !reste.length);
+  // § 73.7 (21/12/2026, défaut lien-pros-langue) : une page arabe ne mène jamais à un AUTRE annuaire en français (recherches ?s= comprises)
+  const annu = /href="https:\/\/(?:pros|entreprises|auto-ecoles|avocats|comptables|mariage)\.clicvia\.com\/(?!ar\/)(?:\?|metier\/|gouvernorat\/|")/;
+  const arFr = pagesAr.filter(p => annu.test(lire(p).replace(new RegExp(`href="${String(C.url || "-").replace(/[.\/]/g, "\\$&")}`, "g"), "")));
+  check(`pages arabes : liens vers nos autres annuaires en arabe (§ 73.7) ${arFr.slice(0, 2).join(", ")}`, !arFr.length
+    && lienLangue("https://entreprises.clicvia.com/?s=a.b", "ar") === "https://entreprises.clicvia.com/ar/?s=a.b");
   check("aucune marque de langue oubliée (\\u2063, <!--LANGUES-…-->) dans les pages", ![...pages, ...pagesAr].some(p => /\u2063|\u2064|<!--LANGUES-/.test(lire(p))));
   // sabotage : l'outil de découpe ne laisse jamais l'autre langue
   check("outil de découpe (tools/langues.mjs) : spans imbriqués, marques et réécriture des liens", (() => {

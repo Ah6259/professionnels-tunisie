@@ -46,7 +46,8 @@ const FR_SOUS_FR = new Set(["documents.clicvia.com"]);
 export function lienLangue(url, l, ici = "") {
   let u;
   try { u = new URL(url); } catch (e) { return url; }
-  if (u.protocol !== "https:" || u.host === ici || u.search) return url;
+  // 21/12/2026 (défaut lien-pros-langue) : une recherche « ?s= » d'un AUTRE annuaire garde sa langue (sa page arabe a les mêmes filtres)
+  if (u.protocol !== "https:" || u.host === ici || (u.search && !ANNUAIRES.has(u.host))) return url;
   const p = u.pathname, a = p.startsWith("/ar/") || p === "/ar", f = p.startsWith("/fr/") || p === "/fr";
   if (FR_SOUS_FR.has(u.host)) {
     if (l === "fr" && !f) u.pathname = "/fr" + (a ? p.slice(3) : p);
