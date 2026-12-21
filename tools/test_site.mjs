@@ -109,7 +109,7 @@ check("au moins une fiche (le relevé OpenStreetMap a fonctionné)", attendues.l
 }
 check("fiches « web » (page publique de l'établissement) et « officiel » (liste d'une administration) : lien, date de relevé et bonne mention de la source sur la fiche",
   manuels.every(f => ["web", "officiel"].includes(f.source) && /^https?:\/\//.test(f.source_url || "") && f.releve && (!contact(f) || sansPageVoulu(f) || (existsSync(join(root, "fiche", f.id, "index.html")) &&
-    lire(`fiche/${f.id}/index.html`).includes(f.source === "web" ? "sa page publique" : "la liste officielle publiée par")))));
+    lire(`fiche/${f.id}/index.html`).includes(f.source === "web" ? (/^https:\/\/www\.google\.com\/maps\//.test(f.source_url) ? "Google Maps</a>" : "sa page publique") : "la liste officielle publiée par")))));   // 21/12/2026 : fiches gmaps-… = « relevées sur Google Maps »
 
 // -- chaque page
 const ldOk = s => [...s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].every(m => { try { JSON.parse(m[1]); return true; } catch { return false; } });
