@@ -30,6 +30,35 @@ runs:
       if: steps.mode.outputs.go == 'oui'
       with:
         path: _site
-    - name: Mise en ligne
+    # 21/12/2026 : deux robots (publier + maj) publiaient en même temps -> « in progress deployment », maj rouge sans faute du site.
+    # On attend la fin d'une publication en cours (13 min au plus), puis un second essai si la mise en ligne échoue quand même.
+    - name: Attendre une publication deja en cours
       if: steps.mode.outputs.go == 'oui'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        for i in $(seq 1 40); do
+          d=$(gh api "repos/${{ github.repository }}/deployments?environment=github-pages&per_page=1" -q '.[0].id' 2>/dev/null || true)
+          e=$(test -n "$d" && gh api "repos/${{ github.repository }}/deployments/$d/statuses?per_page=1" -q '.[0].state' 2>/dev/null || true)
+          case "$e" in in_progress|queued|pending) echo "Une autre publication est en cours ($e), attente 20 s"; sleep 20;; *) echo "Aucune publication en cours"; exit 0;; esac
+        done; echo "Attente terminée (13 min)"
+    - name: Mise en ligne
+      id: deploy1
+      if: steps.mode.outputs.go == 'oui'
+      continue-on-error: true
+      uses: actions/deploy-pages@v4
+    - name: Attendre avant le second essai
+      if: steps.mode.outputs.go == 'oui' && steps.deploy1.outcome == 'failure'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        for i in $(seq 1 40); do
+          d=$(gh api "repos/${{ github.repository }}/deployments?environment=github-pages&per_page=1" -q '.[0].id' 2>/dev/null || true)
+          e=$(test -n "$d" && gh api "repos/${{ github.repository }}/deployments/$d/statuses?per_page=1" -q '.[0].state' 2>/dev/null || true)
+          case "$e" in in_progress|queued|pending) echo "Une autre publication est en cours ($e), attente 20 s"; sleep 20;; *) echo "Aucune publication en cours"; exit 0;; esac
+        done; echo "Attente terminée (13 min)"
+    - name: Mise en ligne (second essai)
+      if: steps.mode.outputs.go == 'oui' && steps.deploy1.outcome == 'failure'
       uses: actions/deploy-pages@v4
