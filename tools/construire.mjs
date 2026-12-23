@@ -54,7 +54,7 @@ export const nomPropre = t => String(t || "").replace(/^[^\p{L}\p{N}]+/u, "").re
 // nom SANS lettre ni chiffre (« #### » du registre) = pas de vrai nom : fiche écartée (13/12/2026, 2 sociétés d'Entreprises)
 for (const f of toutes) { f.nom = nomPropre(f.nom); if (f.nom_ar) f.nom_ar = nomPropre(f.nom_ar) || undefined; }
 // doublons : même identifiant, ou même nom (sans accents ni casse) à moins de 300 m (point et bâtiment du même lieu dans OSM)
-const vus = new Set(), gardees = [];
+const vus = new Set(), gardees = [], fusions = {};   // fusions : id de la fiche fusionnée -> id de la fiche gardée (lu par test_site, 23/12/2026)
 const nomN = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9؀-ۿ]+/g, " ").trim();
 const distM = (a, b) => Math.hypot((a.lat - b.lat) * 111000, (a.lon - b.lon) * 111000 * Math.cos(a.lat * Math.PI / 180));
 // 11/12/2026 : fiches rangées par nom (avant : chaque fiche comparée à TOUTES les gardées = n² ; 107 000 sociétés d'Entreprises = des heures)
@@ -63,7 +63,7 @@ for (const f of toutes) {
   if (vus.has(f.id) || !f.nom) continue;
   const n0 = nomN(f.nom);
   const double = f.lat ? (parNom.get(n0) || []).find(g => g.lat && distM(g, f) < 300) : null;
-  if (double) { for (const k of ["tel", "site", "horaires", "adresse", "ville", "nom_ar"]) if (!double[k] && f[k]) double[k] = f[k];
+  if (double) { fusions[f.id] = double.id; for (const k of ["tel", "site", "horaires", "adresse", "ville", "nom_ar"]) if (!double[k] && f[k]) double[k] = f[k];
     // § 82.9 : le jumeau garde l'adresse EXACTE si la sienne n'est qu'une ville (sinon aucun des deux n'aurait de page)
     const lieux = x => [x.ville, ...(G[x.gouvernorat] || []).slice(1)];
     if (f.adresse && !adresseExacte(double.adresse, lieux(double)) && adresseExacte(f.adresse, lieux(f))) double.adresse = f.adresse;
@@ -1134,6 +1134,7 @@ const lignesSm = Object.keys(pages).filter(DANS_PLAN).flatMap(p => { const j = d
   const alt = `<xhtml:link rel="alternate" hreflang="fr" href="${URL_SITE}${p}"/><xhtml:link rel="alternate" hreflang="ar" href="${URL_SITE}ar/${p}"/><xhtml:link rel="alternate" hreflang="x-default" href="${URL_SITE}${p}"/>`;
   return [`  <url><loc>${URL_SITE}${p}</loc><lastmod>${j}</lastmod>${alt}</url>`, `  <url><loc>${URL_SITE}ar/${p}</loc><lastmod>${j}</lastmod>${alt}</url>`]; });
 mkdirSync(join(root, "donnees"), { recursive: true });
+writeFileSync(join(root, "donnees", "fusions.json"), JSON.stringify(Object.fromEntries(Object.entries(fusions).sort())) + "\n", "utf8");
 writeFileSync(join(root, "donnees", "lastmod.json"), JSON.stringify(NOUV_LM) + "\n", "utf8");
 writeFileSync(join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

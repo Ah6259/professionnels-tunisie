@@ -107,9 +107,13 @@ check("au moins une fiche (le relevé OpenStreetMap a fonctionné)", attendues.l
   const vides = fichesPages.filter(p => { const h = lire(p); return !/href="tel:\+216/.test(h) && !/wa\.me\/216/.test(h) && !/<dt><span data-l="fr">Adresse<\/span>/.test(h) && !/badge pro/.test(h); });
   check(`aucune fiche vide : chaque fiche publiée a un téléphone, un WhatsApp ou une adresse (règle d'Ahmed)${vides.length ? " — " + vides.slice(0, 3).join(", ") : ""}`, !vides.length);
 }
-check("fiches « web » (page publique de l'établissement) et « officiel » (liste d'une administration) : lien, date de relevé et bonne mention de la source sur la fiche",
-  manuels.every(f => ["web", "officiel"].includes(f.source) && /^https?:\/\//.test(f.source_url || "") && f.releve && (!contact(f) || sansPageVoulu(f) || (existsSync(join(root, "fiche", f.id, "index.html")) &&
-    lire(`fiche/${f.id}/index.html`).includes(f.source === "web" ? (/^https:\/\/www\.google\.com\/maps\//.test(f.source_url) ? "Google Maps</a>" : "sa page publique") : "la liste officielle publiée par")))));   // 21/12/2026 : fiches gmaps-… = « relevées sur Google Maps »
+// 23/12/2026 : fiche fusionnée avec son jumeau à moins de 300 m (ex. hôtel Google Maps + même hôtel OpenStreetMap) = une seule page, celle du jumeau
+const FUSIONS = existsSync(join(root, "donnees", "fusions.json")) ? JSON.parse(lire("donnees/fusions.json")) : {};
+{ const perdues = Object.entries(FUSIONS).filter(([id, g]) => manuels.some(f => f.id === id && contact(f) && !sansPageVoulu(f)) && !existsSync(join(root, "fiche", g, "index.html")));
+  check(`fiche fusionnée avec son jumeau : le jumeau a bien sa page (sinon le lieu disparaîtrait en silence)${perdues.length ? " — " + perdues.slice(0, 3).map(e => e.join(" -> ")).join(", ") : ""}`, !perdues.length); }
+{ const fauxSrc = manuels.filter(f => !(["web", "officiel"].includes(f.source) && /^https?:\/\//.test(f.source_url || "") && f.releve && (!contact(f) || sansPageVoulu(f) || FUSIONS[f.id] || (existsSync(join(root, "fiche", f.id, "index.html")) &&
+    lire(`fiche/${f.id}/index.html`).includes(f.source === "web" ? (/^https:\/\/www\.google\.com\/maps\//.test(f.source_url) ? "Google Maps</a>" : "sa page publique") : "la liste officielle publiée par")))));   // 23/12/2026 : le test NOMME les fiches fautives (avant : ÉCHEC sans nom = 2e construction de 10 min)
+check(`fiches « web » (page publique de l'établissement) et « officiel » (liste d'une administration) : lien, date de relevé et bonne mention de la source sur la fiche${fauxSrc.length ? " — " + fauxSrc.slice(0, 3).map(f => f.id).join(", ") : ""}`, !fauxSrc.length); }   // 21/12/2026 : fiches gmaps-… = « relevées sur Google Maps »
 
 // -- chaque page
 const ldOk = s => [...s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].every(m => { try { JSON.parse(m[1]); return true; } catch { return false; } });
