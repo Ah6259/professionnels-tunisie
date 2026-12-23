@@ -53095,34 +53095,6 @@
    }
   },
   {
-   "id": "off-innorpi-579f42b5",
-   "source": "officiel",
-   "metier": "patisserie",
-   "nom": "CONFISERIE TRIKI LE MOULIN",
-   "nom_ar": "شركة حلويات التريكي الناعورة",
-   "gouvernorat": "sfax",
-   "ville": "Sfax",
-   "adresse": "طريق قابس كلم 3 صفاقس",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "specialites": [
-    "صنع وتعليب وبيع الحلويات والشكلاطة وما شابهها"
-   ],
-   "source_url": "https://catalog.data.gov.tn/dataset/tn-persones-morales",
-   "releve": "12/12/2026",
-   "source_court": {
-    "fr": "registre du commerce (INNORPI / RNE, 2016)",
-    "ar": "السجل التجاري (2016)"
-   },
-   "source_nom": {
-    "fr": "l'INNORPI / RNE (registre du commerce, données 2016)",
-    "ar": "المعهد الوطني للمواصفات والملكية الصناعية / السجل الوطني للمؤسسات (بيانات 2016)"
-   }
-  },
-  {
    "id": "off-innorpi-96007a29",
    "source": "officiel",
    "metier": "informatique",
