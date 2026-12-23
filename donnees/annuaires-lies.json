@@ -1,24 +1,25 @@
 {
  "https://avocats.clicvia.com/": {
-  "maj": "2026-12-22",
+  "maj": "2026-12-23",
   "metiers": {
    "avocat": 9351,
+   "expert-judiciaire": 1205,
    "huissier": 967,
    "notaire": 1114,
    "traducteur": 524
   },
-  "total": 11956
+  "total": 13161
  },
  "https://comptables.clicvia.com/": {
-  "maj": "2026-12-22",
+  "maj": "2026-12-23",
   "metiers": {
-   "comptable": 1950,
+   "comptable": 1948,
    "conseiller-fiscal": 8
   },
-  "total": 1958
+  "total": 1956
  },
  "https://entreprises.clicvia.com/": {
-  "maj": "2026-12-22",
+  "maj": "2026-12-23",
   "metiers": {
    "agriculture": 6824,
    "alimentation-generale": 540,
