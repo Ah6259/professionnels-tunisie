@@ -1,19 +1,19 @@
 {
-"maj": "2026-12-23",
+"maj": "2026-12-24",
 "source": "© les contributeurs d'OpenStreetMap (ODbL)",
 "candidats": [
 {
 "osm": "amenity=cafe",
-"lieux": 3275,
+"lieux": 3272,
 "joignables": 74,
-"publiables": 356,
+"publiables": 355,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
 },
 {
 "osm": "amenity=restaurant",
-"lieux": 1716,
+"lieux": 1711,
 "joignables": 167,
 "publiables": 315,
 "deja": true,
@@ -22,7 +22,7 @@
 },
 {
 "osm": "amenity=pharmacy",
-"lieux": 820,
+"lieux": 819,
 "joignables": 196,
 "publiables": 246,
 "deja": true,
@@ -30,17 +30,8 @@
 "pas_un_metier": false
 },
 {
-"osm": "shop=convenience",
-"lieux": 1076,
-"joignables": 60,
-"publiables": 212,
-"deja": true,
-"sante": false,
-"pas_un_metier": false
-},
-{
 "osm": "amenity=bank",
-"lieux": 1179,
+"lieux": 1178,
 "joignables": 107,
 "publiables": 202,
 "deja": true,
@@ -49,9 +40,18 @@
 },
 {
 "osm": "healthcare=pharmacy",
-"lieux": 565,
-"joignables": 171,
-"publiables": 200,
+"lieux": 555,
+"joignables": 170,
+"publiables": 199,
+"deja": true,
+"sante": false,
+"pas_un_metier": false
+},
+{
+"osm": "shop=convenience",
+"lieux": 983,
+"joignables": 7,
+"publiables": 139,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
@@ -75,19 +75,10 @@
 "pas_un_metier": true
 },
 {
-"osm": "shop=supermarket",
-"lieux": 681,
-"joignables": 65,
-"publiables": 111,
-"deja": true,
-"sante": false,
-"pas_un_metier": false
-},
-{
 "osm": "shop=clothes",
-"lieux": 759,
+"lieux": 753,
 "joignables": 17,
-"publiables": 98,
+"publiables": 97,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
@@ -102,6 +93,15 @@
 "pas_un_metier": true
 },
 {
+"osm": "shop=supermarket",
+"lieux": 633,
+"joignables": 34,
+"publiables": 73,
+"deja": true,
+"sante": false,
+"pas_un_metier": false
+},
+{
 "osm": "office=company",
 "lieux": 233,
 "joignables": 52,
@@ -112,7 +112,7 @@
 },
 {
 "osm": "amenity=fuel",
-"lieux": 809,
+"lieux": 810,
 "joignables": 40,
 "publiables": 63,
 "deja": true,
@@ -130,9 +130,9 @@
 },
 {
 "osm": "healthcare=hospital",
-"lieux": 176,
-"joignables": 44,
-"publiables": 54,
+"lieux": 172,
+"joignables": 43,
+"publiables": 53,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
@@ -148,7 +148,7 @@
 },
 {
 "osm": "shop=hairdresser",
-"lieux": 472,
+"lieux": 469,
 "joignables": 11,
 "publiables": 48,
 "deja": true,
@@ -175,16 +175,16 @@
 },
 {
 "osm": "shop=computer",
-"lieux": 102,
+"lieux": 100,
 "joignables": 24,
-"publiables": 37,
+"publiables": 36,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
 },
 {
 "osm": "healthcare=clinic",
-"lieux": 110,
+"lieux": 107,
 "joignables": 18,
 "publiables": 33,
 "deja": true,
@@ -193,7 +193,7 @@
 },
 {
 "osm": "shop=books",
-"lieux": 213,
+"lieux": 210,
 "joignables": 9,
 "publiables": 32,
 "deja": true,
@@ -202,7 +202,7 @@
 },
 {
 "osm": "shop=bakery",
-"lieux": 468,
+"lieux": 466,
 "joignables": 11,
 "publiables": 31,
 "deja": true,
@@ -211,16 +211,16 @@
 },
 {
 "osm": "shop=pastry",
-"lieux": 186,
-"joignables": 15,
-"publiables": 31,
+"lieux": 181,
+"joignables": 13,
+"publiables": 30,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
 },
 {
 "osm": "healthcare=doctor",
-"lieux": 97,
+"lieux": 96,
 "joignables": 17,
 "publiables": 27,
 "deja": true,
@@ -228,28 +228,19 @@
 "pas_un_metier": false
 },
 {
+"osm": "shop=furniture",
+"lieux": 131,
+"joignables": 11,
+"publiables": 26,
+"deja": true,
+"sante": false,
+"pas_un_metier": false
+},
+{
 "osm": "shop=car_repair",
-"lieux": 293,
+"lieux": 291,
 "joignables": 11,
 "publiables": 25,
-"deja": true,
-"sante": false,
-"pas_un_metier": false
-},
-{
-"osm": "shop=furniture",
-"lieux": 129,
-"joignables": 9,
-"publiables": 24,
-"deja": true,
-"sante": false,
-"pas_un_metier": false
-},
-{
-"osm": "healthcare=dentist",
-"lieux": 47,
-"joignables": 19,
-"publiables": 23,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
@@ -258,6 +249,15 @@
 "osm": "shop=travel_agency",
 "lieux": 96,
 "joignables": 14,
+"publiables": 21,
+"deja": true,
+"sante": false,
+"pas_un_metier": false
+},
+{
+"osm": "healthcare=dentist",
+"lieux": 45,
+"joignables": 17,
 "publiables": 21,
 "deja": true,
 "sante": false,
@@ -300,15 +300,6 @@
 "pas_un_metier": false
 },
 {
-"osm": "shop=optician",
-"lieux": 74,
-"joignables": 10,
-"publiables": 19,
-"deja": true,
-"sante": false,
-"pas_un_metier": false
-},
-{
 "osm": "amenity=veterinary",
 "lieux": 32,
 "joignables": 19,
@@ -327,6 +318,15 @@
 "pas_un_metier": false
 },
 {
+"osm": "shop=optician",
+"lieux": 73,
+"joignables": 10,
+"publiables": 18,
+"deja": true,
+"sante": false,
+"pas_un_metier": false
+},
+{
 "osm": "office=ngo",
 "lieux": 38,
 "joignables": 10,
@@ -334,15 +334,6 @@
 "deja": false,
 "sante": false,
 "pas_un_metier": true
-},
-{
-"osm": "shop=mobile_phone",
-"lieux": 121,
-"joignables": 8,
-"publiables": 17,
-"deja": true,
-"sante": false,
-"pas_un_metier": false
 },
 {
 "osm": "shop=car",
@@ -357,6 +348,15 @@
 "osm": "shop=tobacco",
 "lieux": 280,
 "joignables": 1,
+"publiables": 16,
+"deja": true,
+"sante": false,
+"pas_un_metier": false
+},
+{
+"osm": "shop=mobile_phone",
+"lieux": 118,
+"joignables": 7,
 "publiables": 16,
 "deja": true,
 "sante": false,
@@ -481,7 +481,7 @@
 },
 {
 "osm": "shop=greengrocer",
-"lieux": 191,
+"lieux": 190,
 "joignables": 1,
 "publiables": 9,
 "deja": true,
@@ -588,15 +588,6 @@
 "pas_un_metier": false
 },
 {
-"osm": "shop=houseware",
-"lieux": 32,
-"joignables": 4,
-"publiables": 7,
-"deja": true,
-"sante": false,
-"pas_un_metier": false
-},
-{
 "osm": "shop=wholesale",
 "lieux": 31,
 "joignables": 1,
@@ -625,7 +616,7 @@
 },
 {
 "osm": "shop=electrical",
-"lieux": 19,
+"lieux": 18,
 "joignables": 3,
 "publiables": 7,
 "deja": true,
@@ -651,6 +642,15 @@
 "pas_un_metier": false
 },
 {
+"osm": "shop=houseware",
+"lieux": 31,
+"joignables": 3,
+"publiables": 6,
+"deja": true,
+"sante": false,
+"pas_un_metier": false
+},
+{
 "osm": "shop=repair",
 "lieux": 23,
 "joignables": 0,
@@ -661,7 +661,7 @@
 },
 {
 "osm": "shop=sports",
-"lieux": 23,
+"lieux": 22,
 "joignables": 2,
 "publiables": 6,
 "deja": true,
@@ -732,6 +732,15 @@
 "pas_un_metier": false
 },
 {
+"osm": "amenity=prep_school",
+"lieux": 19,
+"joignables": 0,
+"publiables": 5,
+"deja": true,
+"sante": false,
+"pas_un_metier": false
+},
+{
 "osm": "shop=toys",
 "lieux": 18,
 "joignables": 2,
@@ -746,15 +755,6 @@
 "joignables": 4,
 "publiables": 5,
 "deja": false,
-"sante": false,
-"pas_un_metier": false
-},
-{
-"osm": "amenity=prep_school",
-"lieux": 15,
-"joignables": 0,
-"publiables": 5,
-"deja": true,
 "sante": false,
 "pas_un_metier": false
 },
@@ -868,7 +868,7 @@
 },
 {
 "osm": "shop=laundry",
-"lieux": 26,
+"lieux": 25,
 "joignables": 2,
 "publiables": 4,
 "deja": true,
@@ -931,7 +931,7 @@
 },
 {
 "osm": "shop=seafood",
-"lieux": 54,
+"lieux": 53,
 "joignables": 0,
 "publiables": 3,
 "deja": true,
@@ -958,7 +958,7 @@
 },
 {
 "osm": "shop=spices",
-"lieux": 41,
+"lieux": 39,
 "joignables": 0,
 "publiables": 3,
 "deja": true,
@@ -1002,18 +1002,18 @@
 "pas_un_metier": false
 },
 {
-"osm": "shop=nuts",
-"lieux": 15,
-"joignables": 0,
+"osm": "shop=art",
+"lieux": 11,
+"joignables": 3,
 "publiables": 3,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
 },
 {
-"osm": "shop=art",
+"osm": "shop=nuts",
 "lieux": 11,
-"joignables": 3,
+"joignables": 0,
 "publiables": 3,
 "deja": true,
 "sante": false,
@@ -1092,6 +1092,15 @@
 "pas_un_metier": false
 },
 {
+"osm": "shop=bed",
+"lieux": 6,
+"joignables": 3,
+"publiables": 3,
+"deja": true,
+"sante": false,
+"pas_un_metier": false
+},
+{
 "osm": "shop=vacuum_cleaner",
 "lieux": 6,
 "joignables": 0,
@@ -1138,7 +1147,7 @@
 },
 {
 "osm": "shop=variety_store",
-"lieux": 33,
+"lieux": 31,
 "joignables": 0,
 "publiables": 2,
 "deja": true,
@@ -1353,15 +1362,6 @@
 "pas_un_metier": false
 },
 {
-"osm": "shop=trade",
-"lieux": 27,
-"joignables": 1,
-"publiables": 0,
-"deja": true,
-"sante": false,
-"pas_un_metier": false
-},
-{
 "osm": "shop=motorcycle_repair",
 "lieux": 17,
 "joignables": 1,
@@ -1446,15 +1446,6 @@
 "osm": "shop=shoe_repair",
 "lieux": 10,
 "joignables": 0,
-"publiables": 1,
-"deja": true,
-"sante": false,
-"pas_un_metier": false
-},
-{
-"osm": "shop=tiles",
-"lieux": 9,
-"joignables": 1,
 "publiables": 1,
 "deja": true,
 "sante": false,
@@ -1821,6 +1812,15 @@
 "pas_un_metier": false
 },
 {
+"osm": "shop=trade",
+"lieux": 26,
+"joignables": 0,
+"publiables": 0,
+"deja": true,
+"sante": false,
+"pas_un_metier": false
+},
+{
 "osm": "amenity=events_venue",
 "lieux": 24,
 "joignables": 0,
@@ -1830,20 +1830,20 @@
 "pas_un_metier": false
 },
 {
-"osm": "shop=doors",
-"lieux": 16,
-"joignables": 0,
-"publiables": 0,
-"deja": false,
-"sante": false,
-"pas_un_metier": false
-},
-{
 "osm": "amenity=vehicle_inspection",
 "lieux": 15,
 "joignables": 0,
 "publiables": 0,
 "deja": true,
+"sante": false,
+"pas_un_metier": false
+},
+{
+"osm": "shop=doors",
+"lieux": 15,
+"joignables": 0,
+"publiables": 0,
+"deja": false,
 "sante": false,
 "pas_un_metier": false
 },
@@ -1871,15 +1871,6 @@
 "joignables": 0,
 "publiables": 0,
 "deja": true,
-"sante": false,
-"pas_un_metier": false
-},
-{
-"osm": "shop=water",
-"lieux": 9,
-"joignables": 0,
-"publiables": 0,
-"deja": false,
 "sante": false,
 "pas_un_metier": false
 },
@@ -1916,6 +1907,24 @@
 "joignables": 0,
 "publiables": 0,
 "deja": true,
+"sante": false,
+"pas_un_metier": false
+},
+{
+"osm": "shop=tiles",
+"lieux": 8,
+"joignables": 0,
+"publiables": 0,
+"deja": true,
+"sante": false,
+"pas_un_metier": false
+},
+{
+"osm": "shop=water",
+"lieux": 8,
+"joignables": 0,
+"publiables": 0,
+"deja": false,
 "sante": false,
 "pas_un_metier": false
 },
@@ -2087,15 +2096,6 @@
 "joignables": 0,
 "publiables": 0,
 "deja": false,
-"sante": false,
-"pas_un_metier": false
-},
-{
-"osm": "shop=bed",
-"lieux": 3,
-"joignables": 0,
-"publiables": 0,
-"deja": true,
 "sante": false,
 "pas_un_metier": false
 },
