@@ -31591,30 +31591,6 @@
    ]
   },
   {
-   "id": "off-cnam-pharmacie-sfax-8548ceb2",
-   "source": "officiel",
-   "metier": "pharmacie",
-   "nom": "Pharmacie Yassine Mseddi",
-   "nom_ar": null,
-   "gouvernorat": "sfax",
-   "ville": "Ramla - Kerkennah",
-   "adresse": "Av Habib Bourguiba 3070 Ramla - Kerkennah",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "source_url": "https://catalog.data.gov.tn/dataset/liste-des-prestataires-de-soins-conventionnes",
-   "releve": "11/12/2026",
-   "source_nom": {
-    "fr": "la CNAM (prestataires conventionnés, données ouvertes publiées en 2023)",
-    "ar": "الصندوق الوطني للتأمين على المرض (مقدمو الخدمات الصحية المتعاقدون، بيانات مفتوحة 2023)"
-   },
-   "specialites": [
-    "Pharmacien d'officine de nuit"
-   ]
-  },
-  {
    "id": "off-cnam-pharmacie-monastir-8f3ecb7d",
    "source": "officiel",
    "metier": "pharmacie",

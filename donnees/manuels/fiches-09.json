@@ -21304,30 +21304,6 @@
    ]
   },
   {
-   "id": "off-cnam-dentiste-sfax-75057167",
-   "source": "officiel",
-   "metier": "dentiste",
-   "nom": "Dr Mohamed Zouari",
-   "nom_ar": null,
-   "gouvernorat": "sfax",
-   "ville": "Caid M'Hamed",
-   "adresse": "Rt Teniour Kl 2 Mkz Becha Immeuble Turki 2Eme Etage 3039 Caid M'Hamed",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "source_url": "https://catalog.data.gov.tn/dataset/liste-des-prestataires-de-soins-conventionnes",
-   "releve": "11/12/2026",
-   "source_nom": {
-    "fr": "la CNAM (prestataires conventionnés, données ouvertes publiées en 2023)",
-    "ar": "الصندوق الوطني للتأمين على المرض (مقدمو الخدمات الصحية المتعاقدون، بيانات مفتوحة 2023)"
-   },
-   "specialites": [
-    "Medecin dentiste"
-   ]
-  },
-  {
    "id": "off-cnam-medecin-tunis-440a1607",
    "source": "officiel",
    "metier": "medecin",

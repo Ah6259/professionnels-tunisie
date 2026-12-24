@@ -30633,30 +30633,6 @@
    ]
   },
   {
-   "id": "off-cnam-pharmacie-sfax-de7161f2",
-   "source": "officiel",
-   "metier": "pharmacie",
-   "nom": "Pharmacie Mohamed Faouzi Koubaa",
-   "nom_ar": null,
-   "gouvernorat": "sfax",
-   "ville": "Sfax B Diwan",
-   "adresse": "36 Av. M'Hamed Hedi Khefacha Pharmacie 3000 Sfax B Diwan",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "source_url": "https://catalog.data.gov.tn/dataset/liste-des-prestataires-de-soins-conventionnes",
-   "releve": "11/12/2026",
-   "source_nom": {
-    "fr": "la CNAM (prestataires conventionnés, données ouvertes publiées en 2023)",
-    "ar": "الصندوق الوطني للتأمين على المرض (مقدمو الخدمات الصحية المتعاقدون، بيانات مفتوحة 2023)"
-   },
-   "specialites": [
-    "Pharmacien d'officine de jour"
-   ]
-  },
-  {
    "id": "off-cnam-pharmacie-mahdia-8a15f203",
    "source": "officiel",
    "metier": "pharmacie",

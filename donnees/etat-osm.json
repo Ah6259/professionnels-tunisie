@@ -4,23 +4,8 @@
   "reussi": "2026-12-24"
  },
  "releve": {
-  "morceaux_en_echec": [
-   "TN-13",
-   "TN-41",
-   "TN-42",
-   "TN-43",
-   "TN-51",
-   "TN-52",
-   "TN-53",
-   "TN-61",
-   "TN-71",
-   "TN-72",
-   "TN-73",
-   "TN-81",
-   "TN-82",
-   "TN-83"
-  ],
-  "panne_depuis": "2026-12-10",
-  "reussi": "2026-12-10"
+  "morceaux_en_echec": null,
+  "panne_depuis": null,
+  "reussi": "2026-12-24"
  }
 }

@@ -29208,30 +29208,6 @@
    ]
   },
   {
-   "id": "off-cnam-pharmacie-sfax-4e00b490",
-   "source": "officiel",
-   "metier": "pharmacie",
-   "nom": "Pharmacie Ahmed Fendri",
-   "nom_ar": null,
-   "gouvernorat": "sfax",
-   "ville": "Merkez Chihia",
-   "adresse": "Rte Teniour Km 9 3041 Merkez Chihia",
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": null,
-   "lon": null,
-   "source_url": "https://catalog.data.gov.tn/dataset/liste-des-prestataires-de-soins-conventionnes",
-   "releve": "11/12/2026",
-   "source_nom": {
-    "fr": "la CNAM (prestataires conventionnés, données ouvertes publiées en 2023)",
-    "ar": "الصندوق الوطني للتأمين على المرض (مقدمو الخدمات الصحية المتعاقدون، بيانات مفتوحة 2023)"
-   },
-   "specialites": [
-    "Pharmacien d'officine de jour"
-   ]
-  },
-  {
    "id": "off-cnam-pharmacie-bizerte-115a643f",
    "source": "officiel",
    "metier": "pharmacie",
