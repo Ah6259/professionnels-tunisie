@@ -37394,6 +37394,23 @@
    "annuaire": "mariage-tunisie"
   },
   {
+   "id": "ma-osm-n7814962466",
+   "source": "osm",
+   "metier": "salle-des-fetes",
+   "nom": "Salle Des Fêtes Honeymoon",
+   "nom_ar": null,
+   "gouvernorat": "mahdia",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 35.48087,
+   "lon": 11.052855,
+   "osm": "https://www.openstreetmap.org/node/7814962466",
+   "annuaire": "mariage-tunisie"
+  },
+  {
    "id": "ma-osm-w126194367",
    "source": "osm",
    "metier": "traiteur",

@@ -22503,6 +22503,22 @@
    "osm": "https://www.openstreetmap.org/relation/7831528"
   },
   {
+   "id": "osm-w123224328",
+   "source": "osm",
+   "metier": "hotel",
+   "nom": "Hôtel Medi Sea",
+   "nom_ar": null,
+   "gouvernorat": "ben-arous",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 36.716148,
+   "lon": 10.419234,
+   "osm": "https://www.openstreetmap.org/way/123224328"
+  },
+  {
    "id": "osm-w123224332",
    "source": "osm",
    "metier": "hotel",
@@ -108014,22 +108030,6 @@
    "lat": 36.36091,
    "lon": 10.530018,
    "osm": "https://www.openstreetmap.org/way/159758150"
-  },
-  {
-   "id": "osm-w123224328",
-   "source": "osm",
-   "metier": "hotel",
-   "nom": "Hôtel Medi Sea",
-   "nom_ar": null,
-   "gouvernorat": "nabeul",
-   "ville": null,
-   "adresse": null,
-   "tel": null,
-   "site": null,
-   "horaires": null,
-   "lat": 36.716148,
-   "lon": 10.419234,
-   "osm": "https://www.openstreetmap.org/way/123224328"
   },
   {
    "id": "osm-w128935520",
