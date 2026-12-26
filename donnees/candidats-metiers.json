@@ -1,5 +1,5 @@
 {
-"maj": "2026-12-25",
+"maj": "2026-12-26",
 "source": "© les contributeurs d'OpenStreetMap (ODbL)",
 "candidats": [
 {
@@ -103,16 +103,16 @@
 },
 {
 "osm": "office=company",
-"lieux": 233,
-"joignables": 52,
-"publiables": 72,
+"lieux": 234,
+"joignables": 53,
+"publiables": 73,
 "deja": false,
 "sante": false,
 "pas_un_metier": true
 },
 {
 "osm": "amenity=fuel",
-"lieux": 810,
+"lieux": 811,
 "joignables": 40,
 "publiables": 63,
 "deja": true,
