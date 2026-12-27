@@ -32458,7 +32458,7 @@
    "ville": "La Soukra",
    "adresse": "54, AVE MOSQUEE ERRAOUDHA, 2036 LA SOUKRA",
    "tel": "70680191",
-   "site": "http://www.khrouf..com",
+   "site": null,
    "horaires": null,
    "lat": null,
    "lon": null,
@@ -32468,7 +32468,7 @@
     "Industries mécaniques et métallurgiques"
    ],
    "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
-   "releve": "12/12/2026",
+   "releve": "27/12/2026",
    "source_court": {
     "fr": "annuaire des entreprises industrielles (APII)",
     "ar": "دليل المؤسسات الصناعية (APII)"

@@ -31837,7 +31837,7 @@
    "ville": "Fouchana",
    "adresse": "RUE DE SOUSSE, LOT N°97 Z.I. M'GHIRA II, 2082 FOUCHANA",
    "tel": "79408547",
-   "site": "http://www.soteb.com",
+   "site": null,
    "horaires": null,
    "lat": null,
    "lon": null,
@@ -31847,7 +31847,7 @@
     "Industries du bois, du liège et de l'ameublement"
    ],
    "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
-   "releve": "12/12/2026",
+   "releve": "27/12/2026",
    "source_court": {
     "fr": "annuaire des entreprises industrielles (APII)",
     "ar": "دليل المؤسسات الصناعية (APII)"

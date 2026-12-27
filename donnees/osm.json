@@ -223633,7 +223633,7 @@
    "id": "osm-w333679538",
    "source": "osm",
    "metier": "pharmacie",
-   "nom": "PHARMACIE TAHER CHAOUCH",
+   "nom": "Pharmacie Taher Chaouch",
    "nom_ar": "صيدلية طاهر شاوش",
    "gouvernorat": "tunis",
    "ville": "Tunis",
@@ -223644,7 +223644,7 @@
    "lat": 36.816575,
    "lon": 10.180856,
    "osm": "https://www.openstreetmap.org/way/333679538",
-   "etiq": "healthcare:speciality=vaccination;rapid_testing;orthopedics;medical_supplies;diagnostics;diabetes_care;counselling operator=Pharmacie Taher Chaouch"
+   "etiq": "operator=Pharmacie Taher Chaouch"
   },
   {
    "id": "osm-n5212977029",

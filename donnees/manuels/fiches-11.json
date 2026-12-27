@@ -33362,7 +33362,7 @@
    "ville": "Fouchana",
    "adresse": "LOT N° 21, RUE FOUCHANA, Z.I. M'GHIRA I, 2082 FOUCHANA",
    "tel": "71409191",
-   "site": "http://www.amg.com.tn",
+   "site": null,
    "horaires": null,
    "lat": null,
    "lon": null,
@@ -33372,7 +33372,7 @@
     "Industries du bois, du liège et de l'ameublement"
    ],
    "source_url": "https://www.tunisieindustrie.nat.tn/fr/dbi.asp",
-   "releve": "12/12/2026",
+   "releve": "27/12/2026",
    "source_court": {
     "fr": "annuaire des entreprises industrielles (APII)",
     "ar": "دليل المؤسسات الصناعية (APII)"
