@@ -166164,8 +166164,8 @@
    "tel": null,
    "site": null,
    "horaires": null,
-   "lat": 35.71931,
-   "lon": 10.565095,
+   "lat": 35.719363,
+   "lon": 10.565197,
    "osm": "https://www.openstreetmap.org/node/1196137831"
   },
   {
@@ -174832,22 +174832,6 @@
    "lon": 10.588613,
    "osm": "https://www.openstreetmap.org/node/9547537256",
    "etiq": "shop=electrical"
-  },
-  {
-   "id": "osm-w100439291",
-   "source": "osm",
-   "metier": "hotel",
-   "nom": "Tej Marhaba",
-   "nom_ar": null,
-   "gouvernorat": "sousse",
-   "ville": null,
-   "adresse": null,
-   "tel": null,
-   "site": "https://www.hotelscombined.fr/Hotel/Tej_Marhaba_Hotel_Sousse.htm",
-   "horaires": null,
-   "lat": 35.841239,
-   "lon": 10.626245,
-   "osm": "https://www.openstreetmap.org/way/100439291"
   },
   {
    "id": "osm-n3268621931",
