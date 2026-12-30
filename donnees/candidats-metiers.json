@@ -1,5 +1,5 @@
 {
-"maj": "2026-12-29",
+"maj": "2026-12-30",
 "source": "© les contributeurs d'OpenStreetMap (ODbL)",
 "candidats": [
 {
@@ -76,9 +76,9 @@
 },
 {
 "osm": "shop=supermarket",
-"lieux": 679,
-"joignables": 65,
-"publiables": 111,
+"lieux": 680,
+"joignables": 66,
+"publiables": 112,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
