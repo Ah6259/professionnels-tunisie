@@ -1,5 +1,5 @@
 {
-"maj": "2026-12-30",
+"maj": "2026-12-31",
 "source": "© les contributeurs d'OpenStreetMap (ODbL)",
 "candidats": [
 {
@@ -76,9 +76,9 @@
 },
 {
 "osm": "shop=supermarket",
-"lieux": 680,
-"joignables": 66,
-"publiables": 112,
+"lieux": 679,
+"joignables": 65,
+"publiables": 111,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
@@ -139,9 +139,9 @@
 },
 {
 "osm": "amenity=dentist",
-"lieux": 124,
-"joignables": 44,
-"publiables": 49,
+"lieux": 125,
+"joignables": 45,
+"publiables": 50,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
@@ -247,9 +247,9 @@
 },
 {
 "osm": "healthcare=dentist",
-"lieux": 47,
-"joignables": 19,
-"publiables": 23,
+"lieux": 48,
+"joignables": 20,
+"publiables": 24,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
@@ -1768,6 +1768,15 @@
 },
 {
 "osm": "shop=construction",
+"lieux": 1,
+"joignables": 1,
+"publiables": 1,
+"deja": false,
+"sante": false,
+"pas_un_metier": false
+},
+{
+"osm": "shop=honey",
 "lieux": 1,
 "joignables": 1,
 "publiables": 1,
