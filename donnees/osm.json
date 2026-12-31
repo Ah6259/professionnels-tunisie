@@ -36075,23 +36075,6 @@
    "osm": "https://www.openstreetmap.org/way/687966895"
   },
   {
-   "id": "osm-n14532343201",
-   "source": "osm",
-   "metier": "supermarche",
-   "nom": "Islem Miel",
-   "nom_ar": null,
-   "gouvernorat": "bizerte",
-   "ville": null,
-   "adresse": "97 نهج علي باش حانبة",
-   "tel": null,
-   "site": "https://www.facebook.com/share/1JidctycgJ/",
-   "horaires": null,
-   "lat": 37.278023,
-   "lon": 9.870983,
-   "osm": "https://www.openstreetmap.org/node/14532343201",
-   "etiq": "shop=supermarket"
-  },
-  {
    "id": "osm-n8861140292",
    "source": "osm",
    "metier": "restaurant",
@@ -204570,6 +204553,23 @@
    "lat": 36.834847,
    "lon": 10.150229,
    "osm": "https://www.openstreetmap.org/node/4511759589"
+  },
+  {
+   "id": "osm-n14533941893",
+   "source": "osm",
+   "metier": "dentiste",
+   "nom": "Dr Haddaoui Ahmed - Icon Dental Center",
+   "nom_ar": null,
+   "gouvernorat": "tunis",
+   "ville": "Tunis",
+   "adresse": "52 Avenue Charles Nicolle",
+   "tel": "97020801",
+   "site": "https://icontunisia.com",
+   "horaires": "Mo-Su 09:00-19:00",
+   "lat": 36.832525,
+   "lon": 10.179859,
+   "osm": "https://www.openstreetmap.org/node/14533941893",
+   "etiq": "healthcare:speciality=orthodontics;dental_oral_maxillo_facial_surgery;dentist;dentistry operator=Dr Haddaoui Ahmed"
   },
   {
    "id": "osm-n5186611371",
