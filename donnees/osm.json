@@ -160218,6 +160218,22 @@
    "etiq": "shop=butcher"
   },
   {
+   "id": "osm-n14538831201",
+   "source": "osm",
+   "metier": "hopital",
+   "nom": "مجمع العيادات الخارجية مستشفى جبنيانة",
+   "nom_ar": null,
+   "gouvernorat": "sfax",
+   "ville": null,
+   "adresse": null,
+   "tel": null,
+   "site": null,
+   "horaires": null,
+   "lat": 35.029072,
+   "lon": 10.910601,
+   "osm": "https://www.openstreetmap.org/node/14538831201"
+  },
+  {
    "id": "osm-n5317111421",
    "source": "osm",
    "metier": "imprimerie-photocopie",
