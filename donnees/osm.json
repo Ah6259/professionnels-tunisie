@@ -16123,6 +16123,23 @@
    "osm": "https://www.openstreetmap.org/node/4212014092"
   },
   {
+   "id": "osm-n14539261394",
+   "source": "osm",
+   "metier": "restaurant",
+   "nom": "L’Olivier Bleu",
+   "nom_ar": null,
+   "gouvernorat": "beja",
+   "ville": "تبرسق",
+   "adresse": "26 نهج علي البلهوان",
+   "tel": "51761715",
+   "site": null,
+   "horaires": null,
+   "lat": 36.456902,
+   "lon": 9.248132,
+   "osm": "https://www.openstreetmap.org/node/14539261394",
+   "etiq": "cuisine=mediterranean"
+  },
+  {
    "id": "osm-n3295230154",
    "source": "osm",
    "metier": "supermarche",
