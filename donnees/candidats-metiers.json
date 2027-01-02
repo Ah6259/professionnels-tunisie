@@ -1,5 +1,5 @@
 {
-"maj": "2027-01-01",
+"maj": "2027-01-02",
 "source": "© les contributeurs d'OpenStreetMap (ODbL)",
 "candidats": [
 {
@@ -13,9 +13,9 @@
 },
 {
 "osm": "amenity=restaurant",
-"lieux": 1711,
-"joignables": 167,
-"publiables": 315,
+"lieux": 1712,
+"joignables": 168,
+"publiables": 316,
 "deja": true,
 "sante": false,
 "pas_un_metier": false
