@@ -11,8 +11,18 @@
   var fin = function (trouve) {
     if (fini) return; fini = true; clearTimeout(minuteur);
     if (trouve) { location.replace(trouve + location.search + location.hash); return; }
+    compter();
     titre.textContent = "Page introuvable"; texte.textContent = "Cette adresse n'existe pas (ou plus)."; ar.textContent = "هذه الصفحة غير موجودة.";
   };
+  // 01/01/2027 (Ahmed : « vérifie les liens des visiteurs ») : une adresse vraiment introuvable est comptée dans GoatCounter (événement
+  // « page-introuvable/<site>/<adresse> », rien de personnel) : sans cela, un lien cassé reçu par un visiteur ne se voyait nulle part.
+  // Lu chaque jour par le robot liens-visites (outils communs/liens-visites). Jamais pour un robot ni pour nos essais (§ 45).
+  function compter() {
+    if (navigator.webdriver || /bot|crawl|spider|clicvia-controle/i.test(navigator.userAgent) || !/(^|\.)clicvia\.com$/.test(location.hostname)) return;
+    var a = new URLSearchParams(location.search).get("a"), r = (document.referrer || "").split(/[?#]/)[0];
+    new Image().src = "https://prix-eaux-tunisie.goatcounter.com/count?e=true&t=Page%20introuvable&p=" +
+      encodeURIComponent("page-introuvable/" + location.hostname + p + (a ? "?a=" + a : "")) + "&r=" + encodeURIComponent(r) + "&rnd=" + Date.now().toString(36);
+  }
   titre.textContent = "Recherche de la page…"; texte.textContent = "Un instant : nous cherchons cette page."; ar.textContent = "لحظة من فضلك: نبحث عن هذه الصفحة.";
   minuteur = setTimeout(function () { fin(null); }, 8000);
   var essai = function (u) { return fetch(u, { method: "HEAD", mode: "cors", redirect: "follow" }).then(function (r) { return r.ok ? u : null; }, function () { return null; }); };

@@ -12,6 +12,7 @@ import { createHash } from "crypto";
 import { TN_CONTOUR, TN_DJERBA, TN_POS } from "./carte_tunisie.mjs";
 import { pagesVideo } from "./page_video.mjs";
 import { L2, resoudre, versions, lienLangue, liensMemeLangue } from "./langues.mjs";
+import { miseAJour, enTexte, destination, JOURS_MEMOIRE } from "./adresses.mjs";   // adresses retirées (01/01/2027)
 import { lireManuels } from "./manuels.mjs";   // fiches manuelles en morceaux (§ 84, 11/12/2026)
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -1095,7 +1096,37 @@ for (const [chemin, contenu] of Object.entries(fichiersListes)) { mkdirSync(dirn
 // page 404 COMMUNE (17/11/2026, outils communs/page-404 du dépôt projets-ahmed, copiée dans tools/404-modele.html et 404.js du moteur) :
 // avant, GitHub montrait sa page anglaise ; celle-ci cherche d'abord l'adresse sur nos sites (« Recherche de la page… »).
 writeFileSync(join(root, "404.html"), readFileSync(join(root, "tools", "404-modele.html"), "utf8")
-  .replaceAll("{{NOM}}", C.nom.fr.replace(/&/g, "&amp;").replace(/</g, "&lt;")).replaceAll("{{COULEUR}}", C.couleur_fonce || C.couleur || "#2B3990"), "utf8");
+  .replaceAll("{{NOM}}", C.nom.fr.replace(/&/g, "&amp;").replace(/</g, "&lt;")).replaceAll("{{COULEUR}}", C.couleur_fonce || C.couleur || "#2B3990")
+  .replace('<script src="/404.js">', '<script src="/assets/retirees.js"></script>\n<script src="/404.js">'), "utf8");
+/* ADRESSES RETIRÉES (01/01/2027, règles et mémoire dans tools/adresses.mjs) : petite page sans aucune donnée de la fiche retirée, ou (identifiant
+   fait avec un nom) empreinte lue par 404.html. Jamais dans le plan du site. Annuaire chez Cloudflare (18 000 fichiers) : 500 pages au plus. */
+{
+  const { mem, parCode } = miseAJour({ mem: lire("donnees/adresses.json", null), depart: lire("tools/adresses-depart.json", {})[C.id] || [],
+    pages: Object.keys(pages).filter(c => /^(metier|gouvernorat|carte)\//.test(c)), fiches: FICHES.filter(f => pages[`fiche/${f.id}/`]), fusions, retraits, auj: AUJ });
+  const noms = Object.fromEntries(lire("config.json").metiers.map(m => [m.id, m])), ctx = { existe: c => c in pages, lies: C.annuaires_lies, nbLies: NB_LIES, parCode };
+  const adr = (d, l) => d.url ? lienLangue(d.url, l) : BASE + (l === "ar" && DOUBLES.has(d.chemin) ? "ar/" : "") + d.chemin;
+  const titreD = (d, l) => { const i = l === "ar" ? 1 : 0, k = ["fr_pl", "ar_pl"][i], lieu = d.g ? G[d.g][i + 1] : ["Tunisie", "تونس"][i];
+    return d.neuve ? ["Voir la fiche à sa nouvelle adresse", "البطاقة في عنوانها الجديد"][i] : d.m && noms[d.m] ? `${noms[d.m][k]}${[" : ", ": "][i]}${lieu}` : d.lie ? d.lie[l]
+      : d.g ? `${["Professionnels : ", "المهنيون: "][i]}${lieu}` : ["Chercher dans l'annuaire", "ابحث في الدليل"][i]; };
+  const bloc = (d, l, fiche) => `<div lang="${l}" dir="${l === "ar" ? "rtl" : "ltr"}"><h1>${l === "ar" ? (fiche ? "هذه البطاقة لم تعد على الخط" : "تغيّر مكان هذه القائمة") : (fiche ? "Cette fiche n'est plus en ligne" : "Cette liste a changé de place")}</h1><p><a href="${esc(adr(d, l))}">${esc(titreD(d, l))}</a></p></div>`;
+  const page = (d, l, fiche) => `<!doctype html>
+<html lang="${l === "ar" ? "ar" : "fr"}" dir="${l === "ar" ? "rtl" : "ltr"}" translate="no" data-retiree><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, follow, noai, noimageai"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'"><title>${l === "ar" ? "تغيّر العنوان" : "Adresse changée"}</title><link rel="icon" href="${BASE}assets/logo.svg"><style>:root{color-scheme:light dark}body{font:17px/1.5 system-ui,sans-serif;max-width:520px;margin:12vh auto;padding:0 20px;text-align:center}h1{font-size:21px}a{display:inline-block;padding:12px 18px;border:2px solid;border-radius:12px;font-weight:700;color:inherit}</style></head>
+<body><main>${l === "deux" ? bloc(d, "fr", fiche) + bloc(d, "ar", fiche) : bloc(d, l, fiche)}</main></body></html>
+`;
+  const maxPages = (C.hebergement || {}).type === "cloudflare-pages" ? 500 : Infinity, h = {}, dests = [], rang = new Map();
+  let n = 0;
+  for (const r of mem.retirees) {
+    const d = destination(r, ctx), c = r[3];
+    if (c[0] === "#") { const t = JSON.stringify([adr(d, "fr"), adr(d, "ar")]); if (!rang.has(t)) { rang.set(t, dests.length); dests.push(JSON.parse(t)); } h[c.slice(1)] = rang.get(t); continue; }
+    if (n >= maxPages) continue;
+    n++;
+    if (c.endsWith("/")) { ecrire(c, page(d, "fr", false)); ecrire("ar/" + c, page(d, "ar", false)); } else ecrire(`fiche/${c}/`, page(d, "deux", true));
+  }
+  writeFileSync(join(root, "assets", "retirees.json"), JSON.stringify({ d: dests, h }) + "\n", "utf8");
+  mkdirSync(join(root, "donnees"), { recursive: true });
+  writeFileSync(join(root, "donnees", "adresses.json"), enTexte(mem), "utf8");
+  console.log(`adresses retirées : ${mem.retirees.length} gardées ${JOURS_MEMOIRE} jours (${n} petites pages noindex, ${Object.keys(h).length} par empreinte dans 404.html)`);
+}
 // adresse propre (11 octobre 2026, domaine clicvia.com) : fichier CNAME lu par GitHub Pages ; aucun sur l'ancienne adresse
 { const hote = new URL(C.url).host;
   if (hote !== "ah6259.github.io") writeFileSync(join(root, "CNAME"), hote + "\n", "utf8"); }

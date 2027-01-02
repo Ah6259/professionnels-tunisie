@@ -11,7 +11,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const lire = f => readFileSync(join(root, f), "utf8");
 const { versions: versionsTest, lienLangue } = await import("./langues.mjs");
 let ko = 0, ok = 0;
-const check = (nom, cond) => { if (cond) { ok++; } else { ko++; console.log("ÉCHEC " + nom); } };
+const check = (nom, cond) => { if (cond) { ok++; } else { ko++; console.log("ÉCHEC " + nom); } return !!cond; };
 const C = JSON.parse(lire("config.json"));
 // métiers tenus par un annuaire spécialisé lié (config.annuaires_lies, 11/12/2026) : retirés ici comme dans construire.mjs
 const METIERS_CONF = C.metiers, SET_LIES0 = new Set((C.annuaires_lies || []).flatMap(l => l.metiers));
@@ -19,13 +19,17 @@ C.metiers = C.metiers.filter(m => !SET_LIES0.has(m.id));
 for (const k of C.categories || []) k.metiers = k.metiers.filter(id => !SET_LIES0.has(id));
 const BASE = new URL(C.url).pathname;
 
+// adresses RETIRÉES (01/01/2027, tools/adresses.mjs) : petites pages à part, vérifiées par tools/test_adresses.mjs, jamais comptées ci-dessous
+const RETIREES = new Set(existsSync(join(root, "donnees/adresses.json")) ? JSON.parse(lire("donnees/adresses.json")).retirees.map(r => (r[3].endsWith("/") ? r[3] : `fiche/${r[3]}/`) + "index.html") : []);
+{ const t = await import("./test_adresses.mjs"); t.testInvente(check); t.testPages(check, root, JSON.parse(lire("config.json"))); }
+const aUnePage = f => !RETIREES.has(`fiche/${f.id}/index.html`) && existsSync(join(root, `fiche/${f.id}/index.html`));
 // toutes les pages fabriquées
 const pages = [];
 (function parcourir(d) {
   for (const n of readdirSync(join(root, d))) {
     if (["node_modules", ".git", "tools", "donnees", "assets"].includes(n) || (!d && n === "ar")) continue;
     const p = d ? d + "/" + n : n;
-    if (statSync(join(root, p)).isDirectory()) parcourir(p); else if (n === "index.html") pages.push(p);
+    if (statSync(join(root, p)).isDirectory()) parcourir(p); else if (n === "index.html" && !RETIREES.has(p)) pages.push(p);
   }
 })("");
 // pages ARABES (une adresse par langue, A.9 du 11/12/2026) : ar/<chemin de la page française>
@@ -176,7 +180,7 @@ check(`liens internes vers des fichiers existants (${pbLiens.slice(0, 3).join(" 
 
 // -- fiches
 // 21/10/2026 : la 1re fiche attendue peut être un doublon fusionné (sans page) : prendre la 1re qui a une page
-const f0 = attendues.find(f => existsSync(join(root, `fiche/${f.id}/index.html`))) || attendues[0];
+const f0 = attendues.find(f => aUnePage(f)) || attendues[0];
 const s0 = lire(`fiche/${f0.id}/index.html`);
 check("fiche : crédit OpenStreetMap (ODbL) et lien corriger", /OpenStreetMap/.test(s0) && /ODbL/.test(s0) && s0.includes("action=corriger"));
 // 17/11/2026 (Ahmed) : plus AUCUN bouton « Retirer cette fiche » (un concurrent pouvait demander le retrait de la fiche d'un autre) ;
@@ -195,7 +199,6 @@ check("aucun bouton ni choix « Retirer » (fiches + formulaire)", fichesPages.e
 // doublons fusionnés par la construction (même nom à moins de 300 m) : une fiche sans page doit avoir un jumeau publié
 const nomN = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9؀-ۿ]+/g, " ").trim();
 const distM = (a, b) => Math.hypot((a.lat - b.lat) * 111000, (a.lon - b.lon) * 111000 * Math.cos(a.lat * Math.PI / 180));
-const aUnePage = f => existsSync(join(root, `fiche/${f.id}/index.html`));
 // TEL.GOOGLE (19/12/2026, Ahmed) : fiche sans téléphone ni WhatsApp = bouton « Téléphone sur Google Maps » (recherche, aucune clé) ;
 // fiche avec téléphone = pas de ce bouton ; jamais de clé Google (key=) dans une page
 { const sansTel = fichesPages.filter(p => !/data-clic="tel"/.test(lire(p)) && !/data-clic="whatsapp"/.test(lire(p))).slice(0, 200);
@@ -247,7 +250,7 @@ check("fiche : téléphone en lien tel:+216 et WhatsApp seulement pour un portab
 // 23/10/2026 (Ahmed) : bouton de RETOUR vers un de nos sites (agences -> Immobilier Tunisie by IA) ; ?q= / ?g= d'un lien lus par la page
 { const mR = C.metiers.filter(m => m.retour && parMetierPage(m.id));
   check("page d'un métier : bouton de retour (config metiers[].retour) en haut de la page du métier ET de ses gouvernorats",
-    mR.every(m => { const pg = [`metier/${m.id}/index.html`, ...readdirSync(join(root, `metier/${m.id}`)).filter(x => existsSync(join(root, `metier/${m.id}/${x}/index.html`))).map(x => `metier/${m.id}/${x}/index.html`)];
+    mR.every(m => { const pg = [`metier/${m.id}/index.html`, ...readdirSync(join(root, `metier/${m.id}`)).filter(x => existsSync(join(root, `metier/${m.id}/${x}/index.html`)) && !RETIREES.has(`metier/${m.id}/${x}/index.html`)).map(x => `metier/${m.id}/${x}/index.html`)];
       return pg.every(p => new RegExp(`class="lien-retour" href="${m.retour.url.replace(/[.\/]/g, "\\$&")}"`).test(lire(p))); }));
   const aj = lire("assets/annuaire.js");
   check("recherche : un lien ?q=<texte>&g=<gouvernorat> (venu de l'Immobilier) remplit la recherche et filtre le gouvernorat",
@@ -478,7 +481,7 @@ const estNoindex = p => /<meta name="robots" content="noindex/.test(lire(p));
     check("carte : ni Leaflet ni positions dans la page (chargés au 1er geste), FR + AR, liée depuis l'accueil, attribution OpenStreetMap",
       !/leaflet|tile\.openstreetmap/i.test(h.replace(/<p class="petit">[\s\S]*?<\/p>/, "").replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, "")) && !/points\.json"/.test(h) && /data-points="[^"]*carte\/points\.json\?v=\w+"/.test(h)
       && /lang="ar"/.test(ha) && lire("index.html").includes('href="carte/"') && /OpenStreetMap/.test(h) && /OpenStreetMap/.test(ha));
-    const gs = readdirSync(join(root, "gouvernorat")), mauvais = gs.filter(g => { const x = lire(`gouvernorat/${g}/index.html`), lien = x.includes(`carte/#${g}"`);
+    const gs = readdirSync(join(root, "gouvernorat")).filter(g => !RETIREES.has(`gouvernorat/${g}/index.html`)), mauvais = gs.filter(g => { const x = lire(`gouvernorat/${g}/index.html`), lien = x.includes(`carte/#${g}"`);
       return lien !== P.p.some(p => P.g[p[3]][0] === g); });
     check(`carte : lien « Voir sur la carte » sur un gouvernorat seulement s'il a des positions (${mauvais.slice(0, 3).join(", ")})`, !mauvais.length);
   }
@@ -521,7 +524,7 @@ if (C.metiers.length > 1) {
   check("liens internes : l'accueil mène aux pages métier, chaque gouvernorat à ses pages « métier dans ce gouvernorat »",
     metiersAvec.every(m => lire("index.html").includes(`href="metier/${m}/"`)) && lire(`gouvernorat/${k0.split("/")[1]}/index.html`).includes(`href="../../metier/${k0}/"`));
 }
-{ const web = attendues.find(f => f.source === "web" && /^https:\/\//.test(f.source_url || "") && existsSync(join(root, `fiche/${f.id}/index.html`)));
+{ const web = attendues.find(f => f.source === "web" && /^https:\/\//.test(f.source_url || "") && aUnePage(f));
   if (web) check("données Google de la fiche : lien « sameAs » vers la page du professionnel lui-même", lire(`fiche/${web.id}/index.html`).includes(`"sameAs":["${web.source_url}`) || lire(`fiche/${web.id}/index.html`).includes(JSON.stringify(web.source_url))); }
 check("robots.txt : moteurs autorisés, robots d'IA refusés, plan du site", /Allow: \//.test(lire("robots.txt")) && /GPTBot[\s\S]*Disallow: \//.test(lire("robots.txt")) && lire("robots.txt").includes("sitemap.xml"));
 check("service worker : portée du site, caches propres au site", /PREFIXE/.test(lire("sw.js")) && /startsWith\(PREFIXE\)/.test(lire("sw.js")));
